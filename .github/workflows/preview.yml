@@ -68,7 +68,7 @@ jobs:
               });
             } catch (err) {
               // Only while this workflow isn't on main yet (the PR that adds it).
-              if (err.status === 404) return core.notice('PR test links are not on main yet; nothing to do.');
+              if (err.status === 404 || err.status === 422) return core.notice('PR test links are not on main yet; nothing to do.');
               throw err;
             }
             core.notice(`Asked main to ${action} the test link for PR #${pr}. Watch the PR comment for the link.`);
