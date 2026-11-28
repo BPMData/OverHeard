@@ -34,6 +34,8 @@ type Props = Common &
     setIsVoiceSettingsOpen: Dispatch<SetStateAction<boolean>>;
     setIsGuideOpen: Dispatch<SetStateAction<boolean>>;
     returnViewName: string;
+    /** Phone layout: Two-way is always face to face, so its Layout choice is hidden */
+    phone?: boolean;
   };
 export function ConversationToolbar({
   settings,
@@ -58,6 +60,7 @@ export function ConversationToolbar({
   setIsVoiceSettingsOpen,
   setIsGuideOpen,
   returnViewName,
+  phone = false,
   lecture,
   startLecture,
   activeRoomCode,
@@ -180,6 +183,7 @@ export function ConversationToolbar({
           exportJson={exportJson}
           importJson={importJson}
           fileInput={fileInput}
+          layoutLocked={phone}
         />
       )}
       <div className="conversation-control-group" role="group" aria-label="Display settings">

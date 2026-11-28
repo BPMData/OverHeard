@@ -117,7 +117,8 @@ export function MicButton({ listening, disabled, onToggle, options, startLabel, 
         aria-haspopup="menu"
         aria-expanded={open}
         aria-pressed={listening}
-        disabled={disabled}
+        // Not the native disabled: without speech recognition the hold still opens the modes
+        aria-disabled={disabled || undefined}
         onPointerDown={(event) => {
           if (event.button !== 0) return;
           skipClick.current = false;
@@ -157,7 +158,7 @@ export function MicButton({ listening, disabled, onToggle, options, startLabel, 
             return;
           }
           if (open) setOpen(false);
-          else onToggle();
+          else if (!disabled) onToggle();
         }}
       >
         <Mic size={34} aria-hidden="true" />

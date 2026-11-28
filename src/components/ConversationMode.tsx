@@ -242,6 +242,7 @@ export function ConversationMode({
       setIsVoiceSettingsOpen={setIsVoiceSettingsOpen}
       setIsGuideOpen={setIsGuideOpen}
       returnViewName={returnViewName}
+      phone={phone}
     />
   );
   const translatorWarning =

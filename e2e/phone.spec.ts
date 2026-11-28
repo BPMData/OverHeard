@@ -103,7 +103,7 @@ async function holdMic(page: Page) {
   const box = (await mic.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
-  await expect(page.getByRole('button', { name: 'Two-way', exact: true })).toBeVisible();
+  await expect(page.getByRole('menuitemradio', { name: 'Two-way' })).toBeVisible();
 }
 
 async function chooseMode(page: Page, mode: 'Lecture' | 'Two-way') {
@@ -243,7 +243,7 @@ test.describe('phone gestures', () => {
   test('press, hold and slide to a mode switches to it', async ({ page }) => {
     await openApp(page);
     await holdMic(page);
-    const option = (await page.getByRole('button', { name: 'Two-way', exact: true }).boundingBox())!;
+    const option = (await page.getByRole('menuitemradio', { name: 'Two-way' }).boundingBox())!;
     await page.mouse.move(option.x + option.width / 2, option.y + option.height / 2, { steps: 5 });
     await page.mouse.up();
     await expect(page.getByRole('button', { name: /tap, then talk/ }).first()).toBeVisible();

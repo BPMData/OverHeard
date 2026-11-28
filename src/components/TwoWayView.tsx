@@ -28,6 +28,8 @@ interface TwoWaySettingsProps {
   exportJson: () => void;
   importJson: (event: ChangeEvent<HTMLInputElement>) => Promise<void>;
   fileInput: RefObject<HTMLInputElement | null>;
+  /** Phone layout: always face to face, so no Layout or bubble-side choice */
+  layoutLocked?: boolean;
 }
 
 export function TwoWaySettings({
@@ -42,6 +44,7 @@ export function TwoWaySettings({
   exportJson,
   importJson,
   fileInput,
+  layoutLocked = false,
 }: TwoWaySettingsProps) {
   const sameLanguage = settings.a.lang === settings.b.lang;
   return (
@@ -113,22 +116,24 @@ export function TwoWaySettings({
           </select>
         </label>
       )}
-      <label>
-        Layout{' '}
-        <select
-          value={settings.layout}
-          onChange={(e) =>
-            setSettings((s) => ({
-              ...s,
-              layout: e.target.value as ConversationSettings['layout'],
-            }))
-          }
-        >
-          <option value="side-by-side">Side by side</option>
-          <option value="face-to-face">Face to face (tablet between you)</option>
-        </select>
-      </label>
-      {settings.layout === 'side-by-side' && (
+      {!layoutLocked && (
+        <label>
+          Layout{' '}
+          <select
+            value={settings.layout}
+            onChange={(e) =>
+              setSettings((s) => ({
+                ...s,
+                layout: e.target.value as ConversationSettings['layout'],
+              }))
+            }
+          >
+            <option value="side-by-side">Side by side</option>
+            <option value="face-to-face">Face to face (tablet between you)</option>
+          </select>
+        </label>
+      )}
+      {settings.layout === 'side-by-side' && !layoutLocked && (
         <label>
           Bubbles on{' '}
           <select
