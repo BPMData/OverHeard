@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, type ReactNode } from 'react';
+import { Settings } from 'lucide-react';
 import { LANGUAGE_MAP } from '../constants';
 import { captionTextStyle, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
 import { speechLocale } from '../conversation/locales';
@@ -30,6 +31,8 @@ interface FaceToFaceViewProps {
   onToggleFullscreen: () => void;
   controlsOpen: boolean;
   onToggleControls: () => void;
+  /** Phone: the divider keeps only Start/Stop, Turns and a gear; the rest lives in the settings sheet */
+  compact?: boolean;
 }
 
 // Interim captions change on every recognition event. Completed rows only depend on these props.
@@ -92,6 +95,7 @@ export function FaceToFaceView({
   onToggleFullscreen,
   controlsOpen,
   onToggleControls,
+  compact = false,
 }: FaceToFaceViewProps) {
   const threads = { a: useRef<HTMLDivElement>(null), b: useRef<HTMLDivElement>(null) };
   const following = useRef({ a: true, b: true });
@@ -208,7 +212,9 @@ export function FaceToFaceView({
         <p role="alert">
           {uiError ||
             speech.error ||
-            'Speech recognition is unavailable in this browser. Switch Layout to Side by side to type messages.'}
+            (compact
+              ? 'Speech recognition is unavailable in this browser.'
+              : 'Speech recognition is unavailable in this browser. Switch Layout to Side by side to type messages.')}
         </p>
       )}
       <div className="f2f">
@@ -243,7 +249,7 @@ export function FaceToFaceView({
           >
             {settings.manualTurns ? 'Turns: Tap' : 'Turns: Auto'}
           </button>
-          {onAdjustFont && (
+          {onAdjustFont && !compact && (
             <>
               <button type="button" aria-label="Smaller text" onClick={() => onAdjustFont(-4)}>
                 A−
@@ -253,12 +259,26 @@ export function FaceToFaceView({
               </button>
             </>
           )}
-          <button type="button" onClick={onToggleFullscreen}>
-            {fullscreen ? 'Exit full screen' : 'Full screen'}
-          </button>
-          <button type="button" aria-expanded={controlsOpen} onClick={onToggleControls}>
-            {controlsOpen ? 'Hide controls' : 'Show controls'}
-          </button>
+          {!compact && (
+            <button type="button" onClick={onToggleFullscreen}>
+              {fullscreen ? 'Exit full screen' : 'Full screen'}
+            </button>
+          )}
+          {compact ? (
+            <button
+              type="button"
+              className="f2f-gear"
+              aria-label="Two-way settings"
+              aria-expanded={controlsOpen}
+              onClick={onToggleControls}
+            >
+              <Settings size={20} aria-hidden="true" />
+            </button>
+          ) : (
+            <button type="button" aria-expanded={controlsOpen} onClick={onToggleControls}>
+              {controlsOpen ? 'Hide controls' : 'Show controls'}
+            </button>
+          )}
         </div>
         {pane('a')}
       </div>

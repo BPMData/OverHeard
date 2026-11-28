@@ -10,6 +10,8 @@ export interface StudentPrefs {
   fontSize: number;
   /** Never send text to an online translator from this page (the student's own choice) */
   onDeviceOnly: boolean;
+  /** Phone layout: show the English that was said under each translated line */
+  showEnglish: boolean;
 }
 
 export interface PipPrefs {
@@ -22,7 +24,39 @@ const DEFAULT_STUDENT_PREFS: StudentPrefs = {
   language: 'es',
   fontSize: 28,
   onDeviceOnly: false,
+  showEnglish: true,
 };
+
+/** True once this device has saved student settings (a choice was made or remembered). */
+export function hasSavedStudentPrefs(): boolean {
+  try {
+    return localStorage.getItem(STUDENT_PREFS_STORAGE_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+// Browser language tags that name a room language differently
+const DEVICE_LANGUAGE_ALIASES: Record<string, LanguageCode> = { fa: 'prs', 'fa-af': 'prs' };
+
+/**
+ * The first room language the phone itself is set to (e.g. pt-BR → Portuguese), or null
+ * when the phone is in English or a language OverHeard doesn't translate.
+ */
+export function guessDeviceLanguage(
+  languages: readonly string[] = typeof navigator === 'undefined' ? [] : navigator.languages || [navigator.language]
+): LanguageCode | null {
+  for (const tag of languages) {
+    if (typeof tag !== 'string') continue;
+    const lower = tag.toLowerCase();
+    if (lower === 'en' || lower.startsWith('en-')) return null;
+    const alias = DEVICE_LANGUAGE_ALIASES[lower] ?? DEVICE_LANGUAGE_ALIASES[lower.split('-')[0]];
+    if (alias) return alias;
+    const base = lower.split('-')[0];
+    if (VALID_LANGUAGE_CODES.has(base)) return base as LanguageCode;
+  }
+  return null;
+}
 
 export function clampStudentFontSize(value: unknown): number {
   if (typeof value !== 'number' || !Number.isFinite(value)) return DEFAULT_STUDENT_PREFS.fontSize;
@@ -42,7 +76,8 @@ export function loadStudentPrefs(): StudentPrefs {
         : DEFAULT_STUDENT_PREFS.language;
     const fontSize = clampStudentFontSize(parsed.fontSize);
     const onDeviceOnly = parsed.onDeviceOnly === true;
-    return { isDark, language, fontSize, onDeviceOnly };
+    const showEnglish = parsed.showEnglish !== false;
+    return { isDark, language, fontSize, onDeviceOnly, showEnglish };
   } catch {
     return DEFAULT_STUDENT_PREFS;
   }

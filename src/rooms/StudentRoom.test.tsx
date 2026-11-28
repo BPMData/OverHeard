@@ -402,3 +402,34 @@ describe('student waiting for the teacher', () => {
     }
   });
 });
+
+describe('student phone layout', () => {
+  beforeEach(() => window.history.replaceState(null, '', '/?layout=phone'));
+  afterEach(() => window.history.replaceState(null, '', '/'));
+
+  it('shows only the captions, a status line and one gear, in the phone’s own language', async () => {
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['pt-BR', 'en-US']);
+    render(<StudentRoom code="phonetest" />);
+    const translated = { ...entry, translations: { es: 'Bienvenidos a ciencias', pt: 'Bem-vindos à ciência' } };
+    await emit({ ...snapshot(), selectedLangs: ['es', 'pt'], entries: [translated] });
+    const log = screen.getByRole('log', { name: /captions/i });
+    expect(within(log).getByText('Bem-vindos à ciência')).toBeTruthy();
+    // The English that was said stays underneath, smaller
+    expect(within(log).getByText('Welcome to science')).toBeTruthy();
+    // Everything else sits behind the gear; the sheet stays closed until it is tapped
+    const gear = screen.getByRole('button', { name: 'Settings' });
+    expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull();
+    fireEvent.click(gear);
+    expect(screen.getByRole('dialog', { name: 'Settings' })).toBeTruthy();
+    expect(screen.getByText('Room phonetest')).toBeTruthy();
+  });
+
+  it('uses the teacher’s first language when the phone is in English, then remembers it', async () => {
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['en-US']);
+    render(<StudentRoom code="phonetest" />);
+    await emit({ ...snapshot(), selectedLangs: ['ur'], entries: [{ ...entry, translations: { ur: 'سائنس' } }] });
+    const log = screen.getByRole('log', { name: /captions/i });
+    expect(within(log).getByText('سائنس')).toBeTruthy();
+    await waitFor(() => expect(JSON.parse(localStorage.getItem('overheard.studentPrefs')!).language).toBe('ur'));
+  });
+});
