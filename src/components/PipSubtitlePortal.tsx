@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { Columns2, Mic, MicOff, Minus, Plus, X } from 'lucide-react';
 import { WhiteboatIcon } from './WhiteboatIcon';
 import { LANGUAGE_MAP, MAX_FONT_SIZE, MIN_FONT_SIZE } from '../constants';
+import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
 import { CaptionSegment, LanguageCode, PipLayout, PipLine } from '../types';
 
 /** Most caption lines the pop-out shows at once (e.g. English + 2 languages). */
@@ -33,6 +34,7 @@ interface PipSubtitlePortalProps {
   currentSegment: CaptionSegment | null;
   interimTranscript: string;
   liveTranslations: Partial<Record<string, string>>;
+  page?: PageText;
 }
 
 export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
@@ -51,7 +53,9 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
   currentSegment,
   interimTranscript,
   liveTranslations,
+  page = ENGLISH_PAGE,
 }) => {
+  const { t } = page;
   if (!pipWindow) return null;
 
   const isSpeaking = interimTranscript.trim().length > 0;
@@ -74,6 +78,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
 
   return createPortal(
     <div
+      lang={page.lang}
       className={`group relative h-screen w-screen flex flex-col select-none overflow-hidden ${
         isDark ? 'bg-[#090D16] text-[#F8FAFC]' : 'bg-[#F8FAFC] text-[#0F172A]'
       }`}
@@ -116,10 +121,10 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
         </div>
 
         {/* Line toggles: pick which lines (English and/or languages) to show, up to MAX_PIP_LINES */}
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lines to show">
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t('linesToShow')}>
           {chipOptions.map((line) => {
             const shown = visibleLines.includes(line);
-            const label = line === 'en' ? 'English' : LANGUAGE_MAP[line].name;
+            const label = page.languageName(line);
             const disabled = (!shown && atMax) || (shown && visibleLines.length === 1);
             return (
               <button
@@ -130,10 +135,10 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
                 onClick={() => onToggleLine(line)}
                 title={
                   !shown && atMax
-                    ? `Up to ${MAX_PIP_LINES} lines — hide one first`
+                    ? t('tooManyLines', { count: MAX_PIP_LINES })
                     : shown
-                      ? `Hide ${label}`
-                      : `Show ${label}`
+                      ? t('hideLine', { language: label })
+                      : t('showLine', { language: label })
                 }
                 className={`px-2 py-0.5 rounded-[2px] text-xs font-semibold transition-colors disabled:cursor-not-allowed ${
                   shown
@@ -153,8 +158,8 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
               type="button"
               onClick={onToggleLayout}
               aria-pressed={layout === 'columns'}
-              aria-label={layout === 'columns' ? 'Side by side columns (switch to stacked)' : 'Side by side columns'}
-              title={layout === 'columns' ? 'Stack caption lines vertically' : 'Arrange caption lines side by side'}
+              aria-label={layout === 'columns' ? t('sideBySideOn') : t('sideBySideOff')}
+              title={layout === 'columns' ? t('stackLinesTip') : t('sideBySideTip')}
               className={`inline-flex items-center gap-1 px-2 py-0.5 mr-1 rounded-[2px] text-xs font-semibold transition-colors whitespace-nowrap ${
                 layout === 'columns'
                   ? 'oh-btn-primary bg-[#5843A5] dark:bg-[#6D56C6] text-white'
@@ -162,7 +167,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
               }`}
             >
               <Columns2 className="w-3.5 h-3.5" />
-              <span>Side by side</span>
+              <span>{t('sideBySide')}</span>
             </button>
           )}
           <button
@@ -170,7 +175,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
             onClick={() => onAdjustFont(-4)}
             disabled={fontSize <= MIN_FONT_SIZE}
             className="p-1 rounded-[2px] hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-40"
-            title="Decrease font size"
+            title={t('decreaseFont')}
           >
             <Minus className="w-3.5 h-3.5" />
           </button>
@@ -179,7 +184,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
             onClick={() => onAdjustFont(4)}
             disabled={fontSize >= MAX_FONT_SIZE}
             className="p-1 rounded-[2px] hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-40"
-            title="Increase font size"
+            title={t('increaseFont')}
           >
             <Plus className="w-3.5 h-3.5" />
           </button>
@@ -187,7 +192,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
             type="button"
             onClick={onClosePip}
             className="p-1 ml-1 rounded-[2px] hover:bg-slate-200 dark:hover:bg-slate-800"
-            title="Return to main window"
+            title={t('returnToPage')}
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -213,7 +218,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
                   isSpeaking ? 'italic opacity-70' : ''
                 }`}
               >
-                <div>
+                <div lang={englishLine ? 'en' : undefined}>
                   {englishLine ? (
                     <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
                       {englishLine}
@@ -221,10 +226,10 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
                   ) : (
                     <span className="text-slate-400 dark:text-slate-600 text-base">
                       {isListening
-                        ? 'Listening for teacher speech…'
+                        ? t('listeningForTeacher')
                         : onToggleListening
                           ? 'Press Start Mic to caption over your slides. Hover for controls.'
-                          : 'Waiting for lecture captions…'}
+                          : t('waitingForCaptions')}
                     </span>
                   )}
                 </div>
@@ -270,10 +275,13 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
                       {text}
                     </CaptionText>
                   ) : text ? (
-                    text
+                    // These two arrive as fixed English markers, not as captions
+                    <span lang={page.lang}>
+                      {text === 'Translating…' ? t('translating') : t('translationUnavailable')}
+                    </span>
                   ) : (
-                    <span className="text-slate-400 dark:text-slate-600 text-sm font-normal">
-                      {cfg.name} translation appears here as sentences complete
+                    <span lang={page.lang} className="text-slate-400 dark:text-slate-600 text-sm font-normal">
+                      {t('translationAppearsHere', { language: page.languageName(line) })}
                     </span>
                   )}
                 </div>

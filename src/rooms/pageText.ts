@@ -1,0 +1,209 @@
+import { LANGUAGE_MAP } from '../constants';
+import type { ConversationLanguage } from '../types';
+import { SPANISH_DRAFT } from './pageText.es';
+import { PORTUGUESE_DRAFT } from './pageText.pt';
+
+/**
+ * The student room's own words: buttons, labels and status messages. This is separate from the
+ * caption language. Words in {braces} are filled in by the app; a translation must keep every one.
+ * Teacher pages share some of these controls and always use English.
+ *
+ * Only Spanish and Portuguese for now. Each new language also needs its layout checked, and
+ * right-to-left languages need more work first (see TODO.md).
+ */
+export const ENGLISH_TEXT = {
+  // Each language names itself here: this is the button that switches the page to it
+  pageInThisLanguage: 'Page in English',
+
+  // Toolbar
+  brandLabel: 'OverHeard — Go to main Columns page',
+  brandTip: 'Back to OverHeard Columns view',
+  room: 'Room {code}',
+  myLanguage: 'My language',
+  englishOnly: 'English only',
+  translate: 'Translate',
+  deviceFirst: 'On-device first',
+  deviceFirstTip:
+    'On-device first: this page translates on your device when it can. Otherwise it uses Google’s free online translator, which means the text is sent to Google.',
+  onlyDevice: 'Only on this device',
+  onlyDeviceUnsupported: 'Only on this device (needs a newer browser)',
+  onlyDeviceTip:
+    'Only on this device: this page never sends text to an online translator. Translations your teacher’s computer already made still show. Languages your device can’t translate stay untranslated.',
+  downloadLanguage: 'Download language for this device',
+  downloadLanguageSize: 'Download {language} for this device ({size})',
+  dariIsApproximate: 'approximate: Iranian Persian, not Afghan Dari',
+  downloadingLanguage: 'Downloading {language}… {percent}%',
+  voice: 'Voice',
+  settings: 'Settings',
+  settingsTip: 'Choose default reader voices',
+  readAloud: 'Read aloud',
+  exportJson: 'Export JSON',
+  exportFailed: 'Could not export the lecture.',
+  smallerText: 'Smaller text',
+  largerText: 'Larger text',
+  lightMode: 'Switch to light mode',
+  darkMode: 'Switch to dark mode',
+  reportProblem: 'Report a problem',
+  reportProblemTip: 'Something not working? Tell us in a few short steps',
+  leaveRoom: 'Leave room',
+
+  // Reading aloud
+  downloadingVoice: 'Downloading voice ({percent}%)…',
+  loadingVoice: 'Loading voice…',
+  pause: 'Pause',
+  resume: 'Resume',
+  stop: 'Stop',
+  readingNow: 'Reading',
+  readingPaused: 'Paused',
+  readingLoading: 'Loading…',
+  readLine: 'Read from #{row} in {language}',
+  pauseLine: 'Pause reading #{row} in {language}',
+  resumeLine: 'Resume reading #{row} in {language}',
+  stopLine: 'Stop reading #{row} in {language}',
+  readLineTip: 'Read aloud from here',
+  pauseLineTip: 'Pause reading',
+  resumeLineTip: 'Resume reading',
+  stopLineTip: 'Stop reading',
+
+  // Connection and lecture status
+  help: 'Follow your teacher’s captions in your language. Pop them out to keep reading while you work.',
+  connecting: 'Connecting to your teacher…',
+  waitingForRoom: 'Waiting for your teacher to start room {code}…',
+  waitingHint: 'This page joins automatically when your teacher starts. Keep it open.',
+  connectionLost: 'Connection lost. Reconnecting…',
+  streamUnreadable: 'Could not read the lecture stream. Rejoin the room.',
+  updateUnreadable: 'Could not read the lecture update. Rejoin the room.',
+  lectureEnded: 'This lecture has ended.',
+  teacherDisconnected: 'Teacher disconnected. Waiting for them to reconnect…',
+  lectureLive: 'Connected · Lecture live',
+  lecturePaused: 'Connected · Teacher paused',
+  teacherSpeaking: 'Teacher is speaking · Live captions',
+  waitingToResume: 'Waiting for teacher to resume',
+
+  // Translation status
+  needsOnline:
+    '{language}: “Only on this device” can’t translate this language here. Lines your teacher’s computer already translated still show; the rest stay untranslated. Choose On-device first to translate them online.',
+  needsOnlineTip:
+    '{language} can’t be translated on this device alone, so it stays untranslated on this screen. Choose On-device first or an online translator to translate it.',
+  retryTranslations: 'Retry unavailable translations',
+  lastTranslation: 'Last translation: {translator}',
+  byThisDevice: 'this device',
+  byThisDeviceTip:
+    'Translated on this device, by Chrome or by Firefox Translations (Bergamot). The text did not leave this computer.',
+  byGoogleFree: 'Google, free',
+  byGoogleFreeTip: 'Translated online by Google’s free translator. The text was sent to Google.',
+  byGoogleCloud: 'Google Cloud, paid',
+  byGoogleCloudTip: 'Translated online by Google Cloud Translation, which costs money. The text was sent to Google.',
+
+  // Join form
+  roomCodeLabel: 'Room code to join',
+  roomCodePlaceholder: 'Student room code',
+  joinRoom: 'Join room',
+
+  // Transcript
+  transcript: 'Lecture transcript',
+  english: 'English',
+  englishSource: 'en-US · Teacher',
+  noCaptionsYet: 'Waiting for your teacher. Captions will appear here as the lecture begins.',
+  speakingLive: 'Speaking live…',
+  translating: 'Translating…',
+  translationUnavailable: 'translation unavailable',
+  jumpToLatest: 'Jump to latest',
+
+  // Pop-out window
+  popOut: 'Pop out lecture',
+  closePopOut: 'Close pop-out',
+  popOutTip: 'Open an always-on-top caption window that floats over slides and other apps',
+  popOutUnsupported:
+    'Floating captions are unavailable in this browser. Keep this lecture tab open beside your schoolwork.',
+  popOutFailed: 'Could not open floating captions. Open the room in a full browser tab and try again.',
+  linesToShow: 'Lines to show',
+  tooManyLines: 'Up to {count} lines — hide one first',
+  hideLine: 'Hide {language}',
+  showLine: 'Show {language}',
+  sideBySide: 'Side by side',
+  sideBySideOff: 'Side by side columns',
+  sideBySideOn: 'Side by side columns (switch to stacked)',
+  stackLinesTip: 'Stack caption lines vertically',
+  sideBySideTip: 'Arrange caption lines side by side',
+  decreaseFont: 'Decrease font size',
+  increaseFont: 'Increase font size',
+  returnToPage: 'Return to main window',
+  listeningForTeacher: 'Listening for teacher speech…',
+  waitingForCaptions: 'Waiting for lecture captions…',
+  translationAppearsHere: '{language} translation appears here as sentences complete',
+};
+
+export type PageTextKey = keyof typeof ENGLISH_TEXT;
+export type PageStrings = Record<PageTextKey, string>;
+type Values = Record<string, string | number>;
+
+export type TranslatedPageLanguage = 'es' | 'pt';
+export type PageLanguage = 'en' | TranslatedPageLanguage;
+
+export interface PageTranslation {
+  /**
+   * Set to true only after the owner confirms that a fluent speaker checked every line.
+   * Until then, students are never offered the language. Change it back if the text changes.
+   */
+  reviewedByFluentSpeaker: boolean;
+  strings: Partial<PageStrings>;
+}
+export type PageTranslations = Record<TranslatedPageLanguage, PageTranslation>;
+
+export const PAGE_TRANSLATIONS: PageTranslations = {
+  es: { reviewedByFluentSpeaker: false, strings: SPANISH_DRAFT },
+  pt: { reviewedByFluentSpeaker: false, strings: PORTUGUESE_DRAFT },
+};
+
+const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
+
+/** Lines that are missing, blank, or have lost or gained a {placeholder}. */
+export function incompleteKeys(strings: Partial<PageStrings>): PageTextKey[] {
+  return (Object.keys(ENGLISH_TEXT) as PageTextKey[]).filter((key) => {
+    const value = strings[key];
+    return !value?.trim() || placeholders(value) !== placeholders(ENGLISH_TEXT[key]);
+  });
+}
+
+/**
+ * Whether students can switch the page to this language. Unreviewed drafts show only on the
+ * development server (npm run dev), so they can be checked before anyone relies on them.
+ */
+export function isPageLanguageOffered(
+  lang: ConversationLanguage,
+  { translations = PAGE_TRANSLATIONS, showDrafts = import.meta.env.DEV } = {}
+): lang is PageLanguage {
+  if (lang === 'en') return true;
+  if (lang !== 'es' && lang !== 'pt') return false;
+  const translation = translations[lang];
+  if (incompleteKeys(translation.strings).length > 0) return false;
+  return translation.reviewedByFluentSpeaker || showDrafts;
+}
+
+export interface PageText {
+  lang: PageLanguage;
+  t: (key: PageTextKey, values?: Values) => string;
+  /** A language's name: in English on the English page, otherwise in that language itself */
+  languageName: (code: ConversationLanguage) => string;
+}
+
+export function pageTextFor(lang: PageLanguage, translations: PageTranslations = PAGE_TRANSLATIONS): PageText {
+  const strings: PageStrings = { ...ENGLISH_TEXT };
+  if (lang !== 'en') {
+    for (const [key, value] of Object.entries(translations[lang].strings)) {
+      if (value?.trim()) strings[key as PageTextKey] = value;
+    }
+  }
+  const t: PageText['t'] = (key, values = {}) =>
+    strings[key].replace(/\{(\w+)\}/g, (match, name: string) => (name in values ? String(values[name]) : match));
+  return {
+    lang,
+    t,
+    languageName: (code) =>
+      code === 'en' ? t('english') : lang === 'en' ? LANGUAGE_MAP[code].name : LANGUAGE_MAP[code].nativeName,
+  };
+}
+
+/** What shared controls use unless the student page passes something else. */
+export const ENGLISH_PAGE = pageTextFor('en');

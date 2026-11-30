@@ -1,0 +1,122 @@
+import type { PageStrings } from './pageText';
+
+/**
+ * DRAFT, NOT REVIEWED. Claude wrote this Brazilian Portuguese; no fluent speaker has checked it.
+ * It stays hidden from students until `reviewedByFluentSpeaker` is true in pageText.ts.
+ * Keep every {placeholder} exactly as it is.
+ */
+export const PORTUGUESE_DRAFT: PageStrings = {
+  pageInThisLanguage: 'Página em português',
+
+  brandLabel: 'OverHeard: ir para a página principal de colunas',
+  brandTip: 'Voltar para a visualização em colunas do OverHeard',
+  room: 'Sala {code}',
+  myLanguage: 'Meu idioma',
+  englishOnly: 'Somente inglês',
+  translate: 'Traduzir',
+  deviceFirst: 'Primeiro no dispositivo',
+  deviceFirstTip:
+    'Primeiro no dispositivo: esta página traduz no seu dispositivo quando possível. Caso contrário, usa o tradutor gratuito do Google na internet, ou seja, o texto é enviado ao Google.',
+  onlyDevice: 'Somente neste dispositivo',
+  onlyDeviceUnsupported: 'Somente neste dispositivo (requer um navegador mais recente)',
+  onlyDeviceTip:
+    'Somente neste dispositivo: esta página nunca envia texto a um tradutor na internet. As traduções que o computador do seu docente já fez continuam aparecendo. Os idiomas que o seu dispositivo não consegue traduzir ficam sem tradução.',
+  downloadLanguage: 'Baixar o idioma neste dispositivo',
+  downloadLanguageSize: 'Baixar {language} neste dispositivo ({size})',
+  dariIsApproximate: 'aproximado: persa do Irã, não dari do Afeganistão',
+  downloadingLanguage: 'Baixando {language}… {percent}%',
+  voice: 'Voz',
+  settings: 'Configurações',
+  settingsTip: 'Escolher as vozes de leitura padrão',
+  readAloud: 'Ler em voz alta',
+  exportJson: 'Exportar JSON',
+  exportFailed: 'Não foi possível exportar a aula.',
+  smallerText: 'Texto menor',
+  largerText: 'Texto maior',
+  lightMode: 'Mudar para o modo claro',
+  darkMode: 'Mudar para o modo escuro',
+  reportProblem: 'Informar um problema',
+  reportProblemTip: 'Algo não está funcionando? Conte para nós em poucos passos',
+  leaveRoom: 'Sair da sala',
+
+  downloadingVoice: 'Baixando a voz ({percent}%)…',
+  loadingVoice: 'Carregando a voz…',
+  pause: 'Pausar',
+  resume: 'Retomar',
+  stop: 'Parar',
+  readingNow: 'Lendo',
+  readingPaused: 'Em pausa',
+  readingLoading: 'Carregando…',
+  readLine: 'Ler a partir do nº {row} em {language}',
+  pauseLine: 'Pausar a leitura do nº {row} em {language}',
+  resumeLine: 'Retomar a leitura do nº {row} em {language}',
+  stopLine: 'Parar a leitura do nº {row} em {language}',
+  readLineTip: 'Ler em voz alta a partir daqui',
+  pauseLineTip: 'Pausar a leitura',
+  resumeLineTip: 'Retomar a leitura',
+  stopLineTip: 'Parar a leitura',
+
+  help: 'Acompanhe as legendas do seu docente no seu idioma. Abra-as em uma janela flutuante para continuar lendo enquanto trabalha.',
+  connecting: 'Conectando com o seu docente…',
+  waitingForRoom: 'Esperando o seu docente abrir a sala {code}…',
+  waitingHint: 'Esta página se conecta automaticamente quando o seu docente começar. Mantenha-a aberta.',
+  connectionLost: 'A conexão caiu. Reconectando…',
+  streamUnreadable: 'Não foi possível ler a transmissão da aula. Entre na sala novamente.',
+  updateUnreadable: 'Não foi possível ler a atualização da aula. Entre na sala novamente.',
+  lectureEnded: 'Esta aula terminou.',
+  teacherDisconnected: 'O seu docente se desconectou. Esperando a reconexão…',
+  lectureLive: 'Conectado · Aula ao vivo',
+  lecturePaused: 'Conectado · Aula em pausa',
+  teacherSpeaking: 'O seu docente está falando · Legendas ao vivo',
+  waitingToResume: 'Esperando o seu docente continuar',
+
+  needsOnline:
+    '{language}: “Somente neste dispositivo” não consegue traduzir este idioma aqui. As linhas que o computador do seu docente já traduziu continuam aparecendo; as outras ficam sem tradução. Escolha “Primeiro no dispositivo” para traduzi-las na internet.',
+  needsOnlineTip:
+    '{language} não pode ser traduzido somente neste dispositivo, por isso fica sem tradução nesta tela. Escolha “Primeiro no dispositivo” ou um tradutor na internet para traduzir.',
+  retryTranslations: 'Tentar novamente as traduções indisponíveis',
+  lastTranslation: 'Última tradução: {translator}',
+  byThisDevice: 'este dispositivo',
+  byThisDeviceTip:
+    'Traduzido neste dispositivo pelo Chrome ou pelo Firefox Translations (Bergamot). O texto não saiu deste computador.',
+  byGoogleFree: 'Google, grátis',
+  byGoogleFreeTip: 'Traduzido na internet pelo tradutor gratuito do Google. O texto foi enviado ao Google.',
+  byGoogleCloud: 'Google Cloud, pago',
+  byGoogleCloudTip: 'Traduzido na internet pelo Google Cloud Translation, que é pago. O texto foi enviado ao Google.',
+
+  roomCodeLabel: 'Código da sala',
+  roomCodePlaceholder: 'Código da sala',
+  joinRoom: 'Entrar na sala',
+
+  transcript: 'Transcrição da aula',
+  english: 'Inglês',
+  englishSource: 'en-US · Docente',
+  noCaptionsYet: 'Esperando o seu docente. As legendas vão aparecer aqui quando a aula começar.',
+  speakingLive: 'Falando ao vivo…',
+  translating: 'Traduzindo…',
+  translationUnavailable: 'tradução indisponível',
+  jumpToLatest: 'Ir para o mais recente',
+
+  popOut: 'Abrir em janela flutuante',
+  closePopOut: 'Fechar a janela flutuante',
+  popOutTip: 'Abrir uma janela de legendas que fica sempre visível sobre os slides e outros aplicativos',
+  popOutUnsupported:
+    'As legendas flutuantes não estão disponíveis neste navegador. Mantenha esta aba aberta ao lado do seu trabalho escolar.',
+  popOutFailed:
+    'Não foi possível abrir as legendas flutuantes. Abra a sala em uma aba completa do navegador e tente novamente.',
+  linesToShow: 'Linhas exibidas',
+  tooManyLines: 'Até {count} linhas: oculte uma primeiro',
+  hideLine: 'Ocultar {language}',
+  showLine: 'Mostrar {language}',
+  sideBySide: 'Lado a lado',
+  sideBySideOff: 'Colunas lado a lado',
+  sideBySideOn: 'Colunas lado a lado (mudar para linhas empilhadas)',
+  stackLinesTip: 'Empilhar as linhas de legenda',
+  sideBySideTip: 'Colocar as linhas de legenda lado a lado',
+  decreaseFont: 'Diminuir o tamanho do texto',
+  increaseFont: 'Aumentar o tamanho do texto',
+  returnToPage: 'Voltar para a janela principal',
+  listeningForTeacher: 'Ouvindo o seu docente…',
+  waitingForCaptions: 'Esperando as legendas da aula…',
+  translationAppearsHere: 'A tradução em {language} vai aparecer aqui ao fim de cada frase',
+};

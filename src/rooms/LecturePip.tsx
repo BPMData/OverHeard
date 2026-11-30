@@ -4,6 +4,7 @@ import { PipSubtitlePortal, MAX_PIP_LINES, pipHeightFor } from '../components/Pi
 import { togglePipLine, visiblePipLines } from '../pipLines';
 import { copyStylesInto } from '../pip/copyStyles';
 import type { PipLayout, PipLine } from '../types';
+import { ENGLISH_PAGE, type PageText } from './pageText';
 import type { LectureState } from './protocol';
 import { loadPipPrefs, savePipPrefs } from './studentPrefs';
 
@@ -14,6 +15,7 @@ export function LecturePip({
   onAdjustFont,
   active = true,
   prefsPrefix = 'overheard.lecturePip',
+  page = ENGLISH_PAGE,
 }: {
   state: LectureState;
   isDark: boolean;
@@ -21,10 +23,11 @@ export function LecturePip({
   onAdjustFont: (delta: number) => void;
   active?: boolean;
   prefsPrefix?: string;
+  page?: PageText;
 }) {
   const [pip, setPip] = useState<Window | null>(null);
   const windowRef = useRef<Window | null>(null);
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState<'popOutUnsupported' | 'popOutFailed' | null>(null);
   const [lines, setLines] = useState<PipLine[]>(() => loadPipPrefs(prefsPrefix).lines);
   const [layout, setLayout] = useState<PipLayout>(() => loadPipPrefs(prefsPrefix).layout);
   const visible = visiblePipLines(lines, state.selectedLangs, MAX_PIP_LINES);
@@ -57,15 +60,13 @@ export function LecturePip({
       }
     : null;
   const toggle = async () => {
-    setNotice('');
+    setNotice(null);
     if (pip && !pip.closed) {
       pip.close();
       return;
     }
     if (!window.documentPictureInPicture) {
-      setNotice(
-        'Floating captions are unavailable in this browser. Keep this lecture tab open beside your schoolwork.'
-      );
+      setNotice('popOutUnsupported');
       return;
     }
     try {
@@ -82,7 +83,7 @@ export function LecturePip({
       windowRef.current = win;
       setPip(win);
     } catch {
-      setNotice('Could not open floating captions. Open the room in a full browser tab and try again.');
+      setNotice('popOutFailed');
     }
   };
   return (
@@ -91,13 +92,15 @@ export function LecturePip({
         type="button"
         className={`lecture-pip-btn${pip ? ' is-open' : ''}`}
         onClick={() => void toggle()}
-        aria-label={pip ? 'Close pop-out' : 'Pop out lecture'}
-        title="Open an always-on-top caption window that floats over slides and other apps"
+        aria-label={pip ? page.t('closePopOut') : page.t('popOut')}
+        title={page.t('popOutTip')}
       >
         <PictureInPicture2 size={14} aria-hidden="true" />
         <span>
           {pip ? (
-            'Close pop-out'
+            page.t('closePopOut')
+          ) : page.lang !== 'en' ? (
+            page.t('popOut')
           ) : (
             <>
               Pop out<span className="oh-wide-only"> lecture</span>
@@ -105,7 +108,7 @@ export function LecturePip({
           )}
         </span>
       </button>
-      {notice && <span role="alert">{notice}</span>}
+      {notice && <span role="alert">{page.t(notice)}</span>}
       <PipSubtitlePortal
         pipWindow={pip}
         onClosePip={() => pip?.close()}
@@ -124,6 +127,7 @@ export function LecturePip({
         currentSegment={currentSegment}
         interimTranscript={state.interim}
         liveTranslations={state.liveTranslations}
+        page={page}
       />
     </>
   );

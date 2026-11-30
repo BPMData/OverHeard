@@ -927,9 +927,10 @@
   opacity: 0.8;
 }
 
-/* Student room on a short screen (zoomed in, or a phone on its side): captions come first. Every
-   control stays; the toolbar scrolls instead of filling the screen. */
-@media (max-height: 600px) {
+/* Student room on a short screen (zoomed in, or a phone on its side) or a very small phone, where
+   longer translated labels wrap: captions come first. Every control stays; the toolbar scrolls
+   instead of filling the screen. */
+@media (max-height: 600px), (max-width: 360px) and (max-height: 700px) {
   .student-room {
     overflow-y: auto;
     gap: 6px;

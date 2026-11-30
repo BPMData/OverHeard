@@ -1,0 +1,122 @@
+import type { PageStrings } from './pageText';
+
+/**
+ * DRAFT, NOT REVIEWED. Claude wrote this Spanish; no fluent speaker has checked it.
+ * It stays hidden from students until `reviewedByFluentSpeaker` is true in pageText.ts.
+ * Keep every {placeholder} exactly as it is.
+ */
+export const SPANISH_DRAFT: PageStrings = {
+  pageInThisLanguage: 'Página en español',
+
+  brandLabel: 'OverHeard: ir a la página principal de columnas',
+  brandTip: 'Volver a la vista de columnas de OverHeard',
+  room: 'Sala {code}',
+  myLanguage: 'Mi idioma',
+  englishOnly: 'Solo inglés',
+  translate: 'Traducir',
+  deviceFirst: 'Primero en el dispositivo',
+  deviceFirstTip:
+    'Primero en el dispositivo: esta página traduce en tu dispositivo cuando es posible. Si no, usa el traductor gratuito de Google en internet, así que el texto se envía a Google.',
+  onlyDevice: 'Solo en este dispositivo',
+  onlyDeviceUnsupported: 'Solo en este dispositivo (requiere un navegador más reciente)',
+  onlyDeviceTip:
+    'Solo en este dispositivo: esta página nunca envía texto a un traductor en internet. Las traducciones que ya hizo la computadora de tu docente siguen apareciendo. Los idiomas que tu dispositivo no puede traducir quedan sin traducir.',
+  downloadLanguage: 'Descargar el idioma en este dispositivo',
+  downloadLanguageSize: 'Descargar {language} en este dispositivo ({size})',
+  dariIsApproximate: 'aproximado: persa de Irán, no darí de Afganistán',
+  downloadingLanguage: 'Descargando {language}… {percent}%',
+  voice: 'Voz',
+  settings: 'Ajustes',
+  settingsTip: 'Elegir las voces de lectura predeterminadas',
+  readAloud: 'Leer en voz alta',
+  exportJson: 'Exportar JSON',
+  exportFailed: 'No se pudo exportar la clase.',
+  smallerText: 'Texto más pequeño',
+  largerText: 'Texto más grande',
+  lightMode: 'Cambiar a modo claro',
+  darkMode: 'Cambiar a modo oscuro',
+  reportProblem: 'Informar de un problema',
+  reportProblemTip: '¿Algo no funciona? Cuéntanos en unos pocos pasos',
+  leaveRoom: 'Salir de la sala',
+
+  downloadingVoice: 'Descargando la voz ({percent}%)…',
+  loadingVoice: 'Cargando la voz…',
+  pause: 'Pausar',
+  resume: 'Reanudar',
+  stop: 'Detener',
+  readingNow: 'Leyendo',
+  readingPaused: 'En pausa',
+  readingLoading: 'Cargando…',
+  readLine: 'Leer desde el n.º {row} en {language}',
+  pauseLine: 'Pausar la lectura del n.º {row} en {language}',
+  resumeLine: 'Reanudar la lectura del n.º {row} en {language}',
+  stopLine: 'Detener la lectura del n.º {row} en {language}',
+  readLineTip: 'Leer en voz alta desde aquí',
+  pauseLineTip: 'Pausar la lectura',
+  resumeLineTip: 'Reanudar la lectura',
+  stopLineTip: 'Detener la lectura',
+
+  help: 'Sigue los subtítulos de tu docente en tu idioma. Ábrelos en una ventana flotante para seguir leyendo mientras trabajas.',
+  connecting: 'Conectando con tu docente…',
+  waitingForRoom: 'Esperando a que tu docente abra la sala {code}…',
+  waitingHint: 'Esta página se conecta automáticamente cuando tu docente empieza. Mantenla abierta.',
+  connectionLost: 'Se perdió la conexión. Reconectando…',
+  streamUnreadable: 'No se pudo leer la transmisión de la clase. Vuelve a entrar en la sala.',
+  updateUnreadable: 'No se pudo leer la actualización de la clase. Vuelve a entrar en la sala.',
+  lectureEnded: 'Esta clase ha terminado.',
+  teacherDisconnected: 'Tu docente se desconectó. Esperando a que vuelva a conectarse…',
+  lectureLive: 'Conectado · Clase en vivo',
+  lecturePaused: 'Conectado · Clase en pausa',
+  teacherSpeaking: 'Tu docente está hablando · Subtítulos en vivo',
+  waitingToResume: 'Esperando a que tu docente continúe',
+
+  needsOnline:
+    '{language}: «Solo en este dispositivo» no puede traducir este idioma aquí. Las líneas que ya tradujo la computadora de tu docente siguen apareciendo; las demás quedan sin traducir. Elige «Primero en el dispositivo» para traducirlas en internet.',
+  needsOnlineTip:
+    '{language} no se puede traducir solo en este dispositivo, así que queda sin traducir en esta pantalla. Elige «Primero en el dispositivo» o un traductor en internet para traducirlo.',
+  retryTranslations: 'Reintentar las traducciones no disponibles',
+  lastTranslation: 'Última traducción: {translator}',
+  byThisDevice: 'este dispositivo',
+  byThisDeviceTip:
+    'Traducido en este dispositivo por Chrome o por Firefox Translations (Bergamot). El texto no salió de esta computadora.',
+  byGoogleFree: 'Google, gratis',
+  byGoogleFreeTip: 'Traducido en internet por el traductor gratuito de Google. El texto se envió a Google.',
+  byGoogleCloud: 'Google Cloud, de pago',
+  byGoogleCloudTip: 'Traducido en internet por Google Cloud Translation, que es de pago. El texto se envió a Google.',
+
+  roomCodeLabel: 'Código de la sala',
+  roomCodePlaceholder: 'Código de la sala',
+  joinRoom: 'Entrar en la sala',
+
+  transcript: 'Transcripción de la clase',
+  english: 'Inglés',
+  englishSource: 'en-US · Docente',
+  noCaptionsYet: 'Esperando a tu docente. Los subtítulos aparecerán aquí cuando empiece la clase.',
+  speakingLive: 'Hablando en vivo…',
+  translating: 'Traduciendo…',
+  translationUnavailable: 'traducción no disponible',
+  jumpToLatest: 'Ir a lo más reciente',
+
+  popOut: 'Abrir en ventana flotante',
+  closePopOut: 'Cerrar la ventana flotante',
+  popOutTip: 'Abrir una ventana de subtítulos que queda siempre visible sobre las diapositivas y otras aplicaciones',
+  popOutUnsupported:
+    'Los subtítulos flotantes no están disponibles en este navegador. Mantén esta pestaña abierta junto a tu trabajo de clase.',
+  popOutFailed:
+    'No se pudieron abrir los subtítulos flotantes. Abre la sala en una pestaña completa del navegador e inténtalo de nuevo.',
+  linesToShow: 'Líneas que se muestran',
+  tooManyLines: 'Hasta {count} líneas: primero oculta una',
+  hideLine: 'Ocultar {language}',
+  showLine: 'Mostrar {language}',
+  sideBySide: 'Lado a lado',
+  sideBySideOff: 'Columnas lado a lado',
+  sideBySideOn: 'Columnas lado a lado (cambiar a líneas apiladas)',
+  stackLinesTip: 'Apilar las líneas de subtítulos',
+  sideBySideTip: 'Colocar las líneas de subtítulos lado a lado',
+  decreaseFont: 'Reducir el tamaño del texto',
+  increaseFont: 'Aumentar el tamaño del texto',
+  returnToPage: 'Volver a la ventana principal',
+  listeningForTeacher: 'Escuchando a tu docente…',
+  waitingForCaptions: 'Esperando los subtítulos de la clase…',
+  translationAppearsHere: 'La traducción en {language} aparecerá aquí al terminar cada frase',
+};

@@ -13,6 +13,22 @@
 
 ## Open
 
+### Student page language: more languages
+
+Students can switch the student room's own words (buttons, labels, status messages) to another
+language with **Página en español** or **Página em português**. This is separate from the caption
+language. The words are in `src/rooms/pageText.ts`, `pageText.es.ts` and `pageText.pt.ts`.
+
+- [ ] Have a fluent speaker check every line of the Spanish and Brazilian Portuguese drafts. Then set
+      `reviewedByFluentSpeaker: true` for that language in `src/rooms/pageText.ts`. Until then,
+      students don't see its button. To see the drafts, run `npm run dev` and open a student room.
+- [ ] Add the other supported languages one at a time. Each needs a fluent reviewer. Longer words
+      can wrap the toolbar or outgrow buttons, so check each one at phone, Chromebook and zoomed sizes.
+- [ ] Before adding Arabic, Dari, Pashto or Urdu, support right-to-left page text without
+      mirroring the caption columns.
+- [ ] Still in English: Settings, the problem report form, voice names, caption-language names in
+      the menu, the browser tab title, and detailed export errors.
+
 ### Google Drive lecture saves — Cloud Console verification
 
 Browser-side **Save to Drive** and **Open from Drive** are implemented (`src/lib/googleDrive.ts`, `src/components/DriveLectureActions.tsx`, `src/components/DriveSaveModal.tsx`, guarded by `src/lib/googleScopes.test.ts` for `drive.file`-only scope). Remaining checklist before relying on it in classrooms:
