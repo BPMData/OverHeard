@@ -39,6 +39,13 @@ test('a student receives a teacher’s lecture and the room ending over SSE', as
     await expect(student.getByText('Cells divide by mitosis.', { exact: true })).toBeVisible();
     await expect(student.getByText('Teacher es: Cells divide by mitosis.', { exact: true })).toBeVisible();
 
+    // The page's own words change; the captions and the teacher's page don't
+    await student.getByRole('button', { name: 'Página en español' }).click();
+    await expect(student.getByText('Salir de la sala')).toBeVisible();
+    await expect(student.getByText('Cells divide by mitosis.', { exact: true })).toBeVisible();
+    await expect(teacher.getByRole('button', { name: 'End room', exact: true })).toBeVisible();
+    await student.getByRole('button', { name: 'Page in English' }).click();
+
     teacher.on('dialog', (dialog) => dialog.accept());
     await teacher.getByRole('button', { name: 'End room', exact: true }).click();
     await expect(student.getByText('This lecture has ended.')).toBeVisible();

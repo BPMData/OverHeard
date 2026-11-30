@@ -1,11 +1,10 @@
 import type { PageStrings } from './pageText';
 
 /**
- * DRAFT, NOT REVIEWED. Claude wrote this Spanish; no fluent speaker has checked it.
- * It stays hidden from students until `reviewedByFluentSpeaker` is true in pageText.ts.
+ * Written by AI (Claude) in Spanish; not checked by a fluent speaker. Corrections are welcome.
  * Keep every {placeholder} exactly as it is.
  */
-export const SPANISH_DRAFT: PageStrings = {
+export const SPANISH_TEXT: PageStrings = {
   pageInThisLanguage: 'Página en español',
 
   brandLabel: 'OverHeard: ir a la página principal de columnas',

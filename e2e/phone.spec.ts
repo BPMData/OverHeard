@@ -282,6 +282,19 @@ test.describe('phone gestures', () => {
     await context.close();
   });
 
+  test('the student page switches to Spanish from the gear menu and stays that way', async ({ page }) => {
+    await openStudentRoom(page);
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await page.getByRole('button', { name: 'Página en español' }).click();
+    await expect(page.getByRole('dialog', { name: 'Ajustes' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Page in English' })).toBeVisible();
+    const report = await check(page, 'phone-390', 'student-settings-es');
+    expect(report.overflow).toBe(0);
+    expect(report.offscreen).toEqual([]);
+    await page.reload();
+    await expect(page.getByText('Conectado · Clase en vivo')).toBeVisible();
+  });
+
   test('“Use the full layout” is remembered, and the header offers the phone layout back', async ({ page }) => {
     await openApp(page);
     await inSheet(

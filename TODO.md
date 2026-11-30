@@ -19,10 +19,9 @@ Students can switch the student room's own words (buttons, labels, status messag
 language with **Página en español** or **Página em português**. This is separate from the caption
 language. The words are in `src/rooms/pageText.ts`, `pageText.es.ts` and `pageText.pt.ts`.
 
-- [ ] Have a fluent speaker check every line of the Spanish and Brazilian Portuguese drafts. Then set
-      `reviewedByFluentSpeaker: true` for that language in `src/rooms/pageText.ts`. Until then,
-      students don't see its button. To see the drafts, run `npm run dev` and open a student room.
-- [ ] Add the other supported languages one at a time. Each needs a fluent reviewer. Longer words
+- [ ] Fix any Spanish or Brazilian Portuguese wording that students or families report. AI wrote both
+      translations. No fluent speaker was available to check them, and the owner chose to offer them anyway.
+- [ ] Add the other supported languages one at a time. Longer words
       can wrap the toolbar or outgrow buttons, so check each one at phone, Chromebook and zoomed sizes.
 - [ ] Before adding Arabic, Dari, Pashto or Urdu, support right-to-left page text without
       mirroring the caption columns.

@@ -1,11 +1,10 @@
 import type { PageStrings } from './pageText';
 
 /**
- * DRAFT, NOT REVIEWED. Claude wrote this Brazilian Portuguese; no fluent speaker has checked it.
- * It stays hidden from students until `reviewedByFluentSpeaker` is true in pageText.ts.
+ * Written by AI (Claude) in Brazilian Portuguese; not checked by a fluent speaker. Corrections are welcome.
  * Keep every {placeholder} exactly as it is.
  */
-export const PORTUGUESE_DRAFT: PageStrings = {
+export const PORTUGUESE_TEXT: PageStrings = {
   pageInThisLanguage: 'Página em português',
 
   brandLabel: 'OverHeard: ir para a página principal de colunas',

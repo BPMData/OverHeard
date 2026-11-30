@@ -67,7 +67,6 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
 const emit = async (data = snapshot()) => {
@@ -201,16 +200,6 @@ describe('student lecture view', () => {
     expect(screen.getByText('Conectando con tu docente…')).toBeTruthy();
     await emit({ ...snapshot(), ended: true });
     expect(screen.getByText('Esta clase ha terminado.')).toBeTruthy();
-  });
-
-  it('hides unreviewed translations in production, even from a student who saved one', async () => {
-    vi.stubEnv('DEV', false);
-    localStorage.setItem('overheard.studentPrefs', JSON.stringify({ language: 'es', pageLanguage: 'es' }));
-    render(<StudentRoom code="science-101" />);
-    await emit();
-    expect(screen.getByRole('main').getAttribute('lang')).toBe('en');
-    expect(screen.getByText('Leave room')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /^(Página|Page) (en|em|in) / })).toBeNull();
   });
 
   it('is read-only and reuses teacher translations without starting a microphone', async () => {

@@ -1,7 +1,7 @@
 import { LANGUAGE_MAP } from '../constants';
 import type { ConversationLanguage } from '../types';
-import { SPANISH_DRAFT } from './pageText.es';
-import { PORTUGUESE_DRAFT } from './pageText.pt';
+import { SPANISH_TEXT } from './pageText.es';
+import { PORTUGUESE_TEXT } from './pageText.pt';
 
 /**
  * The student room's own words: buttons, labels and status messages. This is separate from the
@@ -162,20 +162,10 @@ type Values = Record<string, string | number>;
 export type TranslatedPageLanguage = 'es' | 'pt';
 export type PageLanguage = 'en' | TranslatedPageLanguage;
 
-export interface PageTranslation {
-  /**
-   * Set to true only after the owner confirms that a fluent speaker checked every line.
-   * Until then, students are never offered the language. Change it back if the text changes.
-   */
-  reviewedByFluentSpeaker: boolean;
-  strings: Partial<PageStrings>;
-}
-export type PageTranslations = Record<TranslatedPageLanguage, PageTranslation>;
+export type PageTranslations = Record<TranslatedPageLanguage, Partial<PageStrings>>;
 
-export const PAGE_TRANSLATIONS: PageTranslations = {
-  es: { reviewedByFluentSpeaker: false, strings: SPANISH_DRAFT },
-  pt: { reviewedByFluentSpeaker: false, strings: PORTUGUESE_DRAFT },
-};
+/** Written by AI and not checked by a fluent speaker. The owner chose to offer them anyway. */
+export const PAGE_TRANSLATIONS: PageTranslations = { es: SPANISH_TEXT, pt: PORTUGUESE_TEXT };
 
 const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
 
@@ -187,19 +177,13 @@ export function incompleteKeys(strings: Partial<PageStrings>): PageTextKey[] {
   });
 }
 
-/**
- * Whether students can switch the page to this language. Unreviewed drafts show only on the
- * development server (npm run dev), so they can be checked before anyone relies on them.
- */
+/** Whether students can switch the page to this language: only when every line is ready. */
 export function isPageLanguageOffered(
   lang: ConversationLanguage,
-  { translations = PAGE_TRANSLATIONS, showDrafts = import.meta.env.DEV } = {}
+  translations: PageTranslations = PAGE_TRANSLATIONS
 ): lang is PageLanguage {
   if (lang === 'en') return true;
-  if (lang !== 'es' && lang !== 'pt') return false;
-  const translation = translations[lang];
-  if (incompleteKeys(translation.strings).length > 0) return false;
-  return translation.reviewedByFluentSpeaker || showDrafts;
+  return (lang === 'es' || lang === 'pt') && incompleteKeys(translations[lang]).length === 0;
 }
 
 export interface PageText {
@@ -212,7 +196,7 @@ export interface PageText {
 export function pageTextFor(lang: PageLanguage, translations: PageTranslations = PAGE_TRANSLATIONS): PageText {
   const strings: PageStrings = { ...ENGLISH_TEXT };
   if (lang !== 'en') {
-    for (const [key, value] of Object.entries(translations[lang].strings)) {
+    for (const [key, value] of Object.entries(translations[lang])) {
       if (value?.trim()) strings[key as PageTextKey] = value;
     }
   }
