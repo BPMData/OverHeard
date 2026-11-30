@@ -7,6 +7,8 @@ const service = process.env.CLOUD_RUN_SERVICE || 'overheard';
 const expectedShortLinkBase = process.env.EXPECTED_SHORT_LINK_BASE ?? 'https://bpmdata.github.io';
 const region = process.env.CLOUD_RUN_REGION || 'us-east1';
 const project = process.env.CLOUD_RUN_PROJECT || 'loyal-rookery-403218';
+// PR test links (preview.yml) run without the report relay, so they skip that check.
+const expectAutomaticReports = (process.env.EXPECT_AUTOMATIC_REPORTS ?? 'true') !== 'false';
 
 assert.ok(expectedSha, 'EXPECTED_COMMIT_SHA must be set');
 
@@ -55,6 +57,9 @@ if (expectedShortLinkBase) {
     expectedShortLinkBase,
     `student short links are off: /api/config shortLinkBase is ${config.shortLinkBase}`
   );
+} else {
+  // PR test links: students must get this service's own address, never the production short link.
+  assert.ok(!config.shortLinkBase, `expected no short link base, got ${config.shortLinkBase}`);
 }
 // The Cloud Translation key comes from Secret Manager (--set-secrets); with it, google-cloud is in the chain.
 assert.ok(
@@ -65,7 +70,9 @@ assert.ok(
 // Problem reports: the relay URL and secret come from Secret Manager (--set-secrets in deploy.yml).
 const reportRes = await fetch(`${serviceUrl}/api/report/status`);
 assert.equal(reportRes.status, 200, `/api/report/status returned ${reportRes.status}`);
-assert.equal((await reportRes.json()).automatic, true, 'problem reports are not set up (relay secrets missing?)');
+if (expectAutomaticReports) {
+  assert.equal((await reportRes.json()).automatic, true, 'problem reports are not set up (relay secrets missing?)');
+}
 
 const swRes = await fetch(`${serviceUrl}/sw.js`);
 assert.equal(swRes.status, 200, `/sw.js returned ${swRes.status}`);

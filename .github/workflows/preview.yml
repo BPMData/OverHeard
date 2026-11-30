@@ -1,0 +1,262 @@
+name: PR test links
+
+# Every open pull request from a branch in this repo gets its own copy of OverHeard on Cloud Run,
+# in a separate service named overheard-pr-<number>. Production (`overheard`), its traffic and its
+# live rooms are never touched. The test link is posted as a comment on the PR, refreshed on each
+# push, and the service is deleted when the PR closes or merges.
+#
+# Google Cloud only accepts sign-ins from runs on main (the `overheard` identity provider's
+# condition), so a pull request event never signs in itself. Its one job asks GitHub to run this
+# workflow on main for that PR, and that run (main's copy of this file) does the deploy or removal.
+# The PR's own code is only uploaded to Cloud Build, never run here with Google credentials.
+#
+# To make or remove a test link by hand: Actions tab > PR test links > Run workflow, on main, with
+# the PR number.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+      action:
+        description: Make (or refresh) the test link, or remove it
+        type: choice
+        options: [deploy, remove]
+        default: deploy
+
+concurrency:
+  group: preview-${{ github.event_name }}-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+permissions: {}
+
+env:
+  PROJECT: loyal-rookery-403218
+  REGION: us-east1
+  RUN_ACCOUNT: overheard-run@loyal-rookery-403218.iam.gserviceaccount.com
+  WIF_PROVIDER: projects/606573080592/locations/global/workloadIdentityPools/github/providers/overheard
+  DEPLOYER: github-deployer@loyal-rookery-403218.iam.gserviceaccount.com
+
+jobs:
+  request:
+    name: Ask main to update the test link
+    # Never for forks or bots.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const pr = String(context.payload.pull_request.number);
+            const action = context.payload.action === 'closed' ? 'remove' : 'deploy';
+            try {
+              await github.rest.actions.createWorkflowDispatch({
+                ...context.repo,
+                workflow_id: 'preview.yml',
+                ref: context.payload.repository.default_branch,
+                inputs: { pr, action },
+              });
+            } catch (err) {
+              // Only while this workflow isn't on main yet (the PR that adds it).
+              if (err.status === 404 || err.status === 422) return core.notice('PR test links are not on main yet; nothing to do.');
+              throw err;
+            }
+            core.notice(`Asked main to ${action} the test link for PR #${pr}. Watch the PR comment for the link.`);
+
+  preview:
+    name: Deploy test link
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'deploy'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    steps:
+      - name: Find the pull request
+        id: pr
+        uses: actions/github-script@v8
+        env:
+          PR_INPUT: ${{ inputs.pr }}
+        with:
+          script: |
+            const number = Number(process.env.PR_INPUT);
+            if (!Number.isInteger(number) || number < 1) throw new Error(`Not a PR number: ${process.env.PR_INPUT}`);
+            const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number: number });
+            if (pr.head.repo?.full_name !== `${context.repo.owner}/${context.repo.repo}`) {
+              throw new Error(`PR #${number} comes from a fork; test links are only for branches in this repo.`);
+            }
+            if (pr.state !== 'open') throw new Error(`PR #${number} is ${pr.state}.`);
+            core.setOutput('number', String(number));
+            core.setOutput('sha', pr.head.sha);
+            core.setOutput('service', `overheard-pr-${number}`);
+
+      - name: Say the test link is being made
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          BODY: |
+            **Test link:** being made for commit ${{ steps.pr.outputs.sha }} ([progress](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})). This comment updates when it's ready.
+        with:
+          script: &upsert |
+            const marker = '<!-- overheard-test-link -->';
+            const body = `${marker}\n${process.env.BODY}`;
+            const issue_number = Number(process.env.PR_NUMBER);
+            const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number });
+            const mine = comments.find((c) => c.body?.includes(marker));
+            if (mine) await github.rest.issues.updateComment({ ...context.repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number, body });
+
+      # The PR's own code goes in app/ (that's what is uploaded). This workflow's scripts go in ci/,
+      # so the release check is main's current one even when the PR branch is older.
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.pr.outputs.sha }}
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          path: ci
+          sparse-checkout: scripts
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.DEPLOYER }}
+
+      - name: Verify Cloud Run source upload
+        working-directory: app
+        run: bash ../ci/scripts/check-upload.sh
+
+      # Same settings as production (deploy.yml) except: its own service; no student short links
+      # (K_SERVICE isn't `overheard`, so rooms hand out this test address); no report relay (reports
+      # fall back to Copy/Download/email); and a smaller daily Cloud Translation allowance.
+      - name: Deploy test copy
+        working-directory: app
+        run: |
+          gcloud run deploy "${{ steps.pr.outputs.service }}" \
+            --source . \
+            --region "$REGION" \
+            --project "$PROJECT" \
+            --allow-unauthenticated \
+            --port 3000 \
+            --memory 3Gi \
+            --cpu 1 \
+            --min-instances 0 \
+            --max-instances 1 \
+            --concurrency 1000 \
+            --timeout 3600 \
+            --session-affinity \
+            --command "" \
+            --args "" \
+            --service-account "$RUN_ACCOUNT" \
+            --set-secrets GOOGLE_TRANSLATE_API_KEY=overheard-google-translate-api-key:latest \
+            --update-env-vars CLOUD_TRANSLATE_DAILY_CHARS=20000 \
+            --update-labels "managed-by=github-actions,commit-sha=${{ steps.pr.outputs.sha }},preview-pr=${{ steps.pr.outputs.number }}" \
+            --quiet
+
+      - name: Verify the test copy
+        id: verify
+        env:
+          CLOUD_RUN_SERVICE: ${{ steps.pr.outputs.service }}
+          EXPECTED_COMMIT_SHA: ${{ steps.pr.outputs.sha }}
+          EXPECTED_SHORT_LINK_BASE: ''
+          EXPECT_AUTOMATIC_REPORTS: 'false'
+        run: |
+          node ci/scripts/check-deploy.mjs
+          url=$(gcloud run services describe "$CLOUD_RUN_SERVICE" --region "$REGION" --project "$PROJECT" \
+            --format='value(status.url)')
+          echo "url=${url}" >> "$GITHUB_OUTPUT"
+          echo "### Test link for PR #${{ steps.pr.outputs.number }}: ${url}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post the test link on the PR
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          BODY: |
+            **Test link:** ${{ steps.verify.outputs.url }}
+
+            Running commit ${{ steps.pr.outputs.sha }}. It updates on every push and is deleted when this PR closes or merges.
+
+            This is a separate copy of OverHeard: production, its rooms and main are untouched. A room you start here gives students this same address, so phones that join land on the test copy too. Saved settings and installed-app data start fresh here, problem reports use Copy/Download/email, and Cloud Translation is capped at 20,000 characters a day.
+        with:
+          script: *upsert
+
+      - name: Say the test link failed
+        if: failure() && steps.pr.outputs.number
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          BODY: |
+            **Test link:** couldn't be made for commit ${{ steps.pr.outputs.sha }}. See [the run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
+        with:
+          script: *upsert
+
+  remove:
+    name: Remove test link
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'remove'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    steps:
+      - name: Check the PR number
+        id: pr
+        env:
+          PR_INPUT: ${{ inputs.pr }}
+        run: |
+          [[ "$PR_INPUT" =~ ^[1-9][0-9]*$ ]] || { echo "::error::Not a PR number: $PR_INPUT"; exit 1; }
+          echo "number=$PR_INPUT" >> "$GITHUB_OUTPUT"
+          echo "service=overheard-pr-$PR_INPUT" >> "$GITHUB_OUTPUT"
+
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.DEPLOYER }}
+
+      - name: Delete the test service
+        env:
+          SERVICE: ${{ steps.pr.outputs.service }}
+        run: |
+          if gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" >/dev/null 2>&1; then
+            gcloud run services delete "$SERVICE" --region "$REGION" --project "$PROJECT" --quiet
+          else
+            echo "No test service $SERVICE (already gone)."
+          fi
+
+      - name: Mark the test link removed
+        uses: actions/github-script@v8
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          BODY: '**Test link removed.** The test copy for this PR has been deleted.'
+        with:
+          script: |
+            const marker = '<!-- overheard-test-link -->';
+            const issue_number = Number(process.env.PR_NUMBER);
+            const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number });
+            const mine = comments.find((c) => c.body?.includes(marker));
+            if (mine) {
+              await github.rest.issues.updateComment({
+                ...context.repo,
+                comment_id: mine.id,
+                body: `${marker}\n${process.env.BODY}`,
+              });
+            }
