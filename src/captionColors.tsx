@@ -35,12 +35,25 @@ export function captionTextStyle(color: string, isDark: boolean): React.CSSPrope
   };
 }
 
+/**
+ * Wraps the words inside a highlighted span. Positioned text paints above every highlight, so when
+ * a caption wraps, the next line's black highlight cannot cover marks that hang below this one
+ * (the dots under Arabic ي and ج, for example, which change the letter).
+ */
+export const CaptionGlyphs: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <span style={{ position: 'relative' }}>{children}</span>
+);
+
 /** Inline caption text in a palette color (wrap inside the block that sets size and layout). */
 export const CaptionText: React.FC<{
   color: string;
   isDark: boolean;
   children: React.ReactNode;
-}> = ({ color, isDark, children }) => <span style={captionTextStyle(color, isDark)}>{children}</span>;
+}> = ({ color, isDark, children }) => (
+  <span style={captionTextStyle(color, isDark)}>
+    <CaptionGlyphs>{children}</CaptionGlyphs>
+  </span>
+);
 
 /** Small color dot used next to language names so headers match their caption color. */
 export const CaptionSwatch: React.FC<{ color: string }> = ({ color }) => (

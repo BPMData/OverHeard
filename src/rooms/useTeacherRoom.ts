@@ -219,11 +219,33 @@ export function useTeacherRoom(
         pending = false;
       }
     };
+    // Closing or reloading this tab tells the server right away. keepalive lets the request outlive
+    // the page. The server waits a few seconds, and the next update from this teacher cancels it.
+    const onPageHide = () => {
+      if (disposed) return;
+      void fetch(`/api/rooms/${room.code}/leave`, {
+        method: 'POST',
+        keepalive: true,
+        headers: { Authorization: `Bearer ${room.token}` },
+      }).catch(() => {
+        /* The server still notices within a minute when updates stop. */
+      });
+    };
+    // Back/Forward can restore this page as it was: send an update now instead of in up to 10 s
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      lastSent = 0;
+      void sync();
+    };
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onPageShow);
     void sync();
     const timer = window.setInterval(() => void sync(), 300);
     return () => {
       disposed = true;
       window.clearInterval(timer);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onPageShow);
     };
   }, [room]);
 

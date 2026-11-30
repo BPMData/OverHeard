@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { MessageSquareWarning, Moon, Settings, Sun } from 'lucide-react';
+import { applyTheme } from '../app/useTheme';
 import { setReportContext } from '../report/diagnostics';
 import { openProblemReport } from '../report/ProblemReportModal';
 import { LectureTranscript } from '../components/LectureTranscript';
@@ -77,6 +78,8 @@ export function StudentRoom({ code }: { code: string }) {
     () => saveStudentPrefs({ isDark, language, fontSize, onDeviceOnly }),
     [isDark, language, fontSize, onDeviceOnly]
   );
+  // Before paint, so a student who chose light does not see a dark flash
+  useLayoutEffect(() => applyTheme(isDark), [isDark]);
   // Feature status for "Something not working?" reports. Never the room code.
   useEffect(
     () =>
@@ -145,7 +148,7 @@ export function StudentRoom({ code }: { code: string }) {
   });
   const adjustFont = (delta: number) => setFontSize((value) => Math.min(56, Math.max(20, value + delta)));
   return (
-    <main className={`conversation-mode ${isDark ? 'conversation-dark' : ''}`}>
+    <main className={`conversation-mode student-room ${isDark ? 'conversation-dark' : ''}`}>
       <div className="conversation-settings">
         <a
           href="/"
@@ -344,6 +347,7 @@ export function StudentRoom({ code }: { code: string }) {
         </button>
       )}
       <LectureTranscript
+        stackWhenNarrow
         entries={state.entries}
         selectedLangs={state.selectedLangs}
         fontSize={fontSize}

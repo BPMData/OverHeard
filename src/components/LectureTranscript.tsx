@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CaptionSwatch, CaptionText, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
 import { LANGUAGE_MAP } from '../constants';
+import { useNarrowScreen } from '../rooms/useNarrowScreen';
 import type { LectureEntry } from '../conversation/lectureState';
 import type { ActivePlayback } from '../tts/useSpeechPlayback';
 import type { ConversationLanguage, LanguageCode } from '../types';
@@ -15,6 +16,8 @@ interface LectureTranscriptProps {
   interim: string;
   liveTranslations: Partial<Record<LanguageCode, string>>;
   onAddLine?: (text: string) => void;
+  /** Student pages: on a phone, show each translation above its English instead of beside it */
+  stackWhenNarrow?: boolean;
   activePlayback?: ActivePlayback | null;
   onPlayFrom?: (entryId: string, lang: ConversationLanguage) => void;
   onTogglePause?: () => void;
@@ -40,6 +43,7 @@ export function LectureTranscript({
   interim,
   liveTranslations,
   onAddLine,
+  stackWhenNarrow = false,
   activePlayback,
   onPlayFrom,
   onTogglePause,
@@ -105,8 +109,46 @@ export function LectureTranscript({
     }
   }, [entries, interim, liveTranslations]);
 
-  const colCount = 1 + selectedLangs.length;
-  const gridTemplateColumns = `repeat(${colCount}, minmax(210px, 1fr))`;
+  const narrow = useNarrowScreen();
+  const stacked = stackWhenNarrow && narrow && selectedLangs.length > 0;
+  const gridTemplateColumns = stacked ? 'minmax(0, 1fr)' : `repeat(${1 + selectedLangs.length}, minmax(210px, 1fr))`;
+  // Reorders the elements themselves, so reading and Tab order match what is on screen
+  const inOrder = (english: ReactNode, translations: ReactNode) =>
+    stacked ? (
+      <>
+        {translations}
+        {english}
+      </>
+    ) : (
+      <>
+        {english}
+        {translations}
+      </>
+    );
+  const englishTitle = (
+    <div className="lecture-col-title">
+      <span>English</span>
+      <span className="lecture-col-sub">en-US · Teacher</span>
+    </div>
+  );
+  const renderLangTitle = (code: LanguageCode, langIndex: number) => {
+    const lang = LANGUAGE_MAP[code];
+    return (
+      <div key={code} className="lecture-col-title">
+        <CaptionSwatch color={languageCaptionColor(langIndex)} />
+        <span>{lang.name}</span>
+        <span dir={lang.dir} lang={lang.code} className="lecture-col-sub">
+          {lang.nativeName}
+          {lang.dir === 'rtl' ? ' · RTL' : ''}
+        </span>
+      </div>
+    );
+  };
+  const liveLabel = (
+    <div className="lecture-meta lecture-live-label" dir="ltr" lang="en">
+      Speaking live…
+    </div>
+  );
   const hasInterim = interim.trim().length > 0;
 
   return (
@@ -123,32 +165,25 @@ export function LectureTranscript({
           if (followingRef.current) setHasNewContent(false);
         }}
       >
-        <div className="lecture-grid" style={{ gridTemplateColumns }}>
+        <div className={`lecture-grid${stacked ? ' is-stacked' : ''}`} style={{ gridTemplateColumns }}>
           {/* Sticky Column Headers */}
-          <div className="lecture-col-header">
-            <div className="lecture-col-title">
-              <span>English</span>
-              <span className="lecture-col-sub">en-US · Teacher</span>
+          {stacked ? (
+            // One shared header: two sticky rows would cover each other
+            <div className="lecture-col-header">
+              {selectedLangs.map(renderLangTitle)}
+              {englishTitle}
             </div>
-          </div>
-
-          {selectedLangs.map((code, langIndex) => {
-            const lang = LANGUAGE_MAP[code];
-            const color = languageCaptionColor(langIndex);
-            return (
-              <div key={`hdr-${code}`} className="lecture-col-header">
-                <div className="lecture-col-title">
-                  <CaptionSwatch color={color} />
-                  <span>{lang.name}</span>
-                  <span dir={lang.dir} lang={lang.code} className="lecture-col-sub">
-                    {lang.nativeName}
-                    {lang.dir === 'rtl' ? ' · RTL' : ''}
-                  </span>
+          ) : (
+            <>
+              <div className="lecture-col-header">{englishTitle}</div>
+              {selectedLangs.map((code, langIndex) => (
+                <div key={`hdr-${code}`} className="lecture-col-header">
+                  {renderLangTitle(code, langIndex)}
+                  <span className="lecture-col-code">{code}</span>
                 </div>
-                <span className="lecture-col-code">{code}</span>
-              </div>
-            );
-          })}
+              ))}
+            </>
+          )}
 
           {/* Empty Zero-State */}
           {entries.length === 0 && !hasInterim && (
@@ -164,43 +199,48 @@ export function LectureTranscript({
           {/* Finalized Chronological Rows */}
           {entries.map((entry, idx) => {
             const isEnActive = activePlayback?.entryId === entry.id && activePlayback.lang === 'en';
+            const lineLabel = (
+              <span>
+                #{idx + 1} · {formatLectureTime(entry.timestamp)}
+              </span>
+            );
             return (
               <React.Fragment key={entry.id}>
-                <div className={`lecture-cell lecture-cell-en ${isEnActive ? 'lecture-cell-speaking' : ''}`}>
-                  <div className="lecture-meta">
-                    <span>
-                      #{idx + 1} · {formatLectureTime(entry.timestamp)}
-                    </span>
-                    {renderCellActions(entry.id, idx + 1, 'en', 'English')}
-                  </div>
-                  <div style={{ fontSize }} className="caption-text-ltr font-semibold">
-                    <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
-                      {entry.english}
-                    </CaptionText>
-                  </div>
-                </div>
-
-                {selectedLangs.map((code, langIndex) => {
-                  const lang = LANGUAGE_MAP[code];
-                  const color = languageCaptionColor(langIndex);
-                  const translated = entry.translations[code];
-                  const failed = entry.failedLangs[code];
-                  const isCellActive = activePlayback?.entryId === entry.id && activePlayback.lang === code;
-                  return (
-                    <div
-                      key={`${entry.id}-${code}`}
-                      className={`lecture-cell ${isCellActive ? 'lecture-cell-speaking' : ''}`}
-                      dir={lang.dir}
-                      lang={code}
-                    >
-                      {translated ? (
-                        <>
-                          {onPlayFrom && (
-                            <div className="lecture-meta" dir="ltr">
-                              <span />
-                              {renderCellActions(entry.id, idx + 1, code, lang.name)}
-                            </div>
-                          )}
+                {inOrder(
+                  <div
+                    className={`lecture-cell lecture-cell-en lecture-cell-last ${isEnActive ? 'lecture-cell-speaking' : ''}`}
+                  >
+                    <div className="lecture-meta">
+                      {/* The label starts the pair, so when stacked it goes with the translation */}
+                      {stacked ? <span /> : lineLabel}
+                      {renderCellActions(entry.id, idx + 1, 'en', 'English')}
+                    </div>
+                    <div style={{ fontSize }} className="caption-text-ltr font-semibold">
+                      <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
+                        {entry.english}
+                      </CaptionText>
+                    </div>
+                  </div>,
+                  selectedLangs.map((code, langIndex) => {
+                    const lang = LANGUAGE_MAP[code];
+                    const color = languageCaptionColor(langIndex);
+                    const translated = entry.translations[code];
+                    const failed = entry.failedLangs[code];
+                    const isCellActive = activePlayback?.entryId === entry.id && activePlayback.lang === code;
+                    return (
+                      <div
+                        key={`${entry.id}-${code}`}
+                        className={`lecture-cell ${isCellActive ? 'lecture-cell-speaking' : ''}`}
+                        dir={lang.dir}
+                        lang={code}
+                      >
+                        {(stacked || (translated && onPlayFrom)) && (
+                          <div className="lecture-meta" dir="ltr">
+                            {stacked && langIndex === 0 ? lineLabel : <span />}
+                            {translated && renderCellActions(entry.id, idx + 1, code, lang.name)}
+                          </div>
+                        )}
+                        {translated ? (
                           <div
                             style={{ fontSize }}
                             className={`font-semibold ${lang.dir === 'rtl' ? 'caption-text-rtl' : 'caption-text-ltr'}`}
@@ -209,19 +249,19 @@ export function LectureTranscript({
                               {translated}
                             </CaptionText>
                           </div>
-                        </>
-                      ) : failed ? (
-                        <small dir="ltr" className="conversation-error">
-                          translation unavailable
-                        </small>
-                      ) : (
-                        <small dir="ltr" className="conversation-pulse">
-                          Translating…
-                        </small>
-                      )}
-                    </div>
-                  );
-                })}
+                        ) : failed ? (
+                          <small dir="ltr" className="conversation-error">
+                            translation unavailable
+                          </small>
+                        ) : (
+                          <small dir="ltr" className="conversation-pulse">
+                            Translating…
+                          </small>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
               </React.Fragment>
             );
           })}
@@ -229,40 +269,42 @@ export function LectureTranscript({
           {/* Live Streaming Row */}
           {hasInterim && (
             <>
-              <div className="lecture-cell lecture-cell-en lecture-cell-live">
-                <div className="lecture-meta lecture-live-label">Speaking live…</div>
-                <div style={{ fontSize }} className="caption-text-ltr font-semibold italic opacity-75">
-                  <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
-                    {interim}
-                  </CaptionText>
-                </div>
-              </div>
-
-              {selectedLangs.map((code, langIndex) => {
-                const lang = LANGUAGE_MAP[code];
-                const color = languageCaptionColor(langIndex);
-                const liveText = liveTranslations[code];
-                return (
-                  <div key={`live-${code}`} className="lecture-cell lecture-cell-live" dir={lang.dir} lang={code}>
-                    {liveText ? (
-                      <div
-                        style={{ fontSize }}
-                        className={`font-semibold italic opacity-75 ${
-                          lang.dir === 'rtl' ? 'caption-text-rtl' : 'caption-text-ltr'
-                        }`}
-                      >
-                        <CaptionText color={color} isDark={isDark}>
-                          {liveText}
-                        </CaptionText>
-                      </div>
-                    ) : (
-                      <small dir="ltr" className="conversation-pulse">
-                        Translating…
-                      </small>
-                    )}
+              {inOrder(
+                <div className="lecture-cell lecture-cell-en lecture-cell-last lecture-cell-live">
+                  {!stacked && liveLabel}
+                  <div style={{ fontSize }} className="caption-text-ltr font-semibold italic opacity-75">
+                    <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
+                      {interim}
+                    </CaptionText>
                   </div>
-                );
-              })}
+                </div>,
+                selectedLangs.map((code, langIndex) => {
+                  const lang = LANGUAGE_MAP[code];
+                  const color = languageCaptionColor(langIndex);
+                  const liveText = liveTranslations[code];
+                  return (
+                    <div key={`live-${code}`} className="lecture-cell lecture-cell-live" dir={lang.dir} lang={code}>
+                      {stacked && langIndex === 0 && liveLabel}
+                      {liveText ? (
+                        <div
+                          style={{ fontSize }}
+                          className={`font-semibold italic opacity-75 ${
+                            lang.dir === 'rtl' ? 'caption-text-rtl' : 'caption-text-ltr'
+                          }`}
+                        >
+                          <CaptionText color={color} isDark={isDark}>
+                            {liveText}
+                          </CaptionText>
+                        </div>
+                      ) : (
+                        <small dir="ltr" className="conversation-pulse">
+                          Translating…
+                        </small>
+                      )}
+                    </div>
+                  );
+                })
+              )}
             </>
           )}
         </div>

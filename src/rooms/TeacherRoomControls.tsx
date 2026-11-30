@@ -80,6 +80,8 @@ export function TeacherRoomControls({
   const [liveOnly, setLiveOnly] = useState(false);
   const [historyEntries, setHistoryEntries] = useState<RoomHistoryEntry[]>(() => loadRoomHistory());
   const [liveStatuses, setLiveStatuses] = useState<Record<string, RoomLiveStatus>>({});
+  const joinButtonRef = useRef<HTMLButtonElement>(null);
+  const joinCloseRef = useRef<HTMLButtonElement>(null);
   const historyRef = useRef<HTMLDivElement>(null);
   const pinInputRef = useRef<HTMLInputElement>(null);
   const codeInputRef = useRef<HTMLInputElement>(null);
@@ -212,7 +214,12 @@ export function TeacherRoomControls({
       if (event.key === 'Escape') setShowJoinCard(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    const opener = joinButtonRef.current;
+    joinCloseRef.current?.focus();
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      opener?.focus();
+    };
   }, [showJoinCard]);
 
   const link = room ? studentRoomUrl(room.code, shortBase) : '';
@@ -244,6 +251,7 @@ export function TeacherRoomControls({
           </button>
           <button
             type="button"
+            ref={joinButtonRef}
             className={`room-show-join inline-flex items-center gap-1.5${joinShownFor === room.code ? '' : ' oh-beckon'}`}
             aria-label="Show join code"
             onClick={() => {
@@ -262,9 +270,14 @@ export function TeacherRoomControls({
               aria-modal="true"
               aria-label="Join this room"
               onClick={() => setShowJoinCard(false)}
+              onKeyDown={(event) => {
+                // Close is the card's only control; Tab must not reach End room hidden behind it
+                if (event.key === 'Tab') event.preventDefault();
+              }}
             >
               <button
                 type="button"
+                ref={joinCloseRef}
                 className="room-join-card-close"
                 aria-label="Close join info"
                 onClick={() => setShowJoinCard(false)}

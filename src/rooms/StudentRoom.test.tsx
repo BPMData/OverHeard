@@ -105,6 +105,34 @@ describe('student lecture view', () => {
     expect(screen.getByText('Downloading Urdu… 50%')).toBeTruthy();
   });
 
+  it('switches the whole page theme, not only the caption area', async () => {
+    document.documentElement.classList.add('dark'); // as index.html does
+    render(<StudentRoom code="science-101" />);
+    await emit();
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+  });
+
+  it.each([
+    ['phone', true],
+    ['wide screen', false],
+  ])('puts each line in the right reading order on a %s', async (_name, matches) => {
+    vi.stubGlobal('matchMedia', () => ({ matches, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    render(<StudentRoom code="science-101" />);
+    await emit({ ...snapshot(), interim: 'Today', liveTranslations: { es: 'Hoy' } });
+    const isBefore = (first: string, second: string) =>
+      Boolean(
+        screen.getByText(first).compareDocumentPosition(screen.getByText(second)) & Node.DOCUMENT_POSITION_FOLLOWING
+      );
+    expect(isBefore('Bienvenidos a ciencias', 'Welcome to science')).toBe(matches);
+    expect(isBefore('Hoy', 'Today')).toBe(matches);
+    // Either way, the label starts the line instead of splitting it
+    expect(isBefore('Speaking live…', 'Hoy')).toBe(true);
+    expect(isBefore('Speaking live…', 'Today')).toBe(true);
+  });
+
   it('is read-only and reuses teacher translations without starting a microphone', async () => {
     render(<StudentRoom code="science-101" />);
     await emit();

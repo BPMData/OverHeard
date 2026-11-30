@@ -299,10 +299,30 @@ describe('TeacherRoomControls class codes', () => {
       `${window.location.origin}/murphy-p3`
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Show join code' }));
+    const showJoinCode = screen.getByRole('button', { name: 'Show join code' });
+    fireEvent.click(showJoinCode);
     const card = screen.getByRole('dialog', { name: 'Join this room' });
+    // Focus moves into the card, and Tab cannot leave it for End room behind it
+    const closeCard = screen.getByRole('button', { name: 'Close join info' });
+    expect(document.activeElement).toBe(closeCard);
+    expect(fireEvent.keyDown(closeCard, { key: 'Tab' })).toBe(false);
     expect(card.textContent).toContain(`${window.location.host}/murphy-p3`);
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog', { name: 'Join this room' })).toBeNull();
+    expect(document.activeElement).toBe(showJoinCode);
+
+    // Closing the tab tells the server, in a request that outlives the page
+    fireEvent(window, new Event('pagehide'));
+    expect(fetchMock).toHaveBeenCalledWith('/api/rooms/murphy-p3/leave', {
+      method: 'POST',
+      keepalive: true,
+      headers: { Authorization: 'Bearer tok' },
+    });
+  });
+
+  it('keeps the PIN a plain text field so Chrome never offers to save it as a password', () => {
+    render(<TeacherRoomControls state={emptyLecture()} visible />);
+    fireEvent.click(screen.getByRole('button', { name: 'Create room' }));
+    expect((screen.getByLabelText('Room PIN') as HTMLInputElement).type).toBe('text');
   });
 });

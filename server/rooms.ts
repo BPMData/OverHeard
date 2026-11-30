@@ -22,6 +22,10 @@ interface Room {
   touchedAt: number;
   publishedAt: number;
   clients: Set<Response>;
+  /** Set while a teacher page that said it was closing has a few seconds to come back */
+  leaveTimer?: ReturnType<typeof setTimeout>;
+  /** How many times a teacher page has said it was closing */
+  leaves: number;
 }
 
 const hashPin = (pin: string, salt: string) => scryptSync(pin, salt, 32);
@@ -53,6 +57,7 @@ export function createRoomRouter({
   maxRooms = 100,
   joinsPerMinute = 600,
   createsPerMinute = 100,
+  leaveGraceMs = 5000,
 } = {}) {
   const router = express.Router();
   const rooms = new Map<string, Room>();
@@ -86,6 +91,23 @@ export function createRoomRouter({
     lastStatsAt = now();
     peakStudents = students;
   };
+  const cancelLeave = (room: Room) => {
+    clearTimeout(room.leaveTimer);
+    room.leaveTimer = undefined;
+  };
+  const markTeacherOffline = (room: Room) => {
+    cancelLeave(room);
+    if (!room.snapshot.teacherOnline) return;
+    room.snapshot = {
+      ...room.snapshot,
+      teacherOnline: false,
+      isListening: false,
+      interim: '',
+      liveTranslations: {},
+      revision: room.snapshot.revision + 1,
+    };
+    broadcast(room, 'snapshot', room.snapshot);
+  };
   const sweep = () => {
     for (const [code, room] of rooms) {
       if (isExpired(room)) {
@@ -93,19 +115,11 @@ export function createRoomRouter({
           send(client, 'expired', {});
           client.end();
         }
+        cancelLeave(room);
         rooms.delete(code);
       } else {
-        if (room.snapshot.teacherOnline && now() - room.publishedAt > 35_000) {
-          room.snapshot = {
-            ...room.snapshot,
-            teacherOnline: false,
-            isListening: false,
-            interim: '',
-            liveTranslations: {},
-            revision: room.snapshot.revision + 1,
-          };
-          broadcast(room, 'snapshot', room.snapshot);
-        }
+        // Fallback for a crash, sleep or lost connection, when no "leaving" message arrives
+        if (now() - room.publishedAt > 35_000) markTeacherOffline(room);
         for (const client of room.clients) client.write(': heartbeat\n\n');
       }
     }
@@ -168,6 +182,7 @@ export function createRoomRouter({
       touchedAt: now(),
       publishedAt: now(),
       clients: new Set(),
+      leaves: 0,
       snapshot: { ...emptyLecture(), revision: 0, teacherOnline: true, ended: false },
     });
     res.status(201).json({ code, token });
@@ -194,6 +209,7 @@ export function createRoomRouter({
       res.status(403).json({ error: 'Incorrect room PIN.' });
       return;
     }
+    cancelLeave(room);
     room.token = randomBytes(32).toString('hex');
     room.touchedAt = room.publishedAt = now();
     room.snapshot = { ...room.snapshot, ended: false, teacherOnline: true, revision: room.snapshot.revision + 1 };
@@ -247,7 +263,20 @@ export function createRoomRouter({
       return;
     }
     res.locals.room = room;
+    // Read before the body arrives, so a slow update keeps its place in line (see PUT)
+    res.locals.leaves = room.leaves;
     next();
+  });
+  // A teacher page is closing or reloading. Wait briefly so a quick return never alarms students.
+  router.post('/:code/leave', (_req, res) => {
+    const room: Room = res.locals.room;
+    cancelLeave(room);
+    if (room.snapshot.teacherOnline) {
+      room.leaves++;
+      room.leaveTimer = setTimeout(() => markTeacherOffline(room), leaveGraceMs);
+      room.leaveTimer.unref();
+    }
+    res.json({ ok: true });
   });
   router.put('/:code', express.json({ limit: MAX_ROOM_FILE_BYTES }), (req, res) => {
     const room: Room = res.locals.room;
@@ -266,6 +295,8 @@ export function createRoomRouter({
         throw new Error('Room is full. Export and clear the transcript to continue.');
       room.snapshot = next;
       room.touchedAt = room.publishedAt = now();
+      // The teacher is back, unless this update was already on its way when their page closed
+      if (res.locals.leaves === room.leaves) cancelLeave(room);
       broadcast(room, 'patch', { ...patch, revision: next.revision, teacherOnline: true, ended: false });
       res.json({ revision: next.revision });
     } catch (error) {
@@ -274,6 +305,7 @@ export function createRoomRouter({
   });
   router.delete('/:code', (_req, res) => {
     const room: Room = res.locals.room;
+    cancelLeave(room);
     room.snapshot = {
       ...room.snapshot,
       ended: true,
@@ -293,7 +325,10 @@ export function createRoomRouter({
     sweep,
     close: () => {
       clearInterval(timer);
-      for (const room of rooms.values()) for (const client of room.clients) client.end();
+      for (const room of rooms.values()) {
+        cancelLeave(room);
+        for (const client of room.clients) client.end();
+      }
       rooms.clear();
     },
   };
