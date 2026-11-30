@@ -167,7 +167,7 @@ describe('switching between the normal view and face to face', () => {
 
   it('switches with one button each way and remembers the choice on this device', () => {
     mount();
-    fireEvent.click(screen.getByRole('button', { name: 'Normal view' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Back to normal view' }));
     expect(screen.queryByRole('button', { name: 'Grandpa: tap, then talk' })).toBeNull();
     expect(JSON.parse(localStorage.getItem('overheard.conversation')!).layout).toBe('side-by-side');
     fireEvent.click(screen.getByRole('button', { name: 'Face to face' }));
@@ -188,7 +188,7 @@ describe('switching between the normal view and face to face', () => {
     expect(screen.getByRole('button', { name: 'Pause' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Face to face' }));
     expect(screen.getByRole('button', { name: /Grandpa: tap, then talk|Listening to Grandpa/ })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Normal view' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Back to normal view' }));
     expect(screen.getByRole('button', { name: 'Face to face' })).toBeTruthy();
   });
 });

@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, type ReactNode } from 'react';
-import { MessagesSquare, Settings } from 'lucide-react';
+import { Settings, Undo2 } from 'lucide-react';
 import { LANGUAGE_MAP } from '../constants';
 import { captionTextStyle, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
 import { speechLocale } from '../conversation/locales';
@@ -271,10 +271,10 @@ export function FaceToFaceView({
             type="button"
             className="f2f-exit"
             onClick={onExit}
-            aria-label={compact ? 'Normal view' : undefined}
+            aria-label="Back to normal view"
             title="Back to the normal view, everyone reading the same way up"
           >
-            <MessagesSquare size={18} aria-hidden="true" />
+            <Undo2 size={compact ? 22 : 18} aria-hidden="true" />
             {!compact && 'Normal view'}
           </button>
           {compact ? (

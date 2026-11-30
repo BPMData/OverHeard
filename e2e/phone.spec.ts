@@ -263,7 +263,7 @@ test.describe('phone gestures', () => {
 
   test('Two-way opens in the normal view and Face to face is one tap each way', async ({ page }) => {
     await openFaceToFace(page);
-    await page.getByRole('button', { name: 'Normal view', exact: true }).click();
+    await page.getByRole('button', { name: 'Back to normal view', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Face to face', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: /tap, then talk/ })).toHaveCount(0);
   });
