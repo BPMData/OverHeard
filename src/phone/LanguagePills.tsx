@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { LANGUAGE_MAP, SUPPORTED_LANGUAGES } from '../constants';
 import type { LanguageCode } from '../types';
+import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
 import { PhoneSheet } from './PhoneSheet';
 
 interface LanguagePillsProps {
@@ -80,13 +81,15 @@ export function LanguageList({
   value,
   onPick,
   includeEnglish = false,
+  page: { t } = ENGLISH_PAGE,
 }: {
   value: LanguageCode | 'en';
   onPick: (code: LanguageCode | 'en') => void;
   includeEnglish?: boolean;
+  page?: PageText;
 }) {
   return (
-    <div className="oh-lang-list" role="radiogroup" aria-label="Language">
+    <div className="oh-lang-list" role="radiogroup" aria-label={t('languageSection')}>
       {includeEnglish && (
         <button
           type="button"
@@ -95,7 +98,7 @@ export function LanguageList({
           className={value === 'en' ? 'is-on' : ''}
           onClick={() => onPick('en')}
         >
-          <span>English only</span>
+          <span>{t('englishOnly')}</span>
         </button>
       )}
       {SUPPORTED_LANGUAGES.map((lang) => (

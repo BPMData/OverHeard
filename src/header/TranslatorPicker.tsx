@@ -1,3 +1,4 @@
+import type { PageText, PageTextKey } from '../rooms/pageText';
 import type { DisplayMode, LanguageCode } from '../types';
 import {
   MT_PROVIDER_LABELS,
@@ -94,7 +95,7 @@ export function TranslatorPicker({
             prepareOnDeviceTranslators(selectedLangs, reportPack);
           }
         }}
-        className="oh-fit-select bg-transparent font-semibold outline-none cursor-pointer text-[#0F172A] dark:text-[#F8FAFC] [&>option]:text-[#0F172A]"
+        className="oh-fit-select bg-transparent font-semibold rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-[#5843A5] dark:focus-visible:ring-[#A78BFA] cursor-pointer text-[#0F172A] dark:text-[#F8FAFC] [&>option]:text-[#0F172A]"
       >
         <option value="auto" title={tip('auto')}>
           {onDeviceSupported
@@ -173,12 +174,32 @@ const TONE_CLASSES = {
 } as const;
 
 /** Always-visible answer to "which translator just ran?" `compact` shrinks it for the teacher toolbar. */
-export function TranslatedByBadge({ provider, compact = false }: { provider: TranslatorId; compact?: boolean }) {
+const TRANSLATED_BY_TEXT = {
+  'on-device': ['byThisDevice', 'byThisDeviceTip'],
+  gtx: ['byGoogleFree', 'byGoogleFreeTip'],
+  'google-cloud': ['byGoogleCloud', 'byGoogleCloudTip'],
+} as const satisfies Record<TranslatorId, readonly [PageTextKey, PageTextKey]>;
+
+/** Pass `page` on the student page; teacher pages use the English labels in settings.ts. */
+export function TranslatedByBadge({
+  provider,
+  compact = false,
+  page,
+}: {
+  provider: TranslatorId;
+  compact?: boolean;
+  page?: PageText;
+}) {
   const info = TRANSLATED_BY[provider];
   if (!compact) {
     return (
-      <span className={`px-1.5 py-0.5 rounded-[2px] font-semibold ${TONE_CLASSES[info.tone]}`} title={info.title}>
-        Last translation: {info.label}
+      <span
+        className={`px-1.5 py-0.5 rounded-[2px] font-semibold ${TONE_CLASSES[info.tone]}`}
+        title={page ? page.t(TRANSLATED_BY_TEXT[provider][1]) : info.title}
+      >
+        {page
+          ? page.t('lastTranslation', { translator: page.t(TRANSLATED_BY_TEXT[provider][0]) })
+          : `Last translation: ${info.label}`}
       </span>
     );
   }

@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef, type ReactNode } from 'react';
 import { Settings, Undo2 } from 'lucide-react';
 import { LANGUAGE_MAP } from '../constants';
-import { captionTextStyle, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
+import { CaptionGlyphs, captionTextStyle, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
 import { speechLocale } from '../conversation/locales';
 import { correctMessage, otherSide, type Message, type Side } from '../conversation/state';
 import type { useConversationSpeech } from '../conversation/useConversationSpeech';
@@ -66,7 +66,9 @@ const ReaderHistory = memo(function ReaderHistory({
           </button>
         </div>
         <div dir={direction(lang)} lang={lang} style={{ fontSize: own ? Math.round(fontSize * 0.6) : fontSize }}>
-          <span style={captionTextStyle(color(message.side, message.sender.lang), isDark)}>{shown}</span>
+          <span style={captionTextStyle(color(message.side, message.sender.lang), isDark)}>
+            <CaptionGlyphs>{shown}</CaptionGlyphs>
+          </span>
         </div>
         {!own && message.status === 'translating' && <small className="conversation-pulse">Translating…</small>}
         {!own && message.status === 'error' && <small className="conversation-error">translation unavailable</small>}
@@ -184,7 +186,9 @@ export function FaceToFaceView({
                 lang={settings[speech.turn].lang}
                 style={{ fontSize: speech.turn === reader ? Math.round(fontSize * 0.6) : fontSize }}
               >
-                <span style={captionTextStyle(color(speech.turn, settings[speech.turn].lang), isDark)}>{live}</span>
+                <span style={captionTextStyle(color(speech.turn, settings[speech.turn].lang), isDark)}>
+                  <CaptionGlyphs>{live}</CaptionGlyphs>
+                </span>
               </div>
             </article>
           )}

@@ -1,5 +1,6 @@
 import { VALID_LANGUAGE_CODES } from '../constants';
 import type { LanguageCode, PipLayout, PipLine } from '../types';
+import type { PageLanguage } from './pageText';
 
 export const STUDENT_PREFS_STORAGE_KEY = 'overheard.studentPrefs';
 export const LISTENING_PIP_LAYOUT_STORAGE_KEY = 'overheard.pipLayout';
@@ -8,6 +9,8 @@ export interface StudentPrefs {
   isDark: boolean;
   language: LanguageCode | 'en';
   fontSize: number;
+  /** The page's own words, chosen separately from the caption language */
+  pageLanguage: PageLanguage;
   /** Never send text to an online translator from this page (the student's own choice) */
   onDeviceOnly: boolean;
   /** Phone layout: show the English that was said under each translated line */
@@ -23,6 +26,7 @@ const DEFAULT_STUDENT_PREFS: StudentPrefs = {
   isDark: true,
   language: 'es',
   fontSize: 28,
+  pageLanguage: 'en',
   onDeviceOnly: false,
   showEnglish: true,
 };
@@ -76,8 +80,12 @@ export function loadStudentPrefs(): StudentPrefs {
         : DEFAULT_STUDENT_PREFS.language;
     const fontSize = clampStudentFontSize(parsed.fontSize);
     const onDeviceOnly = parsed.onDeviceOnly === true;
+    const pageLanguage =
+      parsed.pageLanguage === 'es' || parsed.pageLanguage === 'pt'
+        ? parsed.pageLanguage
+        : DEFAULT_STUDENT_PREFS.pageLanguage;
     const showEnglish = parsed.showEnglish !== false;
-    return { isDark, language, fontSize, onDeviceOnly, showEnglish };
+    return { isDark, language, fontSize, pageLanguage, onDeviceOnly, showEnglish };
   } catch {
     return DEFAULT_STUDENT_PREFS;
   }

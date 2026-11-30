@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { ENGLISH_PAGE, type PageText } from './pageText';
 import { MAX_ROOM_FILE_BYTES, parseRoomJson, roomJson, type LectureState } from './protocol';
 
 function ordinalDay(day: number): string {
@@ -30,12 +31,14 @@ export function ExportLectureButton({
   state,
   roomCode,
   className,
+  page = ENGLISH_PAGE,
 }: {
   state: Pick<LectureState, 'entries' | 'selectedLangs'>;
   roomCode?: string | null;
   className?: string;
+  page?: PageText;
 }) {
-  const [error, setError] = useState('');
+  const [error, setError] = useState<{ detail: string } | null>(null);
   return (
     <>
       <button
@@ -46,9 +49,9 @@ export function ExportLectureButton({
           let json: string;
           try {
             json = roomJson(state);
-            setError('');
+            setError(null);
           } catch (err) {
-            setError(err instanceof Error ? err.message : 'Could not export the lecture.');
+            setError({ detail: err instanceof Error ? err.message : '' });
             return;
           }
           const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
@@ -59,9 +62,10 @@ export function ExportLectureButton({
           window.setTimeout(() => URL.revokeObjectURL(url), 1000);
         }}
       >
-        Export JSON
+        {page.t('exportJson')}
       </button>
-      {error && <span role="alert">{error}</span>}
+      {/* The detail is written in English only */}
+      {error && <span role="alert">{(page.lang === 'en' && error.detail) || page.t('exportFailed')}</span>}
     </>
   );
 }

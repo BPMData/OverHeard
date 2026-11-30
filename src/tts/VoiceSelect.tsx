@@ -1,5 +1,6 @@
 import type { ConversationLanguage } from '../types';
 import { BROWSER_VOICE_ID, BROWSER_VOICE_LABEL, voiceDownloadLabel, voicesForLanguage } from './voices';
+import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
 import type { PlaybackStatus } from './useSpeechPlayback';
 
 interface VoiceSelectProps {
@@ -56,24 +57,33 @@ interface PlaybackToolbarProps {
   downloadProgress: number | null;
   onTogglePause: () => void;
   onStop: () => void;
+  page?: PageText;
 }
 
-export function PlaybackToolbar({ status, downloadProgress, onTogglePause, onStop }: PlaybackToolbarProps) {
+export function PlaybackToolbar({
+  status,
+  downloadProgress,
+  onTogglePause,
+  onStop,
+  page: { t } = ENGLISH_PAGE,
+}: PlaybackToolbarProps) {
   if (status === 'idle') return null;
   return (
     <>
       {status === 'downloading' && (
         <span className="tts-status-badge" role="status">
-          {typeof downloadProgress === 'number' ? `Downloading voice (${downloadProgress}%)…` : 'Loading voice…'}
+          {typeof downloadProgress === 'number'
+            ? t('downloadingVoice', { percent: downloadProgress })
+            : t('loadingVoice')}
         </span>
       )}
       {status !== 'downloading' && (
         <button type="button" onClick={onTogglePause}>
-          {status === 'paused' ? 'Resume' : 'Pause'}
+          {status === 'paused' ? t('resume') : t('pause')}
         </button>
       )}
       <button type="button" onClick={onStop}>
-        Stop
+        {t('stop')}
       </button>
     </>
   );

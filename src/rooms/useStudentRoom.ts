@@ -1,14 +1,21 @@
 import { useEffect, useState } from 'react';
 import { applyPatch, type RoomSnapshot } from './protocol';
+import type { PageTextKey } from './pageText';
 
 /** How often a student page checks whether the teacher has opened the room. */
 export const ROOM_WAIT_POLL_MS = 4000;
+
+/** Which message to show, not its wording, so it follows the page language. */
+export type StudentRoomNotice = Extract<
+  PageTextKey,
+  'connecting' | 'waitingForRoom' | 'connectionLost' | 'streamUnreadable' | 'updateUnreadable'
+>;
 
 export function useStudentRoom(code: string) {
   const [snapshot, setSnapshot] = useState<RoomSnapshot | null>(null);
   const [connected, setConnected] = useState(false);
   const [waiting, setWaiting] = useState(false);
-  const [error, setError] = useState('Connecting to your teacher…');
+  const [error, setError] = useState<StudentRoomNotice | null>('connecting');
   // Bumped to open a fresh event stream once the room exists again
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -19,7 +26,7 @@ export function useStudentRoom(code: string) {
     const accept = () => {
       setConnected(true);
       setWaiting(false);
-      setError('');
+      setError(null);
     };
 
     // The room is not open yet (the student link was posted ahead of class) or it expired and
@@ -28,7 +35,7 @@ export function useStudentRoom(code: string) {
       events.close();
       setConnected(false);
       setWaiting(true);
-      setError(`Waiting for your teacher to start room ${code}…`);
+      setError('waitingForRoom');
       const poll = () => {
         pollTimer = setTimeout(() => {
           void fetch(path, { cache: 'no-store' }).then(
@@ -53,7 +60,7 @@ export function useStudentRoom(code: string) {
         setSnapshot(JSON.parse((event as MessageEvent).data));
         accept();
       } catch {
-        setError('Could not read the lecture stream. Rejoin the room.');
+        setError('streamUnreadable');
       }
     });
     events.addEventListener('patch', (event) => {
@@ -67,7 +74,7 @@ export function useStudentRoom(code: string) {
         );
         accept();
       } catch {
-        setError('Could not read the lecture update. Rejoin the room.');
+        setError('updateUnreadable');
       }
     });
     events.addEventListener('expired', () => {
@@ -76,7 +83,7 @@ export function useStudentRoom(code: string) {
     events.onerror = () => {
       if (disposed) return;
       setConnected(false);
-      setError('Connection lost. Reconnecting…');
+      setError('connectionLost');
       void fetch(path, { cache: 'no-store', signal: AbortSignal.timeout(10_000) })
         .then((response) => {
           if (disposed) return;

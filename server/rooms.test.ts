@@ -1,6 +1,6 @@
 import express from 'express';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { Server } from 'node:http';
+import { request as httpRequest, type Server } from 'node:http';
 import { createRoomRouter, formatEvent, writeEvent, type EventWriter } from './rooms';
 import { emptyLecture, MAX_ROOM_FILE_BYTES } from '../src/rooms/protocol';
 
@@ -8,10 +8,11 @@ let server: Server;
 let service: ReturnType<typeof createRoomRouter>;
 let base: string;
 let clock = 1000;
+const LEAVE_GRACE_MS = 300;
 const streams: AbortController[] = [];
 beforeEach(async () => {
   clock = 1000;
-  service = createRoomRouter({ now: () => clock });
+  service = createRoomRouter({ now: () => clock, leaveGraceMs: LEAVE_GRACE_MS });
   const app = express();
   app.use('/api/rooms', service.router);
   server = await new Promise<Server>((resolve, reject) => {
@@ -201,6 +202,64 @@ describe('live classroom rooms', () => {
     service.sweep();
     expect((await next()).event).toBe('expired');
     expect((await request(`/${code}`)).status).toBe(404);
+  });
+  it('tells students soon after the teacher page closes, and requires the teacher credential', async () => {
+    const { code, token } = await create();
+    await request(`/${code}`, 'PUT', patch(), token);
+    const next = await stream(code);
+    expect((await next()).data.teacherOnline).toBe(true);
+    expect((await request(`/${code}/leave`, 'POST', undefined, 'wrong')).status).toBe(403);
+    expect((await request(`/${code}/leave`, 'POST', undefined, token)).status).toBe(200);
+    // The clock never moves, so this is the closing message and not the 35-second fallback
+    const away = (await next()).data;
+    expect(away).toMatchObject({ teacherOnline: false, isListening: false, interim: '', ended: false });
+    expect(away.entries).toHaveLength(1);
+    await request(`/${code}`, 'PUT', patch(), token);
+    expect((await next()).data.teacherOnline).toBe(true);
+  });
+  it('never shows the teacher as gone when they return by update or PIN within the wait', async () => {
+    const { code, token } = await create('quick-back', '9876');
+    await request(`/${code}/leave`, 'POST', undefined, token);
+    await request(`/${code}`, 'PUT', patch(), token);
+    await new Promise((resolve) => setTimeout(resolve, LEAVE_GRACE_MS + 100));
+    let next = await stream(code);
+    expect((await next()).data.teacherOnline).toBe(true);
+
+    await request(`/${code}/leave`, 'POST', undefined, token);
+    await request(`/${code}/rejoin`, 'POST', { pin: '9876' });
+    await new Promise((resolve) => setTimeout(resolve, LEAVE_GRACE_MS + 100));
+    next = await stream(code);
+    expect((await next()).data.teacherOnline).toBe(true);
+  });
+  it('does not count an update sent before the page closed as the teacher coming back', async () => {
+    const { code, token } = await create();
+    await request(`/${code}`, 'PUT', patch(), token);
+    const body = JSON.stringify(patch('The last words before the tab closed.'));
+    const slow = httpRequest(`${base}/${code}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(body),
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    const finished = new Promise<number | undefined>((resolve, reject) => {
+      slow.on('error', reject);
+      slow.on('response', (response) => {
+        response.resume();
+        resolve(response.statusCode);
+      });
+    });
+    slow.write(body.slice(0, 20));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    await request(`/${code}/leave`, 'POST', undefined, token);
+    slow.end(body.slice(20));
+    expect(await finished).toBe(200);
+    const next = await stream(code);
+    const saved = (await next()).data;
+    expect(saved).toMatchObject({ teacherOnline: true });
+    expect(saved.entries[0].english).toBe('The last words before the tab closed.');
+    expect((await next()).data.teacherOnline).toBe(false);
   });
   it('lets a teacher rejoin an active room with matching PIN, rotates token, and preserves student streams', async () => {
     const { code, token: originalToken } = await create('bio-202', '9876');

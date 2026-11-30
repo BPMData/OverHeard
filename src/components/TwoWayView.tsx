@@ -1,7 +1,7 @@
 import { memo, type ChangeEvent, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react';
 import { FlipVertical2, Settings, Square, Volume2 } from 'lucide-react';
 import { LANGUAGE_MAP, SUPPORTED_LANGUAGES } from '../constants';
-import { captionTextStyle, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
+import { CaptionGlyphs, captionTextStyle, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
 import { speechLocale } from '../conversation/locales';
 import { correctMessage, otherSide, type Message, type Side } from '../conversation/state';
 import type { useConversationSpeech } from '../conversation/useConversationSpeech';
@@ -321,7 +321,7 @@ const MessageHistory = memo(function MessageHistory({
           lang={done ? message.reader.lang : message.sender.lang}
         >
           <span style={captionTextStyle(color(message.side, message.sender.lang), isDark)}>
-            {done ? message.translated || message.original : message.original}
+            <CaptionGlyphs>{done ? message.translated || message.original : message.original}</CaptionGlyphs>
           </span>
         </div>
         {message.status === 'translating' && <small className="conversation-pulse">Translating…</small>}

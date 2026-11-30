@@ -105,6 +105,103 @@ describe('student lecture view', () => {
     expect(screen.getByText('Downloading Urdu… 50%')).toBeTruthy();
   });
 
+  it('switches the whole page theme, not only the caption area', async () => {
+    document.documentElement.classList.add('dark'); // as index.html does
+    render(<StudentRoom code="science-101" />);
+    await emit();
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+  });
+
+  it.each([
+    ['phone', true],
+    ['wide screen', false],
+  ])('puts each line in the right reading order on a %s', async (_name, matches) => {
+    vi.stubGlobal('matchMedia', () => ({ matches, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    localStorage.setItem('overheard.phoneLayout', 'full'); // the phone layout has its own caption list
+    render(<StudentRoom code="science-101" />);
+    await emit({ ...snapshot(), interim: 'Today', liveTranslations: { es: 'Hoy' } });
+    const isBefore = (first: string, second: string) =>
+      Boolean(
+        screen.getByText(first).compareDocumentPosition(screen.getByText(second)) & Node.DOCUMENT_POSITION_FOLLOWING
+      );
+    expect(isBefore('Bienvenidos a ciencias', 'Welcome to science')).toBe(matches);
+    expect(isBefore('Hoy', 'Today')).toBe(matches);
+    // Either way, the label starts the line instead of splitting it
+    expect(isBefore('Speaking live…', 'Hoy')).toBe(true);
+    expect(isBefore('Speaking live…', 'Today')).toBe(true);
+  });
+
+  it('switches the page language apart from the caption language, and remembers it', async () => {
+    const { unmount } = render(<StudentRoom code="science-101" />);
+    await emit();
+    const toSpanish = screen.getByRole('button', { name: 'Página en español' });
+    expect(toSpanish.getAttribute('lang')).toBe('es');
+    fireEvent.click(toSpanish);
+
+    // The page is in Spanish and the captions are untouched
+    expect(screen.getByRole('main').getAttribute('lang')).toBe('es');
+    expect(screen.getByText('Salir de la sala')).toBeTruthy();
+    expect((screen.getByLabelText('Mi idioma') as HTMLSelectElement).value).toBe('es');
+    expect(screen.getByText('Welcome to science').closest('[lang]')?.getAttribute('lang')).toBe('en');
+    expect(screen.getByRole('button', { name: 'Leer desde el n.º 1 en Español' })).toBeTruthy();
+
+    // Any caption language: the page stays in Spanish, with a way back to English
+    for (const captions of ['pt', 'ar', 'en']) {
+      fireEvent.change(screen.getByLabelText('Mi idioma'), { target: { value: captions } });
+      expect(screen.getByText('Salir de la sala')).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Page in English' }).getAttribute('lang')).toBe('en');
+    }
+    unmount();
+
+    FakeEvents.instances = [];
+    render(<StudentRoom code="another-room" />);
+    await emit();
+    expect((screen.getByLabelText('Mi idioma') as HTMLSelectElement).value).toBe('en');
+    fireEvent.click(screen.getByRole('button', { name: 'Page in English' }));
+    expect(screen.getByText('Leave room')).toBeTruthy();
+
+    // English captions on the English page need no button; nor does a language without page text
+    expect(screen.queryByRole('button', { name: /^(Página|Page) (en|em|in) / })).toBeNull();
+    fireEvent.change(screen.getByLabelText('My language'), { target: { value: 'ar' } });
+    expect(screen.queryByRole('button', { name: /^(Página|Page) (en|em|in) / })).toBeNull();
+    fireEvent.change(screen.getByLabelText('My language'), { target: { value: 'pt' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Página em português' }));
+    expect(screen.getByText('Sair da sala')).toBeTruthy();
+  });
+
+  it('offers the page language in the phone layout, and remembers it from the first visit', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    const { unmount } = render(<StudentRoom code="science-101" />);
+    // Chosen before the room connects, while the caption language is still a guess
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Página en español' }));
+    expect(screen.getByRole('main').getAttribute('lang')).toBe('es');
+    expect(screen.getByRole('dialog', { name: 'Ajustes' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Cerrar los ajustes' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Mi idioma\s*Español$/ })).toBeTruthy();
+    await emit({ ...snapshot(), selectedLangs: ['pt'] });
+    // The teacher's first language no longer replaces what the student was shown
+    expect(screen.getByRole('button', { name: /^Mi idioma\s*Español$/ })).toBeTruthy();
+    unmount();
+
+    FakeEvents.instances = [];
+    render(<StudentRoom code="science-101" />);
+    expect(screen.getByRole('main').getAttribute('lang')).toBe('es');
+    expect(screen.getByText('Conectando con tu docente…')).toBeTruthy();
+  });
+
+  it('changes the status message already on screen when the page language changes', async () => {
+    render(<StudentRoom code="science-101" />);
+    expect(screen.getByText('Connecting to your teacher…')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Página en español' }));
+    expect(screen.getByText('Conectando con tu docente…')).toBeTruthy();
+    await emit({ ...snapshot(), ended: true });
+    expect(screen.getByText('Esta clase ha terminado.')).toBeTruthy();
+  });
+
   it('is read-only and reuses teacher translations without starting a microphone', async () => {
     render(<StudentRoom code="science-101" />);
     await emit();

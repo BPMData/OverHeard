@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { ChevronRight, LogOut, Settings as SettingsIcon } from 'lucide-react';
 import { LANGUAGE_MAP } from '../constants';
 import type { LectureEntry } from '../conversation/lectureState';
+import type { PageText } from '../rooms/pageText';
 import type { useLecturePlayback } from '../tts/useSpeechPlayback';
 import type { LanguageCode } from '../types';
 import { CaptionStream } from './CaptionStream';
@@ -26,6 +27,8 @@ export const STUDENT_PHONE = {
 type Playback = ReturnType<typeof useLecturePlayback>;
 
 interface StudentPhoneViewProps {
+  /** The page's own words, separate from the caption language */
+  page: PageText;
   code: string;
   isDark: boolean;
   language: LanguageCode | 'en';
@@ -47,6 +50,7 @@ interface StudentPhoneViewProps {
   banners: ReactNode;
   playbackControls: ReactNode;
   settings: {
+    pageLanguageButton: ReactNode;
     translateSelect: ReactNode;
     readAloudToggle: ReactNode;
     voiceSelect: ReactNode;
@@ -71,6 +75,7 @@ function tipSeen(): boolean {
 
 /** The student room on a phone: nothing but captions, and one gear for everything else. */
 export function StudentPhoneView({
+  page,
   code,
   isDark,
   language,
@@ -92,6 +97,7 @@ export function StudentPhoneView({
   settings,
   voiceSettingsModal,
 }: StudentPhoneViewProps) {
+  const { t } = page;
   const [open, setOpen] = useState(false);
   const [picking, setPicking] = useState(false);
   const [tip, setTip] = useState(() => STUDENT_PHONE.showFirstTip && !tipSeen());
@@ -103,19 +109,22 @@ export function StudentPhoneView({
       /* ignore */
     }
   };
-  const languageName = language === 'en' ? 'English' : LANGUAGE_MAP[language].nativeName;
+  const languageName = language === 'en' ? t('english') : LANGUAGE_MAP[language].nativeName;
   const lines = lectureStreamLines(entries, {
     language,
     showEnglish,
     onTap: STUDENT_PHONE.tapLineToRead ? (id) => playback.playFrom(id, language) : undefined,
-    tapLabel: 'Read aloud from here',
+    tapLabel: t('readLineTip'),
   });
   const liveLine = connected
     ? liveStreamLine(interim, language === 'en' ? undefined : liveTranslations[language], { language, showEnglish })
     : null;
 
   return (
-    <main className={`conversation-mode oh-phone oh-student ${isDark ? 'conversation-dark' : 'oh-phone-light'}`}>
+    <main
+      lang={page.lang}
+      className={`conversation-mode oh-phone oh-student ${isDark ? 'conversation-dark' : 'oh-phone-light'}`}
+    >
       <div className="oh-top">
         <p className={`oh-status${live ? ' is-live' : ''}${ended ? ' is-ended' : ''}`} aria-live="polite">
           <span className="oh-status-dot" aria-hidden="true" />
@@ -124,7 +133,7 @@ export function StudentPhoneView({
         <button
           type="button"
           className="oh-phone-icon-btn oh-gear"
-          aria-label="Settings"
+          aria-label={t('settings')}
           aria-expanded={open}
           onClick={() => {
             dismissTip();
@@ -136,79 +145,96 @@ export function StudentPhoneView({
       </div>
       <div className="oh-banners">{banners}</div>
       <CaptionStream
+        page={page}
         lines={lines}
         live={liveLine}
         fontSize={fontSize}
         onFontSize={onFontSize}
         isDark={isDark}
         activeId={playback.activePlayback?.entryId}
-        label="Lecture captions"
+        label={t('lectureCaptions')}
         empty={
           <>
-            <p>Waiting for your teacher.</p>
-            <p>Captions appear here in {languageName}.</p>
+            <p>{t('waitingForTeacher')}</p>
+            <p>{t('captionsAppearIn', { language: languageName })}</p>
           </>
         }
       />
       {playback.status !== 'idle' && (
-        <div className="oh-playback" role="group" aria-label="Reading aloud">
+        <div className="oh-playback" role="group" aria-label={t('readingAloud')}>
           {playbackControls}
         </div>
       )}
       {tip && (
         <button type="button" className="oh-tip" onClick={dismissTip}>
-          Pinch to change the text size · ⚙ for language and sound · tap a line to hear it
-          <span className="oh-tip-ok">OK</span>
+          {t('phoneTip')}
+          <span className="oh-tip-ok">{t('ok')}</span>
         </button>
       )}
 
-      <PhoneSheet open={open} onClose={() => setOpen(false)} title="Settings" keepMounted>
-        <SheetSection title="Language">
+      <PhoneSheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title={t('settings')}
+        closeLabel={t('closeSettings')}
+        keepMounted
+      >
+        <SheetSection title={t('languageSection')}>
           <button type="button" className="oh-sheet-pick" onClick={() => setPicking(true)}>
             <span>
-              <small>My language</small>
-              <strong lang={language} dir={language === 'en' ? 'ltr' : LANGUAGE_MAP[language].dir}>
+              <small>{t('myLanguage')}</small>
+              <strong
+                lang={language === 'en' ? page.lang : language}
+                dir={language === 'en' ? 'ltr' : LANGUAGE_MAP[language].dir}
+              >
                 {languageName}
               </strong>
             </span>
             <ChevronRight size={20} aria-hidden="true" />
           </button>
+          {settings.pageLanguageButton}
           {language !== 'en' && (
             <label className="oh-check">
               <input type="checkbox" checked={showEnglish} onChange={(event) => onShowEnglish(event.target.checked)} />
-              Show the English too
+              {t('showEnglishToo')}
             </label>
           )}
           {settings.translateSelect}
           {settings.translatedBy}
         </SheetSection>
-        <SheetSection title="Text">
+        <SheetSection title={t('textSection')}>
           <span className="oh-size">
             {settings.fontButtons}
             <span aria-live="polite">{fontSize}px</span>
           </span>
           {settings.themeButton}
         </SheetSection>
-        <SheetSection title="Sound">
+        <SheetSection title={t('soundSection')}>
           {settings.readAloudToggle}
           {settings.voiceSelect}
           {settings.settingsButton}
         </SheetSection>
-        <SheetSection title="Room">
-          <span className="oh-room-code">Room {code}</span>
+        <SheetSection title={t('roomSection')}>
+          <span className="oh-room-code">{t('room', { code })}</span>
           {settings.pipButton}
           {settings.exportButton}
           {settings.reportButton}
           <a href="/" className="oh-leave">
-            <LogOut size={16} aria-hidden="true" /> Leave room
+            <LogOut size={16} aria-hidden="true" /> {t('leaveRoom')}
           </a>
           <button type="button" className="oh-link-btn" onClick={() => savePhoneLayoutChoice('full')}>
-            Use the full layout on this phone
+            {t('useFullLayout')}
           </button>
         </SheetSection>
       </PhoneSheet>
-      <PhoneSheet open={picking} onClose={() => setPicking(false)} title="My language">
+      <PhoneSheet
+        open={picking}
+        onClose={() => setPicking(false)}
+        title={t('myLanguage')}
+        closeLabel={t('closeMyLanguage')}
+      >
         <LanguageList
+          page={page}
           value={language}
           includeEnglish
           onPick={(next) => {

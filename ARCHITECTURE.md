@@ -79,7 +79,8 @@ src/
     AboutModal.tsx, StorageManager.tsx, PackProgressPanel.tsx
   conversation/         useTwoWayWorkspace, useLectureWorkspace, state/reducers, speech hooks, locales, translateMessage
   report/               "Something not working?" form, diagnostics, and the report format shared with the server (protocol.ts)
-  rooms/                TeacherRoomControls, StudentRoom, protocol.ts (shared with server), translateStudent, LecturePip/Files
+  rooms/                TeacherRoomControls, StudentRoom, protocol.ts (shared with server), translateStudent, LecturePip/Files,
+                        pageText (the student page's own words in English, Spanish and Portuguese)
   tts/                  voiceCatalog.ts (static catalog), voices.ts (selection and prefs), piperClient, piperWorker, mmsEngine, mmsTokenizer,
                         useLecturePlayback, useTwoWayPlayback, liveSegments, VoiceSelect, voiceStorage
   lib/                  googleConfig.ts, googleDrive.ts (GIS OAuth + Picker + Drive v3, drive.file scope only)

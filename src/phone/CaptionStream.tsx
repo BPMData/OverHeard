@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { captionTextStyle } from '../captionColors';
+import { CaptionText } from '../captionColors';
+import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
 import { usePinchFontSize } from './usePinchFontSize';
 
 export interface StreamText {
@@ -32,6 +33,7 @@ interface CaptionStreamProps {
   /** The line being read aloud */
   activeId?: string | null;
   label?: string;
+  page?: PageText;
 }
 
 function Text({
@@ -46,8 +48,15 @@ function Text({
   className: string;
 }) {
   return (
-    <div className={className} dir={part.dir ?? 'ltr'} lang={part.lang} style={{ fontSize: size }}>
-      <span style={captionTextStyle(part.color, isDark)}>{part.text}</span>
+    <div
+      className={part.dir === 'rtl' ? `${className} caption-text-rtl` : className}
+      dir={part.dir ?? 'ltr'}
+      lang={part.lang}
+      style={{ fontSize: size }}
+    >
+      <CaptionText color={part.color} isDark={isDark}>
+        {part.text}
+      </CaptionText>
     </div>
   );
 }
@@ -65,6 +74,7 @@ export function CaptionStream({
   empty,
   activeId,
   label = 'Captions',
+  page = ENGLISH_PAGE,
 }: CaptionStreamProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const following = useRef(true);
@@ -86,7 +96,7 @@ export function CaptionStream({
           <Text part={line.main} size={fontSize} isDark={isDark} className="oh-stream-main" />
         ) : (
           <div className={`oh-stream-pending${line.pending === 'error' ? ' is-error' : ' conversation-pulse'}`}>
-            {line.pending === 'error' ? 'Translation unavailable' : 'Translating…'}
+            {line.pending === 'error' ? page.t('lineUnavailable') : page.t('translating')}
           </div>
         )}
         {line.sub && <Text part={line.sub} size={subSize} isDark={isDark} className="oh-stream-sub" />}
@@ -140,7 +150,7 @@ export function CaptionStream({
             if (scroller.current) scroller.current.scrollTop = scroller.current.scrollHeight;
           }}
         >
-          ↓ Latest
+          ↓ {page.t('latest')}
         </button>
       )}
     </div>

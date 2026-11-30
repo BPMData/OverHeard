@@ -186,6 +186,12 @@
   font-weight: 650;
   line-height: 1.22;
 }
+/* Arabic-script letters hang lower than Latin ones: give them their own font and line height, and
+   room for a highlight taller than its line */
+.oh-phone .oh-stream-main.caption-text-rtl {
+  line-height: 1.55;
+  padding-block: 0.3em;
+}
 .oh-phone .oh-stream-sub {
   margin-top: 4px;
   line-height: 1.3;

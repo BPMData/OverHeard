@@ -5,13 +5,22 @@ interface PhoneSheetProps {
   open: boolean;
   onClose: () => void;
   title: string;
+  /** Accessible name for ✕; English by default */
+  closeLabel?: string;
   children: ReactNode;
   /** Keep the contents mounted while closed (room controls and timers live inside) */
   keepMounted?: boolean;
 }
 
 /** The one settings sheet on a phone: slides up from the bottom, closes on the backdrop or ✕. */
-export function PhoneSheet({ open, onClose, title, children, keepMounted = false }: PhoneSheetProps) {
+export function PhoneSheet({
+  open,
+  onClose,
+  title,
+  closeLabel = `Close ${title.toLowerCase()}`,
+  children,
+  keepMounted = false,
+}: PhoneSheetProps) {
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -28,12 +37,7 @@ export function PhoneSheet({ open, onClose, title, children, keepMounted = false
         <header className="oh-phone-sheet-head">
           <span className="oh-phone-sheet-grip" aria-hidden="true" />
           <h2>{title}</h2>
-          <button
-            type="button"
-            className="oh-phone-icon-btn"
-            aria-label={`Close ${title.toLowerCase()}`}
-            onClick={onClose}
-          >
+          <button type="button" className="oh-phone-icon-btn" aria-label={closeLabel} onClick={onClose}>
             <X size={20} aria-hidden="true" />
           </button>
         </header>
