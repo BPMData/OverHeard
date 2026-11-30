@@ -121,6 +121,7 @@ describe('student lecture view', () => {
     ['wide screen', false],
   ])('puts each line in the right reading order on a %s', async (_name, matches) => {
     vi.stubGlobal('matchMedia', () => ({ matches, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    localStorage.setItem('overheard.phoneLayout', 'full'); // the phone layout has its own caption list
     render(<StudentRoom code="science-101" />);
     await emit({ ...snapshot(), interim: 'Today', liveTranslations: { es: 'Hoy' } });
     const isBefore = (first: string, second: string) =>
@@ -170,6 +171,27 @@ describe('student lecture view', () => {
     fireEvent.change(screen.getByLabelText('My language'), { target: { value: 'pt' } });
     fireEvent.click(screen.getByRole('button', { name: 'Página em português' }));
     expect(screen.getByText('Sair da sala')).toBeTruthy();
+  });
+
+  it('offers the page language in the phone layout, and remembers it from the first visit', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    const { unmount } = render(<StudentRoom code="science-101" />);
+    // Chosen before the room connects, while the caption language is still a guess
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Página en español' }));
+    expect(screen.getByRole('main').getAttribute('lang')).toBe('es');
+    expect(screen.getByRole('dialog', { name: 'Ajustes' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Cerrar los ajustes' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Mi idioma\s*Español$/ })).toBeTruthy();
+    await emit({ ...snapshot(), selectedLangs: ['pt'] });
+    // The teacher's first language no longer replaces what the student was shown
+    expect(screen.getByRole('button', { name: /^Mi idioma\s*Español$/ })).toBeTruthy();
+    unmount();
+
+    FakeEvents.instances = [];
+    render(<StudentRoom code="science-101" />);
+    expect(screen.getByRole('main').getAttribute('lang')).toBe('es');
+    expect(screen.getByText('Conectando con tu docente…')).toBeTruthy();
   });
 
   it('changes the status message already on screen when the page language changes', async () => {
@@ -486,5 +508,36 @@ describe('student waiting for the teacher', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe('student phone layout', () => {
+  beforeEach(() => window.history.replaceState(null, '', '/?layout=phone'));
+  afterEach(() => window.history.replaceState(null, '', '/'));
+
+  it('shows only the captions, a status line and one gear, in the phone’s own language', async () => {
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['pt-BR', 'en-US']);
+    render(<StudentRoom code="phonetest" />);
+    const translated = { ...entry, translations: { es: 'Bienvenidos a ciencias', pt: 'Bem-vindos à ciência' } };
+    await emit({ ...snapshot(), selectedLangs: ['es', 'pt'], entries: [translated] });
+    const log = screen.getByRole('log', { name: /captions/i });
+    expect(within(log).getByText('Bem-vindos à ciência')).toBeTruthy();
+    // The English that was said stays underneath, smaller
+    expect(within(log).getByText('Welcome to science')).toBeTruthy();
+    // Everything else sits behind the gear; the sheet stays closed until it is tapped
+    const gear = screen.getByRole('button', { name: 'Settings' });
+    expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull();
+    fireEvent.click(gear);
+    expect(screen.getByRole('dialog', { name: 'Settings' })).toBeTruthy();
+    expect(screen.getByText('Room phonetest')).toBeTruthy();
+  });
+
+  it('uses the teacher’s first language when the phone is in English, then remembers it', async () => {
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['en-US']);
+    render(<StudentRoom code="phonetest" />);
+    await emit({ ...snapshot(), selectedLangs: ['ur'], entries: [{ ...entry, translations: { ur: 'سائنس' } }] });
+    const log = screen.getByRole('log', { name: /captions/i });
+    expect(within(log).getByText('سائنس')).toBeTruthy();
+    await waitFor(() => expect(JSON.parse(localStorage.getItem('overheard.studentPrefs')!).language).toBe('ur'));
   });
 });

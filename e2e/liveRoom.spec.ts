@@ -13,8 +13,7 @@ test('a student receives a teacher’s lecture and the room ending over SSE', as
   await teacher.getByRole('combobox').selectOption('gtx');
   await teacher.getByRole('button', { name: 'Lecture/Conversation' }).click();
   await teacher.getByRole('button', { name: 'Lecture', exact: true }).click();
-  await teacher.getByRole('button', { name: 'Share room code with students' }).click();
-  await teacher.getByRole('button', { name: 'Create room', exact: true }).click();
+  await teacher.getByRole('button', { name: 'Create student room' }).click();
   await teacher.getByRole('textbox', { name: 'Room PIN', exact: true }).fill('1234');
   await teacher.getByRole('button', { name: 'Create', exact: true }).click();
   const link = teacher.getByLabel('Student room link');

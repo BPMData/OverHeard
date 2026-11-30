@@ -4,7 +4,7 @@ import type { ConversationLanguage, LanguageCode } from '../types';
 import type { MicBlock } from '../micPermission';
 import type { PackProgress } from '../onDevice';
 import type { LectureEntry } from '../conversation/lectureState';
-import type { ConversationSubMode } from './conversationSettings';
+import type { ConversationSettings, ConversationSubMode } from './conversationSettings';
 import {
   bothWays,
   fromEnglish,
@@ -26,6 +26,10 @@ import { VoiceSettingsModal } from './VoiceSettingsModal';
 import { LectureControlsSetting } from './LectureControlsSetting';
 import { useConversationSettings } from './useConversationSettings';
 import './ConversationMode.css';
+import { usePhoneLayout } from '../phone/usePhoneLayout';
+import { PhoneSheet } from '../phone/PhoneSheet';
+import { PhoneLecture } from '../phone/PhoneLecture';
+import { TypeLineForm } from '../phone/TypeLineForm';
 import { setReportContext } from '../report/diagnostics';
 
 export interface ConversationModeProps {
@@ -94,7 +98,10 @@ export function ConversationMode({
       ? [initialLanguage]
       : DEFAULT_LANGUAGES;
   const isLecture = settings.mode === 'lecture';
+  const phone = usePhoneLayout();
+  // Two-way opens in the normal view; Face to face (the far half upside down) is one tap away
   const faceToFace = !isLecture && settings.layout === 'face-to-face';
+  const setLayout = (layout: ConversationSettings['layout']) => setSettings((s) => ({ ...s, layout }));
   // Face to face keeps the screen for the two halves; the toolbar opens on request
   const [controlsOpen, setControlsOpen] = useState(false);
   // Every place a language is chosen says which ones "Only on this device" can't translate
@@ -210,78 +217,141 @@ export function ConversationMode({
       void root.current?.requestFullscreen?.().catch(() => setUiError('Full screen is unavailable in this browser.'));
   };
   const returnViewName = returnView === 'subtitle' ? 'Subtitle' : 'Columns';
+  const conversationToolbar = (
+    <ConversationToolbar
+      {...lectureWorkspace}
+      {...twoWayWorkspace}
+      settings={settings}
+      setSettings={setSettings}
+      voicePrefs={voicePrefs}
+      updateVoicePref={updateVoicePref}
+      targetLangs={targetLangs}
+      showAllControls={showAllControls}
+      isLecture={isLecture}
+      faceToFace={faceToFace}
+      controlsOpen={phone || controlsOpen}
+      goHome={goHome}
+      exit={exit}
+      switchSubMode={switchSubMode}
+      fullscreen={fullscreen}
+      toggleFullscreen={toggleFullscreen}
+      onOpenLanguages={onOpenLanguages}
+      onAdjustFont={onAdjustFont}
+      onToggleDark={onToggleDark}
+      isDark={isDark}
+      translatorPicker={translatorPicker}
+      setIsVoiceSettingsOpen={setIsVoiceSettingsOpen}
+      setIsGuideOpen={setIsGuideOpen}
+      returnViewName={returnViewName}
+    />
+  );
+  const translatorWarning =
+    needOnline.length > 0 ? (
+      <p className="lecture-translator-warning" role="alert" title={needOnlineNotice.title}>
+        ⚠ {needOnlineNotice.names}: “Only on this device” can’t translate{' '}
+        {needOnline.length > 1 ? 'these languages' : 'this language'}, so{' '}
+        {needOnline.length > 1 ? 'they stay' : 'it stays'} untranslated on this screen
+        {isLecture ? ` (students in a live room still get ${needOnline.length > 1 ? 'them' : 'it'} online)` : ''}.
+        {isLecture && !showAllControls
+          ? ' Open all controls and choose On-device first or an online translator.'
+          : ' Choose On-device first or an online translator.'}
+      </p>
+    ) : (
+      mtPreference === 'on-device' &&
+      onDeviceTranslationFailing && (
+        <p className="lecture-translator-warning" role="alert">
+          On-device translation failed. “Only on this device” never uses online translators, so these lines stay
+          untranslated.
+          {isLecture && !showAllControls
+            ? ' Open all controls to choose another translator.'
+            : ' Choose On-device first or an online translator.'}
+        </p>
+      )
+    );
+  const lectureToolbar = (
+    <LectureToolbar
+      {...lectureWorkspace}
+      active={active}
+      isLecture={isLecture}
+      showAllControls={showAllControls}
+      settings={settings}
+      setSettings={setSettings}
+      onSetLanguages={onSetLanguages}
+      translatorPicker={translatorPicker}
+      isDark={isDark}
+      fontSize={fontSize}
+      onAdjustFont={onAdjustFont}
+      voicePrefs={voicePrefs}
+      updateVoicePref={updateVoicePref}
+      setUiError={setUiError}
+    />
+  );
   return (
     <div
       ref={root}
-      className={`conversation-mode ${isDark ? 'conversation-dark' : ''} ${faceToFace ? 'is-face-to-face' : ''}`}
+      className={`conversation-mode ${isDark ? 'conversation-dark' : ''} ${faceToFace ? 'is-face-to-face' : ''}${
+        phone ? ` oh-phone${isDark ? '' : ' oh-phone-light'}` : ''
+      }`}
       hidden={!active}
     >
       {permissionBanner}
-      <ConversationToolbar
-        {...lectureWorkspace}
-        {...twoWayWorkspace}
-        settings={settings}
-        setSettings={setSettings}
-        voicePrefs={voicePrefs}
-        updateVoicePref={updateVoicePref}
-        targetLangs={targetLangs}
-        showAllControls={showAllControls}
-        isLecture={isLecture}
-        faceToFace={faceToFace}
-        controlsOpen={controlsOpen}
-        goHome={goHome}
-        exit={exit}
-        switchSubMode={switchSubMode}
-        fullscreen={fullscreen}
-        toggleFullscreen={toggleFullscreen}
-        onOpenLanguages={onOpenLanguages}
-        onAdjustFont={onAdjustFont}
-        onToggleDark={onToggleDark}
-        isDark={isDark}
-        translatorPicker={translatorPicker}
-        setIsVoiceSettingsOpen={setIsVoiceSettingsOpen}
-        setIsGuideOpen={setIsGuideOpen}
-        returnViewName={returnViewName}
-      />
-      {needOnline.length > 0 ? (
-        <p className="lecture-translator-warning" role="alert" title={needOnlineNotice.title}>
-          ⚠ {needOnlineNotice.names}: “Only on this device” can’t translate{' '}
-          {needOnline.length > 1 ? 'these languages' : 'this language'}, so{' '}
-          {needOnline.length > 1 ? 'they stay' : 'it stays'} untranslated on this screen
-          {isLecture ? ` (students in a live room still get ${needOnline.length > 1 ? 'them' : 'it'} online)` : ''}.
-          {isLecture && !showAllControls
-            ? ' Open all controls and choose On-device first or an online translator.'
-            : ' Choose On-device first or an online translator.'}
-        </p>
+      {phone ? (
+        <PhoneSheet
+          open={controlsOpen}
+          onClose={() => setControlsOpen(false)}
+          title={isLecture ? 'Lecture settings and room' : 'Two-way settings'}
+          keepMounted
+        >
+          {conversationToolbar}
+          {lectureToolbar}
+          {isLecture && <TypeLineForm onAddLine={lecture.addLine} />}
+        </PhoneSheet>
       ) : (
-        mtPreference === 'on-device' &&
-        onDeviceTranslationFailing && (
-          <p className="lecture-translator-warning" role="alert">
-            On-device translation failed. “Only on this device” never uses online translators, so these lines stay
-            untranslated.
-            {isLecture && !showAllControls
-              ? ' Open all controls to choose another translator.'
-              : ' Choose On-device first or an online translator.'}
-          </p>
-        )
+        conversationToolbar
       )}
-      <LectureToolbar
-        {...lectureWorkspace}
-        active={active}
-        isLecture={isLecture}
-        showAllControls={showAllControls}
-        settings={settings}
-        setSettings={setSettings}
-        onSetLanguages={onSetLanguages}
-        translatorPicker={translatorPicker}
-        isDark={isDark}
-        fontSize={fontSize}
-        onAdjustFont={onAdjustFont}
-        voicePrefs={voicePrefs}
-        updateVoicePref={updateVoicePref}
-        setUiError={setUiError}
-      />
-      {isLecture ? (
+      {translatorWarning}
+      {!phone && lectureToolbar}
+      {phone && isLecture ? (
+        <PhoneLecture
+          lecture={lecture}
+          lecturePlayback={lecturePlayback}
+          startLecture={() => {
+            // Without a room yet, Start opens the sheet on the Create room form
+            if (lectureWorkspace.startLecture() === 'needs-room') setControlsOpen(true);
+          }}
+          onCreateRoom={
+            lectureWorkspace.online
+              ? () => {
+                  lectureWorkspace.openRoomSetup();
+                  setControlsOpen(true);
+                }
+              : null
+          }
+          targetLangs={targetLangs}
+          onSetLanguages={onSetLanguages}
+          activeRoomCode={lectureWorkspace.activeRoomCode}
+          fontSize={fontSize}
+          onAdjustFont={onAdjustFont}
+          isDark={isDark}
+          controlsOpen={controlsOpen}
+          onOpenControls={() => setControlsOpen(true)}
+          onMode={(mode) => (mode === 'captions' ? goHome() : switchSubMode(mode))}
+          banners={
+            <>
+              {packPanel}
+              {driveStatus && <p role="status">{driveStatus.message}</p>}
+              {(uiError || lecture.uiError || lecture.speech.error || !lecture.speech.supported) && (
+                <p role="alert">
+                  {uiError ||
+                    lecture.uiError ||
+                    lecture.speech.error ||
+                    'Speech recognition is unavailable. Open ⚙ to type a line instead.'}
+                </p>
+              )}
+            </>
+          }
+        />
+      ) : isLecture ? (
         <LectureView
           packPanel={packPanel}
           driveStatus={driveStatus}
@@ -310,6 +380,8 @@ export function ConversationMode({
           onToggleFullscreen={toggleFullscreen}
           controlsOpen={controlsOpen}
           onToggleControls={() => setControlsOpen((open) => !open)}
+          onExit={() => setLayout('side-by-side')}
+          compact={phone}
         />
       ) : (
         <TwoWayView
@@ -332,6 +404,11 @@ export function ConversationMode({
           setSender={setSender}
           text={text}
           setText={setText}
+          onFaceToFace={() => setLayout('face-to-face')}
+          compact={phone}
+          onStart={() => startFrom(speech.turn)}
+          onOpenControls={() => setControlsOpen(true)}
+          controlsOpen={controlsOpen}
         />
       )}
       <VoiceSettingsModal

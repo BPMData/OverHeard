@@ -119,4 +119,26 @@ export const PORTUGUESE_DRAFT: PageStrings = {
   listeningForTeacher: 'Ouvindo o seu docente…',
   waitingForCaptions: 'Esperando as legendas da aula…',
   translationAppearsHere: 'A tradução em {language} vai aparecer aqui ao fim de cada frase',
+
+  // Phone layout
+  joining: 'Entrando…',
+  lectureCaptions: 'Legendas da aula',
+  waitingForTeacher: 'Esperando o seu docente.',
+  captionsAppearIn: 'As legendas vão aparecer aqui neste idioma: {language}.',
+  readingAloud: 'Leitura em voz alta',
+  phoneTip:
+    'Faça o gesto de pinça para mudar o tamanho do texto · ⚙ para idioma e som · toque em uma linha para ouvi-la',
+  ok: 'OK',
+  closeSettings: 'Fechar as configurações',
+  closeMyLanguage: 'Fechar a lista de idiomas',
+  languageSection: 'Idioma',
+  showEnglishToo: 'Mostrar também o inglês',
+  textSection: 'Texto',
+  soundSection: 'Som',
+  roomSection: 'Sala',
+  useFullLayout: 'Usar o layout completo neste celular',
+  phoneLayout: 'Layout para celular',
+  phoneLayoutTip: 'Voltar para o layout simples de legendas para celular',
+  lineUnavailable: 'Tradução indisponível',
+  latest: 'Mais recente',
 };

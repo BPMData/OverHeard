@@ -22,6 +22,7 @@ import { FontSizeControls } from './FontSizeControls';
 import { ClearTranscriptButton } from './ClearTranscriptButton';
 import { DisplayModeSwitch } from './DisplayModeSwitch';
 import { FileMenu } from './FileMenu';
+import { PhoneLayoutReturn } from '../phone/PhoneLayoutReturn';
 
 interface AppHeaderProps {
   selectedLangs: LanguageCode[];
@@ -179,6 +180,7 @@ export function AppHeader({
 
           {/* Session: join a room, lecture file, testing, theme, help */}
           <div className="flex flex-wrap items-center gap-2">
+            <PhoneLayoutReturn className="oh-btn px-3 py-2 rounded-[2px] text-xs font-semibold border border-[#CBD5E1] dark:border-[#2B3952] bg-[#F8FAFC] dark:bg-[#162033] text-[#0F172A] dark:text-[#F8FAFC]" />
             <JoinRoomForm />
             <FileMenu
               canExport={segments.length > 0}

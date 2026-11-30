@@ -1,0 +1,852 @@
+/* Captions-first phone layout. Everything here is scoped to .oh-phone so tablets and
+   computers keep their own layout. Dark is the default; .oh-phone-light is the light theme. */
+
+.oh-phone {
+  --oh-phone-bg: #05080f;
+  --oh-phone-fg: #f8fafc;
+  --oh-phone-muted: #94a3b8;
+  --oh-phone-panel: #111827;
+  --oh-phone-line: #243044;
+  --oh-phone-accent: #7c66cc;
+  --oh-phone-live: #10b981;
+  background: var(--oh-phone-bg);
+  color: var(--oh-phone-fg);
+  padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  gap: 6px;
+}
+.oh-phone.oh-phone-light {
+  --oh-phone-bg: #eaeff6;
+  --oh-phone-fg: #0f172a;
+  --oh-phone-muted: #475569;
+  --oh-phone-panel: #ffffff;
+  --oh-phone-line: #cbd5e1;
+}
+.oh-phone button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Top row: status (or language pills) on the left, the gear on the right */
+.oh-phone .oh-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  transition: opacity 0.4s ease;
+}
+.oh-phone.is-faded .oh-top,
+.oh-phone.is-faded .oh-mic-hint,
+.oh-phone .oh-phone-lecture.is-faded .oh-top,
+.oh-phone .oh-phone-lecture.is-faded .oh-mic-hint {
+  opacity: 0;
+  pointer-events: none;
+}
+.oh-phone.is-faded .oh-mic,
+.oh-phone .oh-phone-lecture.is-faded .oh-mic {
+  opacity: 0.45;
+}
+.oh-phone .oh-status {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--oh-phone-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.oh-phone .oh-status-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #64748b;
+}
+.oh-phone .oh-status.is-live .oh-status-dot {
+  background: var(--oh-phone-live);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+  animation: oh-phone-pulse 1.6s ease-in-out infinite;
+}
+.oh-phone .oh-status.is-ended .oh-status-dot {
+  background: #f59e0b;
+}
+@keyframes oh-phone-pulse {
+  50% {
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.05);
+  }
+}
+.oh-phone button.oh-phone-icon-btn {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--oh-phone-line);
+  background: var(--oh-phone-panel);
+  color: var(--oh-phone-fg);
+}
+.oh-phone button.oh-gear {
+  margin-left: auto;
+}
+
+/* Banners: only what needs a tap or a read (a download, a warning, joining) */
+.oh-phone .oh-banners:empty {
+  display: none;
+}
+.oh-phone .oh-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+}
+.oh-phone .oh-banners p {
+  margin: 0;
+}
+.oh-phone .oh-banners button {
+  min-height: 48px;
+  font-size: 15px;
+}
+.oh-phone .oh-banners .room-join input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  font-size: 16px;
+}
+
+/* The captions */
+.oh-phone .oh-stream-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.oh-phone .oh-stream {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 4px 2px 8px;
+  /* One finger scrolls; two fingers pinch the text size instead of zooming the page */
+  touch-action: pan-y;
+}
+.oh-phone .oh-stream-spacer {
+  flex: 1;
+}
+.oh-phone .oh-stream-empty {
+  margin: auto 0;
+  text-align: center;
+  color: var(--oh-phone-muted);
+  font-size: 20px;
+  line-height: 1.4;
+}
+.oh-phone .oh-stream-empty p {
+  margin: 0 0 6px;
+}
+.oh-phone .oh-stream-line,
+.oh-phone button.oh-stream-line {
+  flex-shrink: 0;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 2px 6px;
+  text-align: start;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.oh-phone .oh-stream-line > div[dir='rtl'] {
+  text-align: right;
+}
+.oh-phone .oh-stream-line.is-reading {
+  border-left-color: var(--oh-phone-accent);
+  background: rgba(124, 102, 204, 0.12);
+}
+.oh-phone .oh-stream-line.is-live {
+  opacity: 0.8;
+  font-style: italic;
+}
+.oh-phone .oh-stream-main {
+  font-weight: 650;
+  line-height: 1.22;
+}
+/* Arabic-script letters hang lower than Latin ones: give them their own font and line height, and
+   room for a highlight taller than its line */
+.oh-phone .oh-stream-main.caption-text-rtl {
+  line-height: 1.55;
+  padding-block: 0.3em;
+}
+.oh-phone .oh-stream-sub {
+  margin-top: 4px;
+  line-height: 1.3;
+}
+.oh-phone .oh-stream-pending {
+  font-size: 16px;
+  color: var(--oh-phone-muted);
+}
+.oh-phone .oh-stream-pending.is-error {
+  color: #f87171;
+}
+.oh-phone button.oh-stream-latest {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  border: 0;
+  background: var(--oh-phone-accent);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Reading aloud: one small floating row */
+.oh-phone .oh-playback {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.oh-phone .oh-playback button {
+  min-height: 44px;
+  min-width: 88px;
+  border-radius: 22px;
+}
+
+/* First-visit tip */
+.oh-phone button.oh-tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--oh-phone-line);
+  background: var(--oh-phone-panel);
+  color: var(--oh-phone-fg);
+  font-size: 14px;
+  text-align: start;
+}
+.oh-phone .oh-tip-ok {
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--oh-phone-accent);
+}
+
+/* The one big button, and its mode wheel */
+.oh-phone .oh-bottom {
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+.oh-phone .oh-mic-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.oh-phone button.oh-mic {
+  width: 80px;
+  height: 80px;
+  min-height: 80px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 0;
+  background: var(--oh-phone-accent);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(88, 67, 165, 0.45);
+  transition:
+    opacity 0.4s ease,
+    background 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.oh-phone button.oh-mic.is-listening {
+  background: var(--oh-phone-live);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+  animation: oh-mic-ring 1.8s ease-out infinite;
+}
+.oh-phone button.oh-mic[aria-disabled='true'] {
+  opacity: 0.4;
+}
+@keyframes oh-mic-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(16, 185, 129, 0);
+  }
+}
+.oh-phone .oh-mic-hint {
+  font-size: 12px;
+  color: var(--oh-phone-muted);
+  transition: opacity 0.4s ease;
+}
+.oh-phone .oh-radial-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+.oh-phone .oh-radial-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 15, 0.7);
+}
+.oh-phone .oh-radial {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.oh-phone button.oh-radial-option {
+  position: absolute;
+  left: -36px;
+  top: -36px;
+  width: 72px;
+  height: 72px;
+  min-height: 72px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 50%;
+  border: 2px solid var(--oh-phone-line);
+  background: var(--oh-phone-panel);
+  color: var(--oh-phone-fg);
+  font-size: 12px;
+  font-weight: 700;
+  animation: oh-radial-in 0.16s ease-out;
+}
+.oh-phone button.oh-radial-option.is-current {
+  border-color: var(--oh-phone-accent);
+}
+.oh-phone button.oh-radial-option.is-hover {
+  background: var(--oh-phone-accent);
+  border-color: var(--oh-phone-accent);
+  color: #fff;
+}
+@keyframes oh-radial-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* Language pills: English → Português */
+.oh-phone .oh-pills {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.oh-phone .oh-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  border: 1px solid var(--oh-phone-line);
+  background: var(--oh-phone-panel);
+  color: var(--oh-phone-fg);
+  font-size: 16px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.oh-phone .oh-pill.is-source {
+  color: var(--oh-phone-muted);
+  border-style: dashed;
+}
+.oh-phone button.oh-pill.is-target {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-color: var(--oh-phone-accent);
+}
+.oh-phone .oh-pill-arrow {
+  flex-shrink: 0;
+  color: var(--oh-phone-muted);
+}
+.oh-phone .oh-pill-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.oh-phone .oh-pill-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--oh-phone-line);
+}
+.oh-phone .oh-pill-dots i.is-on {
+  background: var(--oh-phone-accent);
+}
+
+/* The sheet */
+.oh-phone-sheet-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+}
+.oh-phone-sheet-layer[hidden] {
+  display: none;
+}
+.oh-phone-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 15, 0.6);
+}
+.oh-phone-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 88vh;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px 18px 0 0;
+  background: var(--oh-phone-panel);
+  color: var(--oh-phone-fg);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.45);
+  animation: oh-sheet-in 0.2s ease-out;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@keyframes oh-sheet-in {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+.oh-phone-sheet-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 6px 18px;
+}
+.oh-phone-sheet-grip {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 40px;
+  height: 4px;
+  margin-left: -20px;
+  border-radius: 2px;
+  background: var(--oh-phone-line);
+}
+.oh-phone-sheet-head h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.oh-phone-sheet-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 14px 18px;
+}
+.oh-phone-sheet-section + .oh-phone-sheet-section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--oh-phone-line);
+}
+.oh-phone-sheet-section h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--oh-phone-muted);
+}
+.oh-phone-sheet-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.oh-phone-sheet-row > label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.oh-phone-sheet-row select {
+  min-height: 44px;
+  max-width: 100%;
+  font-size: 15px;
+}
+.oh-phone-sheet-row button,
+.oh-phone-sheet-row a {
+  min-height: 44px;
+}
+.oh-phone-sheet button.oh-sheet-pick {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--oh-phone-line);
+  background: transparent;
+  color: inherit;
+  text-align: start;
+}
+.oh-phone-sheet .oh-sheet-pick small {
+  display: block;
+  font-size: 12px;
+  color: var(--oh-phone-muted);
+}
+.oh-phone-sheet .oh-sheet-pick strong {
+  font-size: 18px;
+}
+.oh-phone-sheet .oh-check {
+  min-height: 44px;
+}
+.oh-phone-sheet .oh-check input {
+  width: 22px;
+  height: 22px;
+}
+.oh-phone-sheet .oh-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.oh-phone-sheet .oh-size button {
+  min-width: 56px;
+  font-size: 18px;
+}
+.oh-phone-sheet .oh-room-code {
+  width: 100%;
+  font-weight: 700;
+}
+.oh-phone-sheet a.oh-leave {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--oh-phone-line);
+  border-radius: 3px;
+  color: inherit;
+  text-decoration: none;
+}
+.oh-phone-sheet button.oh-link-btn {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--oh-phone-muted);
+  text-decoration: underline;
+}
+.oh-phone-sheet .oh-sheet-wide {
+  width: 100%;
+}
+/* Toolbars moved into the sheet stack their groups instead of wrapping into rows */
+.oh-phone-sheet .conversation-settings,
+.conversation-mode.is-face-to-face .oh-phone-sheet .conversation-settings {
+  display: flex;
+  flex-direction: column;
+  /* No wrapping: a wrapped column spills into new columns off the right of the screen */
+  flex-wrap: nowrap;
+  max-height: none;
+  overflow: visible;
+  align-items: stretch;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.oh-phone-sheet .conversation-settings[hidden],
+.oh-phone-sheet .lecture-tools[hidden] {
+  display: none;
+}
+.oh-phone-sheet .conversation-control-group,
+.oh-phone-sheet .lecture-teaching-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.oh-phone-sheet .conversation-settings fieldset {
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 8px;
+}
+.oh-phone-sheet .conversation-settings input:not([type='checkbox']) {
+  min-height: 44px;
+  font-size: 16px;
+}
+.oh-phone-sheet .conversation-settings select {
+  max-width: 100%;
+}
+.oh-phone-sheet .conversation-settings label {
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.oh-phone-sheet .conversation-settings button,
+.oh-phone-sheet .conversation-settings select,
+.oh-phone-sheet .room-controls button,
+.oh-phone-sheet .room-controls input {
+  min-height: 44px;
+}
+.oh-phone-sheet .lecture-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+.oh-phone-sheet .room-controls input[readonly] {
+  min-width: 0;
+}
+
+/* Language list */
+.oh-lang-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.oh-lang-list button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  text-align: start;
+}
+.oh-lang-list button small {
+  font-size: 13px;
+  color: var(--oh-phone-muted);
+}
+.oh-lang-list button.is-on {
+  border-color: var(--oh-phone-accent);
+  background: rgba(124, 102, 204, 0.15);
+  font-weight: 700;
+}
+
+/* Two-way on a phone: the face-to-face halves, with a slim strip between them */
+.oh-phone.is-face-to-face .f2f-divider {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.oh-phone.is-face-to-face .f2f-divider [role='status'] {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.oh-phone.is-face-to-face .f2f-pane {
+  background: var(--oh-phone-panel);
+  border-color: var(--oh-phone-line);
+}
+.oh-phone.is-face-to-face button.f2f-talk {
+  min-height: 56px;
+  font-size: 18px;
+}
+
+/* Lecture: the captions screen inside the lecture workspace */
+.oh-phone .oh-phone-lecture {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+/* The lecture's own toolbars live in the sheet; nothing else shows above the captions */
+.oh-phone .oh-type-line {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+}
+.oh-phone .oh-type-line label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--oh-phone-muted);
+}
+.oh-phone .oh-type-line input {
+  min-height: 44px;
+  font-size: 16px;
+}
+.oh-phone .oh-type-line button {
+  min-height: 44px;
+  padding: 0 18px;
+}
+.oh-phone.is-face-to-face button.f2f-gear {
+  flex-shrink: 0;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Lecture: room code chip at the top */
+.oh-phone .oh-room-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 22px;
+  border: 1px solid var(--oh-phone-live);
+  background: rgba(16, 185, 129, 0.12);
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* A phone on its side: the button moves to the right edge so captions keep the height */
+@media (max-height: 499px) {
+  .oh-phone.oh-captions,
+  .oh-phone .oh-phone-lecture {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    column-gap: 10px;
+  }
+  .oh-phone.oh-captions > .oh-top,
+  .oh-phone.oh-captions > .oh-banners,
+  .oh-phone-lecture > .oh-top,
+  .oh-phone-lecture > .oh-banners {
+    grid-column: 1 / -1;
+  }
+  .oh-phone.oh-captions > .oh-stream-wrap,
+  .oh-phone-lecture > .oh-stream-wrap {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .oh-phone-lecture > .oh-playback {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .oh-phone.oh-captions > .oh-bottom,
+  .oh-phone-lecture > .oh-bottom {
+    grid-column: 2;
+    grid-row: 3;
+    align-items: center;
+  }
+}
+
+/* Mode buttons in the sheet: the same three as the big button's wheel */
+.oh-mode-buttons {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.oh-phone-sheet .oh-mode-buttons button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 64px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.oh-phone-sheet .oh-mode-buttons button.is-on {
+  border-color: var(--oh-phone-accent);
+  background: rgba(124, 102, 204, 0.18);
+}
+
+/* Tap targets: at least 44px in the sheets and the Two-way strip */
+.oh-phone-sheet button,
+.oh-phone-sheet select,
+.oh-phone-sheet input:not([type='checkbox']):not([type='radio']) {
+  min-height: 44px;
+}
+.oh-phone-sheet button {
+  min-width: 44px;
+}
+.oh-phone-sheet input:not([type='checkbox']):not([type='radio']) {
+  font-size: 16px;
+}
+.oh-phone.is-face-to-face .f2f-divider button {
+  min-height: 44px;
+}
+
+/* Two-way on a phone, normal view: the conversation fills the screen, the buttons sit below it */
+.oh-phone .conversation-thread {
+  padding: 8px 2px;
+}
+.oh-phone .conversation-listening {
+  font-size: 18px;
+}
+.oh-phone .conversation-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.oh-phone .conversation-actions button {
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: 16px;
+}
+.oh-phone .conversation-actions button.conversation-start {
+  flex: 1 1 96px;
+  font-size: 18px;
+}
+.oh-phone .conversation-actions button.conversation-next-speaker {
+  flex: 1 1 100%;
+  order: -1;
+  margin: 0;
+}
+.oh-phone .conversation-actions button.conversation-gear {
+  width: 48px;
+  padding: 0;
+}
+.oh-phone footer details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--oh-phone-muted);
+}
+.oh-phone footer form input,
+.oh-phone footer form select,
+.oh-phone footer form button {
+  min-height: 44px;
+  font-size: 16px;
+}
+.oh-phone.is-face-to-face button.f2f-exit {
+  flex-shrink: 0;
+  width: 44px;
+  padding: 0;
+}

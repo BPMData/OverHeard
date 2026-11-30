@@ -132,6 +132,27 @@ export const ENGLISH_TEXT = {
   listeningForTeacher: 'Listening for teacher speech…',
   waitingForCaptions: 'Waiting for lecture captions…',
   translationAppearsHere: '{language} translation appears here as sentences complete',
+
+  // Phone layout
+  joining: 'Joining…',
+  lectureCaptions: 'Lecture captions',
+  waitingForTeacher: 'Waiting for your teacher.',
+  captionsAppearIn: 'Captions appear here in {language}.',
+  readingAloud: 'Reading aloud',
+  phoneTip: 'Pinch to change the text size · ⚙ for language and sound · tap a line to hear it',
+  ok: 'OK',
+  closeSettings: 'Close settings',
+  closeMyLanguage: 'Close my language',
+  languageSection: 'Language',
+  showEnglishToo: 'Show the English too',
+  textSection: 'Text',
+  soundSection: 'Sound',
+  roomSection: 'Room',
+  useFullLayout: 'Use the full layout on this phone',
+  phoneLayout: 'Phone layout',
+  phoneLayoutTip: 'Go back to the simple captions layout for phones',
+  lineUnavailable: 'Translation unavailable',
+  latest: 'Latest',
 };
 
 export type PageTextKey = keyof typeof ENGLISH_TEXT;

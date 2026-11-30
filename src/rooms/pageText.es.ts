@@ -119,4 +119,26 @@ export const SPANISH_DRAFT: PageStrings = {
   listeningForTeacher: 'Escuchando a tu docente…',
   waitingForCaptions: 'Esperando los subtítulos de la clase…',
   translationAppearsHere: 'La traducción en {language} aparecerá aquí al terminar cada frase',
+
+  // Phone layout
+  joining: 'Entrando…',
+  lectureCaptions: 'Subtítulos de la clase',
+  waitingForTeacher: 'Esperando a tu docente.',
+  captionsAppearIn: 'Los subtítulos aparecerán aquí en este idioma: {language}.',
+  readingAloud: 'Lectura en voz alta',
+  phoneTip:
+    'Pellizca la pantalla para cambiar el tamaño del texto · ⚙ para idioma y sonido · toca una línea para escucharla',
+  ok: 'Aceptar',
+  closeSettings: 'Cerrar los ajustes',
+  closeMyLanguage: 'Cerrar la lista de idiomas',
+  languageSection: 'Idioma',
+  showEnglishToo: 'Mostrar también el inglés',
+  textSection: 'Texto',
+  soundSection: 'Sonido',
+  roomSection: 'Sala',
+  useFullLayout: 'Usar el diseño completo en este teléfono',
+  phoneLayout: 'Diseño para teléfono',
+  phoneLayoutTip: 'Volver al diseño sencillo de subtítulos para teléfonos',
+  lineUnavailable: 'Traducción no disponible',
+  latest: 'Lo más reciente',
 };

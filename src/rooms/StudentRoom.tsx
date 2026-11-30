@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Languages, MessageSquareWarning, Moon, Settings, Sun } from 'lucide-react';
 import { applyTheme } from '../app/useTheme';
 import { setReportContext } from '../report/diagnostics';
@@ -32,7 +32,16 @@ import { useStudentTranslations } from './useStudentTranslations';
 import { emptyLecture, normalizeRoomCode, validRoomCode } from './protocol';
 import { ENGLISH_PAGE, isPageLanguageOffered, pageTextFor, type PageText } from './pageText';
 import { studentRoomUrl } from './roomLink';
-import { loadStudentPrefs, saveStudentPrefs } from './studentPrefs';
+import {
+  clampStudentFontSize,
+  guessDeviceLanguage,
+  hasSavedStudentPrefs,
+  loadStudentPrefs,
+  saveStudentPrefs,
+} from './studentPrefs';
+import { usePhoneLayout } from '../phone/usePhoneLayout';
+import { StudentPhoneView } from '../phone/StudentPhoneView';
+import { PhoneLayoutReturn } from '../phone/PhoneLayoutReturn';
 import '../components/ConversationMode.css';
 
 export function JoinRoomForm({ page: { t } = ENGLISH_PAGE }: { page?: PageText }) {
@@ -63,16 +72,29 @@ export function JoinRoomForm({ page: { t } = ENGLISH_PAGE }: { page?: PageText }
 
 export function StudentRoom({ code }: { code: string }) {
   const { snapshot, connected, error, waiting } = useStudentRoom(code);
+  const phone = usePhoneLayout();
   const [prefs] = useState(loadStudentPrefs);
-  const [language, setLanguage] = useState<LanguageCode | 'en'>(prefs.language);
+  // A phone's first visit guesses the language from the phone itself, then remembers it
+  const languageChosen = useRef(!phone || hasSavedStudentPrefs());
+  const [language, setLanguage] = useState<LanguageCode | 'en'>(() =>
+    languageChosen.current ? prefs.language : (guessDeviceLanguage() ?? prefs.language)
+  );
+  const [showEnglish, setShowEnglish] = useState(prefs.showEnglish);
+  // A phone set to English gets the teacher's first room language instead of a fixed default
+  useEffect(() => {
+    if (languageChosen.current || !snapshot) return;
+    languageChosen.current = true;
+    if (!guessDeviceLanguage() && snapshot.selectedLangs[0]) setLanguage(snapshot.selectedLangs[0]);
+  }, [snapshot]);
   const [fontSize, setFontSize] = useState(prefs.fontSize);
   const [isDark, setIsDark] = useState(prefs.isDark);
   const [onDeviceOnly, setOnDeviceOnly] = useState(prefs.onDeviceOnly);
   const [savedPageLanguage, setPageLanguage] = useState(prefs.pageLanguage);
-  useEffect(
-    () => saveStudentPrefs({ isDark, language, fontSize, pageLanguage: savedPageLanguage, onDeviceOnly }),
-    [isDark, language, fontSize, savedPageLanguage, onDeviceOnly]
-  );
+  useEffect(() => {
+    // Until a phone's language guess is settled, keep it a guess so the next visit guesses again
+    if (languageChosen.current)
+      saveStudentPrefs({ isDark, language, fontSize, pageLanguage: savedPageLanguage, onDeviceOnly, showEnglish });
+  }, [isDark, language, fontSize, savedPageLanguage, onDeviceOnly, showEnglish]);
   // A language no longer offered (a withdrawn translation, say) shows as English
   const pageLanguage = isPageLanguageOffered(savedPageLanguage) ? savedPageLanguage : 'en';
   const page = useMemo(() => pageTextFor(pageLanguage), [pageLanguage]);
@@ -149,7 +171,290 @@ export function StudentRoom({ code }: { code: string }) {
     // Students listen on their own device, so read along while the teacher is still talking
     live: connected ? { interim: snapshot?.interim || '', translate: translateLive, suspendSpeech: true } : null,
   });
-  const adjustFont = (delta: number) => setFontSize((value) => Math.min(56, Math.max(20, value + delta)));
+  const adjustFont = (delta: number) => setFontSize((value) => clampStudentFontSize(value + delta));
+  const chooseLanguage = (next: LanguageCode | 'en') => {
+    languageChosen.current = true;
+    setLanguage(next);
+    // Language selection supplies the user gesture required for model downloads.
+    if (next !== 'en' && !snapshot?.selectedLangs.includes(next)) prepareOnDeviceTranslators([next]);
+  };
+  const languageSelect = (
+    <label>
+      {t('myLanguage')}
+      <select
+        aria-label={t('myLanguage')}
+        value={language}
+        onChange={(event) => chooseLanguage(event.target.value as LanguageCode | 'en')}
+      >
+        <option value="en">{t('englishOnly')}</option>
+        {SUPPORTED_LANGUAGES.map((lang) => (
+          <option key={lang.code} value={lang.code}>
+            {lang.name} · {lang.nativeName}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const pageLanguageButton = otherPageLanguage && (
+    <button
+      type="button"
+      lang={otherPageLanguage}
+      className="inline-flex items-center gap-1.5"
+      onClick={() => {
+        // This is a saved choice too, even if a phone's caption language was still a guess
+        languageChosen.current = true;
+        setPageLanguage(otherPageLanguage);
+      }}
+    >
+      <Languages className="w-3.5 h-3.5" aria-hidden="true" />
+      <span>{pageTextFor(otherPageLanguage).t('pageInThisLanguage')}</span>
+    </button>
+  );
+  const translateSelect = (
+    <label title={onDeviceOnly ? t('onlyDeviceTip') : t('deviceFirstTip')}>
+      {t('translate')}
+      <select
+        aria-label={t('translate')}
+        value={onDeviceOnly ? 'on-device' : 'auto'}
+        onChange={(event) => {
+          const next = event.target.value === 'on-device';
+          setOnDeviceOnly(next);
+          // Choosing it is a click, so start this language's download now
+          if (next && language !== 'en') prepareOnDeviceTranslators([language]);
+        }}
+      >
+        <option value="auto" title={t('deviceFirstTip')}>
+          {t('deviceFirst')}
+        </option>
+        <option value="on-device" disabled={!isOnDeviceTranslationSupported()} title={t('onlyDeviceTip')}>
+          {isOnDeviceTranslationSupported() ? t('onlyDevice') : t('onlyDeviceUnsupported')}
+        </option>
+      </select>
+    </label>
+  );
+  const downloadControls = (
+    <>
+      {needsLocalPack && downloadOffer === language && (
+        <button
+          type="button"
+          onClick={() => {
+            setDownloadOffer(null);
+            prepareOnDeviceTranslators([language], (code, progress) => {
+              if (code !== language) return;
+              // A Bergamot model waits for a click on a button that shows its size: this one.
+              if (progress === PACK_NEEDS_CLICK && waitingPackSize(code)) startWaitingPack(code);
+              else if (progress === null) {
+                setDownloadPct(null);
+                setDownloadOffer(language);
+              } else if (progress >= 1) setDownloadPct(null);
+              else if (progress >= 0) setDownloadPct(Math.round(progress * 100));
+            });
+          }}
+        >
+          {offerIsModel
+            ? t('downloadLanguageSize', {
+                language: page.languageName(language),
+                size: `${BERGAMOT_APPROXIMATE[language] ? `${t('dariIsApproximate')}, ` : ''}${bergamotDownloadLabel(language)}`,
+              })
+            : t('downloadLanguage')}
+        </button>
+      )}
+      {downloadPct !== null && (
+        <span role="status">
+          {t('downloadingLanguage', { language: page.languageName(language), percent: downloadPct })}
+        </span>
+      )}
+    </>
+  );
+  const voiceSelect = (
+    <label>
+      {t('voice')}
+      <VoiceSelect
+        lang={language}
+        ariaLabel={t('voice')}
+        value={resolveVoiceId(language, voicePrefs)}
+        onChange={(nextVoice) => {
+          updateVoicePref(language, nextVoice);
+          if (nextVoice !== BROWSER_VOICE_ID) {
+            piperClient.preloadVoice(nextVoice);
+          }
+        }}
+      />
+    </label>
+  );
+  const settingsButton = (
+    <button
+      type="button"
+      className="inline-flex items-center gap-1.5 oh-settings-btn"
+      onClick={() => setIsVoiceSettingsOpen(true)}
+      title={t('settingsTip')}
+    >
+      <Settings className="w-3.5 h-3.5" aria-hidden="true" />
+      <span>{t('settings')}</span>
+    </button>
+  );
+  const readAloudToggle = (
+    <label>
+      <input
+        type="checkbox"
+        checked={readAloud}
+        onChange={(event) => {
+          const checked = event.target.checked;
+          setReadAloud(checked);
+          if (checked) {
+            piperClient.unlockAudio();
+            const activeVoice = resolveVoiceId(language, voicePrefs);
+            if (activeVoice !== BROWSER_VOICE_ID) {
+              piperClient.preloadVoice(activeVoice);
+            }
+          }
+        }}
+      />
+      {t('readAloud')}
+    </label>
+  );
+  const playbackControls = (
+    <PlaybackToolbar
+      status={playback.status}
+      downloadProgress={playback.downloadProgress}
+      onTogglePause={playback.togglePause}
+      onStop={playback.stop}
+      page={page}
+    />
+  );
+  const pipButton = (
+    <LecturePip
+      page={page}
+      state={state}
+      isDark={isDark}
+      fontSize={fontSize}
+      onAdjustFont={adjustFont}
+      prefsPrefix="overheard.studentPip"
+    />
+  );
+  const exportButton = (
+    <ExportLectureButton
+      state={{
+        entries: state.entries,
+        selectedLangs: language !== 'en' ? [language] : (snapshot?.selectedLangs ?? []),
+      }}
+      roomCode={code}
+      page={page}
+    />
+  );
+  const fontButtons = (
+    <>
+      <button type="button" aria-label={t('smallerText')} onClick={() => adjustFont(-4)}>
+        A−
+      </button>
+      <button type="button" aria-label={t('largerText')} onClick={() => adjustFont(4)}>
+        A+
+      </button>
+    </>
+  );
+  const themeButton = (
+    <button
+      type="button"
+      className="student-theme-btn"
+      aria-label={isDark ? t('lightMode') : t('darkMode')}
+      title={isDark ? t('lightMode') : t('darkMode')}
+      onClick={() => setIsDark((value) => !value)}
+    >
+      {isDark ? <Sun size={16} /> : <Moon size={16} />}
+    </button>
+  );
+  const reportButton = (
+    <button
+      type="button"
+      className="inline-flex items-center gap-1.5"
+      onClick={() => openProblemReport()}
+      title={t('reportProblemTip')}
+    >
+      <MessageSquareWarning className="w-3.5 h-3.5" aria-hidden="true" />
+      <span>{t('reportProblem')}</span>
+    </button>
+  );
+  const statusText = error
+    ? t(error, { code })
+    : t(
+        snapshot?.ended
+          ? 'lectureEnded'
+          : !snapshot?.teacherOnline
+            ? 'teacherDisconnected'
+            : state.isListening
+              ? 'lectureLive'
+              : 'lecturePaused'
+      );
+  const needOnlineWarning = needOnline.length > 0 && (
+    <p
+      role="alert"
+      className="lecture-translator-warning"
+      title={t('needsOnlineTip', { language: page.languageName(language) })}
+    >
+      ⚠ {t('needsOnline', { language: page.languageName(language) })}
+    </p>
+  );
+  const voiceSettingsModal = (
+    // The settings dialog is still in English; `contents` adds no box of its own
+    <div lang="en" className="contents">
+      <VoiceSettingsModal isOpen={isVoiceSettingsOpen} onClose={() => setIsVoiceSettingsOpen(false)} isDark={isDark} />
+    </div>
+  );
+
+  if (phone) {
+    return (
+      <StudentPhoneView
+        page={page}
+        code={code}
+        isDark={isDark}
+        language={language}
+        onLanguage={chooseLanguage}
+        fontSize={fontSize}
+        onFontSize={(size) => setFontSize(clampStudentFontSize(size))}
+        showEnglish={showEnglish}
+        onShowEnglish={setShowEnglish}
+        entries={state.entries}
+        interim={state.interim}
+        liveTranslations={state.liveTranslations}
+        connected={connected}
+        status={snapshot || error ? statusText : t('joining')}
+        live={state.isListening}
+        ended={!!snapshot?.ended}
+        playback={playback}
+        banners={
+          <>
+            {downloadControls}
+            {needOnlineWarning}
+            {waiting && <p className="room-waiting">{t('waitingHint')}</p>}
+            {error && !snapshot && <JoinRoomForm page={page} />}
+            {translations.hasFailures && (
+              <button type="button" onClick={translations.retry}>
+                {t('retryTranslations')}
+              </button>
+            )}
+          </>
+        }
+        playbackControls={playbackControls}
+        settings={{
+          pageLanguageButton,
+          translateSelect,
+          readAloudToggle,
+          voiceSelect,
+          settingsButton,
+          fontButtons,
+          themeButton,
+          pipButton,
+          exportButton,
+          reportButton,
+          translatedBy: translations.translatedBy && language !== 'en' && (
+            <TranslatedByBadge provider={translations.translatedBy} page={page} />
+          ),
+        }}
+        voiceSettingsModal={voiceSettingsModal}
+      />
+    );
+  }
+
   return (
     <main lang={page.lang} className={`conversation-mode student-room ${isDark ? 'conversation-dark' : ''}`}>
       <div className="conversation-settings">
@@ -158,200 +463,25 @@ export function StudentRoom({ code }: { code: string }) {
           <span>OverHeard</span>
         </a>
         <strong>{t('room', { code })}</strong>
-        <label>
-          {t('myLanguage')}
-          <select
-            aria-label={t('myLanguage')}
-            value={language}
-            onChange={(event) => {
-              const next = event.target.value as LanguageCode | 'en';
-              setLanguage(next);
-              // Language selection supplies the user gesture required for model downloads.
-              if (next !== 'en' && !snapshot?.selectedLangs.includes(next)) prepareOnDeviceTranslators([next]);
-            }}
-          >
-            <option value="en">{t('englishOnly')}</option>
-            {SUPPORTED_LANGUAGES.map((lang) => (
-              <option key={lang.code} value={lang.code}>
-                {lang.name} · {lang.nativeName}
-              </option>
-            ))}
-          </select>
-        </label>
-        {otherPageLanguage && (
-          <button
-            type="button"
-            lang={otherPageLanguage}
-            className="inline-flex items-center gap-1.5"
-            onClick={() => setPageLanguage(otherPageLanguage)}
-          >
-            <Languages className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{pageTextFor(otherPageLanguage).t('pageInThisLanguage')}</span>
-          </button>
-        )}
-        <label title={onDeviceOnly ? t('onlyDeviceTip') : t('deviceFirstTip')}>
-          {t('translate')}
-          <select
-            aria-label={t('translate')}
-            value={onDeviceOnly ? 'on-device' : 'auto'}
-            onChange={(event) => {
-              const next = event.target.value === 'on-device';
-              setOnDeviceOnly(next);
-              // Choosing it is a click, so start this language's download now
-              if (next && language !== 'en') prepareOnDeviceTranslators([language]);
-            }}
-          >
-            <option value="auto" title={t('deviceFirstTip')}>
-              {t('deviceFirst')}
-            </option>
-            <option value="on-device" disabled={!isOnDeviceTranslationSupported()} title={t('onlyDeviceTip')}>
-              {isOnDeviceTranslationSupported() ? t('onlyDevice') : t('onlyDeviceUnsupported')}
-            </option>
-          </select>
-        </label>
-        {needsLocalPack && downloadOffer === language && (
-          <button
-            type="button"
-            onClick={() => {
-              setDownloadOffer(null);
-              prepareOnDeviceTranslators([language], (code, progress) => {
-                if (code !== language) return;
-                // A Bergamot model waits for a click on a button that shows its size: this one.
-                if (progress === PACK_NEEDS_CLICK && waitingPackSize(code)) startWaitingPack(code);
-                else if (progress === null) {
-                  setDownloadPct(null);
-                  setDownloadOffer(language);
-                } else if (progress >= 1) setDownloadPct(null);
-                else if (progress >= 0) setDownloadPct(Math.round(progress * 100));
-              });
-            }}
-          >
-            {offerIsModel
-              ? t('downloadLanguageSize', {
-                  language: page.languageName(language),
-                  size: `${BERGAMOT_APPROXIMATE[language] ? `${t('dariIsApproximate')}, ` : ''}${bergamotDownloadLabel(language)}`,
-                })
-              : t('downloadLanguage')}
-          </button>
-        )}
-        {downloadPct !== null && (
-          <span role="status">
-            {t('downloadingLanguage', { language: page.languageName(language), percent: downloadPct })}
-          </span>
-        )}
-        <label>
-          {t('voice')}
-          <VoiceSelect
-            lang={language}
-            ariaLabel={t('voice')}
-            value={resolveVoiceId(language, voicePrefs)}
-            onChange={(nextVoice) => {
-              updateVoicePref(language, nextVoice);
-              if (nextVoice !== BROWSER_VOICE_ID) {
-                piperClient.preloadVoice(nextVoice);
-              }
-            }}
-          />
-        </label>
-        <button
-          type="button"
-          className="inline-flex items-center gap-1.5 oh-settings-btn"
-          onClick={() => setIsVoiceSettingsOpen(true)}
-          title={t('settingsTip')}
-        >
-          <Settings className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{t('settings')}</span>
-        </button>
-        <label>
-          <input
-            type="checkbox"
-            checked={readAloud}
-            onChange={(event) => {
-              const checked = event.target.checked;
-              setReadAloud(checked);
-              if (checked) {
-                piperClient.unlockAudio();
-                const activeVoice = resolveVoiceId(language, voicePrefs);
-                if (activeVoice !== BROWSER_VOICE_ID) {
-                  piperClient.preloadVoice(activeVoice);
-                }
-              }
-            }}
-          />
-          {t('readAloud')}
-        </label>
-        <PlaybackToolbar
-          status={playback.status}
-          downloadProgress={playback.downloadProgress}
-          onTogglePause={playback.togglePause}
-          onStop={playback.stop}
-          page={page}
-        />
-        <LecturePip
-          page={page}
-          state={state}
-          isDark={isDark}
-          fontSize={fontSize}
-          onAdjustFont={adjustFont}
-          prefsPrefix="overheard.studentPip"
-        />
-        <ExportLectureButton
-          state={{
-            entries: state.entries,
-            selectedLangs: language !== 'en' ? [language] : (snapshot?.selectedLangs ?? []),
-          }}
-          roomCode={code}
-          page={page}
-        />
-        <button type="button" aria-label={t('smallerText')} onClick={() => adjustFont(-4)}>
-          A−
-        </button>
-        <button type="button" aria-label={t('largerText')} onClick={() => adjustFont(4)}>
-          A+
-        </button>
-        <button
-          type="button"
-          className="student-theme-btn"
-          aria-label={isDark ? t('lightMode') : t('darkMode')}
-          title={isDark ? t('lightMode') : t('darkMode')}
-          onClick={() => setIsDark((value) => !value)}
-        >
-          {isDark ? <Sun size={16} /> : <Moon size={16} />}
-        </button>
-        <button
-          type="button"
-          className="inline-flex items-center gap-1.5"
-          onClick={() => openProblemReport()}
-          title={t('reportProblemTip')}
-        >
-          <MessageSquareWarning className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{t('reportProblem')}</span>
-        </button>
+        {languageSelect}
+        {pageLanguageButton}
+        {translateSelect}
+        {downloadControls}
+        {voiceSelect}
+        {settingsButton}
+        {readAloudToggle}
+        {playbackControls}
+        {pipButton}
+        {exportButton}
+        {fontButtons}
+        {themeButton}
+        {reportButton}
+        <PhoneLayoutReturn page={page} />
         <a href="/">{t('leaveRoom')}</a>
       </div>
       <p className="conversation-help">{t('help')}</p>
-      <p aria-live="polite">
-        {error
-          ? t(error, { code })
-          : t(
-              snapshot?.ended
-                ? 'lectureEnded'
-                : !snapshot?.teacherOnline
-                  ? 'teacherDisconnected'
-                  : state.isListening
-                    ? 'lectureLive'
-                    : 'lecturePaused'
-            )}
-      </p>
-      {needOnline.length > 0 && (
-        <p
-          role="alert"
-          className="lecture-translator-warning"
-          title={t('needsOnlineTip', { language: page.languageName(language) })}
-        >
-          ⚠ {t('needsOnline', { language: page.languageName(language) })}
-        </p>
-      )}
+      <p aria-live="polite">{statusText}</p>
+      {needOnlineWarning}
       {translations.translatedBy && language !== 'en' && (
         <p className="text-xs">
           <TranslatedByBadge provider={translations.translatedBy} page={page} />
@@ -380,14 +510,7 @@ export function StudentRoom({ code }: { code: string }) {
         onTogglePause={playback.togglePause}
         onStopPlayback={playback.stop}
       />
-      {/* The settings dialog is still in English; `contents` adds no box of its own */}
-      <div lang="en" className="contents">
-        <VoiceSettingsModal
-          isOpen={isVoiceSettingsOpen}
-          onClose={() => setIsVoiceSettingsOpen(false)}
-          isDark={isDark}
-        />
-      </div>
+      {voiceSettingsModal}
     </main>
   );
 }
