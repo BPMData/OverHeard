@@ -37,6 +37,11 @@ import { SubtitleBar } from './captions/SubtitleBar';
 import { AppHeader } from './header/AppHeader';
 import { TranslatorPicker } from './header/TranslatorPicker';
 import { useCaptionHotkey } from './speech/useCaptionHotkey';
+import { usePhoneLayout } from './phone/usePhoneLayout';
+import { PhoneCaptions } from './phone/PhoneCaptions';
+import { FileMenu } from './header/FileMenu';
+import { ClearTranscriptButton } from './header/ClearTranscriptButton';
+import { TestInputBar } from './captions/TestInputBar';
 
 export default function App() {
   const {
@@ -53,6 +58,7 @@ export default function App() {
     showPreviousLine,
     setShowPreviousLine,
   } = useAppSettings();
+  const phone = usePhoneLayout();
   const [conversationVisited, setConversationVisited] = useState(false);
   const previousMode = useRef<'columns' | 'subtitle'>('columns');
   const { columnPlayback, speakColumnTranslation, stopColumnPlayback } = useColumnPlayback(displayMode);
@@ -196,6 +202,15 @@ export default function App() {
     setDisplayMode('conversation');
   };
 
+  // Lecture and Two-way open from the phone's mode wheel or its settings sheet
+  const openWorkspace = (mode: 'lecture' | 'two-way') => {
+    updateConversationSettings(
+      (current) => (current.mode === mode ? current : { ...current, mode }),
+      selectedLangs[0] ?? 'es'
+    );
+    enterConversation();
+  };
+
   const permissionBanner = micPermissionDenied && (
     <PermissionBanner displayMode={displayMode} isEmbeddedIframe={isEmbeddedIframe} micInsecure={micInsecure} />
   );
@@ -215,21 +230,81 @@ export default function App() {
     />
   );
 
+  const banners = (
+    <AppBanners
+      displayMode={displayMode}
+      isEmbeddedIframe={isEmbeddedIframe}
+      hasSpeechApi={hasSpeechApi}
+      isSupportedBrowser={isSupportedBrowser}
+      importError={importError}
+      pipNotice={pipNotice}
+      permissionBanner={permissionBanner}
+      setImportError={setImportError}
+      setPipNotice={setPipNotice}
+    />
+  );
+  const phoneCaptions = phone && displayMode !== 'conversation';
+
   return (
     <div className="min-h-screen flex flex-col bg-[#EAEFF6] dark:bg-[#070B12] text-[#0F172A] dark:text-[#F8FAFC] transition-colors">
       <SpeechDebugPanel />
-      <AppBanners
-        displayMode={displayMode}
-        isEmbeddedIframe={isEmbeddedIframe}
-        hasSpeechApi={hasSpeechApi}
-        isSupportedBrowser={isSupportedBrowser}
-        importError={importError}
-        pipNotice={pipNotice}
-        permissionBanner={permissionBanner}
-        setImportError={setImportError}
-        setPipNotice={setPipNotice}
-      />
-      {displayMode !== 'conversation' && (
+      {!phoneCaptions && banners}
+      {phoneCaptions && (
+        <PhoneCaptions
+          isListening={isListening}
+          canListen={hasSpeechApi}
+          toggleListening={toggleListening}
+          selectedLangs={selectedLangs}
+          setSelectedLangs={setSelectedLangs}
+          target={selectedLangs.includes(subtitleLang) ? subtitleLang : selectedLangs[0]}
+          setTarget={setSubtitleLang}
+          segments={segments}
+          interimTranscript={interimTranscript}
+          liveTranslations={liveTranslations}
+          fontSize={fontSize}
+          onAdjustFont={handleAdjustFont}
+          isDark={isDark}
+          setIsDark={setIsDark}
+          onMode={(mode) => {
+            if (mode !== 'captions') openWorkspace(mode);
+          }}
+          speak={speakColumnTranslation}
+          onOpenLanguages={() => setIsLangModalOpen(true)}
+          onOpenSettings={() => setIsVoiceSettingsOpen(true)}
+          onOpenGuide={() => setIsAboutModalOpen(true)}
+          banners={banners}
+          speechStatusNotice={speechStatusNotice}
+          packPanel={<PackProgressPanel progress={packProgress} startedAt={packStartedAt} />}
+          translatorPicker={translatorPicker}
+          fileMenu={
+            <FileMenu
+              canExport={segments.length > 0}
+              canClear={segments.length > 0 || !!interimTranscript}
+              applyImportedLecture={applyImportedLecture}
+              setImportError={setImportError}
+              handleExportJson={handleExportJson}
+              requestClear={() => setConfirmClear(true)}
+            />
+          }
+          clearConfirm={
+            <ClearTranscriptButton
+              confirmClear={confirmClear}
+              setConfirmClear={setConfirmClear}
+              handleClearConfirm={handleClearConfirm}
+            />
+          }
+          testInput={
+            <TestInputBar
+              manualInput={manualInput}
+              setManualInput={setManualInput}
+              handleManualSubmit={handleManualSubmit}
+              handleFinalizedPhrase={handleFinalizedPhrase}
+              handleBurstTest={handleBurstTest}
+            />
+          }
+        />
+      )}
+      {displayMode !== 'conversation' && !phone && (
         <>
           <AppHeader
             selectedLangs={selectedLangs}

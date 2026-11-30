@@ -154,10 +154,41 @@ describe('face to face two-way', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Show controls' }));
     expect(screen.queryByLabelText('Side A voice')).toBeNull();
     expect(screen.queryByLabelText('Side B voice')).toBeNull();
-    fireEvent.change(screen.getByDisplayValue('Face to face (tablet between you)'), {
+    fireEvent.change(screen.getByDisplayValue('Face to face (sit across the device)'), {
       target: { value: 'side-by-side' },
     });
     expect(screen.queryByRole('button', { name: 'Grandpa: tap, then talk' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Start conversation' })).toBeTruthy();
+  });
+});
+
+describe('switching between the normal view and face to face', () => {
+  afterEach(() => window.history.replaceState(null, '', '/'));
+
+  it('switches with one button each way and remembers the choice on this device', () => {
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: 'Back to normal view' }));
+    expect(screen.queryByRole('button', { name: 'Grandpa: tap, then talk' })).toBeNull();
+    expect(JSON.parse(localStorage.getItem('overheard.conversation')!).layout).toBe('side-by-side');
+    fireEvent.click(screen.getByRole('button', { name: 'Face to face' }));
+    expect(screen.getByRole('button', { name: 'Grandpa: tap, then talk' })).toBeTruthy();
+    expect(JSON.parse(localStorage.getItem('overheard.conversation')!).layout).toBe('face-to-face');
+  });
+
+  it('opens a phone in the normal view, with Start and Face to face below the conversation', () => {
+    localStorage.setItem(
+      'overheard.conversation',
+      JSON.stringify({ mode: 'two-way', a: { name: 'Bryan', lang: 'en' }, b: { name: 'Grandpa', lang: 'en' } })
+    );
+    window.history.replaceState(null, '', '/?layout=phone');
+    mount();
+    expect(screen.queryByRole('button', { name: 'Grandpa: tap, then talk' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    expect(Recognition.instances).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Face to face' }));
+    expect(screen.getByRole('button', { name: /Grandpa: tap, then talk|Listening to Grandpa/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Back to normal view' }));
+    expect(screen.getByRole('button', { name: 'Face to face' })).toBeTruthy();
   });
 });

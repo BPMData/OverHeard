@@ -1,5 +1,5 @@
 import { memo, type ChangeEvent, type Dispatch, type ReactNode, type RefObject, type SetStateAction } from 'react';
-import { Square, Volume2 } from 'lucide-react';
+import { FlipVertical2, Settings, Square, Volume2 } from 'lucide-react';
 import { LANGUAGE_MAP, SUPPORTED_LANGUAGES } from '../constants';
 import { captionTextStyle, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
 import { speechLocale } from '../conversation/locales';
@@ -125,7 +125,7 @@ export function TwoWaySettings({
           }
         >
           <option value="side-by-side">Side by side</option>
-          <option value="face-to-face">Face to face (tablet between you)</option>
+          <option value="face-to-face">Face to face (sit across the device)</option>
         </select>
       </label>
       {settings.layout === 'side-by-side' && (
@@ -235,6 +235,13 @@ interface TwoWayViewProps {
   setSender: (side: Side) => void;
   text: string;
   setText: (value: string) => void;
+  /** Turns the screen into the two facing halves (people sit across the device from each other) */
+  onFaceToFace: () => void;
+  /** Phone: no toolbar above, so Start/Pause and a gear for the settings sheet sit in the footer */
+  compact?: boolean;
+  onStart?: () => void;
+  onOpenControls?: () => void;
+  controlsOpen?: boolean;
 }
 
 const MessageHistory = memo(function MessageHistory({
@@ -354,12 +361,17 @@ export function TwoWayView({
   setSender,
   text,
   setText,
+  onFaceToFace,
+  compact = false,
+  onStart,
+  onOpenControls,
+  controlsOpen = false,
 }: TwoWayViewProps) {
   const sameSpeechLang = speechLocale(settings.a.lang) === speechLocale(settings.b.lang);
   const livePlacedSide = settings.placement === 'speaker' ? speech.turn : otherSide(speech.turn);
   return (
     <>
-      <p className="conversation-help">
+      <p className="conversation-help" hidden={compact}>
         Each message uses the current speaker’s name.{' '}
         {settings.manualTurns
           ? 'Tap Next speaker (or press Space) to pass the turn.'
@@ -449,18 +461,50 @@ export function TwoWayView({
           {speech.isListening ? `Listening for ${settings[speech.turn].name}…` : 'Conversation stopped'}{' '}
           {speech.isListening && <small>🎙 {speech.speechLocal ? 'local' : 'cloud'}</small>}
         </div>
-        {speech.isListening && (
+        <div className="conversation-actions">
+          {compact &&
+            (speech.isListening ? (
+              <button type="button" className="conversation-start is-listening" onClick={speech.stop}>
+                Pause
+              </button>
+            ) : (
+              <button type="button" className="conversation-start" disabled={!speech.supported} onClick={onStart}>
+                Start
+              </button>
+            ))}
+          {speech.isListening && (
+            <button
+              type="button"
+              ref={nextButton}
+              className="conversation-next-speaker conversation-start"
+              aria-keyshortcuts={settings.manualTurns ? 'Space' : undefined}
+              onClick={() => speech.setTurn(otherSide(speech.turn))}
+            >
+              Next speaker · {settings[otherSide(speech.turn)].name}
+              {settings.manualTurns && <kbd>Space</kbd>}
+            </button>
+          )}
           <button
             type="button"
-            ref={nextButton}
-            className="conversation-next-speaker conversation-start"
-            aria-keyshortcuts={settings.manualTurns ? 'Space' : undefined}
-            onClick={() => speech.setTurn(otherSide(speech.turn))}
+            className="conversation-face-to-face"
+            onClick={onFaceToFace}
+            title="For two people sitting across the device from each other: the far half turns upside down"
           >
-            Next speaker · {settings[otherSide(speech.turn)].name}
-            {settings.manualTurns && <kbd>Space</kbd>}
+            <FlipVertical2 size={18} aria-hidden="true" />
+            Face to face
           </button>
-        )}
+          {compact && (
+            <button
+              type="button"
+              className="conversation-gear"
+              aria-label="Two-way settings"
+              aria-expanded={controlsOpen}
+              onClick={onOpenControls}
+            >
+              <Settings size={20} aria-hidden="true" />
+            </button>
+          )}
+        </div>
         <details>
           <summary>Type a message</summary>
           <form

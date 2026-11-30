@@ -43,10 +43,16 @@ export function useLectureWorkspace({
   const online = useOnline();
   const lastImportedSeq = useRef(0);
   const roomControlsId = useId();
-  const roomCodeRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (shareSetupOpen) roomCodeRef.current?.focus();
-  }, [shareSetupOpen]);
+  // Each request opens the room bar straight onto the Create form (code and PIN)
+  const [createRoomRequest, setCreateRoomRequest] = useState(0);
+  const openRoomSetup = useCallback(() => {
+    setShareSetupOpen(true);
+    setCreateRoomRequest((n) => n + 1);
+  }, []);
+  const toggleRoomSetup = () => {
+    if (shareSetupOpen) setShareSetupOpen(false);
+    else openRoomSetup();
+  };
   const lectureToolsId = useId();
   // Simple controls hide Clear lecture until the teacher ends the room, so a live class
   // can't be wiped by accident but the next class can start from an empty transcript.
@@ -110,15 +116,16 @@ export function useLectureWorkspace({
     setSettings((s) => (s.mode === 'lecture' ? s : { ...s, mode: 'lecture' }));
     lecture.replace(importedLecture.entries, { preserveIds: true });
   }, [importedLecture, lecture.replace]);
-  const startLecture = () => {
+  /** Returns 'needs-room' when it opened the room setup instead of starting */
+  const startLecture = (): 'started' | 'needs-room' => {
     // Simple controls normally start from a room, but rooms need the server, so offline
     // the lecture runs on this device only.
     if (!showAllControls && !activeRoomCode && online) {
-      if (shareSetupOpen) roomCodeRef.current?.focus();
-      else setShareSetupOpen(true);
-      return;
+      openRoomSetup();
+      return 'needs-room';
     }
     lecture.start();
+    return 'started';
   };
   const stopLectureWorkspace = () => {
     lecture.stop();
@@ -136,12 +143,13 @@ export function useLectureWorkspace({
     setLectureReadAloud,
     activeRoomCode,
     shareSetupOpen,
-    setShareSetupOpen,
+    openRoomSetup,
+    toggleRoomSetup,
+    createRoomRequest,
     roomJustEnded,
     handleRoomCodeChange,
     roomControlsId,
     lectureToolsId,
-    roomCodeRef,
     driveStatus,
     setDriveStatus,
     startLecture,

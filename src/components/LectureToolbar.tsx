@@ -45,7 +45,7 @@ export function LectureToolbar({
   activeRoomCode,
   setDriveStatus,
   roomControlsId,
-  roomCodeRef,
+  createRoomRequest,
   shareSetupOpen,
   handleRoomCodeChange,
   lectureToolsId,
@@ -99,7 +99,7 @@ export function LectureToolbar({
       <div className="lecture-bar">
         <TeacherRoomControls
           id={roomControlsId}
-          roomCodeRef={roomCodeRef}
+          createRequest={createRoomRequest}
           guideSetup={!showAllControls}
           showSetup={showAllControls || shareSetupOpen}
           archiveControls={isLecture && !showAllControls && driveArchive('inline-flex items-center gap-1.5')}

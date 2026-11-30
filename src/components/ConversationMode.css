@@ -1505,3 +1505,22 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
     padding: 4px 10px;
   }
 }
+
+/* Two-way: the switch between the normal view and Face to face sits with the turn controls */
+.conversation-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+}
+.conversation-mode button.conversation-face-to-face,
+.conversation-mode button.f2f-exit,
+.conversation-mode button.conversation-gear,
+.conversation-mode button.conversation-room-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}

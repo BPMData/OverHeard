@@ -1,0 +1,148 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { captionTextStyle } from '../captionColors';
+import { usePinchFontSize } from './usePinchFontSize';
+
+export interface StreamText {
+  text: string;
+  lang: string;
+  dir?: 'ltr' | 'rtl';
+  color: string;
+}
+
+export interface StreamLine {
+  id: string;
+  /** The big line: usually the translation */
+  main: StreamText | null;
+  /** The small line under it: usually the English that was said */
+  sub?: StreamText | null;
+  /** Shown in place of `main` while it is missing */
+  pending?: 'translating' | 'error';
+  /** Accessible name for tapping the line, e.g. "Read this line aloud" */
+  tapLabel?: string;
+  onTap?: () => void;
+}
+
+interface CaptionStreamProps {
+  lines: StreamLine[];
+  live?: StreamLine | null;
+  fontSize: number;
+  onFontSize: (size: number) => void;
+  isDark: boolean;
+  empty: ReactNode;
+  /** The line being read aloud */
+  activeId?: string | null;
+  label?: string;
+}
+
+function Text({
+  part,
+  size,
+  isDark,
+  className,
+}: {
+  part: StreamText;
+  size: number;
+  isDark: boolean;
+  className: string;
+}) {
+  return (
+    <div className={className} dir={part.dir ?? 'ltr'} lang={part.lang} style={{ fontSize: size }}>
+      <span style={captionTextStyle(part.color, isDark)}>{part.text}</span>
+    </div>
+  );
+}
+
+/**
+ * The whole phone screen is captions: big text, newest line at the bottom, following along
+ * until the reader scrolls up. Pinch to change the size.
+ */
+export function CaptionStream({
+  lines,
+  live,
+  fontSize,
+  onFontSize,
+  isDark,
+  empty,
+  activeId,
+  label = 'Captions',
+}: CaptionStreamProps) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const following = useRef(true);
+  const [behind, setBehind] = useState(false);
+  const pinch = usePinchFontSize(fontSize, onFontSize);
+  const subSize = Math.max(14, Math.round(fontSize * 0.5));
+
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    if (following.current) el.scrollTop = el.scrollHeight;
+    else setBehind(true);
+  }, [lines, live, fontSize]);
+
+  const renderLine = (line: StreamLine, isLive: boolean) => {
+    const body = (
+      <>
+        {line.main ? (
+          <Text part={line.main} size={fontSize} isDark={isDark} className="oh-stream-main" />
+        ) : (
+          <div className={`oh-stream-pending${line.pending === 'error' ? ' is-error' : ' conversation-pulse'}`}>
+            {line.pending === 'error' ? 'Translation unavailable' : 'Translating…'}
+          </div>
+        )}
+        {line.sub && <Text part={line.sub} size={subSize} isDark={isDark} className="oh-stream-sub" />}
+      </>
+    );
+    const className = `oh-stream-line${isLive ? ' is-live' : ''}${activeId === line.id ? ' is-reading' : ''}`;
+    return line.onTap ? (
+      <button
+        key={line.id}
+        type="button"
+        className={className}
+        aria-label={line.tapLabel ? `${line.tapLabel}: ${line.main?.text ?? line.sub?.text ?? ''}` : undefined}
+        onClick={line.onTap}
+      >
+        {body}
+      </button>
+    ) : (
+      <div key={line.id} className={className}>
+        {body}
+      </div>
+    );
+  };
+
+  return (
+    <div className="oh-stream-wrap">
+      <div
+        ref={scroller}
+        className="oh-stream"
+        role="log"
+        aria-label={label}
+        aria-live="polite"
+        onScroll={() => {
+          const el = scroller.current!;
+          following.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
+          if (following.current) setBehind(false);
+        }}
+        {...pinch}
+      >
+        <div className="oh-stream-spacer" />
+        {lines.length === 0 && !live ? <div className="oh-stream-empty">{empty}</div> : null}
+        {lines.map((line) => renderLine(line, false))}
+        {live && renderLine(live, true)}
+      </div>
+      {behind && (
+        <button
+          type="button"
+          className="oh-stream-latest"
+          onClick={() => {
+            following.current = true;
+            setBehind(false);
+            if (scroller.current) scroller.current.scrollTop = scroller.current.scrollHeight;
+          }}
+        >
+          ↓ Latest
+        </button>
+      )}
+    </div>
+  );
+}
