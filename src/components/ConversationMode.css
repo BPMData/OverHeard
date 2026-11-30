@@ -1517,7 +1517,8 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 }
 .conversation-mode button.conversation-face-to-face,
 .conversation-mode button.f2f-exit,
-.conversation-mode button.conversation-gear {
+.conversation-mode button.conversation-gear,
+.conversation-mode button.conversation-room-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
