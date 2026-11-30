@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Eye, EyeOff, History, Presentation, RefreshCw, X } from 'lucide-react';
 import { useTeacherRoom } from './useTeacherRoom';
 import {
@@ -41,7 +41,7 @@ export function TeacherRoomControls({
   state,
   visible,
   id,
-  roomCodeRef,
+  createRequest = 0,
   showSetup = true,
   guideSetup = false,
   archiveControls,
@@ -51,8 +51,8 @@ export function TeacherRoomControls({
   state: LectureState;
   visible: boolean;
   id?: string;
-  /** Focus target for "set up a room first": the Create room button */
-  roomCodeRef?: Ref<HTMLButtonElement>;
+  /** Each new value opens the Create form (room code and PIN) straight away */
+  createRequest?: number;
   guideSetup?: boolean;
   archiveControls?: ReactNode;
   showSetup?: boolean;
@@ -166,6 +166,11 @@ export function TeacherRoomControls({
   useEffect(() => {
     if (room) setSetupMode(null);
   }, [room]);
+  useEffect(() => {
+    if (createRequest > 0 && !room) setSetupMode('create');
+    // Only on a new request, not when the room changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [createRequest]);
 
   const toggleHistory = () => {
     if (historyOpen) {
@@ -294,7 +299,6 @@ export function TeacherRoomControls({
           <div className="room-setup-anchor" ref={setupRef}>
             <button
               type="button"
-              ref={roomCodeRef}
               className={`conversation-start oh-beckon${setupMode === 'create' ? ' is-open' : ''}`}
               aria-expanded={setupMode === 'create'}
               disabled={busy || !online}

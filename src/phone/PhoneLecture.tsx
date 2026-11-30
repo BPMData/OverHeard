@@ -17,6 +17,8 @@ interface PhoneLectureProps {
   lecture: ReturnType<typeof useLectureMode>;
   lecturePlayback: ReturnType<typeof useLecturePlayback>;
   startLecture: () => void;
+  /** Opens the settings sheet on the Create room form; null when rooms can't be made (offline) */
+  onCreateRoom: (() => void) | null;
   targetLangs: LanguageCode[];
   onSetLanguages?: (langs: LanguageCode[]) => void;
   activeRoomCode: string | null;
@@ -35,6 +37,7 @@ export function PhoneLecture({
   lecture,
   lecturePlayback,
   startLecture,
+  onCreateRoom,
   targetLangs,
   onSetLanguages,
   activeRoomCode,
@@ -72,6 +75,12 @@ export function PhoneLecture({
             setShown(code);
           }}
         />
+        {!activeRoomCode && onCreateRoom && (
+          <button type="button" className="oh-room-chip" onClick={onCreateRoom}>
+            <Radio size={16} aria-hidden="true" />
+            Create room
+          </button>
+        )}
         {activeRoomCode && (
           <button
             type="button"
@@ -105,7 +114,9 @@ export function PhoneLecture({
         empty={
           <>
             <p>Tap the button to start the lecture.</p>
-            <p>Open ⚙ to share a room code with students.</p>
+            <p>
+              {activeRoomCode ? 'Students can follow along now.' : 'Create a room to share the captions with students.'}
+            </p>
           </>
         }
       />

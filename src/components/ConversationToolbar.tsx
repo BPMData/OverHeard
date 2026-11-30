@@ -2,7 +2,7 @@ import { LANGUAGE_MAP } from '../constants';
 import { OFFLINE_TITLE } from '../app/useOnline';
 import { TwoWayReadAloud, TwoWaySettings } from './TwoWayView';
 import { WhiteboatIcon } from './WhiteboatIcon';
-import { HelpCircle, Maximize2, Minimize2, Moon, Settings as SettingsIcon, Sun } from 'lucide-react';
+import { HelpCircle, Maximize2, Minimize2, Moon, Radio, Settings as SettingsIcon, Sun } from 'lucide-react';
 import type { Dispatch, SetStateAction } from 'react';
 import type { ConversationModeProps } from './ConversationMode';
 import type { ConversationSettings, ConversationSubMode } from './conversationSettings';
@@ -34,8 +34,6 @@ type Props = Common &
     setIsVoiceSettingsOpen: Dispatch<SetStateAction<boolean>>;
     setIsGuideOpen: Dispatch<SetStateAction<boolean>>;
     returnViewName: string;
-    /** Phone layout: Two-way is always face to face, so its Layout choice is hidden */
-    phone?: boolean;
   };
 export function ConversationToolbar({
   settings,
@@ -60,14 +58,13 @@ export function ConversationToolbar({
   setIsVoiceSettingsOpen,
   setIsGuideOpen,
   returnViewName,
-  phone = false,
   lecture,
   startLecture,
   activeRoomCode,
   shareSetupOpen,
   roomControlsId,
   online,
-  setShareSetupOpen,
+  toggleRoomSetup,
   roomJustEnded,
   speech,
   start,
@@ -156,9 +153,11 @@ export function ConversationToolbar({
               aria-controls={roomControlsId}
               disabled={!online}
               title={online ? undefined : OFFLINE_TITLE}
-              onClick={() => setShareSetupOpen((open) => !open)}
+              className="conversation-room-btn oh-beckon"
+              onClick={toggleRoomSetup}
             >
-              Share room code with students
+              <Radio size={16} aria-hidden="true" />
+              Create student room
             </button>
           )}
           {!showAllControls &&
@@ -183,7 +182,6 @@ export function ConversationToolbar({
           exportJson={exportJson}
           importJson={importJson}
           fileInput={fileInput}
-          layoutLocked={phone}
         />
       )}
       <div className="conversation-control-group" role="group" aria-label="Display settings">

@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, type ReactNode } from 'react';
-import { Settings } from 'lucide-react';
+import { MessagesSquare, Settings } from 'lucide-react';
 import { LANGUAGE_MAP } from '../constants';
 import { captionTextStyle, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
 import { speechLocale } from '../conversation/locales';
@@ -31,7 +31,9 @@ interface FaceToFaceViewProps {
   onToggleFullscreen: () => void;
   controlsOpen: boolean;
   onToggleControls: () => void;
-  /** Phone: the divider keeps only Start/Stop, Turns and a gear; the rest lives in the settings sheet */
+  /** Back to the normal view, where everyone reads the same way up */
+  onExit: () => void;
+  /** Phone: the divider keeps only Start/Stop, Turns, Normal view and a gear; the rest lives in the settings sheet */
   compact?: boolean;
 }
 
@@ -95,6 +97,7 @@ export function FaceToFaceView({
   onToggleFullscreen,
   controlsOpen,
   onToggleControls,
+  onExit,
   compact = false,
 }: FaceToFaceViewProps) {
   const threads = { a: useRef<HTMLDivElement>(null), b: useRef<HTMLDivElement>(null) };
@@ -264,6 +267,16 @@ export function FaceToFaceView({
               {fullscreen ? 'Exit full screen' : 'Full screen'}
             </button>
           )}
+          <button
+            type="button"
+            className="f2f-exit"
+            onClick={onExit}
+            aria-label={compact ? 'Normal view' : undefined}
+            title="Back to the normal view, everyone reading the same way up"
+          >
+            <MessagesSquare size={18} aria-hidden="true" />
+            {!compact && 'Normal view'}
+          </button>
           {compact ? (
             <button
               type="button"

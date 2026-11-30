@@ -34,12 +34,16 @@ it('opens and focuses room setup before starting a lecture with simple controls'
   );
   fireEvent.click(screen.getByRole('button', { name: 'Lecture' }));
   expect(screen.queryByRole('textbox', { name: /Room code/ })).toBeNull();
-  const share = screen.getByRole('button', { name: 'Share room code with students' });
+  // One click opens the Create form itself, ready for a code and PIN
+  const share = screen.getByRole('button', { name: 'Create student room' });
   fireEvent.click(share);
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Create room' }));
+  expect(screen.getByRole('dialog', { name: 'Create a room' })).toBeTruthy();
+  expect(document.activeElement).toBe(screen.getByRole('textbox', { name: /Room code/ }));
   fireEvent.click(share);
+  expect(screen.queryByRole('dialog', { name: 'Create a room' })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Start lecture' }));
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Create room' }));
+  expect(screen.getByRole('dialog', { name: 'Create a room' })).toBeTruthy();
+  expect(document.activeElement).toBe(screen.getByRole('textbox', { name: /Room code/ }));
   expect(speech.instances).toHaveLength(0);
 });
 
@@ -71,12 +75,11 @@ it('shows Clear lecture in simple controls only after the room is ended', async 
     />
   );
   fireEvent.click(screen.getByRole('button', { name: 'Lecture' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Share room code with students' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Create room' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Create student room' }));
   fireEvent.change(screen.getByLabelText('Room PIN'), { target: { value: '1234' } });
   fireEvent.click(screen.getByRole('button', { name: 'Create' }));
   await waitFor(() => expect(screen.getByText('Room: bio-p2')).toBeTruthy());
-  await waitFor(() => expect(screen.queryByRole('button', { name: 'Share room code with students' })).toBeNull());
+  await waitFor(() => expect(screen.queryByRole('button', { name: 'Create student room' })).toBeNull());
 
   fireEvent.click(screen.getByRole('button', { name: 'Start lecture' }));
   await waitFor(() => expect(speech.instances.length).toBeGreaterThan(0));

@@ -4,7 +4,7 @@ import type { ConversationLanguage, LanguageCode } from '../types';
 import type { MicBlock } from '../micPermission';
 import type { PackProgress } from '../onDevice';
 import type { LectureEntry } from '../conversation/lectureState';
-import type { ConversationSubMode } from './conversationSettings';
+import type { ConversationSettings, ConversationSubMode } from './conversationSettings';
 import {
   bothWays,
   fromEnglish,
@@ -99,8 +99,9 @@ export function ConversationMode({
       : DEFAULT_LANGUAGES;
   const isLecture = settings.mode === 'lecture';
   const phone = usePhoneLayout();
-  // A phone is too narrow for side by side, so Two-way is always the two folded halves there
-  const faceToFace = !isLecture && (phone || settings.layout === 'face-to-face');
+  // Two-way opens in the normal view; Face to face (the far half upside down) is one tap away
+  const faceToFace = !isLecture && settings.layout === 'face-to-face';
+  const setLayout = (layout: ConversationSettings['layout']) => setSettings((s) => ({ ...s, layout }));
   // Face to face keeps the screen for the two halves; the toolbar opens on request
   const [controlsOpen, setControlsOpen] = useState(false);
   // Every place a language is chosen says which ones "Only on this device" can't translate
@@ -242,7 +243,6 @@ export function ConversationMode({
       setIsVoiceSettingsOpen={setIsVoiceSettingsOpen}
       setIsGuideOpen={setIsGuideOpen}
       returnViewName={returnViewName}
-      phone={phone}
     />
   );
   const translatorWarning =
@@ -315,7 +315,18 @@ export function ConversationMode({
         <PhoneLecture
           lecture={lecture}
           lecturePlayback={lecturePlayback}
-          startLecture={lectureWorkspace.startLecture}
+          startLecture={() => {
+            // Without a room yet, Start opens the sheet on the Create room form
+            if (lectureWorkspace.startLecture() === 'needs-room') setControlsOpen(true);
+          }}
+          onCreateRoom={
+            lectureWorkspace.online
+              ? () => {
+                  lectureWorkspace.openRoomSetup();
+                  setControlsOpen(true);
+                }
+              : null
+          }
           targetLangs={targetLangs}
           onSetLanguages={onSetLanguages}
           activeRoomCode={lectureWorkspace.activeRoomCode}
@@ -369,6 +380,7 @@ export function ConversationMode({
           onToggleFullscreen={toggleFullscreen}
           controlsOpen={controlsOpen}
           onToggleControls={() => setControlsOpen((open) => !open)}
+          onExit={() => setLayout('side-by-side')}
           compact={phone}
         />
       ) : (
@@ -392,6 +404,11 @@ export function ConversationMode({
           setSender={setSender}
           text={text}
           setText={setText}
+          onFaceToFace={() => setLayout('face-to-face')}
+          compact={phone}
+          onStart={() => startFrom(speech.turn)}
+          onOpenControls={() => setControlsOpen(true)}
+          controlsOpen={controlsOpen}
         />
       )}
       <VoiceSettingsModal

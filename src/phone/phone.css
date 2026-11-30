@@ -796,3 +796,51 @@
 .oh-phone.is-face-to-face .f2f-divider button {
   min-height: 44px;
 }
+
+/* Two-way on a phone, normal view: the conversation fills the screen, the buttons sit below it */
+.oh-phone .conversation-thread {
+  padding: 8px 2px;
+}
+.oh-phone .conversation-listening {
+  font-size: 18px;
+}
+.oh-phone .conversation-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.oh-phone .conversation-actions button {
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: 16px;
+}
+.oh-phone .conversation-actions button.conversation-start {
+  flex: 1 1 96px;
+  font-size: 18px;
+}
+.oh-phone .conversation-actions button.conversation-next-speaker {
+  flex: 1 1 100%;
+  order: -1;
+  margin: 0;
+}
+.oh-phone .conversation-actions button.conversation-gear {
+  width: 48px;
+  padding: 0;
+}
+.oh-phone footer details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--oh-phone-muted);
+}
+.oh-phone footer form input,
+.oh-phone footer form select,
+.oh-phone footer form button {
+  min-height: 44px;
+  font-size: 16px;
+}
+.oh-phone.is-face-to-face button.f2f-exit {
+  flex-shrink: 0;
+  width: 44px;
+  padding: 0;
+}

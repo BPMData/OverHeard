@@ -119,6 +119,12 @@ async function chooseMode(page: Page, mode: 'Lecture' | 'Two-way') {
 async function openTwoWay(page: Page) {
   await openApp(page);
   await chooseMode(page, 'Two-way');
+  await expect(page.getByRole('button', { name: 'Face to face', exact: true })).toBeVisible();
+}
+
+async function openFaceToFace(page: Page) {
+  await openTwoWay(page);
+  await page.getByRole('button', { name: 'Face to face', exact: true }).click();
   await expect(page.getByRole('button', { name: /tap, then talk/ }).first()).toBeVisible();
 }
 
@@ -176,6 +182,7 @@ const views: Record<string, (page: Page) => Promise<void>> = {
     await expect(page.getByRole('dialog', { name: 'Translate into' })).toBeVisible();
   },
   'two-way': openTwoWay,
+  'face-to-face': openFaceToFace,
   'two-way-sheet': async (page) => {
     await openTwoWay(page);
     await page.getByRole('button', { name: 'Two-way settings', exact: true }).click();
@@ -189,6 +196,11 @@ const views: Record<string, (page: Page) => Promise<void>> = {
       await page.getByRole('button', { name: 'Add', exact: true }).click();
     });
     await expect(page.getByText('Plants turn sunlight into food.').first()).toBeVisible();
+  },
+  'lecture-room': async (page) => {
+    await openLecture(page);
+    await page.getByRole('button', { name: 'Create room', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: 'Create a room' })).toBeVisible();
   },
   'lecture-sheet': async (page) => {
     await openLecture(page);
@@ -246,7 +258,14 @@ test.describe('phone gestures', () => {
     const option = (await page.getByRole('menuitemradio', { name: 'Two-way' }).boundingBox())!;
     await page.mouse.move(option.x + option.width / 2, option.y + option.height / 2, { steps: 5 });
     await page.mouse.up();
-    await expect(page.getByRole('button', { name: /tap, then talk/ }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Face to face', exact: true })).toBeVisible();
+  });
+
+  test('Two-way opens in the normal view and Face to face is one tap each way', async ({ page }) => {
+    await openFaceToFace(page);
+    await page.getByRole('button', { name: 'Normal view', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Face to face', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: /tap, then talk/ })).toHaveCount(0);
   });
 
   test('the student room picks the phone’s own language the first time', async ({ browser }) => {
