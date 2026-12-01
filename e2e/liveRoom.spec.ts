@@ -41,6 +41,8 @@ test('a student receives a teacher’s lecture and the room ending over SSE', as
 
     // A teacher correction reaches the student, marked and translated again; students can't edit
     await expect(student.getByRole('button', { name: /Correct line/ })).toHaveCount(0);
+    await expect(student.locator('.oh-read-only-caption')).toHaveCount(0);
+    await expect(teacher.locator('.oh-read-only-caption')).toHaveCount(1);
     await teacher.getByRole('button', { name: 'Correct line: Cells divide by mitosis.' }).click();
     const box = teacher.getByRole('textbox', { name: 'Correct this English line' });
     await box.fill('Cells divide by meiosis.');

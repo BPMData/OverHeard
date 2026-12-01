@@ -1,6 +1,6 @@
 import React from 'react';
 import { CaptionText, englishCaptionColor, languageCaptionColor } from '../captionColors';
-import { EditableCaption } from './EditableCaption';
+import { EditableCaption, ReadOnlyCaption } from './EditableCaption';
 import { createPortal } from 'react-dom';
 import { Columns2, Mic, MicOff, Minus, Plus, X } from 'lucide-react';
 import { WhiteboatIcon } from './WhiteboatIcon';
@@ -284,9 +284,11 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
               >
                 <div>
                   {text && text !== 'translation unavailable' && text !== 'Translating…' ? (
-                    <CaptionText color={captionColor} isDark={isDark}>
-                      {text}
-                    </CaptionText>
+                    <ReadOnlyCaption active={Boolean(onEditEnglish)}>
+                      <CaptionText color={captionColor} isDark={isDark}>
+                        {text}
+                      </CaptionText>
+                    </ReadOnlyCaption>
                   ) : text ? (
                     // These two arrive as fixed English markers, not as captions
                     <span lang={page.lang}>

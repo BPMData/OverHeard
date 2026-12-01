@@ -7,7 +7,7 @@ import {
   englishCaptionColor,
   languageCaptionColor,
 } from '../captionColors';
-import { EditableCaption } from './EditableCaption';
+import { EditableCaption, ReadOnlyCaption } from './EditableCaption';
 import { LANGUAGE_MAP } from '../constants';
 import { useNarrowScreen } from '../rooms/useNarrowScreen';
 import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
@@ -275,9 +275,11 @@ export function LectureTranscript({
                             style={{ fontSize }}
                             className={`font-semibold ${lang.dir === 'rtl' ? 'caption-text-rtl' : 'caption-text-ltr'}`}
                           >
-                            <CaptionText color={color} isDark={isDark}>
-                              {translated}
-                            </CaptionText>
+                            <ReadOnlyCaption active={Boolean(onEditLine)}>
+                              <CaptionText color={color} isDark={isDark}>
+                                {translated}
+                              </CaptionText>
+                            </ReadOnlyCaption>
                           </div>
                         ) : failed ? (
                           <small dir="ltr" lang={page.lang} className="conversation-error">
