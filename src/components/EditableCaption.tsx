@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
+/** Font size of the correction box, whatever size the caption itself is shown at. */
+export const EDITOR_FONT_PX = 18;
+
 interface EditableCaptionProps {
   /** The English as it stands; the editor starts from this. */
   text: string;
@@ -54,30 +57,37 @@ export function EditableCaption({ text, onSave, onEditingChange, children, class
   };
 
   if (draft !== null) {
+    // Captions are sized to read from across the room; editing happens at the desk, so the box
+    // uses a desk-sized font and shows the whole line at once
     return (
-      <textarea
-        aria-label="Correct this English line"
-        autoFocus
-        value={draft}
-        rows={Math.min(6, Math.max(2, Math.ceil(draft.length / 60)))}
-        maxLength={500}
-        spellCheck
-        onFocus={(e) => e.currentTarget.select()}
-        onChange={(e) => setDraft(e.target.value)}
-        onBlur={() => finish(true)}
-        onKeyDown={(e) => {
-          e.stopPropagation();
-          if (e.key === 'Escape') {
-            e.preventDefault();
-            finish(false);
-          } else if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            finish(true);
-          }
-        }}
-        style={style}
-        className={`oh-caption-editor block w-full resize-y select-text rounded-[2px] border-2 border-amber-500 bg-white text-[#0F172A] dark:bg-[#0B1220] dark:text-[#F8FAFC] px-2 py-1 font-semibold leading-snug outline-none ${className ?? ''}`}
-      />
+      <span className="block">
+        <textarea
+          aria-label="Correct this English line"
+          autoFocus
+          value={draft}
+          rows={Math.min(8, Math.max(3, Math.ceil(draft.length / 48)))}
+          maxLength={500}
+          spellCheck
+          onFocus={(e) => e.currentTarget.select()}
+          onChange={(e) => setDraft(e.target.value)}
+          onBlur={() => finish(true)}
+          onKeyDown={(e) => {
+            e.stopPropagation();
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              finish(false);
+            } else if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              finish(true);
+            }
+          }}
+          style={{ fontSize: EDITOR_FONT_PX, lineHeight: 1.45, ...style }}
+          className={`oh-caption-editor block w-full resize-y select-text rounded-[2px] border-2 border-amber-500 bg-white text-[#0F172A] dark:bg-[#0B1220] dark:text-[#F8FAFC] px-2 py-1.5 font-normal not-italic tracking-normal outline-none ${className ?? ''}`}
+        />
+        <span className="block pt-1 text-xs font-normal not-italic tracking-normal text-[#64748B] dark:text-[#94A3B8]">
+          Enter to save · Esc to cancel · Shift+Enter for a new line
+        </span>
+      </span>
     );
   }
 
@@ -97,6 +107,63 @@ export function EditableCaption({ text, onSave, onEditingChange, children, class
         }
       }}
       className="oh-caption-editable cursor-text rounded-[2px] hover:outline hover:outline-2 hover:outline-dashed hover:outline-amber-500/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500"
+    >
+      {children}
+    </span>
+  );
+}
+
+const blipContexts = new WeakMap<Window, AudioContext>();
+
+/** A very quiet, short falling "nope" blip, played in the window that was clicked (the pop-out has its own). */
+function playRefusalBlip(win: Window | null) {
+  const Ctor = (win as (Window & { AudioContext?: typeof AudioContext }) | null)?.AudioContext;
+  if (!win || !Ctor) return;
+  try {
+    let ctx = blipContexts.get(win);
+    if (!ctx) {
+      ctx = new Ctor();
+      blipContexts.set(win, ctx);
+    }
+    void ctx.resume();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(330, now);
+    osc.frequency.exponentialRampToValueAtTime(196, now + 0.09);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.11);
+  } catch {
+    // No audio here; the shake and the cursor still say it
+  }
+}
+
+/**
+ * A translation on a page where the English can be corrected. Translations follow the English,
+ * so they are not editable: hovering shows a not-allowed cursor, and a click gives a small shake
+ * and a quiet blip. With `active` false (student pages) it renders the caption unchanged.
+ */
+export function ReadOnlyCaption({ active, children }: { active: boolean; children: ReactNode }) {
+  const [shaking, setShaking] = useState(false);
+  if (!active) return <>{children}</>;
+  return (
+    <span
+      title="Translations follow the English. Click the English line to correct it."
+      className={`oh-read-only-caption${shaking ? ' oh-no-edit-shake' : ''}`}
+      onClick={(e) => {
+        const win = e.currentTarget.ownerDocument.defaultView;
+        // Selecting text to copy it is fine; only a plain click is refused
+        if (win?.getSelection()?.toString()) return;
+        playRefusalBlip(win);
+        setShaking(false);
+        win?.requestAnimationFrame(() => setShaking(true));
+      }}
+      onAnimationEnd={() => setShaking(false)}
     >
       {children}
     </span>

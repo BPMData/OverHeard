@@ -123,6 +123,39 @@
   }
 }
 
+/* Translations on teacher pages: only the English can be corrected (EditableCaption.tsx) */
+.oh-read-only-caption {
+  display: inline-block;
+  max-width: 100%;
+  cursor: not-allowed;
+}
+.oh-no-edit-shake {
+  animation: oh-no-edit 280ms ease-in-out;
+}
+@keyframes oh-no-edit {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oh-no-edit-shake {
+    animation: none;
+  }
+}
+
 /* Settings button: always gold, on every page, so it is easy to find at any moment (the
    breathing .oh-beckon glow is on the Languages button instead). Light mode uses a darker gold so the text stays readable.
    The doubled class outranks the page toolbars' own button styles. */

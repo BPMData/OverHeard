@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CaptionSegment, LanguageCode, PipLine } from '../types';
@@ -158,5 +158,51 @@ describe('PipSubtitlePortal corrections', () => {
     fireEvent.change(box, { target: { value: 'Open your notebooks.' } });
     fireEvent.blur(box);
     expect(onEditEnglish).toHaveBeenCalledWith('Open your notebooks.');
+  });
+});
+
+describe('PipSubtitlePortal translations', () => {
+  it('leaves translations plain on student pop-outs', () => {
+    renderPip();
+    expect(document.querySelector('.oh-read-only-caption')).toBeNull();
+  });
+
+  it('opens the correction box at a desk-sized font, whatever the caption size', () => {
+    renderPip({ onEditEnglish: vi.fn() });
+    fireEvent.click(screen.getByRole('button', { name: 'Correct line: Open your books.' }));
+    expect(screen.getByRole('textbox', { name: 'Correct this English line' }).style.fontSize).toBe('18px');
+  });
+
+  it('refuses a click on a translation with a shake and a quiet blip, and opens no editor', async () => {
+    const start = vi.fn();
+    const gainValues: number[] = [];
+    const param = () => ({
+      setValueAtTime: vi.fn((v: number) => gainValues.push(v)),
+      exponentialRampToValueAtTime: vi.fn((v: number) => gainValues.push(v)),
+    });
+    class FakeAudioContext {
+      currentTime = 0;
+      destination = {};
+      resume = vi.fn(async () => {});
+      createOscillator() {
+        return { type: '', frequency: param(), connect: (n: unknown) => n, start, stop: vi.fn() };
+      }
+      createGain() {
+        return { gain: param(), connect: (n: unknown) => n };
+      }
+    }
+    vi.stubGlobal('AudioContext', FakeAudioContext);
+    renderPip({ onEditEnglish: vi.fn() });
+    const translation = screen.getByText('Abran sus libros.').closest('.oh-read-only-caption')!;
+    fireEvent.click(translation);
+    await act(async () => {
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
+    });
+    expect(translation.className).toContain('oh-no-edit-shake');
+    expect(start).toHaveBeenCalledTimes(1);
+    // Quiet: the blip never gets louder than a whisper
+    expect(Math.max(...gainValues.filter((v) => v < 1))).toBeLessThanOrEqual(0.05);
+    expect(screen.queryByRole('textbox')).toBeNull();
+    vi.unstubAllGlobals();
   });
 });

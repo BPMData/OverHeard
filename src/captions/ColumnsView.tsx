@@ -9,7 +9,7 @@ import {
   englishCaptionColor,
   languageCaptionColor,
 } from '../captionColors';
-import { EditableCaption } from '../components/EditableCaption';
+import { EditableCaption, ReadOnlyCaption } from '../components/EditableCaption';
 import { History, Square, Volume2 } from 'lucide-react';
 
 interface ColumnsViewProps {
@@ -271,9 +271,11 @@ export function ColumnsView({
                         style={{ fontSize: `${fontSize}px` }}
                         className={`font-bold tracking-tight ${isRtl ? 'caption-text-rtl' : 'caption-text-ltr'}`}
                       >
-                        <CaptionText color={captionColor} isDark={isDark}>
-                          {currText}
-                        </CaptionText>
+                        <ReadOnlyCaption active={Boolean(onEditSegment)}>
+                          <CaptionText color={captionColor} isDark={isDark}>
+                            {currText}
+                          </CaptionText>
+                        </ReadOnlyCaption>
                       </p>
                     )
                   ) : (

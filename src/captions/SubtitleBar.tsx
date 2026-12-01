@@ -1,7 +1,7 @@
 import type { CaptionSegment, LanguageCode } from '../types';
 import { LANGUAGE_MAP } from '../constants';
 import { CaptionSwatch, CaptionText, EditedBadge, englishCaptionColor, languageCaptionColor } from '../captionColors';
-import { EditableCaption } from '../components/EditableCaption';
+import { EditableCaption, ReadOnlyCaption } from '../components/EditableCaption';
 import { PictureInPicture2 } from 'lucide-react';
 
 interface SubtitleBarProps {
@@ -108,7 +108,10 @@ export function SubtitleBar({
                   lang={activeSubtitleLang}
                   className="text-[#5843A5] dark:text-[#C4B5FD]"
                 >
-                  → {seg.translations[activeSubtitleLang] || '…'}
+                  →{' '}
+                  <ReadOnlyCaption active={Boolean(onEditSegment)}>
+                    {seg.translations[activeSubtitleLang] || '…'}
+                  </ReadOnlyCaption>
                 </span>
               </div>
             ))}
@@ -223,9 +226,11 @@ export function SubtitleBar({
                     LANGUAGE_MAP[activeSubtitleLang].dir === 'rtl' ? 'caption-text-rtl' : 'caption-text-ltr'
                   }`}
                 >
-                  <CaptionText color={subtitleCaptionColor} isDark={isDark}>
-                    {currentSegment.translations[activeSubtitleLang]}
-                  </CaptionText>
+                  <ReadOnlyCaption active={Boolean(onEditSegment)}>
+                    <CaptionText color={subtitleCaptionColor} isDark={isDark}>
+                      {currentSegment.translations[activeSubtitleLang]}
+                    </CaptionText>
+                  </ReadOnlyCaption>
                 </p>
               )
             ) : (

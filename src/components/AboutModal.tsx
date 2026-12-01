@@ -194,6 +194,17 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
                 Google Slides, PowerPoint, PDFs, browser tabs, and other desktop windows (exclusive fullscreen apps like
                 some PC games may still stay on top).
               </li>
+              <li>
+                <strong className="text-slate-800 dark:text-slate-200">Fix a Misheard Line:</strong> Click any finished
+                English line (in Columns, Subtitle, Lecture, or the floating window) to correct it. The microphone
+                pauses while you type. Press{' '}
+                <code className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">Enter</code> or
+                click away to save, or{' '}
+                <code className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">Esc</code> to
+                cancel. The line is translated again once, turns orange with an{' '}
+                <strong className="text-slate-800 dark:text-slate-200">edited</strong> tag, and in a student room the
+                students see the correction too. Translations can&apos;t be edited directly; fix the English instead.
+              </li>
             </ul>
           </section>
 
@@ -306,6 +317,16 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
                   can still use a personal Google account for Drive saves, or use local{' '}
                   <strong className="text-slate-800 dark:text-slate-200">Export JSON</strong> /{' '}
                   <strong className="text-slate-800 dark:text-slate-200">Import JSON</strong> anytime.
+                </p>
+              </div>
+              <div>
+                <div className="font-semibold text-slate-800 dark:text-slate-200">
+                  The speech recognizer misheard a word. Can I fix it after it&apos;s on screen?
+                </div>
+                <p>
+                  Yes. Click the English line, type the correction, and press Enter. Only the teacher&apos;s page can
+                  edit; students see the corrected line marked <em>edited</em> with fresh translations. Nothing is
+                  translated until you save, so typing letter by letter doesn&apos;t send extra requests.
                 </p>
               </div>
               <div>
