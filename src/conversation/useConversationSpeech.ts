@@ -1,4 +1,5 @@
 import { createRecognition, detachRecognition, recognitionConstructor } from '../speech/recognition';
+import { cleanTranscript } from '../speech/transcript';
 import type { SpeechRecognitionInstance } from '../speech/types';
 import { appendDistinct, createFinalDeduper, dropLastWords, mergeInterim, stripEcho } from '../speechDedupe';
 import { logSpeechEvent, logSpeechNote } from '../speechDebug';
@@ -190,7 +191,7 @@ export function useConversationSpeech(options: ConversationSpeechOptions) {
       const parts: string[] = [];
       for (let index = 0; index < event.results.length; index++) {
         const result = event.results[index];
-        const text = result[0].transcript.trim();
+        const text = cleanTranscript(result[0].transcript).trim();
         if (result.isFinal) {
           if (!finals.has(index)) {
             finals.add(index);

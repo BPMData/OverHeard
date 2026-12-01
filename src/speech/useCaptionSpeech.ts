@@ -13,6 +13,7 @@ import type { MtPreference } from '../app/settings';
 import { isOffline, speechLocality, wantsLocalSpeech } from '../offline';
 import type { LanguageCode } from '../types';
 import { createRecognition, detachRecognition, recognitionConstructor } from './recognition';
+import { cleanTranscript } from './transcript';
 import type { SpeechRecognitionInstance } from './types';
 
 interface CaptionSpeechOptions {
@@ -91,7 +92,7 @@ export function useCaptionSpeech({
         let interim = '';
         for (let i = event.resultIndex; i < event.results.length; i += 1) {
           const result = event.results[i];
-          const transcriptText = result[0]?.transcript || '';
+          const transcriptText = cleanTranscript(result[0]?.transcript || '');
           if (result.isFinal) {
             onInterim('');
             clearLiveTranslation();
