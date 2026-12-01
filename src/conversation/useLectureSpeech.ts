@@ -1,4 +1,5 @@
 import { createRecognition, detachRecognition, recognitionConstructor } from '../speech/recognition';
+import { cleanTranscript } from '../speech/transcript';
 import type { SpeechRecognitionInstance } from '../speech/types';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MicBlock } from '../micPermission';
@@ -115,7 +116,7 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
       let live = '';
       for (let i = event.resultIndex; i < event.results.length; i += 1) {
         const result = event.results[i];
-        const transcript = result[0]?.transcript || '';
+        const transcript = cleanTranscript(result[0]?.transcript || '');
         if (result.isFinal) {
           current.interim = '';
           setInterim('');
