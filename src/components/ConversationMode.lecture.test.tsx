@@ -665,3 +665,46 @@ it('lets the teacher correct a lecture line, pausing the mic and translating the
   expect(screen.getByText('The quiz is at noon')).toBeTruthy();
   expect(translate).toHaveBeenCalledTimes(2);
 });
+
+it('translates a correction once when it is saved, not for each letter typed', async () => {
+  const translate = vi.fn(async (text: string, target: string) => `${target}:${text}`);
+  render(
+    <ConversationMode
+      active
+      fontSize={32}
+      isDark
+      translate={translate}
+      selectedLangs={['es', 'pt']}
+      mtPreference="auto"
+      onExit={vi.fn()}
+      onPermissionDenied={vi.fn()}
+    />
+  );
+  fireEvent.click(screen.getByRole('button', { name: /^Lecture$/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Show all controls' }));
+  fireEvent.change(screen.getByLabelText('Lecture line text'), { target: { value: 'Jello class' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+  await act(async () => {});
+  translate.mockClear();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Correct line: Jello class' }));
+  const box = screen.getByRole('textbox', { name: 'Correct this English line' });
+  fireEvent.change(box, { target: { value: '' } });
+  for (const typed of ['H', 'He', 'Hel', 'Hell', 'Hello', 'Hello ', 'Hello c', 'Hello class']) {
+    fireEvent.change(box, { target: { value: typed } });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2000);
+    });
+  }
+  // Nothing is translated while typing, even after pauses
+  expect(translate).not.toHaveBeenCalled();
+
+  fireEvent.blur(box);
+  await act(async () => {});
+  // One request per language, for the finished text only
+  expect(translate.mock.calls.map(([text, target]) => `${target}:${text}`).sort()).toEqual([
+    'es:Hello class',
+    'pt:Hello class',
+  ]);
+  expect(screen.getByText('es:Hello class')).toBeTruthy();
+});
