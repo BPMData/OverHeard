@@ -1,6 +1,7 @@
 import type { CaptionSegment, LanguageCode } from '../types';
 import { LANGUAGE_MAP } from '../constants';
-import { CaptionSwatch, CaptionText, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
+import { CaptionSwatch, CaptionText, EditedBadge, englishCaptionColor, languageCaptionColor } from '../captionColors';
+import { EditableCaption } from '../components/EditableCaption';
 import { PictureInPicture2 } from 'lucide-react';
 
 interface SubtitleBarProps {
@@ -19,6 +20,9 @@ interface SubtitleBarProps {
   interimTranscript: string;
   setSubtitleLang: (lang: LanguageCode) => void;
   handleTogglePip: () => Promise<void>;
+  /** Click an English line to correct it */
+  onEditSegment?: (segmentId: number, text: string) => void;
+  onEditingChange?: (editing: boolean) => void;
 }
 
 export function SubtitleBar({
@@ -37,7 +41,12 @@ export function SubtitleBar({
   interimTranscript,
   setSubtitleLang,
   handleTogglePip,
+  onEditSegment,
+  onEditingChange,
 }: SubtitleBarProps) {
+  const saveFor = (segment: CaptionSegment) =>
+    onEditSegment ? (text: string) => onEditSegment(segment.id, text) : undefined;
+  const isSpeaking = interimTranscript.trim().length > 0;
   const previousFontSize = Math.max(16, Math.round(fontSize * 0.68));
   const activeSubtitleLang = selectedLangs.includes(subtitleLang) ? subtitleLang : selectedLangs[0];
   const subtitleCaptionColor = languageCaptionColor(Math.max(0, selectedLangs.indexOf(activeSubtitleLang)));
@@ -84,7 +93,16 @@ export function SubtitleBar({
                 className="text-xs flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 py-1 border-b border-slate-200/50 dark:border-slate-800/60 last:border-0"
               >
                 <span className="font-mono text-[#64748B] dark:text-[#94A3B8] shrink-0">[{seg.timestamp}]</span>
-                <span className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">{seg.english}</span>
+                <span
+                  className={`flex-1 min-w-0 font-medium ${
+                    seg.edited ? 'text-amber-700 dark:text-orange-300' : 'text-[#0F172A] dark:text-[#F8FAFC]'
+                  }`}
+                >
+                  <EditableCaption text={seg.english} onSave={saveFor(seg)} onEditingChange={onEditingChange}>
+                    {seg.english}
+                  </EditableCaption>{' '}
+                  {seg.edited && <EditedBadge />}
+                </span>
                 <span
                   dir={LANGUAGE_MAP[activeSubtitleLang].dir}
                   lang={activeSubtitleLang}
@@ -115,16 +133,24 @@ export function SubtitleBar({
                   {previousSegment.english}
                 </p>
               )}
-              <p
+              <div
                 style={{ fontSize: `${Math.max(20, Math.round(fontSize * 0.82))}px` }}
-                className={`font-semibold caption-text-ltr ${
-                  interimTranscript.trim().length > 0 ? 'italic opacity-70' : ''
-                }`}
+                className={`font-semibold caption-text-ltr ${isSpeaking ? 'italic opacity-70' : ''}`}
               >
-                {interimTranscript.trim().length > 0 || currentSegment ? (
-                  <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
-                    {interimTranscript.trim().length > 0 ? interimTranscript : currentSegment?.english}
+                {isSpeaking ? (
+                  <CaptionText color={englishCaptionColor()} isDark={isDark}>
+                    {interimTranscript}
                   </CaptionText>
+                ) : currentSegment ? (
+                  <EditableCaption
+                    text={currentSegment.english}
+                    onSave={saveFor(currentSegment)}
+                    onEditingChange={onEditingChange}
+                  >
+                    <CaptionText color={englishCaptionColor(currentSegment.edited)} isDark={isDark}>
+                      {currentSegment.english}
+                    </CaptionText>
+                  </EditableCaption>
                 ) : (
                   <span className="text-[#64748B] dark:text-[#94A3B8]">
                     {isListening
@@ -132,7 +158,7 @@ export function SubtitleBar({
                       : 'Press Start Listening (or Spacebar) to show live subtitles.'}
                   </span>
                 )}
-              </p>
+              </div>
             </div>
 
             {/* Target Language Switcher when >1 language is checked */}

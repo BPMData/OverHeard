@@ -68,3 +68,16 @@ describe('portable lecture data', () => {
     expect(() => parsePatch({ ...patch, entries: [{ ...entry, timestamp: 1e99 }] })).toThrow();
   });
 });
+
+describe('corrected lines', () => {
+  it('carries the edited mark to students and files, and leaves unedited lines unmarked', () => {
+    const edited = { ...entry, id: 'two', english: 'Corrected', edited: true };
+    const parsed = parseRoomJson(roomJson({ entries: [entry, edited], selectedLangs: ['es'] }));
+    expect(parsed.entries[0]).not.toHaveProperty('edited');
+    expect(parsed.entries[1].edited).toBe(true);
+    const patch = parsePatch({ ...emptyLecture(), entries: [edited], removedIds: [] });
+    expect(
+      applyPatch({ ...emptyLecture(), entries: [{ ...edited, english: 'Before', edited: undefined }] }, patch).entries
+    ).toEqual([edited]);
+  });
+});

@@ -72,4 +72,37 @@ describe('lectureState', () => {
     expect(loadLectureEntries()).toHaveLength(1);
     expect(loadLectureEntries()[0].english).toBe('Valid line');
   });
+
+  it('replaces corrected English, clears its translations, and drops results for the old text', () => {
+    const entry = createLectureEntry('The quiz is at noun', 1_700_000_000_000);
+    let list = lectureReducer([entry], { type: 'resolve', id: entry.id, lang: 'es', translation: 'viejo' });
+    list = lectureReducer(list, { type: 'edit', id: entry.id, english: '  The quiz is at noon ' });
+    expect(list[0]).toMatchObject({ english: 'The quiz is at noon', translations: {}, failedLangs: {}, edited: true });
+    expect(list[0].id).toBe(entry.id);
+
+    // A late result for the old English does not land on the corrected line
+    const stale = lectureReducer(list, {
+      type: 'resolve',
+      id: entry.id,
+      lang: 'es',
+      english: 'The quiz is at noun',
+      translation: 'sustantivo',
+    });
+    expect(stale).toBe(list);
+    list = lectureReducer(list, {
+      type: 'resolve',
+      id: entry.id,
+      lang: 'es',
+      english: 'The quiz is at noon',
+      translation: 'mediodía',
+    });
+    expect(list[0].translations.es).toBe('mediodía');
+
+    // Empty or unchanged corrections change nothing
+    expect(lectureReducer(list, { type: 'edit', id: entry.id, english: '   ' })).toBe(list);
+    expect(lectureReducer(list, { type: 'edit', id: entry.id, english: 'The quiz is at noon' })).toBe(list);
+
+    saveLectureEntries(list);
+    expect(loadLectureEntries()[0].edited).toBe(true);
+  });
 });

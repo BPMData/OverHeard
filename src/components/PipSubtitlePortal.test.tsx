@@ -25,6 +25,7 @@ function renderPip(
     onToggleLine: (line: PipLine) => void;
     layout: 'stacked' | 'columns';
     onToggleLayout: () => void;
+    onEditEnglish: (text: string) => void;
   }> = {}
 ) {
   const onToggleLine = overrides.onToggleLine ?? vi.fn();
@@ -47,6 +48,7 @@ function renderPip(
       currentSegment={overrides.currentSegment ?? segment}
       interimTranscript={overrides.interimTranscript ?? ''}
       liveTranslations={overrides.liveTranslations ?? {}}
+      onEditEnglish={overrides.onEditEnglish}
     />
   );
   return { onToggleLine, onToggleLayout };
@@ -135,5 +137,26 @@ describe('PipSubtitlePortal', () => {
     cleanup();
     renderPip({ visibleLines: ['es'] });
     expect(screen.queryByRole('button', { name: /Side by side/i })).toBeNull();
+  });
+});
+
+describe('PipSubtitlePortal corrections', () => {
+  it('is read-only without an edit handler, as on student pages', () => {
+    renderPip();
+    expect(screen.queryByRole('button', { name: /Correct line/ })).toBeNull();
+  });
+
+  it('lets the teacher correct the finished English line, but not words still being spoken', () => {
+    const onEditEnglish = vi.fn();
+    renderPip({ onEditEnglish, interimTranscript: 'still talking' });
+    expect(screen.queryByRole('button', { name: /Correct line/ })).toBeNull();
+    cleanup();
+
+    renderPip({ onEditEnglish });
+    fireEvent.click(screen.getByRole('button', { name: 'Correct line: Open your books.' }));
+    const box = screen.getByRole('textbox', { name: 'Correct this English line' });
+    fireEvent.change(box, { target: { value: 'Open your notebooks.' } });
+    fireEvent.blur(box);
+    expect(onEditEnglish).toHaveBeenCalledWith('Open your notebooks.');
   });
 });

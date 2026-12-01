@@ -1,5 +1,6 @@
 import React from 'react';
-import { CaptionText, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
+import { CaptionText, englishCaptionColor, languageCaptionColor } from '../captionColors';
+import { EditableCaption } from './EditableCaption';
 import { createPortal } from 'react-dom';
 import { Columns2, Mic, MicOff, Minus, Plus, X } from 'lucide-react';
 import { WhiteboatIcon } from './WhiteboatIcon';
@@ -35,6 +36,9 @@ interface PipSubtitlePortalProps {
   interimTranscript: string;
   liveTranslations: Partial<Record<string, string>>;
   page?: PageText;
+  /** Teacher pop-outs: click the English line to correct the line shown. Students never get this. */
+  onEditEnglish?: (text: string) => void;
+  onEditingChange?: (editing: boolean) => void;
 }
 
 export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
@@ -54,6 +58,8 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
   interimTranscript,
   liveTranslations,
   page = ENGLISH_PAGE,
+  onEditEnglish,
+  onEditingChange,
 }) => {
   const { t } = page;
   if (!pipWindow) return null;
@@ -220,9 +226,16 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
               >
                 <div lang={englishLine ? 'en' : undefined}>
                   {englishLine ? (
-                    <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
-                      {englishLine}
-                    </CaptionText>
+                    <EditableCaption
+                      text={englishLine}
+                      // Only a finished line can be corrected, not words still being spoken
+                      onSave={isSpeaking ? undefined : onEditEnglish}
+                      onEditingChange={onEditingChange}
+                    >
+                      <CaptionText color={englishCaptionColor(!isSpeaking && currentSegment?.edited)} isDark={isDark}>
+                        {englishLine}
+                      </CaptionText>
+                    </EditableCaption>
                   ) : (
                     <span className="text-slate-400 dark:text-slate-600 text-base">
                       {isListening

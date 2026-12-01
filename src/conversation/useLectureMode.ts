@@ -78,20 +78,23 @@ export function useLectureMode({
     for (const entry of entries) {
       for (const code of selectedLangs) {
         if (entry.translations[code] || entry.failedLangs[code]) continue;
-        const key = `${entry.id}:${code}`;
+        // The text is part of the key, so a corrected line translates again even while the
+        // original is still in flight, and the late original result is then dropped
+        const key = `${entry.id}:${code}:${entry.english}`;
         if (inFlightRef.current.has(key)) continue;
         inFlightRef.current.add(key);
         const startedGeneration = generation.current;
-        void translate(entry.english, code, 'en').then(
+        const { english } = entry;
+        void translate(english, code, 'en').then(
           (translation) => {
             if (generation.current !== startedGeneration) return;
             inFlightRef.current.delete(key);
-            dispatch({ type: 'resolve', id: entry.id, lang: code, translation });
+            dispatch({ type: 'resolve', id: entry.id, lang: code, english, translation });
           },
           () => {
             if (generation.current !== startedGeneration) return;
             inFlightRef.current.delete(key);
-            dispatch({ type: 'resolve', id: entry.id, lang: code, translation: null });
+            dispatch({ type: 'resolve', id: entry.id, lang: code, english, translation: null });
           }
         );
       }
@@ -122,6 +125,23 @@ export function useLectureMode({
   const stop = useCallback(() => {
     speech.stop();
   }, [speech]);
+
+  /** Teacher correction of a spoken line; its translations are redone and students get the new text */
+  const editLine = useCallback((id: string, text: string) => {
+    dispatch({ type: 'edit', id, english: text });
+  }, []);
+
+  /** Pauses the microphone while the teacher types a correction, then picks up again */
+  const setEditing = useCallback(
+    (editing: boolean) => {
+      if (editing) {
+        // Keep words spoken just before the click instead of dropping them with the pause
+        if (speech.interim.trim()) addLine(speech.interim);
+        speech.suspend();
+      } else speech.resume();
+    },
+    [addLine, speech.interim, speech.suspend, speech.resume]
+  );
 
   const clear = useCallback(() => {
     if (window.confirm('Clear the entire lecture transcript?')) {
@@ -157,6 +177,8 @@ export function useLectureMode({
     uiError,
     setUiError,
     addLine,
+    editLine,
+    setEditing,
     start,
     stop,
     clear,

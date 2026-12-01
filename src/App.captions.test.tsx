@@ -291,3 +291,27 @@ it('toggles listening with Space and leaves Space available when typing', async 
   fireEvent.keyDown(window, { code: 'Space' });
   expect(screen.getByRole('button', { name: /Start Listening/ })).toBeTruthy();
 });
+
+it('lets the teacher correct a caption, pausing the mic and translating the correction', async () => {
+  await listen();
+  await say(true);
+  const first = speech.latest();
+  const english = column('English Captions');
+  fireEvent.click(english.getByRole('button', { name: 'Correct line: ' + phrase }));
+  expect(first.stop).toHaveBeenCalled();
+  expect(screen.getByRole('button', { name: /Start Listening/ })).toBeTruthy();
+
+  const box = english.getByRole('textbox', { name: 'Correct this English line' });
+  fireEvent.change(box, { target: { value: 'The lesson starts at one' } });
+  await act(async () => {
+    fireEvent.keyDown(box, { key: 'Enter' });
+  });
+
+  expect(english.getByText('The lesson starts at one')).toBeTruthy();
+  expect(english.getByText(/edited/)).toBeTruthy();
+  expect(column('Spanish Translation').getByText('es: The lesson starts at one')).toBeTruthy();
+  expect(mt).toHaveBeenLastCalledWith({ text: 'The lesson starts at one', lang: 'es', source: 'en' });
+  // Listening picks up again on its own
+  expect(first.start).toHaveBeenCalledTimes(2);
+  expect(screen.queryByRole('button', { name: /Start Listening/ })).toBeNull();
+});

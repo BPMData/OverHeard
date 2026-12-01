@@ -1,7 +1,15 @@
 import type { CaptionSegment, LanguageCode } from '../types';
 import type { useColumnPlayback } from '../captions/useColumnPlayback';
 import { LANGUAGE_MAP } from '../constants';
-import { CaptionSwatch, CaptionText, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
+import {
+  CaptionSwatch,
+  CaptionText,
+  EditedBadge,
+  ENGLISH_CAPTION_COLOR,
+  englishCaptionColor,
+  languageCaptionColor,
+} from '../captionColors';
+import { EditableCaption } from '../components/EditableCaption';
 import { History, Square, Volume2 } from 'lucide-react';
 
 interface ColumnsViewProps {
@@ -17,6 +25,9 @@ interface ColumnsViewProps {
   columnPlayback: ReturnType<typeof useColumnPlayback>['columnPlayback'];
   speakColumnTranslation: (code: LanguageCode, text: string) => void;
   stopColumnPlayback: () => void;
+  /** Click an English line to correct it */
+  onEditSegment?: (segmentId: number, text: string) => void;
+  onEditingChange?: (editing: boolean) => void;
 }
 
 export function ColumnsView({
@@ -32,7 +43,11 @@ export function ColumnsView({
   columnPlayback,
   speakColumnTranslation,
   stopColumnPlayback,
+  onEditSegment,
+  onEditingChange,
 }: ColumnsViewProps) {
+  const saveFor = (segment: CaptionSegment) =>
+    onEditSegment ? (text: string) => onEditSegment(segment.id, text) : undefined;
   const previousFontSize = Math.max(16, Math.round(fontSize * 0.68));
   const gridColsClass =
     selectedLangs.length === 1
@@ -55,8 +70,8 @@ export function ColumnsView({
               <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">en-US · Teacher</span>
             </div>
             {currentSegment && (
-              <span className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
-                #{currentSegment.id} · {currentSegment.timestamp}
+              <span className="flex items-center gap-2 text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
+                {currentSegment.edited && <EditedBadge />}#{currentSegment.id} · {currentSegment.timestamp}
               </span>
             )}
           </div>
@@ -71,9 +86,19 @@ export function ColumnsView({
                 {previousSegment ? (
                   <p
                     style={{ fontSize: `${previousFontSize}px` }}
-                    className="font-medium text-[#64748B] dark:text-[#94A3B8] caption-text-ltr transition-all"
+                    className={`font-medium caption-text-ltr transition-all ${
+                      previousSegment.edited
+                        ? 'text-amber-700 dark:text-orange-300'
+                        : 'text-[#64748B] dark:text-[#94A3B8]'
+                    }`}
                   >
-                    {previousSegment.english}
+                    <EditableCaption
+                      text={previousSegment.english}
+                      onSave={saveFor(previousSegment)}
+                      onEditingChange={onEditingChange}
+                    >
+                      {previousSegment.english}
+                    </EditableCaption>
                   </p>
                 ) : (
                   <p className="text-sm text-slate-400 dark:text-slate-600 italic">No preceding sentence yet</p>
@@ -84,11 +109,17 @@ export function ColumnsView({
             {/* Current Line + Dimmed Live Interim Speech */}
             <div className="flex-1 flex flex-col justify-center space-y-4">
               {currentSegment ? (
-                <p style={{ fontSize: `${fontSize}px` }} className="font-bold caption-text-ltr tracking-tight">
-                  <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
-                    {currentSegment.english}
-                  </CaptionText>
-                </p>
+                <div style={{ fontSize: `${fontSize}px` }} className="font-bold caption-text-ltr tracking-tight">
+                  <EditableCaption
+                    text={currentSegment.english}
+                    onSave={saveFor(currentSegment)}
+                    onEditingChange={onEditingChange}
+                  >
+                    <CaptionText color={englishCaptionColor(currentSegment.edited)} isDark={isDark}>
+                      {currentSegment.english}
+                    </CaptionText>
+                  </EditableCaption>
+                </div>
               ) : (
                 !interimTranscript && (
                   <div className="space-y-2">

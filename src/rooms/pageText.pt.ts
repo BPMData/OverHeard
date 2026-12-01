@@ -93,6 +93,8 @@ export const PORTUGUESE_TEXT: PageStrings = {
   noCaptionsYet: 'Esperando o seu docente. As legendas vão aparecer aqui quando a aula começar.',
   speakingLive: 'Falando ao vivo…',
   translating: 'Traduzindo…',
+  edited: 'corrigido',
+  editedTip: 'Seu professor corrigiu esta linha depois de dizê-la',
   translationUnavailable: 'tradução indisponível',
   jumpToLatest: 'Ir para o mais recente',
 
