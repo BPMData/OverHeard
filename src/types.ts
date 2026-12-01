@@ -36,6 +36,8 @@ export interface CaptionSegment {
   english: string;
   translations: Record<string, string>;
   status: TranslationStatus;
+  /** The teacher corrected the English after it was spoken */
+  edited?: boolean;
 }
 
 export type DisplayMode = 'columns' | 'subtitle' | 'conversation';

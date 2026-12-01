@@ -39,17 +39,29 @@ test('a student receives a teacher’s lecture and the room ending over SSE', as
     await expect(student.getByText('Cells divide by mitosis.', { exact: true })).toBeVisible();
     await expect(student.getByText('Teacher es: Cells divide by mitosis.', { exact: true })).toBeVisible();
 
+    // A teacher correction reaches the student, marked and translated again; students can't edit
+    await expect(student.getByRole('button', { name: /Correct line/ })).toHaveCount(0);
+    await teacher.getByRole('button', { name: 'Correct line: Cells divide by mitosis.' }).click();
+    const box = teacher.getByRole('textbox', { name: 'Correct this English line' });
+    await box.fill('Cells divide by meiosis.');
+    await box.press('Enter');
+    await expect(student.getByText('Cells divide by meiosis.', { exact: true })).toBeVisible();
+    await expect(student.getByText('Teacher es: Cells divide by meiosis.', { exact: true })).toBeVisible();
+    await expect(student.getByText('✎ edited')).toBeVisible();
+    await expect(student.getByText('Cells divide by mitosis.', { exact: true })).toHaveCount(0);
+
     // The page's own words change; the captions and the teacher's page don't
     await student.getByRole('button', { name: 'Página en español' }).click();
     await expect(student.getByText('Salir de la sala')).toBeVisible();
-    await expect(student.getByText('Cells divide by mitosis.', { exact: true })).toBeVisible();
+    await expect(student.getByText('✎ corregido')).toBeVisible();
+    await expect(student.getByText('Cells divide by meiosis.', { exact: true })).toBeVisible();
     await expect(teacher.getByRole('button', { name: 'End room', exact: true })).toBeVisible();
     await student.getByRole('button', { name: 'Page in English' }).click();
 
     teacher.on('dialog', (dialog) => dialog.accept());
     await teacher.getByRole('button', { name: 'End room', exact: true }).click();
     await expect(student.getByText('This lecture has ended.')).toBeVisible();
-    await expect(student.getByText('Cells divide by mitosis.', { exact: true })).toBeVisible();
+    await expect(student.getByText('Cells divide by meiosis.', { exact: true })).toBeVisible();
   } finally {
     await studentContext.close();
   }

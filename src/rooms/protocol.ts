@@ -149,6 +149,7 @@ export function parseEntries(value: unknown, source: 'live' | 'file' = 'live'): 
       timestamp: item.timestamp,
       translations: parseTranslations(item.translations ?? {}),
       failedLangs,
+      ...(item.edited === true ? { edited: true } : {}),
     };
   });
 }

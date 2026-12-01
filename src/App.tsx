@@ -111,6 +111,7 @@ export default function App() {
     currentSegment,
     previousSegment,
     handleFinalizedPhrase,
+    editSegment,
     interimTranscript,
     setInterimTranscript,
     clearLiveTranslation,
@@ -130,19 +131,37 @@ export default function App() {
     fetchMT,
   });
 
-  const { isListening, speechIsLocal, speechStatusNotice, stopListening, toggleListening } = useCaptionSpeech({
-    onFinal: handleFinalizedPhrase,
-    onInterim: setInterimTranscript,
-    clearLiveTranslation,
-    onPermissionChange: setMicPermissionDenied,
-    setMicInsecure,
-    setHasSpeechApi,
-    mtPreferenceRef,
-    selectedLangsRef,
-    reportPack,
-  });
+  const { isListening, speechIsLocal, speechStatusNotice, startListening, stopListening, toggleListening } =
+    useCaptionSpeech({
+      onFinal: handleFinalizedPhrase,
+      onInterim: setInterimTranscript,
+      clearLiveTranslation,
+      onPermissionChange: setMicPermissionDenied,
+      setMicInsecure,
+      setHasSpeechApi,
+      mtPreferenceRef,
+      selectedLangsRef,
+      reportPack,
+    });
 
   useCaptionHotkey(displayMode, toggleListening);
+
+  // Correcting a caption pauses the microphone, then listening picks up again when the edit ends
+  const resumeAfterEditRef = useRef(false);
+  const handleCaptionEditing = useCallback(
+    (editing: boolean) => {
+      if (editing) {
+        if (isListening) {
+          resumeAfterEditRef.current = true;
+          stopListening();
+        }
+      } else if (resumeAfterEditRef.current) {
+        resumeAfterEditRef.current = false;
+        startListening();
+      }
+    },
+    [isListening, startListening, stopListening]
+  );
 
   // Feature status for "Something not working?" reports. Two-way and Lecture fill in their own
   // view and listening state.
@@ -349,6 +368,8 @@ export default function App() {
               columnPlayback={columnPlayback}
               speakColumnTranslation={speakColumnTranslation}
               stopColumnPlayback={stopColumnPlayback}
+              onEditSegment={editSegment}
+              onEditingChange={handleCaptionEditing}
             />
           ) : (
             <SubtitleBar
@@ -367,6 +388,8 @@ export default function App() {
               interimTranscript={interimTranscript}
               setSubtitleLang={setSubtitleLang}
               handleTogglePip={handleTogglePip}
+              onEditSegment={editSegment}
+              onEditingChange={handleCaptionEditing}
             />
           )}
         </>
@@ -463,6 +486,8 @@ export default function App() {
         currentSegment={currentSegment}
         interimTranscript={interimTranscript}
         liveTranslations={liveTranslations}
+        onEditEnglish={currentSegment ? (text) => editSegment(currentSegment.id, text) : undefined}
+        onEditingChange={handleCaptionEditing}
       />
     </div>
   );

@@ -16,6 +16,8 @@ export function LecturePip({
   active = true,
   prefsPrefix = 'overheard.lecturePip',
   page = ENGLISH_PAGE,
+  onEditLine,
+  onEditingChange,
 }: {
   state: LectureState;
   isDark: boolean;
@@ -24,6 +26,9 @@ export function LecturePip({
   active?: boolean;
   prefsPrefix?: string;
   page?: PageText;
+  /** Teacher pop-out only: click the English line to correct it */
+  onEditLine?: (id: string, text: string) => void;
+  onEditingChange?: (editing: boolean) => void;
 }) {
   const [pip, setPip] = useState<Window | null>(null);
   const windowRef = useRef<Window | null>(null);
@@ -57,6 +62,7 @@ export function LecturePip({
           ])
         ),
         status: 'translating' as const,
+        edited: last.edited,
       }
     : null;
   const toggle = async () => {
@@ -128,6 +134,8 @@ export function LecturePip({
         interimTranscript={state.interim}
         liveTranslations={state.liveTranslations}
         page={page}
+        onEditEnglish={onEditLine && last ? (text) => onEditLine(last.id, text) : undefined}
+        onEditingChange={onEditingChange}
       />
     </>
   );

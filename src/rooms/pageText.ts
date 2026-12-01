@@ -107,6 +107,8 @@ export const ENGLISH_TEXT = {
   noCaptionsYet: 'Waiting for your teacher. Captions will appear here as the lecture begins.',
   speakingLive: 'Speaking live…',
   translating: 'Translating…',
+  edited: 'edited',
+  editedTip: 'Your teacher corrected this line after it was spoken',
   translationUnavailable: 'translation unavailable',
   jumpToLatest: 'Jump to latest',
 

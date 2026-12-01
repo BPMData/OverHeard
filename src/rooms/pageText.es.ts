@@ -93,6 +93,8 @@ export const SPANISH_TEXT: PageStrings = {
   noCaptionsYet: 'Esperando a tu docente. Los subtítulos aparecerán aquí cuando empiece la clase.',
   speakingLive: 'Hablando en vivo…',
   translating: 'Traduciendo…',
+  edited: 'corregido',
+  editedTip: 'Tu maestro corrigió esta línea después de decirla',
   translationUnavailable: 'traducción no disponible',
   jumpToLatest: 'Ir a lo más reciente',
 

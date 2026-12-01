@@ -5,6 +5,14 @@ import React from 'react';
 // were selected. Blue, yellow and pink stay distinguishable for the common forms of
 // color blindness, and every language is also labeled, so color is never the only cue.
 export const ENGLISH_CAPTION_COLOR = '#FFFFFF';
+/**
+ * English the teacher corrected after it was spoken: warm orange, kept apart from the second
+ * language's caption yellow. Light pages put captions on a black highlight, so it reads in both themes.
+ */
+export const EDITED_CAPTION_COLOR = '#FB923C';
+/** English caption color for a line, marking teacher corrections. */
+export const englishCaptionColor = (edited?: boolean): string =>
+  edited ? EDITED_CAPTION_COLOR : ENGLISH_CAPTION_COLOR;
 export const LANGUAGE_CAPTION_COLORS = [
   '#38BDF8', // 1st language: sky blue (the app's accent)
   '#FDE047', // 2nd language: classic caption yellow
@@ -62,4 +70,20 @@ export const CaptionSwatch: React.FC<{ color: string }> = ({ color }) => (
     className="inline-block w-3 h-3 rounded-full ring-1 ring-black/40 shrink-0"
     style={{ backgroundColor: color }}
   />
+);
+
+/**
+ * Small "edited" tag on a corrected line, so color is never the only cue. It sits on the page
+ * background, so it takes a dark amber in light theme and a bright yellow in dark theme.
+ */
+export const EditedBadge: React.FC<{ label?: string; title?: string }> = ({
+  label = 'edited',
+  title = 'Corrected after it was spoken',
+}) => (
+  <span
+    title={title}
+    className="oh-edited-badge inline-block px-1.5 rounded-[2px] text-[11px] font-semibold uppercase tracking-[0.06em] bg-amber-100 text-amber-800 dark:bg-yellow-400/15 dark:text-yellow-300"
+  >
+    ✎ {label}
+  </span>
 );

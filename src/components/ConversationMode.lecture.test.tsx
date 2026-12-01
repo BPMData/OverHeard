@@ -605,3 +605,63 @@ it('can always show all lecture controls from Settings, and remembers it', () =>
   expect(screen.getByRole('group', { name: 'Additional lecture controls' }).hidden).toBe(false);
   expect(screen.queryByRole('button', { name: 'Use simple controls' })).toBeNull();
 });
+
+it('lets the teacher correct a lecture line, pausing the mic and translating the correction', async () => {
+  const pending = new Map<string, (value: string) => void>();
+  const translate = vi.fn(
+    (text: string, target: string) =>
+      new Promise<string>((resolve) => {
+        pending.set(`${target}:${text}`, (value) => resolve(value));
+      })
+  );
+  render(
+    <ConversationMode
+      active
+      fontSize={32}
+      isDark
+      translate={translate}
+      selectedLangs={['es']}
+      mtPreference="auto"
+      onExit={vi.fn()}
+      onPermissionDenied={vi.fn()}
+    />
+  );
+  fireEvent.click(screen.getByRole('button', { name: /^Lecture$/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Show all controls' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Start lecture' }));
+  const rec = speech.instances[0];
+
+  fireEvent.change(screen.getByLabelText('Lecture line text'), { target: { value: 'The quiz is at noun' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+  await act(async () => {});
+  expect(pending.has('es:The quiz is at noun')).toBe(true);
+
+  // Clicking the English opens a text box and pauses the microphone
+  fireEvent.click(screen.getByRole('button', { name: 'Correct line: The quiz is at noun' }));
+  expect(rec.abort).toHaveBeenCalled();
+  const box = screen.getByRole('textbox', { name: 'Correct this English line' });
+  fireEvent.change(box, { target: { value: 'The quiz is at noon' } });
+  fireEvent.keyDown(box, { key: 'Enter' });
+  await act(async () => {});
+
+  // Listening resumes, the corrected line is marked and translated again
+  expect(speech.instances).toHaveLength(2);
+  expect(screen.queryByRole('textbox', { name: 'Correct this English line' })).toBeNull();
+  expect(screen.getByText('The quiz is at noon')).toBeTruthy();
+  expect(screen.getByText(/edited/)).toBeTruthy();
+  expect(pending.has('es:The quiz is at noon')).toBe(true);
+
+  // The original translation arriving late is dropped; the correction's is kept
+  await act(async () => pending.get('es:The quiz is at noun')!('El examen es al sustantivo'));
+  await act(async () => pending.get('es:The quiz is at noon')!('El examen es al mediodía'));
+  expect(screen.queryByText('El examen es al sustantivo')).toBeNull();
+  expect(screen.getByText('El examen es al mediodía')).toBeTruthy();
+
+  // Escape cancels without changing anything
+  fireEvent.click(screen.getByRole('button', { name: 'Correct line: The quiz is at noon' }));
+  const again = screen.getByRole('textbox', { name: 'Correct this English line' });
+  fireEvent.change(again, { target: { value: 'Something else' } });
+  fireEvent.keyDown(again, { key: 'Escape' });
+  expect(screen.getByText('The quiz is at noon')).toBeTruthy();
+  expect(translate).toHaveBeenCalledTimes(2);
+});

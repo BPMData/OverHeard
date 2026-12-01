@@ -47,28 +47,13 @@ export function useCaptionTranscript({
     String(liveSegment)
   );
 
-  // Finalized phrase: fast MT per language in parallel (each column paints as soon as it lands)
-  const handleFinalizedPhrase = useCallback(
-    (rawPhrase: string) => {
-      const phrase = rawPhrase.trim().slice(0, 500);
-      if (!phrase) return;
-
-      const segmentId = nextIdRef.current++;
+  // Translate a segment's English into every selected language in parallel (each column paints as
+  // soon as its translation lands). A result for English since corrected by the teacher is dropped.
+  const translateSegment = useCallback(
+    (segmentId: number, phrase: string) => {
       const langs = [...selectedLangsRef.current];
-
-      setSegments((prev) => [
-        ...prev,
-        {
-          id: segmentId,
-          timestamp: formatTimestamp(),
-          english: phrase,
-          translations: {},
-          status: 'translating',
-        },
-      ]);
-
       const patch = (fn: (seg: CaptionSegment) => CaptionSegment) =>
-        setSegments((prev) => prev.map((seg) => (seg.id === segmentId ? fn(seg) : seg)));
+        setSegments((prev) => prev.map((seg) => (seg.id === segmentId && seg.english === phrase ? fn(seg) : seg)));
 
       let failures = 0;
       const mtJobs = langs.map((code) =>
@@ -99,6 +84,43 @@ export function useCaptionTranscript({
       });
     },
     [fetchMT, selectedLangsRef]
+  );
+
+  // Finalized phrase: add it, then translate it
+  const handleFinalizedPhrase = useCallback(
+    (rawPhrase: string) => {
+      const phrase = rawPhrase.trim().slice(0, 500);
+      if (!phrase) return;
+
+      const segmentId = nextIdRef.current++;
+      setSegments((prev) => [
+        ...prev,
+        {
+          id: segmentId,
+          timestamp: formatTimestamp(),
+          english: phrase,
+          translations: {},
+          status: 'translating',
+        },
+      ]);
+      translateSegment(segmentId, phrase);
+    },
+    [translateSegment]
+  );
+
+  // Teacher correction of a finished line: replace the English and translate it again
+  const editSegment = useCallback(
+    (segmentId: number, rawText: string) => {
+      const english = rawText.trim().slice(0, 500);
+      if (!english) return;
+      setSegments((prev) =>
+        prev.map((seg) =>
+          seg.id === segmentId ? { ...seg, english, translations: {}, status: 'translating', edited: true } : seg
+        )
+      );
+      translateSegment(segmentId, english);
+    },
+    [translateSegment]
   );
 
   // Lecture-compatible JSON Transcript Export
@@ -190,6 +212,7 @@ export function useCaptionTranscript({
     currentSegment,
     previousSegment,
     handleFinalizedPhrase,
+    editSegment,
     interimTranscript,
     setInterimTranscript,
     clearLiveTranslation,

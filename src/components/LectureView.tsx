@@ -84,6 +84,8 @@ export function LectureTools({
           fontSize={fontSize}
           onAdjustFont={onAdjustFont ?? (() => {})}
           active={active}
+          onEditLine={lecture.editLine}
+          onEditingChange={lecture.setEditing}
         />
         <DropdownMenu
           label="File"
@@ -243,6 +245,8 @@ export function LectureView({
         interim={lecture.speech.interim}
         liveTranslations={lecture.liveTranslations}
         onAddLine={lecture.addLine}
+        onEditLine={lecture.editLine}
+        onEditingChange={lecture.setEditing}
         activePlayback={lecturePlayback.activePlayback}
         onPlayFrom={lecturePlayback.playFrom}
         onTogglePause={lecturePlayback.togglePause}

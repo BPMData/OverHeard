@@ -1,5 +1,13 @@
 import React, { useEffect, useRef, useState, type ReactNode } from 'react';
-import { CaptionSwatch, CaptionText, ENGLISH_CAPTION_COLOR, languageCaptionColor } from '../captionColors';
+import {
+  CaptionSwatch,
+  CaptionText,
+  EditedBadge,
+  ENGLISH_CAPTION_COLOR,
+  englishCaptionColor,
+  languageCaptionColor,
+} from '../captionColors';
+import { EditableCaption } from './EditableCaption';
 import { LANGUAGE_MAP } from '../constants';
 import { useNarrowScreen } from '../rooms/useNarrowScreen';
 import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
@@ -17,6 +25,9 @@ interface LectureTranscriptProps {
   interim: string;
   liveTranslations: Partial<Record<LanguageCode, string>>;
   onAddLine?: (text: string) => void;
+  /** Teacher pages: click an English line to correct it. Student pages leave this out. */
+  onEditLine?: (id: string, text: string) => void;
+  onEditingChange?: (editing: boolean) => void;
   /** Student pages: on a phone, show each translation above its English instead of beside it */
   stackWhenNarrow?: boolean;
   /** Student pages: the page's own words. Teacher pages stay in English. */
@@ -46,6 +57,8 @@ export function LectureTranscript({
   interim,
   liveTranslations,
   onAddLine,
+  onEditLine,
+  onEditingChange,
   stackWhenNarrow = false,
   page = ENGLISH_PAGE,
   activePlayback,
@@ -223,12 +236,19 @@ export function LectureTranscript({
                     <div className="lecture-meta">
                       {/* The label starts the pair, so when stacked it goes with the translation */}
                       {stacked ? <span /> : lineLabel}
+                      {entry.edited && <EditedBadge label={t('edited')} title={t('editedTip')} />}
                       {renderCellActions(entry.id, idx + 1, 'en', t('english'))}
                     </div>
                     <div lang="en" style={{ fontSize }} className="caption-text-ltr font-semibold">
-                      <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
-                        {entry.english}
-                      </CaptionText>
+                      <EditableCaption
+                        text={entry.english}
+                        onSave={onEditLine && ((text) => onEditLine(entry.id, text))}
+                        onEditingChange={onEditingChange}
+                      >
+                        <CaptionText color={englishCaptionColor(entry.edited)} isDark={isDark}>
+                          {entry.english}
+                        </CaptionText>
+                      </EditableCaption>
                     </div>
                   </div>,
                   selectedLangs.map((code, langIndex) => {

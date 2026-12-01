@@ -9,6 +9,8 @@ export interface LectureEntry {
   english: string;
   translations: Partial<Record<LanguageCode, string>>;
   failedLangs: Partial<Record<LanguageCode, boolean>>;
+  /** The teacher corrected the English after it was spoken */
+  edited?: boolean;
 }
 
 const VALID_CODES = new Set<string>(SUPPORTED_LANGUAGES.map((l) => l.code));
@@ -28,7 +30,9 @@ export function createLectureEntry(english: string, timestamp = Date.now()): Lec
 export type LectureAction =
   | { type: 'replace'; entries: LectureEntry[] }
   | { type: 'add'; entry: LectureEntry }
-  | { type: 'resolve'; id: string; lang: LanguageCode; translation: string | null }
+  | { type: 'edit'; id: string; english: string }
+  /** `english` is the text that was translated: a result for text since edited is dropped */
+  | { type: 'resolve'; id: string; lang: LanguageCode; english?: string; translation: string | null }
   | { type: 'clear' };
 
 export function lectureReducer(entries: LectureEntry[], action: LectureAction): LectureEntry[] {
@@ -39,7 +43,25 @@ export function lectureReducer(entries: LectureEntry[], action: LectureAction): 
       return [];
     case 'add':
       return action.entry.english ? [...entries, action.entry] : entries;
+    case 'edit': {
+      const english = action.english.trim().slice(0, 500);
+      if (!english) return entries;
+      let changed = false;
+      const next = entries.map((entry) => {
+        if (entry.id !== action.id || entry.english === english) return entry;
+        changed = true;
+        // Clearing the translations makes the lecture translate the corrected line again
+        return { ...entry, english, translations: {}, failedLangs: {}, edited: true };
+      });
+      return changed ? next : entries;
+    }
     case 'resolve':
+      // A result for English the teacher has since corrected changes nothing
+      if (
+        action.english !== undefined &&
+        !entries.some((entry) => entry.id === action.id && entry.english === action.english)
+      )
+        return entries;
       return entries.map((entry) => {
         if (entry.id !== action.id) return entry;
         if (action.translation === null) {
@@ -94,6 +116,7 @@ export function loadLectureEntries(): LectureEntry[] {
         english,
         translations,
         failedLangs,
+        ...(item.edited === true ? { edited: true } : {}),
       });
     }
     return valid;
