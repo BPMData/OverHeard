@@ -1,6 +1,6 @@
 # OverHeard
 
-Real-time classroom speech transcription, multi-language translation, neural read-aloud, two-way conferences, and shared student lecture rooms — built for teachers and schools with zero required logins or accounts.
+Real-time classroom speech transcription, multi-language translation, neural read-aloud, two-person conversations, and shared student lecture rooms — built for teachers and schools with zero required logins or accounts.
 
 ---
 
@@ -11,7 +11,7 @@ Real-time classroom speech transcription, multi-language translation, neural rea
 - **Correct Misheard Lines**: On the teacher page, click any finished English caption (Columns, Subtitle, Lecture, or the pop-out) to fix it. The mic pauses while editing; Enter or clicking away saves, Esc cancels. The corrected line is translated again once (never per keystroke), shown in orange with an **edited** tag, and pushed to live student rooms. Student pages stay read-only, and clicking a translation gives a small shake and quiet blip as a reminder to correct the English instead.
 - **Conversation & Lecture Mode**:
   - **Lecture Mode + Live Student Rooms**: Records continuous timestamped English + multi-language transcripts. Create a PIN-protected room (`4–20` characters) to share a live `?room=CODE` stream with up to 200 students on their own devices (`Create room`, `Rejoin room`, `End room`). Students customize their language, dark/light theme, voice settings, read-aloud playback, and export readable lecture JSON (`Lecture for [room] on [date].json`).
-  - **Two-Way Conversation**: Side-by-side translation for 1-on-1 conferences with auto turn-taking or **Manual (`Space`)** turn switching (`Left Shift` / `Right Shift` select Speaker A or B), speaker/reader bubble placement, typed input, and JSON export/import.
+  - **Conversation**: Side-by-side translation for 1-on-1 conferences with auto turn-taking or **Manual (`Space`)** turn switching (`Left Shift` / `Right Shift` select Speaker A or B), speaker/reader bubble placement, typed input, and JSON export/import.
 - **Neural Text-to-Speech (Piper TTS + Meta MMS + Browser Fallback)**:
   - Runs Piper ONNX voice models locally in a browser Web Worker (`@mintplex-labs/piper-tts-web`, `@diffusionstudio/piper-wasm`, `onnxruntime-web`) and caches models in OPFS so previously downloaded voices play offline, falling back cleanly to `window.speechSynthesis` when needed.
   - Swahili, Haitian Creole, Somali, Indonesian and Turkish default to Meta MMS voices (int8 ONNX conversions of `facebook/mms-tts-<iso3>`, CC BY-NC 4.0, non-commercial), run in the same worker with ONNX Runtime and served from `bpmdata.github.io/overheard-voices`. See `docs/mms-voices.md`.
@@ -86,7 +86,7 @@ src/
   onDevice.ts                 # Chrome on-device Translator integration
   components/
     AboutModal.tsx            # How to Use OverHeard — Guide, FAQ & Privacy modal
-    ConversationMode.tsx      # Lecture & Two-Way Conversation modes
+    ConversationMode.tsx      # Lecture & Conversation modes
     VoiceSettingsModal.tsx    # Per-language Piper & browser voice defaults with previews
     DriveSaveModal.tsx        # Save to Google Drive modal (folder picker, OverHeard Saves, update vs copy)
     DriveLectureActions.tsx   # Save to Drive / Open from Drive buttons

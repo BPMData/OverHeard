@@ -285,7 +285,7 @@ export function FaceToFaceView({
             <button
               type="button"
               className="f2f-gear"
-              aria-label="Two-way settings"
+              aria-label="Conversation settings"
               aria-expanded={controlsOpen}
               onClick={onToggleControls}
             >

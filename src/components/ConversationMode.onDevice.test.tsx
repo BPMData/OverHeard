@@ -29,6 +29,8 @@ const translator = {
 
 beforeEach(() => {
   localStorage.clear();
+  // These tests work in Conversation; a first visit opens Lecture
+  localStorage.setItem('overheard.conversation', JSON.stringify({ mode: 'two-way' }));
   forgetReadySpeech();
   Recognition.available.mockClear();
   Recognition.install.mockClear();
@@ -85,7 +87,7 @@ describe('conversation with On this device', () => {
     // French, not the default Spanish: the previous test left Spanish translators cached
     localStorage.setItem(
       'overheard.conversation',
-      JSON.stringify({ a: { name: 'Me', lang: 'en' }, b: { name: 'Student', lang: 'fr' } })
+      JSON.stringify({ mode: 'two-way', a: { name: 'Me', lang: 'en' }, b: { name: 'Student', lang: 'fr' } })
     );
     mount('auto');
     await vi.waitFor(() => expect(translator.availability).toHaveBeenCalledTimes(4));
@@ -106,7 +108,7 @@ describe('conversation with On this device', () => {
     translator.availability.mockResolvedValue('available');
     localStorage.setItem(
       'overheard.conversation',
-      JSON.stringify({ a: { name: 'Me', lang: 'en' }, b: { name: 'Student', lang: 'fr' } })
+      JSON.stringify({ mode: 'two-way', a: { name: 'Me', lang: 'en' }, b: { name: 'Student', lang: 'fr' } })
     );
     mount('auto');
     await vi.waitFor(() =>
@@ -139,6 +141,8 @@ describe('conversation with On this device', () => {
 
 describe('languages "Only on this device" cannot translate', () => {
   beforeEach(() => {
+    // Nothing saved, so each test starts from its own initialLanguage (and in Lecture)
+    localStorage.clear();
     translator.availability.mockImplementation(async (pair?: { sourceLanguage: string; targetLanguage: string }) =>
       pair && [pair.sourceLanguage, pair.targetLanguage].some((l) => l === 'ht' || l === 'ps')
         ? 'unavailable'
@@ -164,6 +168,7 @@ describe('languages "Only on this device" cannot translate', () => {
 
   it('names them in two-way mode', async () => {
     show({ initialLanguage: 'ps' });
+    fireEvent.click(screen.getByRole('button', { name: 'Conversation' }));
     const alert = await screen.findByRole('alert');
     expect(alert.textContent).toContain('⚠ Pashto: “Only on this device” can’t translate this language');
   });

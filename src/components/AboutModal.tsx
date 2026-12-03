@@ -166,7 +166,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
               </li>
               <li>
                 <strong className="text-slate-800 dark:text-slate-200">Spacebar in Conversation / Lecture Mode:</strong>{' '}
-                In <strong className="text-slate-800 dark:text-slate-200">Two-Way Conversation</strong> with{' '}
+                In <strong className="text-slate-800 dark:text-slate-200">Conversation</strong> with{' '}
                 <strong className="text-slate-800 dark:text-slate-200">Manual (Press Space)</strong> turn-taking
                 enabled,{' '}
                 <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">Space</code>{' '}
@@ -235,7 +235,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
                 </p>
               </div>
               <div className="p-3 rounded-[3px] border border-[#CBD5E1] dark:border-[#243044] bg-[#F8FAFC] dark:bg-[#0B1120] space-y-1">
-                <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">Two-Way Conversation</div>
+                <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">Conversation</div>
                 <p className="text-slate-600 dark:text-[#94A3B8]">
                   Built for 1-on-1 conferences across two languages. Choose auto speaker switching or{' '}
                   <strong className="text-slate-800 dark:text-slate-200">Manual (Press Space)</strong>, or type messages
@@ -257,11 +257,11 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
                   Settings (Voices &amp; Privacy) &amp; Click-to-Read:
                 </strong>{' '}
                 Open <strong className="text-slate-800 dark:text-slate-200">Settings</strong> (gear icon on the main
-                bar, in Two-way and Lecture, and on Student room pages) to pick default Piper neural voices for{' '}
+                bar, in Conversation and Lecture, and on Student room pages) to pick default Piper neural voices for{' '}
                 <strong className="text-slate-800 dark:text-slate-200">English</strong>,{' '}
                 <strong className="text-slate-800 dark:text-slate-200">Spanish</strong>, and{' '}
                 <strong className="text-slate-800 dark:text-slate-200">Portuguese</strong> with instant audio previews.
-                In Two-way or Lecture, Settings also has{' '}
+                In Conversation or Lecture, Settings also has{' '}
                 <strong className="text-slate-800 dark:text-slate-200">Always show all lecture controls</strong> if you
                 never want the simple lecture toolbar. Click any line&apos;s play button to read aloud from there, or
                 toggle <strong className="text-slate-800 dark:text-slate-200">Read aloud</strong>.
@@ -275,13 +275,13 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
                   overheard_lecture_cs-1_2026-12-03.json
                 </code>
                 ). Re-open them anytime via <strong className="text-slate-800 dark:text-slate-200">Import JSON</strong>{' '}
-                in Columns, Subtitle, Lecture, or Two-way — no Google account required.
+                in Columns, Subtitle, Lecture, or Conversation — no Google account required.
               </li>
               <li className="flex items-start gap-2">
                 <Cloud className="w-4 h-4 shrink-0 text-[#5843A5] dark:text-[#A78BFA] mt-0.5" />
                 <span>
                   <strong className="text-slate-800 dark:text-slate-200">Google Drive Saves:</strong> Everywhere Export
-                  JSON is (Columns, Subtitle, Lecture, Two-way, and the student page),{' '}
+                  JSON is (Columns, Subtitle, Lecture, Conversation, and the student page),{' '}
                   <strong className="text-slate-800 dark:text-slate-200">Save to Drive</strong> automatically creates or
                   reuses an <strong className="text-slate-800 dark:text-slate-200">OverHeard Saves</strong> folder in
                   your Drive (or lets you pick/create another folder, update an existing file in place, or save a new

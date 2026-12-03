@@ -366,7 +366,7 @@ describe('ConversationMode Lecture mode', () => {
     expect(screen.getByText('pt:Quiz starts at noon')).toBeTruthy();
 
     // Switching back to Two-way stops continuous lecture speech
-    fireEvent.click(screen.getByRole('button', { name: 'Two-way' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Conversation' }));
     expect(rec.abort).toHaveBeenCalled();
     expect(screen.getByLabelText('Side A name')).toBeTruthy();
   });
@@ -640,7 +640,7 @@ it('pops the teacher lecture out into a floating window from the full toolbar', 
   expect(screen.getByRole('button', { name: 'Close pop-out' }).className).toContain('is-open');
 
   // Leaving Lecture mode closes the floating window
-  fireEvent.click(screen.getByRole('button', { name: 'Two-way' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Conversation' }));
   expect(win.close).toHaveBeenCalled();
 });
 

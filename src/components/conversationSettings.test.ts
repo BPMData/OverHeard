@@ -12,6 +12,16 @@ afterEach(() => {
   localStorage.clear();
 });
 describe('conversation settings', () => {
+  it('opens Lecture on a first visit, then whichever mode was used last', () => {
+    expect(loadConversationSettings().mode).toBe('lecture');
+    const settings = loadConversationSettings();
+    settings.mode = 'two-way';
+    saveConversationSettings(settings);
+    expect(loadConversationSettings().mode).toBe('two-way');
+    settings.mode = 'lecture';
+    saveConversationSettings(settings);
+    expect(loadConversationSettings().mode).toBe('lecture');
+  });
   it('uses the selected student language and restores all preferences', () => {
     expect(loadConversationSettings('ar').b.lang).toBe('ar');
     const settings = loadConversationSettings();

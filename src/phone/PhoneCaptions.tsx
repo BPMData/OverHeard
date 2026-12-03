@@ -20,7 +20,7 @@ export function modeOptions(current: PhoneMode, choose: (mode: PhoneMode) => voi
   const options: RadialOption[] = [
     { id: 'captions', label: 'Captions', icon: <Captions size={22} />, onSelect: () => choose('captions') },
     { id: 'lecture', label: 'Lecture', icon: <BookOpen size={22} />, onSelect: () => choose('lecture') },
-    { id: 'two-way', label: 'Two-way', icon: <Users size={22} />, onSelect: () => choose('two-way') },
+    { id: 'two-way', label: 'Convo', icon: <Users size={22} />, onSelect: () => choose('two-way') },
     ...extra,
   ];
   return options.map((option) => ({ ...option, current: option.id === current }));

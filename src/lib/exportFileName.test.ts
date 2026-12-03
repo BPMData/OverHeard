@@ -8,7 +8,7 @@ it('names each export by mode, room, and a year-month-day date that sorts', () =
   expect(exportFileName('lecture', null, day)).toBe('overheard_lecture_2026-12-03.json');
   expect(exportFileName('columns', undefined, day)).toBe('overheard_columns_2026-12-03.json');
   expect(exportFileName('subtitle', undefined, day)).toBe('overheard_subtitle_2026-12-03.json');
-  expect(exportFileName('two-way', undefined, day)).toBe('overheard_two-way_2026-12-03.json');
+  expect(exportFileName('conversation', undefined, day)).toBe('overheard_conversation_2026-12-03.json');
 });
 
 it('uses the local date, not UTC, so a late-evening export keeps that day', () => {

@@ -695,6 +695,18 @@
   background: #5843a5;
   color: #ffffff;
 }
+/* Conversation shortens to Convo when the toolbar is narrow */
+.conversation-submode .submode-short {
+  display: none;
+}
+@media (max-width: 600px) {
+  .conversation-submode .submode-long {
+    display: none;
+  }
+  .conversation-submode .submode-short {
+    display: inline;
+  }
+}
 .conversation-langs-btn {
   font-weight: 600;
 }
