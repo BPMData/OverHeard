@@ -1616,7 +1616,7 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
   gap: 6px;
 }
 
-/* Teacher: extra student links for one room (e.g. an ESL3 link with English audio only) */
+/* Teacher: student links for one room (the room's own code, plus e.g. an -esl2 link with English audio) */
 .room-setup-panel.room-links-panel {
   width: min(360px, calc(100vw - 32px));
   gap: 8px;
@@ -1653,6 +1653,13 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 }
 .room-links-code small {
   opacity: 0.75;
+}
+/* The room's own link: always live and full support, so it is gold and has no remove button */
+.room-links-main .room-links-code strong {
+  color: #b45309;
+}
+.conversation-dark .room-links-main .room-links-code strong {
+  color: #facc15;
 }
 .room-controls form.room-links-add {
   display: flex;

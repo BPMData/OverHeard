@@ -12,11 +12,11 @@
 
 ### Student links with limits
 
-One room can have up to 5 extra join codes (aliases), for example `murphy-p3-esl3`, each with a limit. The teacher adds them with **Student links** next to **Join code** (it suggests `<code>-esl3` names), and can copy, show join info for, or remove each one. Every link opens the same live room, so the teacher still needs only one tab and one microphone. The room's own code always has full support. Limits:
+One room can have up to 5 extra join codes (aliases), for example `murphy-p3-esl3`, each with a limit. The teacher adds them with **Student links** next to **Join code**, and can copy, show join info for, or remove each one. The panel always lists the room's own code first, in gold, with no remove button. The level defaults to the first one no link has yet (Full, then English audio, then English only), and the code fills in to match: `<code>-esl1` for Full, `-esl2` for English audio with text translations, `-esl3` for English only (a code the teacher typed is kept). Every link opens the same live room, so the teacher still needs only one tab and one microphone. The room's own code always has full support. Limits:
 
-- **Full support**: the same as the room's own code.
-- **English audio only** (`listen-english`): captions in the student's language, but read aloud only reads English. Translated lines have no play buttons, the voice is English, and tapping a line on a phone reads its English. **Paste text** still translates, but only reads English sentences aloud.
-- **English only** (`english-only`): no translation. My language is locked to English, with no translated column and no on-device translation. Read aloud is in English, and **Paste text** is not offered.
+- **Full audio and text translations** (`full`): the same as the room's own code.
+- **English audio with text translations** (`listen-english`): captions in the student's language, but read aloud only reads English. Translated lines have no play buttons, the voice is English, and tapping a line on a phone reads its English. **Paste text** still translates, but only reads English sentences aloud.
+- **English only; no translations** (`english-only`): no translation. My language is locked to English, with no translated column and no on-device translation. Read aloud is in English, and **Paste text** is not offered.
 
 The server decides the limit from the code the student joined (an `access` event comes before the first `snapshot` on the event stream, and `GET /api/rooms/:code` returns it too), never from a URL parameter. The student page shows a short note, for example *Your teacher set this link to English listening*. The limit is applied on desktop, the phone layout and the pop-out, and the page code reads it from `useStudentRoom(code).limit`. The student's own saved language is kept for other links. A limit is a nudge, not security: a student can always open a translator somewhere else.
 
