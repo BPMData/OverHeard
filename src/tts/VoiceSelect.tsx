@@ -1,3 +1,4 @@
+import { Pause, Play, Square } from 'lucide-react';
 import type { ConversationLanguage } from '../types';
 import { BROWSER_VOICE_ID, BROWSER_VOICE_LABEL, voiceDownloadLabel, voicesForLanguage } from './voices';
 import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
@@ -58,6 +59,8 @@ interface PlaybackToolbarProps {
   onTogglePause: () => void;
   onStop: () => void;
   page?: PageText;
+  /** Show pause/play/stop icons beside the words (the student room's large reading controls) */
+  withIcons?: boolean;
 }
 
 export function PlaybackToolbar({
@@ -66,7 +69,9 @@ export function PlaybackToolbar({
   onTogglePause,
   onStop,
   page: { t } = ENGLISH_PAGE,
+  withIcons = false,
 }: PlaybackToolbarProps) {
+  const iconProps = { size: 18, 'aria-hidden': true } as const;
   if (status === 'idle') return null;
   return (
     <>
@@ -78,11 +83,13 @@ export function PlaybackToolbar({
         </span>
       )}
       {status !== 'downloading' && (
-        <button type="button" onClick={onTogglePause}>
+        <button type="button" className={withIcons ? 'reading-toggle' : undefined} onClick={onTogglePause}>
+          {withIcons && (status === 'paused' ? <Play {...iconProps} /> : <Pause {...iconProps} />)}
           {status === 'paused' ? t('resume') : t('pause')}
         </button>
       )}
       <button type="button" onClick={onStop}>
+        {withIcons && <Square {...iconProps} />}
         {t('stop')}
       </button>
     </>

@@ -470,7 +470,6 @@ export function StudentRoom({ code }: { code: string }) {
         {voiceSelect}
         {settingsButton}
         {readAloudToggle}
-        {playbackControls}
         {pipButton}
         {exportButton}
         {fontButtons}
@@ -478,6 +477,20 @@ export function StudentRoom({ code }: { code: string }) {
         {reportButton}
         <PhoneLayoutReturn page={page} />
         <a href="/">{t('leaveRoom')}</a>
+        {/* Large and at the far end of the toolbar: the per-line pause button moves as reading
+            moves from line to line, so this one stays put. */}
+        {playback.status !== 'idle' && (
+          <div className="student-reading-bar" role="group" aria-label={t('readingAloud')}>
+            <PlaybackToolbar
+              status={playback.status}
+              downloadProgress={playback.downloadProgress}
+              onTogglePause={playback.togglePause}
+              onStop={playback.stop}
+              page={page}
+              withIcons
+            />
+          </div>
+        )}
       </div>
       <p className="conversation-help">{t('help')}</p>
       <p aria-live="polite">{statusText}</p>

@@ -927,6 +927,40 @@
   opacity: 0.8;
 }
 
+/* Student room (desktop): large Pause/Resume and Stop at the far end of the toolbar while reading
+   aloud. The per-line pause button moves with the reading; this one stays put. Purple like
+   Jump to latest; !important beats the toolbar's glossy button colors. */
+.student-reading-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.student-reading-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.student-reading-bar button.reading-toggle {
+  min-width: 120px;
+  justify-content: center;
+  background: #5843a5 !important;
+  border-color: #4b3891 !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(88, 67, 165, 0.35) !important;
+}
+.student-reading-bar button.reading-toggle:hover {
+  background: #4b3891 !important;
+}
+.student-reading-bar .tts-status-badge {
+  font-size: 14px;
+}
+
 /* Student room on a short screen (zoomed in, or a phone on its side) or a very small phone, where
    longer translated labels wrap: captions come first. Every control stays; the toolbar scrolls
    instead of filling the screen. */
