@@ -57,6 +57,28 @@ export const validPin = (value: string) => {
   return pin.length >= 4 && pin.length <= 20;
 };
 
+/**
+ * What a student join link allows. The room's own code is always `full`; a teacher can add extra
+ * codes (aliases) for the same room with a limit, e.g. English audio only for an ESL3 group.
+ * A nudge, not security: a student can always open a translator somewhere else.
+ */
+export const STUDENT_LIMITS = ['full', 'listen-english', 'english-only'] as const;
+export type StudentLimit = (typeof STUDENT_LIMITS)[number];
+export const isStudentLimit = (value: unknown): value is StudentLimit =>
+  typeof value === 'string' && (STUDENT_LIMITS as readonly string[]).includes(value);
+/** Extra student links one room can have, besides its own code */
+export const MAX_ROOM_ALIASES = 5;
+
+export interface RoomAlias {
+  code: string;
+  limit: StudentLimit;
+}
+
+/** Sent to one student before their first snapshot: the limit of the code they joined with. */
+export interface RoomAccess {
+  limit: StudentLimit;
+}
+
 export interface LectureState {
   entries: LectureEntry[];
   selectedLangs: LanguageCode[];
@@ -75,6 +97,7 @@ export interface RoomRejoinResponse {
   code: string;
   token: string;
   snapshot: RoomSnapshot;
+  aliases: RoomAlias[];
 }
 
 export interface RoomPatch extends Omit<LectureState, 'entries'> {

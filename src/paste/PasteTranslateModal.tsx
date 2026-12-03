@@ -30,6 +30,8 @@ interface PasteTranslateModalProps {
   defaultTo?: ConversationLanguage;
   /** Teacher page only: offer Save as MP3 */
   allowMp3?: boolean;
+  /** A student link the teacher set to English listening: only English sentences read aloud */
+  englishAudioOnly?: boolean;
 }
 
 type Phase = { kind: 'idle' } | { kind: 'working'; done: number } | { kind: 'error'; message: string };
@@ -41,6 +43,7 @@ export function PasteTranslateModal({
   page = ENGLISH_PAGE,
   defaultTo = 'es',
   allowMp3 = false,
+  englishAudioOnly = false,
 }: PasteTranslateModalProps) {
   const { t, languageName } = page;
   const [from, setFrom] = useState<ConversationLanguage>('en');
@@ -141,6 +144,7 @@ export function PasteTranslateModal({
     }
   };
 
+  const canRead = (lang: ConversationLanguage) => !englishAudioOnly || lang === 'en';
   const columns = useMemo<ConversationLanguage[]>(
     () => (sameLanguage ? [shown.from] : [shown.from, shown.to]),
     [sameLanguage, shown]
@@ -215,6 +219,11 @@ export function PasteTranslateModal({
             )}
           </div>
           <p className="paste-note">{t('pasteDeviceOnly')}</p>
+          {englishAudioOnly && (
+            <p className="paste-note" role="note">
+              {t('limitListenEnglish')}
+            </p>
+          )}
           <textarea
             className="paste-input"
             value={text}
@@ -242,12 +251,14 @@ export function PasteTranslateModal({
                 {columns.map((lang) => (
                   <div key={lang} className="paste-toolbar-col">
                     <strong>{languageName(lang)}</strong>
-                    <VoiceSelect
-                      lang={lang}
-                      value={resolveVoiceId(lang, voicePrefs)}
-                      ariaLabel={t('voice')}
-                      onChange={(voiceId) => updateVoicePref(lang, voiceId)}
-                    />
+                    {canRead(lang) && (
+                      <VoiceSelect
+                        lang={lang}
+                        value={resolveVoiceId(lang, voicePrefs)}
+                        ariaLabel={t('voice')}
+                        onChange={(voiceId) => updateVoicePref(lang, voiceId)}
+                      />
+                    )}
                     {allowMp3 && (
                       <button
                         type="button"
@@ -287,16 +298,18 @@ export function PasteTranslateModal({
                           lang={lang}
                           dir={dirOf(lang)}
                         >
-                          <button
-                            type="button"
-                            className="paste-play"
-                            disabled={!value}
-                            aria-label={t('pasteReadFrom', { row: index + 1, language: languageName(lang) })}
-                            title={t('pasteReadFrom', { row: index + 1, language: languageName(lang) })}
-                            onClick={() => reader.playFrom(index, lang)}
-                          >
-                            <Play size={14} aria-hidden="true" />
-                          </button>
+                          {canRead(lang) && (
+                            <button
+                              type="button"
+                              className="paste-play"
+                              disabled={!value}
+                              aria-label={t('pasteReadFrom', { row: index + 1, language: languageName(lang) })}
+                              title={t('pasteReadFrom', { row: index + 1, language: languageName(lang) })}
+                              onClick={() => reader.playFrom(index, lang)}
+                            >
+                              <Play size={14} aria-hidden="true" />
+                            </button>
+                          )}
                           <span className={value ? undefined : 'paste-pending'}>{value ?? '…'}</span>
                         </div>
                       );

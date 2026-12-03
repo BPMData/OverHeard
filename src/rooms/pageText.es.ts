@@ -63,6 +63,11 @@ export const SPANISH_TEXT: PageStrings = {
   help: 'Sigue los subtítulos de tu docente en tu idioma. Ábrelos en una ventana flotante para seguir leyendo mientras trabajas.',
   connecting: 'Conectando con tu docente…',
   waitingForRoom: 'Esperando a que tu docente abra la sala {code}…',
+  limitListenEnglish:
+    'Tu docente configuró este enlace para escuchar en inglés. Los subtítulos pueden estar en tu idioma, pero la lectura en voz alta es en inglés.',
+  limitEnglishOnly:
+    'Tu docente configuró este enlace solo en inglés. Los subtítulos y la lectura en voz alta son en inglés.',
+  setByTeacher: 'Lo eligió tu docente',
   waitingHint: 'Esta página se conecta automáticamente cuando tu docente empieza. Mantenla abierta.',
   connectionLost: 'Se perdió la conexión. Reconectando…',
   streamUnreadable: 'No se pudo leer la transmisión de la clase. Vuelve a entrar en la sala.',

@@ -60,7 +60,9 @@ async function stream(code: string) {
   const reader = response.body!.getReader();
   const decoder = new TextDecoder();
   let buffer = '';
-  return async () => {
+  // The `access` event (what this link allows) comes first; keep it aside for `limit()`
+  let limit: string | undefined;
+  const next = async () => {
     while (true) {
       const end = buffer.indexOf('\n\n');
       if (end >= 0) {
@@ -68,7 +70,8 @@ async function stream(code: string) {
         buffer = buffer.slice(end + 2);
         const event = /^event: (.+)$/m.exec(block)?.[1];
         const data = /^data: (.+)$/m.exec(block)?.[1];
-        if (event && data) return { event, data: JSON.parse(data) };
+        if (event === 'access' && data && limit === undefined) limit = JSON.parse(data).limit;
+        else if (event && data) return { event, data: JSON.parse(data) };
       } else {
         const { value, done } = await reader.read();
         if (done) throw new Error('Unexpected closed stream');
@@ -76,6 +79,7 @@ async function stream(code: string) {
       }
     }
   };
+  return Object.assign(next, { limit: () => limit });
 }
 
 // Reads raw SSE bytes until the first complete block for `event`, so tests can compare the
@@ -307,6 +311,119 @@ describe('live classroom rooms', () => {
     expect(wakeUp.data.teacherOnline).toBe(true);
     expect((await request(`/${code}`, 'PUT', patch('After restart'), rejoined.token)).status).toBe(403);
     expect((await request(`/${code}`, 'PUT', patch('After restart'), restarted.token)).status).toBe(200);
+  });
+});
+
+describe('extra student links (aliases)', () => {
+  const addAlias = (code: string, token: string, alias: string, limit = 'listen-english') =>
+    request(`/${code}/aliases`, 'POST', { code: alias, limit }, token);
+
+  it('opens the same live room from an alias and tells each student what their link allows', async () => {
+    const { code, token } = await create('murphy-p3');
+    const added = await addAlias(code, token, 'Murphy-P3-ESL3');
+    expect(added.status).toBe(201);
+    expect((await added.json()).aliases).toEqual([{ code: 'murphy-p3-esl3', limit: 'listen-english' }]);
+    expect((await addAlias(code, token, 'murphy-p3-eng', 'english-only')).status).toBe(201);
+
+    const main = await stream(code);
+    const esl3 = await stream('murphy-p3-esl3');
+    const english = await stream('murphy-p3-eng');
+    for (const next of [main, esl3, english]) expect((await next()).event).toBe('snapshot');
+    expect([main.limit(), esl3.limit(), english.limit()]).toEqual(['full', 'listen-english', 'english-only']);
+    expect(await (await request('/murphy-p3-esl3')).json()).toEqual({ ended: false, limit: 'listen-english' });
+
+    await request(`/${code}`, 'PUT', patch(), token);
+    for (const next of [main, esl3, english])
+      expect((await next()).data.entries[0].english).toBe('Gravity pulls objects down.');
+  });
+
+  it('validates alias codes and rejects collisions, reserved names and too many links', async () => {
+    const { code, token } = await create('murphy-p3');
+    const other = await create('jones-p1');
+    expect((await addAlias(code, 'wrong', 'murphy-p3-esl3')).status).toBe(403);
+    expect((await addAlias(code, token, 'x')).status).toBe(400);
+    expect((await addAlias(code, token, 'bad code!')).status).toBe(400);
+    expect((await addAlias(code, token, 'overheard')).status).toBe(400);
+    expect((await addAlias(code, token, 'murphy-p3-esl3', 'everything')).status).toBe(400);
+    expect((await addAlias(code, token, code)).status).toBe(409);
+    expect((await addAlias(code, token, 'jones-p1')).status).toBe(409);
+    expect((await addAlias(code, token, 'murphy-p3-esl3')).status).toBe(201);
+    expect((await addAlias(code, token, 'murphy-p3-esl3')).status).toBe(409);
+    expect((await addAlias(other.code, other.token, 'murphy-p3-esl3')).status).toBe(409);
+    // A new room cannot take a code that is already another room's link
+    expect((await request('', 'POST', { code: 'murphy-p3-esl3', pin: '1234' })).status).toBe(409);
+    for (let i = 2; i <= 5; i++) expect((await addAlias(code, token, `murphy-p3-g${i}`)).status).toBe(201);
+    expect((await addAlias(code, token, 'murphy-p3-g6')).status).toBe(400);
+    // Teacher routes only answer to the room's own code
+    expect((await addAlias('murphy-p3-esl3', token, 'murphy-p3-x')).status).toBe(404);
+    expect((await request('/murphy-p3-esl3', 'PUT', patch(), token)).status).toBe(404);
+  });
+
+  it('removes an alias: its students are sent away and the code is free again', async () => {
+    const { code, token } = await create('murphy-p3');
+    await addAlias(code, token, 'murphy-p3-esl3');
+    const main = await stream(code);
+    const esl3 = await stream('murphy-p3-esl3');
+    await main();
+    await esl3();
+    expect((await request(`/${code}/aliases/nope`, 'DELETE', undefined, token)).status).toBe(404);
+    expect((await request(`/${code}/aliases/murphy-p3-esl3`, 'DELETE', undefined, 'wrong')).status).toBe(403);
+    const removed = await request(`/${code}/aliases/murphy-p3-esl3`, 'DELETE', undefined, token);
+    expect(removed.status).toBe(200);
+    expect((await removed.json()).aliases).toEqual([]);
+    expect((await esl3()).event).toBe('expired');
+    expect((await request('/murphy-p3-esl3')).status).toBe(404);
+    expect((await request('/murphy-p3-esl3/events')).status).toBe(404);
+    // The main link is untouched
+    await request(`/${code}`, 'PUT', patch(), token);
+    expect((await main()).event).toBe('patch');
+    expect((await request('', 'POST', { code: 'murphy-p3-esl3', pin: '1234' })).status).toBe(201);
+  });
+
+  it('keeps aliases when the teacher rejoins with the PIN, and after the room ends', async () => {
+    const { code, token } = await create('murphy-p3', '9876');
+    await addAlias(code, token, 'murphy-p3-esl3', 'english-only');
+    const rejoined = await (await request(`/${code}/rejoin`, 'POST', { pin: '9876' })).json();
+    expect(rejoined.aliases).toEqual([{ code: 'murphy-p3-esl3', limit: 'english-only' }]);
+    expect((await addAlias(code, token, 'murphy-p3-old-tab')).status).toBe(403);
+    const listed = await request(`/${code}/aliases`, 'GET', undefined, rejoined.token);
+    expect((await listed.json()).aliases).toEqual(rejoined.aliases);
+    expect((await request(`/${code}/aliases`)).status).toBe(403);
+    await request(`/${code}`, 'DELETE', undefined, rejoined.token);
+    expect(await (await request('/murphy-p3-esl3')).json()).toEqual({ ended: true, limit: 'english-only' });
+    const restarted = await (await request(`/${code}/rejoin`, 'POST', { pin: '9876' })).json();
+    expect(restarted.aliases).toEqual([{ code: 'murphy-p3-esl3', limit: 'english-only' }]);
+  });
+
+  it('expires aliases with their room, freeing the codes', async () => {
+    const { code, token } = await create('murphy-p3');
+    await addAlias(code, token, 'murphy-p3-esl3');
+    const esl3 = await stream('murphy-p3-esl3');
+    await esl3();
+    clock += 8 * 60 * 60_000 + 1;
+    service.sweep();
+    expect((await esl3()).event).toBe('expired');
+    expect((await request('/murphy-p3-esl3')).status).toBe(404);
+    expect((await request('', 'POST', { code: 'murphy-p3-esl3', pin: '1234' })).status).toBe(201);
+  });
+
+  it('counts students on every link toward the room reader and join limits', async () => {
+    service.close();
+    service = createRoomRouter({ now: () => clock, joinsPerMinute: 2 });
+    server.closeAllConnections();
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+    const app = express();
+    app.use('/api/rooms', service.router);
+    server = await new Promise<Server>((resolve) => {
+      const instance = app.listen(0, '127.0.0.1', () => resolve(instance));
+    });
+    base = `http://127.0.0.1:${(server.address() as { port: number }).port}/api/rooms`;
+    const { code, token } = await create('murphy-p3');
+    await addAlias(code, token, 'murphy-p3-esl3');
+    await stream(code);
+    await stream('murphy-p3-esl3');
+    expect((await request('/murphy-p3-esl3/events')).status).toBe(429);
+    expect((await request(`/${code}/events`)).status).toBe(429);
   });
 });
 

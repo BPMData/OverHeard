@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { applyPatch, type RoomSnapshot } from './protocol';
+import { applyPatch, isStudentLimit, type RoomSnapshot, type StudentLimit } from './protocol';
 import type { PageTextKey } from './pageText';
 
 /** How often a student page checks whether the teacher has opened the room. */
@@ -16,6 +16,9 @@ export function useStudentRoom(code: string) {
   const [connected, setConnected] = useState(false);
   const [waiting, setWaiting] = useState(false);
   const [error, setError] = useState<StudentRoomNotice | null>('connecting');
+  // What the teacher allows on the link this page joined (the server says, before the first
+  // snapshot). Read by every part of the page that translates or reads aloud.
+  const [limit, setLimit] = useState<StudentLimit>('full');
   // Bumped to open a fresh event stream once the room exists again
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -54,6 +57,15 @@ export function useStudentRoom(code: string) {
       poll();
     };
 
+    events.addEventListener('access', (event) => {
+      if (disposed) return;
+      try {
+        const value = JSON.parse((event as MessageEvent).data)?.limit;
+        if (isStudentLimit(value)) setLimit(value);
+      } catch {
+        /* Keep the last limit this link was given */
+      }
+    });
     events.addEventListener('snapshot', (event) => {
       if (disposed) return;
       try {
@@ -105,5 +117,5 @@ export function useStudentRoom(code: string) {
       events.close();
     };
   }, [code, attempt]);
-  return { snapshot, connected, error, waiting };
+  return { snapshot, connected, error, waiting, limit };
 }

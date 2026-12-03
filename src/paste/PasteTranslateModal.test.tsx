@@ -103,6 +103,17 @@ describe('PasteTranslateModal', () => {
     expect(mocks.synthesizeWav).toHaveBeenCalledWith('ES:One.', expect.any(String));
   });
 
+  it('on an English-listening link, only English sentences can be read aloud', async () => {
+    render(<PasteTranslateModal isOpen onClose={vi.fn()} isDark={false} defaultTo="es" englishAudioOnly />);
+    paste('One. Two.');
+    await screen.findByText('ES:Two.');
+    expect(screen.getByRole('note').textContent).toMatch(/English listening/);
+    expect(screen.queryByRole('button', { name: 'Read from #1 in Spanish' })).toBeNull();
+    expect(screen.getAllByLabelText('Voice')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Read from #1 in English' }));
+    expect(mocks.speak).toHaveBeenCalledWith('One.', expect.objectContaining({ lang: 'en' }));
+  });
+
   it('just splits the text when both languages match', async () => {
     render(<PasteTranslateModal isOpen onClose={vi.fn()} isDark={false} defaultTo="es" />);
     fireEvent.change(screen.getByLabelText('To'), { target: { value: 'en' } });

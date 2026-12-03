@@ -101,6 +101,22 @@ while (!text.includes('event: snapshot\ndata: ') || !text.includes('Hola clase.'
 }
 assert.ok(!text.includes(token));
 await reader.cancel();
+const alias = `${code}-esl3`;
+assert.equal((await fetch(`${base}/${code}/aliases`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+  body: JSON.stringify({ code: alias, limit: 'listen-english' }),
+})).status, 201);
+assert.deepEqual(await (await fetch(`${base}/${alias}`)).json(), { ended: false, limit: 'listen-english' });
+const aliasStream = await fetch(`${base}/${alias}/events`, { signal: AbortSignal.timeout(5000) });
+const aliasReader = aliasStream.body.getReader();
+let aliasText = '';
+while (!aliasText.includes('Hola clase.')) {
+  const chunk = await aliasReader.read();
+  assert.equal(chunk.done, false);
+  aliasText += decoder.decode(chunk.value, { stream: true });
+}
+assert.ok(aliasText.indexOf('event: access\ndata: {"limit":"listen-english"}') < aliasText.indexOf('event: snapshot'));
+await aliasReader.cancel();
 assert.equal((await fetch(`${base}/${code}`, {
   method: 'DELETE', headers: { Authorization: `Bearer ${token}` },
 })).status, 200);
@@ -113,7 +129,7 @@ assert.equal(restartSnapshot.ended, false);
 assert.equal((await fetch(`${base}/${code}`, {
   method: 'DELETE', headers: { Authorization: `Bearer ${restartToken}` },
 })).status, 200);
-console.log('Room publish, PIN rejoin, ended restart, and student event stream passed.');
+console.log('Room publish, PIN rejoin, ended restart, student link, and student event stream passed.');
 NODE
 
 echo "smoke test passed"

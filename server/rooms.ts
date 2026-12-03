@@ -7,10 +7,15 @@ import {
   normalizePin,
   normalizeRoomCode,
   isReservedRoomCode,
+  isStudentLimit,
+  MAX_ROOM_ALIASES,
   parsePatch,
   validPin,
   validRoomCode,
+  type RoomAccess,
+  type RoomAlias,
   type RoomSnapshot,
+  type StudentLimit,
 } from '../src/rooms/protocol.ts';
 import { createRateLimiter } from './rateLimit.ts';
 
@@ -21,7 +26,10 @@ interface Room {
   snapshot: RoomSnapshot;
   touchedAt: number;
   publishedAt: number;
-  clients: Set<Response>;
+  /** Each connected student and the code they joined with (the room's own code or an alias) */
+  clients: Map<Response, string>;
+  /** Extra student codes for this room and what each one allows */
+  aliases: Map<string, StudentLimit>;
   /** Set while a teacher page that said it was closing has a few seconds to come back */
   leaveTimer?: ReturnType<typeof setTimeout>;
   /** How many times a teacher page has said it was closing */
@@ -61,6 +69,19 @@ export function createRoomRouter({
 } = {}) {
   const router = express.Router();
   const rooms = new Map<string, Room>();
+  // Alias code → the room's own code. Aliases share one namespace with room codes.
+  const aliasOf = new Map<string, string>();
+  /** The room a student code opens, the room's own code, and what that code allows */
+  const resolve = (raw: string) => {
+    const code = normalizeRoomCode(raw);
+    const own = rooms.get(code);
+    if (own) return { room: own, roomCode: code, limit: 'full' as StudentLimit };
+    const roomCode = aliasOf.get(code);
+    const room = roomCode ? rooms.get(roomCode) : undefined;
+    const limit = room?.aliases.get(code);
+    return room && roomCode && limit ? { room, roomCode, limit } : null;
+  };
+  const aliasList = (room: Room): RoomAlias[] => [...room.aliases].map(([code, limit]) => ({ code, limit }));
   const creates = createRateLimiter(createsPerMinute, 60_000, now);
   const rejoins = createRateLimiter(20, 60_000, now);
   const joins = createRateLimiter(joinsPerMinute, 60_000, now);
@@ -71,7 +92,7 @@ export function createRoomRouter({
   const broadcast = (room: Room, event: string, value: unknown) => {
     if (room.clients.size === 0) return;
     const frame = formatEvent(event, value);
-    for (const client of room.clients) writeEvent(client, frame);
+    for (const client of room.clients.keys()) writeEvent(client, frame);
   };
   const isExpired = (room: Room) => now() - room.touchedAt > (room.snapshot.ended ? 60 * 60_000 : 8 * 60 * 60_000);
   // One log line per minute while rooms exist, so Cloud Run logs show how close the single
@@ -111,16 +132,17 @@ export function createRoomRouter({
   const sweep = () => {
     for (const [code, room] of rooms) {
       if (isExpired(room)) {
-        for (const client of room.clients) {
+        for (const client of room.clients.keys()) {
           send(client, 'expired', {});
           client.end();
         }
         cancelLeave(room);
+        for (const alias of room.aliases.keys()) aliasOf.delete(alias);
         rooms.delete(code);
       } else {
         // Fallback for a crash, sleep or lost connection, when no "leaving" message arrives
         if (now() - room.publishedAt > 35_000) markTeacherOffline(room);
-        for (const client of room.clients) client.write(': heartbeat\n\n');
+        for (const client of room.clients.keys()) client.write(': heartbeat\n\n');
       }
     }
     creates.prune();
@@ -163,6 +185,10 @@ export function createRoomRouter({
       res.status(400).json({ error: `“${code}” is reserved. Choose another room code.` });
       return;
     }
+    if (aliasOf.has(code)) {
+      res.status(409).json({ error: 'That code is a student link for another room. Choose another room code.' });
+      return;
+    }
     const existing = rooms.get(code);
     if (existing) {
       res.status(409).json({
@@ -181,7 +207,8 @@ export function createRoomRouter({
       pinHash,
       touchedAt: now(),
       publishedAt: now(),
-      clients: new Set(),
+      clients: new Map(),
+      aliases: new Map(),
       leaves: 0,
       snapshot: { ...emptyLecture(), revision: 0, teacherOnline: true, ended: false },
     });
@@ -214,16 +241,18 @@ export function createRoomRouter({
     room.touchedAt = room.publishedAt = now();
     room.snapshot = { ...room.snapshot, ended: false, teacherOnline: true, revision: room.snapshot.revision + 1 };
     broadcast(room, 'snapshot', room.snapshot);
-    res.json({ code, token: room.token, snapshot: room.snapshot });
+    res.json({ code, token: room.token, snapshot: room.snapshot, aliases: aliasList(room) });
   });
 
   router.get('/:code/events', (req, res) => {
-    const room = rooms.get(normalizeRoomCode(req.params.code));
-    if (!room || isExpired(room)) {
+    const found = resolve(req.params.code);
+    if (!found || isExpired(found.room)) {
       res.status(404).json({ error: 'Room not found. Check the code or ask your teacher for a new link.' });
       return;
     }
-    if (room.clients.size >= 200 || joins.isLimited(`${req.ip || 'unknown'}:${normalizeRoomCode(req.params.code)}`)) {
+    const { room, roomCode, limit } = found;
+    // Every link to a room shares its reader and join limits: it is still one class's stream
+    if (room.clients.size >= 200 || joins.isLimited(`${req.ip || 'unknown'}:${roomCode}`)) {
       res.status(429).json({ error: 'Room connection limit reached.' });
       return;
     }
@@ -235,18 +264,21 @@ export function createRoomRouter({
     });
     res.flushHeaders();
     res.write('retry: 2000\n\n');
-    room.clients.add(res);
+    room.clients.set(res, normalizeRoomCode(req.params.code));
     res.on('close', () => room.clients.delete(res));
+    // Before the first snapshot, so a limited page never shows what its link does not allow
+    const access: RoomAccess = { limit };
+    send(res, 'access', access);
     send(res, 'snapshot', room.snapshot);
   });
 
   router.get('/:code', (req, res) => {
-    const room = rooms.get(normalizeRoomCode(req.params.code));
-    if (!room || isExpired(room)) {
+    const found = resolve(req.params.code);
+    if (!found || isExpired(found.room)) {
       res.status(404).json({ error: 'Room not found. Check the code or ask your teacher for a new link.' });
       return;
     }
-    res.json({ ended: room.snapshot.ended });
+    res.json({ ended: found.room.snapshot.ended, limit: found.limit });
   });
 
   router.use('/:code', (req, res, next) => {
@@ -303,6 +335,60 @@ export function createRoomRouter({
       res.status(400).json({ error: error instanceof Error ? error.message : 'Invalid room update.' });
     }
   });
+  // Extra student links for this room. Only the teacher (with the room's own code) can change them.
+  router.get('/:code/aliases', (_req, res) => {
+    res.json({ aliases: aliasList(res.locals.room) });
+  });
+  router.post('/:code/aliases', express.json({ limit: '1kb' }), (req, res) => {
+    const room: Room = res.locals.room;
+    const roomCode = normalizeRoomCode(req.params.code);
+    if (typeof req.body?.code !== 'string' || !isStudentLimit(req.body?.limit)) {
+      res.status(400).json({ error: 'Enter a link code and choose what it allows.' });
+      return;
+    }
+    const alias = normalizeRoomCode(req.body.code);
+    if (!validRoomCode(alias)) {
+      res.status(400).json({ error: 'Use 3–40 letters, numbers, or hyphens for the link code.' });
+      return;
+    }
+    if (isReservedRoomCode(alias)) {
+      res.status(400).json({ error: `“${alias}” is reserved. Choose another link code.` });
+      return;
+    }
+    if (alias === roomCode || room.aliases.has(alias)) {
+      res.status(409).json({ error: 'This room already has that link.' });
+      return;
+    }
+    if (rooms.has(alias) || aliasOf.has(alias)) {
+      res.status(409).json({ error: 'That code is already in use. Choose another link code.' });
+      return;
+    }
+    if (room.aliases.size >= MAX_ROOM_ALIASES) {
+      res.status(400).json({ error: `A room can have up to ${MAX_ROOM_ALIASES} extra student links.` });
+      return;
+    }
+    room.aliases.set(alias, req.body.limit);
+    aliasOf.set(alias, roomCode);
+    res.status(201).json({ aliases: aliasList(room) });
+  });
+  router.delete('/:code/aliases/:alias', (req, res) => {
+    const room: Room = res.locals.room;
+    const alias = normalizeRoomCode(req.params.alias);
+    if (!room.aliases.has(alias)) {
+      res.status(404).json({ error: 'This room has no such link.' });
+      return;
+    }
+    room.aliases.delete(alias);
+    aliasOf.delete(alias);
+    // Students on a removed link now see the waiting page, as if the room had expired
+    for (const [client, joined] of room.clients) {
+      if (joined !== alias) continue;
+      send(client, 'expired', {});
+      client.end();
+      room.clients.delete(client);
+    }
+    res.json({ aliases: aliasList(room) });
+  });
   router.delete('/:code', (_req, res) => {
     const room: Room = res.locals.room;
     cancelLeave(room);
@@ -327,9 +413,10 @@ export function createRoomRouter({
       clearInterval(timer);
       for (const room of rooms.values()) {
         cancelLeave(room);
-        for (const client of room.clients) client.end();
+        for (const client of room.clients.keys()) client.end();
       }
       rooms.clear();
+      aliasOf.clear();
     },
   };
 }

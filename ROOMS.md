@@ -10,6 +10,18 @@
 5. **Pop out lecture** displays a compact floating caption window on browsers supporting Document Picture-in-Picture, with hover controls to toggle visible lines and arrange multiple lines stacked or side-by-side. Students have no microphone, transcript editing, or teacher session controls. The main lecture tab must remain open.
 6. **Export JSON** saves the full finalized transcript, translations, timestamps, and selected languages to a device file. **Import JSON** validates and replaces the teacher's transcript (with confirmation if it already contains entries); a connected room receives the replacement. Imported lectures start paused.
 
+### Student links with limits
+
+One room can have up to 5 extra join codes (aliases), for example `murphy-p3-esl3`, each with a limit. The teacher adds them with **Student links** next to **Join code** (it suggests `<code>-esl3` names), and can copy, show join info for, or remove each one. Every link opens the same live room, so the teacher still needs only one tab and one microphone. The room's own code always has full support. Limits:
+
+- **Full support**: the same as the room's own code.
+- **English audio only** (`listen-english`): captions in the student's language, but read aloud only reads English. Translated lines have no play buttons, the voice is English, and tapping a line on a phone reads its English. **Paste text** still translates, but only reads English sentences aloud.
+- **English only** (`english-only`): no translation. My language is locked to English, with no translated column and no on-device translation. Read aloud is in English, and **Paste text** is not offered.
+
+The server decides the limit from the code the student joined (an `access` event comes before the first `snapshot` on the event stream, and `GET /api/rooms/:code` returns it too), never from a URL parameter. The student page shows a short note, for example *Your teacher set this link to English listening*. The limit is applied on desktop, the phone layout and the pop-out, and the page code reads it from `useStudentRoom(code).limit`. The student's own saved language is kept for other links. A limit is a nudge, not security: a student can always open a translator somewhere else.
+
+Alias codes follow the room-code rules, cannot use reserved names, and cannot be another live room's code or link (and a new room cannot take a code that is a link). They last as long as the room: **Rejoin room** keeps them, they stay readable while an ended room lasts, and they expire with it. Removing a link sends its students to the waiting page. All links share the room's 200-reader limit and its per-minute join limit. Teacher routes (`GET`/`POST /api/rooms/:code/aliases`, `DELETE /api/rooms/:code/aliases/:alias`) need the teacher token and the room's own code.
+
 Room creation shares the teacher's current lecture history, including an imported lecture. Clear the lecture first to start with an empty transcript. Any student with the room code/link can read the shared transcript; there are no student accounts or names.
 
 ## Lifetime and deployment

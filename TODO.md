@@ -13,6 +13,14 @@
 
 ## Open
 
+### Student link limits: listen in the teacher's spoken language
+
+Student links (`ROOMS.md`, "Student links with limits") can limit read-aloud to English. "English"
+really means "the language the teacher speaks", which is always English today.
+
+- [ ] When lectures can be spoken in another language, make the limited read-aloud language follow
+      the lecture's spoken language, and let the teacher choose it per link if needed.
+
 ### Student page language: more languages
 
 Students can switch the student room's own words (buttons, labels, status messages) to another
@@ -77,7 +85,6 @@ or MMS voices; encoder ported from AllHail's `mp3Export.ts`).
 - [ ] Try a full-length handout on a school Chromebook: translation speed and MP3 time.
 - [ ] Languages with no on-device model (Haitian Creole, Somali, Pashto) show a "can't translate
       on this device" message. Revisit if small models appear.
-- [ ] Once alias join links with student limits land, hide or limit the panel under `english-only`.
 
 ### Rework the column view for the "laptop on the desk" use case
 

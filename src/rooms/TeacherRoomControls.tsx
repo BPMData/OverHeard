@@ -13,6 +13,7 @@ import type { LectureState } from './protocol';
 import { displayRoomUrl, loadShortLinkBase, studentRoomUrl } from './roomLink';
 import { OFFLINE_TITLE, useOnline } from '../app/useOnline';
 import { InfoPopover } from '../components/DropdownMenu';
+import { LIMIT_LABELS, StudentLinks } from './StudentLinks';
 
 const STATUS_RANK: Record<RoomLiveStatus, number> = {
   live: 0,
@@ -62,17 +63,31 @@ export function TeacherRoomControls({
   /** The Create or Rejoin form closed without a room being made */
   onSetupClosed?: () => void;
 }) {
-  const { room, status, busy, unavailable, canRetry, create, rejoin, end, retryLast, clearRetry } = useTeacherRoom(
-    state,
-    onRestore
-  );
+  const {
+    room,
+    status,
+    busy,
+    unavailable,
+    canRetry,
+    create,
+    rejoin,
+    end,
+    retryLast,
+    clearRetry,
+    aliases,
+    aliasStatus,
+    addAlias,
+    removeAlias,
+  } = useTeacherRoom(state, onRestore);
   const online = useOnline();
   useEffect(() => {
     onRoomCodeChange?.(room?.code ?? null);
   }, [room?.code, onRoomCodeChange]);
   // Prefill the most recent class code so one posted link works day after day
   const [code, setCode] = useState(() => loadRoomHistory()[0]?.code ?? '');
-  const [showJoinCard, setShowJoinCard] = useState(false);
+  // The code shown full-screen: the room's own code or one of its student links
+  const [joinCode, setJoinCode] = useState<string | null>(null);
+  const showJoinCard = joinCode !== null;
   // Glow on Show join code until it has been opened once for this room
   const [joinShownFor, setJoinShownFor] = useState<string | null>(null);
   const [shortBase, setShortBase] = useState<string | null>(null);
@@ -213,7 +228,7 @@ export function TeacherRoomControls({
   }, [historyEntries, liveOnly, liveStatuses]);
 
   useEffect(() => {
-    if (!room || !visible) setShowJoinCard(false);
+    if (!room || !visible) setJoinCode(null);
   }, [room, visible]);
   const hasRoom = Boolean(room);
   useEffect(() => {
@@ -229,7 +244,7 @@ export function TeacherRoomControls({
   useEffect(() => {
     if (!showJoinCard) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setShowJoinCard(false);
+      if (event.key === 'Escape') setJoinCode(null);
     };
     window.addEventListener('keydown', onKeyDown);
     const opener = joinButtonRef.current;
@@ -241,6 +256,7 @@ export function TeacherRoomControls({
   }, [showJoinCard]);
 
   const link = room ? studentRoomUrl(room.code, shortBase) : '';
+  const joinLimit = aliases.find((alias) => alias.code === joinCode)?.limit;
   return (
     <div id={id} className="room-controls" hidden={!visible || (!room && !showSetup)}>
       {room ? (
@@ -273,7 +289,7 @@ export function TeacherRoomControls({
             className={`room-show-join inline-flex items-center gap-1.5${joinShownFor === room.code ? '' : ' oh-beckon'}`}
             aria-label="Show join code"
             onClick={() => {
-              setShowJoinCard(true);
+              setJoinCode(room.code);
               setJoinShownFor(room.code);
             }}
           >
@@ -281,13 +297,22 @@ export function TeacherRoomControls({
             <span className="oh-wide-xl">Show join code</span>
             <span className="oh-narrow-xl">Join code</span>
           </button>
-          {showJoinCard && (
+          <StudentLinks
+            roomCode={room.code}
+            aliases={aliases}
+            status={aliasStatus}
+            shortBase={shortBase}
+            onAdd={addAlias}
+            onRemove={(code) => void removeAlias(code)}
+            onShowJoin={setJoinCode}
+          />
+          {showJoinCard && joinCode && (
             <div
               className="room-join-card"
               role="dialog"
               aria-modal="true"
               aria-label="Join this room"
-              onClick={() => setShowJoinCard(false)}
+              onClick={() => setJoinCode(null)}
               onKeyDown={(event) => {
                 // Close is the card's only control; Tab must not reach End room hidden behind it
                 if (event.key === 'Tab') event.preventDefault();
@@ -298,20 +323,25 @@ export function TeacherRoomControls({
                 ref={joinCloseRef}
                 className="room-join-card-close"
                 aria-label="Close join info"
-                onClick={() => setShowJoinCard(false)}
+                onClick={() => setJoinCode(null)}
               >
                 <X size={28} />
               </button>
-              <p className="room-join-card-lead">Follow the live captions in your language</p>
+              <p className="room-join-card-lead">
+                {joinLimit === 'english-only'
+                  ? 'Follow the live captions in English'
+                  : 'Follow the live captions in your language'}
+                {joinLimit && joinLimit !== 'full' && ` · ${LIMIT_LABELS[joinLimit]}`}
+              </p>
               <p className="room-join-card-url">
                 {/* Break only after the host, never inside the room code */}
-                <span>{displayRoomUrl(room.code, shortBase).slice(0, -room.code.length)}</span>
+                <span>{displayRoomUrl(joinCode, shortBase).slice(0, -joinCode.length)}</span>
                 <wbr />
-                <span className="room-join-card-code">{room.code}</span>
+                <span className="room-join-card-code">{joinCode}</span>
               </p>
               {!shortBase && (
                 <p className="room-join-card-alt">
-                  or open <strong>{window.location.host}</strong> and enter code <strong>{room.code}</strong>
+                  or open <strong>{window.location.host}</strong> and enter code <strong>{joinCode}</strong>
                 </p>
               )}
             </div>

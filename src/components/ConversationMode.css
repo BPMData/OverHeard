@@ -1616,6 +1616,62 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
   gap: 6px;
 }
 
+/* Teacher: extra student links for one room (e.g. an ESL3 link with English audio only) */
+.room-setup-panel.room-links-panel {
+  width: min(360px, calc(100vw - 32px));
+  gap: 8px;
+}
+.room-links-hint {
+  margin: 0;
+  padding-right: 22px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.room-links-add .room-links-hint {
+  padding-right: 0;
+}
+.room-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.room-links-list li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.room-links-code {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.room-links-code small {
+  opacity: 0.75;
+}
+.room-controls form.room-links-add {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+}
+.room-controls form.room-links-add .room-setup-submit {
+  align-self: flex-start;
+}
+
+/* Student: why this link reads aloud only in English (a teacher's limit) */
+.room-limit-note {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
 /* Paste text to translate (teacher Lecture toolbar and student room) */
 .paste-body {
   display: flex;
