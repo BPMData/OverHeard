@@ -519,7 +519,7 @@ export function TwoWayView({
             <button
               type="button"
               className="conversation-gear"
-              aria-label="Two-way settings"
+              aria-label="Conversation settings"
               aria-expanded={controlsOpen}
               onClick={onOpenControls}
             >

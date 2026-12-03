@@ -189,7 +189,7 @@ export function useTwoWayWorkspace({
     const url = URL.createObjectURL(new Blob([exportContent()], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = exportFileName('two-way');
+    link.download = exportFileName('conversation');
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };

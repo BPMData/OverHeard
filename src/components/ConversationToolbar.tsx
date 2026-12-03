@@ -114,8 +114,12 @@ export function ConversationToolbar({
             aria-pressed={!isLecture}
             className={!isLecture ? 'is-active' : ''}
             onClick={() => switchSubMode('two-way')}
+            aria-label="Conversation"
           >
-            Two-way
+            <span className="submode-long">Conversation</span>
+            <span className="submode-short" aria-hidden="true">
+              Convo
+            </span>
           </button>
           <button
             type="button"
@@ -198,7 +202,7 @@ export function ConversationToolbar({
                 title="Save this conversation as an OverHeard JSON file in Google Drive"
                 getJson={exportContent}
                 canSave={messages.length > 0}
-                fileName={() => exportFileName('two-way')}
+                fileName={() => exportFileName('conversation')}
                 saveKey="two-way"
                 onSaved={(result) => {
                   setUiError('');
@@ -215,8 +219,8 @@ export function ConversationToolbar({
               <OpenJsonFromDriveButton
                 className="inline-flex items-center justify-center gap-1.5"
                 parse={parseImport}
-                pickerTitle="Open an OverHeard two-way conversation JSON from Google Drive"
-                title="Open a saved two-way conversation JSON file from Google Drive"
+                pickerTitle="Open an OverHeard Conversation JSON from Google Drive"
+                title="Open a saved Conversation JSON file from Google Drive"
                 onImport={(imported, file) => {
                   applyImport(imported);
                   setDriveStatus({ message: `Opened "${file.name}" from Google Drive.` });
@@ -300,7 +304,7 @@ export function ConversationToolbar({
           type="button"
           className="conversation-exit"
           onClick={exit}
-          title={`Leave ${isLecture ? 'Lecture' : 'Two-way'} and go back to ${returnViewName} view`}
+          title={`Leave ${isLecture ? 'Lecture' : 'Conversation'} and go back to ${returnViewName} view`}
           aria-label={`Back to ${returnViewName} view`}
         >
           <span aria-hidden="true">← </span>

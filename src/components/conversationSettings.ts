@@ -41,7 +41,8 @@ export function parseConversationSettings(
   initialLanguage: ConversationLanguage = 'es'
 ): ConversationSettings {
   const defaults: ConversationSettings = {
-    mode: 'two-way',
+    // First visit opens Lecture; after that the last-used mode wins
+    mode: 'lecture',
     showAllLectureControls: false,
     alwaysShowAllLectureControls: false,
     a: { name: 'Me', lang: 'en' },
@@ -56,7 +57,7 @@ export function parseConversationSettings(
   try {
     const saved = JSON.parse(raw || 'null');
     if (!saved) return defaults;
-    defaults.mode = saved.mode === 'lecture' ? 'lecture' : 'two-way';
+    defaults.mode = saved.mode === 'two-way' ? 'two-way' : 'lecture';
     defaults.showAllLectureControls = saved.showAllLectureControls === true;
     defaults.alwaysShowAllLectureControls = saved.alwaysShowAllLectureControls === true;
     for (const side of ['a', 'b'] as const) {

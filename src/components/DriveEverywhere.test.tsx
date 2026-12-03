@@ -28,6 +28,8 @@ const DATED = /_\d{4}-\d{2}-\d{2}\.json$/;
 
 beforeEach(() => {
   localStorage.clear();
+  // These tests work in Conversation; a first visit opens Lecture
+  localStorage.setItem('overheard.conversation', JSON.stringify({ mode: 'two-way' }));
   vi.stubGlobal('SpeechRecognition', class {});
   vi.mocked(drive.saveLectureJsonToDrive).mockClear();
 });
@@ -112,7 +114,7 @@ it('saves a two-way conversation to Drive as the same file Export JSON downloads
   fireEvent.click(screen.getByRole('button', { name: 'Send' }));
   await act(async () => {});
   const { fileName, options } = await saveThroughDialog(save);
-  expect(fileName).toMatch(new RegExp(`^overheard_two-way${DATED.source}`));
+  expect(fileName).toMatch(new RegExp(`^overheard_conversation${DATED.source}`));
   expect(options.saveKey).toBe('two-way');
   const saved = JSON.parse(options.jsonContent);
   expect(saved.format).toBe('overheard-conversation');

@@ -48,6 +48,8 @@ const finishVoice = async () => {
 beforeEach(() => {
   vi.useFakeTimers();
   localStorage.clear();
+  // These tests work in Conversation; a first visit opens Lecture
+  localStorage.setItem('overheard.conversation', JSON.stringify({ mode: 'two-way' }));
   Recognition.instances = [];
   queue = [];
   speak = vi.fn((utterance: Utterance) => queue.push(utterance));
@@ -108,7 +110,7 @@ it('keeps the two-way thread across lecture and hidden workspace switches', asyn
   fireEvent.click(screen.getByRole('button', { name: 'Lecture' }));
   view.rerender(<ConversationMode {...props} active={false} />);
   view.rerender(<ConversationMode {...props} active />);
-  fireEvent.click(screen.getByRole('button', { name: 'Two-way' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Conversation' }));
   expect(screen.getByText('translated Keep this message')).toBeTruthy();
   expect(props.translate).toHaveBeenCalledTimes(1);
 });

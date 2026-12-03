@@ -176,7 +176,7 @@ export function ConversationMode({
   // Feature status for "Something not working?" reports
   const reportListening = isLecture ? lectureWorkspace.lecture.speech.isListening : speech.isListening;
   useEffect(() => {
-    if (active) setReportContext({ view: isLecture ? 'Lecture' : 'Two-way', listening: reportListening });
+    if (active) setReportContext({ view: isLecture ? 'Lecture' : 'Conversation', listening: reportListening });
   }, [active, isLecture, reportListening]);
   useWakeLock(active);
   useEffect(() => {
@@ -304,7 +304,7 @@ export function ConversationMode({
         <PhoneSheet
           open={controlsOpen}
           onClose={() => setControlsOpen(false)}
-          title={isLecture ? 'Lecture settings and room' : 'Two-way settings'}
+          title={isLecture ? 'Lecture settings and room' : 'Conversation settings'}
           keepMounted
         >
           {conversationToolbar}

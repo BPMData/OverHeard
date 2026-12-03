@@ -33,7 +33,7 @@ export const REPORT_CATEGORIES: readonly ReportCategory[] = [
   { id: 'read-aloud', label: 'Read-aloud voices', hint: 'A voice won’t download, play, or sounds wrong.' },
   {
     id: 'conversation-lecture',
-    label: 'Two-way or Lecture',
+    label: 'Conversation or Lecture',
     hint: 'Speaker switching, the lecture transcript, or saving it.',
   },
   { id: 'student-room', label: 'Student rooms', hint: 'Students can’t join, or captions don’t reach their devices.' },

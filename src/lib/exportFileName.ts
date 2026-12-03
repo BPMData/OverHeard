@@ -1,5 +1,5 @@
 /** Which screen a JSON export came from; it leads the file name so saved files group by mode. */
-export type ExportKind = 'lecture' | 'columns' | 'subtitle' | 'two-way';
+export type ExportKind = 'lecture' | 'columns' | 'subtitle' | 'conversation';
 
 /**
  * Names an exported JSON file: overheard_<mode>[_<room>]_<YYYY-MM-DD>.json, for example

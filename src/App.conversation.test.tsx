@@ -129,6 +129,8 @@ describe('App conversation integration', () => {
   });
 
   it('opens Settings from the home page and imports a lecture JSON file into Lecture mode', async () => {
+    // Last used Conversation, so the import has to switch to Lecture
+    localStorage.setItem('overheard.conversation', JSON.stringify({ mode: 'two-way' }));
     render(<App />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
