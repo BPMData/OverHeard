@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link2, Presentation, X } from 'lucide-react';
-import { MAX_ROOM_ALIASES, type RoomAlias, type StudentLimit } from './protocol';
+import { type RoomAlias, type StudentLimit } from './protocol';
 import { studentRoomUrl } from './roomLink';
+
+/**
+ * Extra links a teacher can make here: one per level (-esl1, -esl2, -esl3). The server allows
+ * MAX_ROOM_ALIASES (5), kept for a possible future need, e.g. rooms translating from another language.
+ */
+export const MAX_PANEL_LINKS = 3;
 
 /** Support levels, most support first: the order of the dropdown and of the suggested codes */
 export const LIMIT_ORDER: readonly StudentLimit[] = ['full', 'listen-english', 'english-only'];
@@ -77,7 +83,7 @@ export function StudentLinks({
   const [copied, setCopied] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const taken = aliases.map((alias) => alias.code);
-  const full = aliases.length >= MAX_ROOM_ALIASES;
+  const full = aliases.length >= MAX_PANEL_LINKS;
 
   useEffect(() => {
     if (!open) return;
@@ -195,7 +201,7 @@ export function StudentLinks({
             ))}
           </ul>
           {full ? (
-            <small>A room can have up to {MAX_ROOM_ALIASES} extra links.</small>
+            <small className="room-links-hint">A room can have up to {MAX_PANEL_LINKS} extra links.</small>
           ) : (
             <form
               className="room-links-add"
