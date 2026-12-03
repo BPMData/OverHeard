@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Languages, MessageSquareWarning, Moon, Settings, Sun } from 'lucide-react';
+import { ClipboardPaste, Languages, MessageSquareWarning, Moon, Settings, Sun } from 'lucide-react';
 import { applyTheme } from '../app/useTheme';
 import { setReportContext } from '../report/diagnostics';
 import { openProblemReport } from '../report/ProblemReportModal';
@@ -41,6 +41,7 @@ import {
   saveStudentPrefs,
 } from './studentPrefs';
 import { usePhoneLayout } from '../phone/usePhoneLayout';
+import { PasteTranslateModal } from '../paste/PasteTranslateModal';
 import { StudentPhoneView } from '../phone/StudentPhoneView';
 import { PhoneLayoutReturn } from '../phone/PhoneLayoutReturn';
 import '../components/ConversationMode.css';
@@ -122,6 +123,7 @@ export function StudentRoom({ code }: { code: string }) {
   );
   const [voicePrefs, updateVoicePref] = useVoicePreferences();
   const [isVoiceSettingsOpen, setIsVoiceSettingsOpen] = useState(false);
+  const [isPasteOpen, setIsPasteOpen] = useState(false);
   const [readAloud, setReadAloud] = useState(false);
   // A direct room link can restore a language before Chrome has a download gesture.
   const needsLocalPack = !!snapshot && language !== 'en' && (readAloud || !snapshot.selectedLangs.includes(language));
@@ -386,6 +388,26 @@ export function StudentRoom({ code }: { code: string }) {
       {isDark ? <Sun size={16} /> : <Moon size={16} />}
     </button>
   );
+  const pasteButton = (
+    <button
+      type="button"
+      className="inline-flex items-center gap-1.5"
+      title={t('pasteTextTip')}
+      onClick={() => setIsPasteOpen(true)}
+    >
+      <ClipboardPaste className="w-3.5 h-3.5" aria-hidden="true" />
+      <span>{t('pasteText')}</span>
+    </button>
+  );
+  const pasteModal = (
+    <PasteTranslateModal
+      isOpen={isPasteOpen}
+      onClose={() => setIsPasteOpen(false)}
+      isDark={isDark}
+      page={page}
+      defaultTo={language}
+    />
+  );
   const reportButton = (
     <button
       type="button"
@@ -467,13 +489,19 @@ export function StudentRoom({ code }: { code: string }) {
           fontButtons,
           themeButton,
           pipButton,
+          pasteButton,
           exportButton,
           reportButton,
           translatedBy: translations.translatedBy && language !== 'en' && (
             <TranslatedByBadge provider={translations.translatedBy} page={page} />
           ),
         }}
-        voiceSettingsModal={voiceSettingsModal}
+        voiceSettingsModal={
+          <>
+            {voiceSettingsModal}
+            {pasteModal}
+          </>
+        }
       />
     );
   }
@@ -493,14 +521,28 @@ export function StudentRoom({ code }: { code: string }) {
         {voiceSelect}
         {settingsButton}
         {readAloudToggle}
-        {playbackControls}
         {pipButton}
+        {pasteButton}
         {exportButton}
         {fontButtons}
         {themeButton}
         {reportButton}
         <PhoneLayoutReturn page={page} />
         <a href="/">{t('leaveRoom')}</a>
+        {/* Large and at the far end of the toolbar: the per-line pause button moves as reading
+            moves from line to line, so this one stays put. */}
+        {playback.status !== 'idle' && (
+          <div className="student-reading-bar" role="group" aria-label={t('readingAloud')}>
+            <PlaybackToolbar
+              status={playback.status}
+              downloadProgress={playback.downloadProgress}
+              onTogglePause={playback.togglePause}
+              onStop={playback.stop}
+              page={page}
+              withIcons
+            />
+          </div>
+        )}
       </div>
       <p className="conversation-help">{t('help')}</p>
       <p aria-live="polite">{statusText}</p>
@@ -534,6 +576,7 @@ export function StudentRoom({ code }: { code: string }) {
         onStopPlayback={playback.stop}
       />
       {voiceSettingsModal}
+      {pasteModal}
     </main>
   );
 }
