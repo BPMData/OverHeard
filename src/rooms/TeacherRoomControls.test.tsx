@@ -328,7 +328,7 @@ describe('TeacherRoomControls class codes', () => {
 });
 
 describe('student links', () => {
-  it('adds links in order -esl1, -esl2, -esl3, shows join info, and removes one', async () => {
+  it('adds links in order -esl1, -esl2, -esl3, stops at three, shows join info, and removes one', async () => {
     sessionStorage.setItem('overheard.teacherRoom', JSON.stringify({ code: 'murphy-p3', token: 'tok' }));
     let aliases: { code: string; limit: string }[] = [];
     const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
@@ -384,18 +384,25 @@ describe('student links', () => {
       })
     );
 
+    // The third link is the last one the panel makes
+    fireEvent.click(screen.getByRole('button', { name: 'Add a student link' }));
+    await screen.findByText('murphy-p3-esl3');
+    expect(screen.queryByRole('button', { name: 'Add a student link' })).toBeNull();
+    expect(screen.queryByLabelText('New student link code')).toBeNull();
+    expect(screen.getByText('A room can have up to 3 extra links.')).toBeTruthy();
+
     fireEvent.click(screen.getByRole('button', { name: 'Show join info for murphy-p3-esl2' }));
     const card = screen.getByRole('dialog', { name: 'Join this room' });
     expect(card.textContent).toContain('murphy-p3-esl2');
     expect(card.textContent).toContain('English audio with text translations');
     fireEvent.click(screen.getByRole('button', { name: 'Close join info' }));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Student links (2)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Student links (3)' }));
     fireEvent.click(screen.getByRole('button', { name: 'Remove link murphy-p3-esl2' }));
     await waitFor(() => expect(screen.queryByText('murphy-p3-esl2')).toBeNull());
     // Reopening suggests the level that is missing again
     fireEvent.click(screen.getByRole('button', { name: 'Close student links' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Student links (1)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Student links (2)' }));
     expect(levelBox().value).toBe('listen-english');
     expect(codeBox().value).toBe('murphy-p3-esl2');
   });

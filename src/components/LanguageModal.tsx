@@ -4,6 +4,7 @@ import { SUPPORTED_LANGUAGES, MAX_LANGUAGES } from '../constants';
 import { LanguageCode } from '../types';
 import { CHROME_PACK_SIZE_HINT } from '../translation/packStorage';
 import { useModalDismiss } from './useModalDismiss';
+import { langsParam } from '../app/settings';
 import {
   STUDENTS_STILL_TRANSLATE,
   fromEnglish,
@@ -20,6 +21,8 @@ interface LanguageModalProps {
   downloadsPacks?: boolean;
   /** "Only on this device" is chosen: name chosen languages it can't translate */
   onDeviceOnly?: boolean;
+  /** Every language may be unticked, leaving English only (Columns view) */
+  allowNone?: boolean;
 }
 
 export const LanguageModal: React.FC<LanguageModalProps> = ({
@@ -29,6 +32,7 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
   onToggleLang,
   downloadsPacks = false,
   onDeviceOnly = false,
+  allowNone = false,
 }) => {
   const [copied, setCopied] = useState(false);
   const needOnline = useLanguagesNeedingOnline(fromEnglish(selectedLangs), isOpen && onDeviceOnly);
@@ -38,7 +42,7 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
   if (!isOpen) return null;
 
   const isMaxReached = selectedLangs.length >= MAX_LANGUAGES;
-  const bookmarkUrl = `${window.location.origin}${window.location.pathname}?langs=${selectedLangs.join(',')}`;
+  const bookmarkUrl = `${window.location.origin}${window.location.pathname}?langs=${langsParam(selectedLangs)}`;
 
   const handleCopyUrl = async () => {
     try {
@@ -69,7 +73,7 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
           </div>
           <div className="flex items-center gap-4">
             <span className="text-xs font-mono text-slate-600 dark:text-[#94A3B8]">
-              {selectedLangs.length} / {MAX_LANGUAGES} selected
+              {selectedLangs.length === 0 ? 'English only' : `${selectedLangs.length} / ${MAX_LANGUAGES} selected`}
               {isMaxReached ? ' · Max 3 languages' : ''}
             </span>
             <button
@@ -87,6 +91,7 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
           <p className="text-sm text-slate-600 dark:text-[#94A3B8]">
             Select up to {MAX_LANGUAGES} languages to translate simultaneously alongside English. Right-to-left scripts
             (Arabic, Dari, Pashto, Urdu) render automatically in RTL layout.
+            {allowNone && ' Untick them all to show only English across the whole screen.'}
           </p>
 
           {downloadsPacks && (
@@ -114,7 +119,8 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             {SUPPORTED_LANGUAGES.map((lang) => {
               const isChecked = selectedLangs.includes(lang.code);
-              const isDisabled = (!isChecked && isMaxReached) || (isChecked && selectedLangs.length === 1);
+              const isDisabled =
+                (!isChecked && isMaxReached) || (isChecked && selectedLangs.length === 1 && !allowNone);
 
               return (
                 <label

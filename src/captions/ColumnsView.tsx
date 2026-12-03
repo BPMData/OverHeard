@@ -49,12 +49,15 @@ export function ColumnsView({
   const saveFor = (segment: CaptionSegment) =>
     onEditSegment ? (text: string) => onEditSegment(segment.id, text) : undefined;
   const previousFontSize = Math.max(16, Math.round(fontSize * 0.68));
+  // No translation languages: English alone fills the screen
   const gridColsClass =
-    selectedLangs.length === 1
-      ? 'grid-cols-1 lg:grid-cols-2'
-      : selectedLangs.length === 2
-        ? 'grid-cols-1 lg:grid-cols-3'
-        : 'grid-cols-1 md:grid-cols-2 xl:grid-cols-4';
+    selectedLangs.length === 0
+      ? 'grid-cols-1'
+      : selectedLangs.length === 1
+        ? 'grid-cols-1 lg:grid-cols-2'
+        : selectedLangs.length === 2
+          ? 'grid-cols-1 lg:grid-cols-3'
+          : 'grid-cols-1 md:grid-cols-2 xl:grid-cols-4';
 
   return (
     <main className="flex-1 p-4 lg:p-6 flex flex-col">

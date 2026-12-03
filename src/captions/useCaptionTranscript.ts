@@ -79,7 +79,8 @@ export function useCaptionTranscript({
       void Promise.all(mtJobs).then(() => {
         patch((seg) => ({
           ...seg,
-          status: failures === langs.length ? 'error' : 'done',
+          // With no languages chosen (English only) there is nothing to fail
+          status: langs.length > 0 && failures === langs.length ? 'error' : 'done',
         }));
       });
     },
