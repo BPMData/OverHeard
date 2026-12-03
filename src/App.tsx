@@ -449,6 +449,7 @@ export default function App() {
           count={bringOverOffer.count}
           onBringOver={bringOverOffer.bringOver}
           onDismiss={bringOverOffer.dismiss}
+          phone={phone}
         />
       )}
 
