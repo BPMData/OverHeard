@@ -1,0 +1,39 @@
+import { ArrowDownToLine, X } from 'lucide-react';
+
+interface BringOverOfferProps {
+  /** How many caption lines would come over */
+  count: number;
+  onBringOver: () => void;
+  onDismiss: () => void;
+}
+
+/** One-time offer, on switching to Lecture, to copy what was said in Columns or Subtitle view */
+export function BringOverOffer({ count, onBringOver, onDismiss }: BringOverOfferProps) {
+  const lines = count === 1 ? '1 line' : `${count} lines`;
+  return (
+    <div
+      role="region"
+      aria-label="Bring over what you said"
+      className="fixed left-1/2 -translate-x-1/2 bottom-[calc(env(safe-area-inset-bottom)+7rem)] sm:bottom-6 z-[55] w-[calc(100%-2rem)] max-w-md rounded-[4px] border border-[#443180] dark:border-[#6D56C6] bg-white dark:bg-[#111827] text-[#0F172A] dark:text-[#F8FAFC] shadow-lg px-3 py-2.5 flex items-center gap-3"
+    >
+      <p className="flex-1 text-sm leading-snug">You said {lines} before switching to Lecture.</p>
+      <button
+        type="button"
+        onClick={onBringOver}
+        className="oh-btn-primary shrink-0 inline-flex items-center gap-1.5 rounded-[2px] border border-[#443180] bg-[#5843A5] dark:bg-[#6D56C6] text-white px-2.5 py-1.5 text-xs font-semibold"
+      >
+        <ArrowDownToLine className="w-3.5 h-3.5" aria-hidden="true" />
+        Bring over what I said
+      </button>
+      <button
+        type="button"
+        onClick={onDismiss}
+        aria-label="No thanks"
+        title="No thanks"
+        className="shrink-0 p-1 rounded-[2px] text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white"
+      >
+        <X className="w-4 h-4" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
