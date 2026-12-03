@@ -119,6 +119,8 @@ and Turkish (the default for all five).
       Abdi, Budi, Emre) are placeholders for the owner to vet.
 - [x] **On-device Swahili translation** with Opus-MT (Transformers.js), alongside the Bergamot
       models; hosted on `BPMData/overheard-translation-models` (see `docs/offline-translation.md`).
+- [x] **On-device Urdu → English and Dari → English** for Two-way (Mozilla `uren`, `faen`).
+      Swahili → English stays online: only multilingual Opus-MT models exist (`mul-en`, `bnt-en`).
 - [ ] **Native-speaker check of on-device Urdu, Swahili and Dari** before relying on them.
 - [ ] **Haitian Creole, Somali, Pashto on-device:** no small model good enough yet (see
       `docs/offline-translation-spike.md`).

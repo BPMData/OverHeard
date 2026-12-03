@@ -67,5 +67,7 @@ describe('On-device translation models storage category', () => {
 
   it('names languages plainly', () => {
     expect(bergamotItemLabel('es')).toBe('English → Spanish');
+    expect(bergamotItemLabel('ur>en')).toBe('Urdu → English');
+    expect(bergamotItemLabel('prs>en')).toBe('Dari → English (reads Dari as Iranian Persian)');
   });
 });

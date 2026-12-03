@@ -3,7 +3,7 @@
 // Chrome's built-in translator first.
 // Nothing here sends caption text anywhere; only model files are downloaded.
 import { notifyStorageChanged } from '../../storage/registry';
-import { bergamotModelFor } from './models';
+import { bergamotModelFor, modelForKey, pairKey } from './models';
 import { downloadAndSaveModel, isModelSaved, readSavedModel, removeAllSavedModels, removeSavedModel } from './store';
 import { OpusWorkers } from './opus';
 import { BergamotWorker } from './worker';
@@ -40,37 +40,43 @@ export const hasBergamotModel = (lang: string, source = 'en'): boolean =>
 export async function bergamotAvailability(lang: string, source = 'en'): Promise<BergamotAvailability> {
   const model = bergamotModelFor(lang, source);
   if (!model || !isBergamotRunnable()) return 'unavailable';
-  if (downloads.has(lang)) return 'downloading';
-  const known = saved.get(lang);
+  const key = pairKey(lang, source);
+  if (downloads.has(key)) return 'downloading';
+  const known = saved.get(key);
   if (known === true) return 'available';
   if (typeof known === 'number' && Date.now() - known < NOT_SAVED_RECHECK_MS) return 'downloadable';
   const isSaved = await isModelSaved(model).catch(() => false);
-  saved.set(lang, isSaved || Date.now());
+  saved.set(key, isSaved || Date.now());
   return isSaved ? 'available' : 'downloadable';
 }
 
 /**
- * Download and save a language's model. Calls for the same language share one download.
+ * Download and save the `source` → `lang` model. Calls for the same model share one download.
  * `onProgress` gets 0–1 by bytes.
  */
-export function downloadBergamotModel(lang: string, onProgress?: (fraction: number) => void): Promise<void> {
-  const model = bergamotModelFor(lang);
-  if (!model) return Promise.reject(new Error(`No on-device model for ${lang}`));
-  const listeners = progressListeners.get(lang) ?? new Set<(fraction: number) => void>();
-  progressListeners.set(lang, listeners);
+export function downloadBergamotModel(
+  lang: string,
+  onProgress?: (fraction: number) => void,
+  source = 'en'
+): Promise<void> {
+  const model = bergamotModelFor(lang, source);
+  if (!model) return Promise.reject(new Error(`No on-device model for ${source} → ${lang}`));
+  const key = pairKey(lang, source);
+  const listeners = progressListeners.get(key) ?? new Set<(fraction: number) => void>();
+  progressListeners.set(key, listeners);
   if (onProgress) listeners.add(onProgress);
-  const running = downloads.get(lang);
+  const running = downloads.get(key);
   if (running) return running;
   const promise = downloadAndSaveModel(model, (fraction) => {
     for (const listener of listeners) listener(fraction);
   }).then(() => {
-    saved.set(lang, true);
+    saved.set(key, true);
     notifyStorageChanged();
   });
-  downloads.set(lang, promise);
+  downloads.set(key, promise);
   const done = () => {
-    downloads.delete(lang);
-    progressListeners.delete(lang);
+    downloads.delete(key);
+    progressListeners.delete(key);
   };
   promise.then(done, done);
   return promise;
@@ -80,13 +86,13 @@ const progressListeners = new Map<string, Set<(fraction: number) => void>>();
 /** A translator for a saved model. Rejects when the model isn't saved (or can't load). */
 export async function createBergamotTranslator(lang: string, source = 'en'): Promise<BergamotTranslator> {
   const model = bergamotModelFor(lang, source);
-  if (!model) throw new Error(`No on-device model for ${lang}`);
+  if (!model) throw new Error(`No on-device model for ${source} → ${lang}`);
   if (model.engine === 'opus') return createOpusTranslator(lang);
   const load = async () => {
     if (worker.isLoaded(model.pair)) return;
     const buffers = await readSavedModel(model);
     if (!buffers) {
-      saved.delete(lang);
+      saved.delete(pairKey(lang, source));
       throw new Error(`The ${lang} translation model isn't downloaded`);
     }
     await worker.load(model.pair, buffers);
@@ -132,13 +138,16 @@ export const isBergamotTranslator = (value: unknown): value is BergamotTranslato
   return engine === 'bergamot' || engine === 'opus';
 };
 
-/** Delete a saved model (Settings → Space used on this device). '' deletes leftover files. */
-export async function deleteBergamotModel(lang: string): Promise<void> {
-  await removeSavedModel(lang);
-  if (lang) {
-    saved.delete(lang);
-    const model = bergamotModelFor(lang);
-    if (model?.engine === 'opus') opus.unload(lang);
+/**
+ * Delete a saved model by its key (see pairKey; Settings → Space used on this device).
+ * '' deletes leftover files.
+ */
+export async function deleteBergamotModel(key: string): Promise<void> {
+  await removeSavedModel(key);
+  if (key) {
+    saved.delete(key);
+    const model = modelForKey(key);
+    if (model?.engine === 'opus') opus.unload(model.lang);
     else if (model) worker.unload(model.pair);
   }
 }

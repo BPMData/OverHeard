@@ -8,6 +8,7 @@ describe('packLabel', () => {
     expect(packLabel('speech:es')).toBe('Spanish speech');
     expect(packLabel('es')).toBe('Spanish translation');
     expect(packLabel('en')).toBe('English translation');
+    expect(packLabel('ur>en')).toBe('Urdu → English translation');
   });
 
   it('falls back to the raw code for languages it does not know', () => {

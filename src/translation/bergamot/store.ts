@@ -5,6 +5,7 @@ import {
   BERGAMOT_BASE_URL,
   modelBytes,
   modelFileUrl,
+  modelKey,
   ON_DEVICE_MODELS,
   type BergamotModel,
   type BergamotPart,
@@ -145,7 +146,7 @@ const sizeOf = async (response: Response | undefined): Promise<number> => {
   return Number.isFinite(length) && length > 0 ? length : (await response.blob()).size;
 };
 
-/** Bytes per saved model (by language), plus '' for files that belong to no current model. */
+/** Bytes per saved model (by model key, see pairKey), plus '' for files of no current model. */
 export async function savedModelSizes(
   storage: CachesLike | null = getCaches()
 ): Promise<Array<{ lang: string; bytes: number }>> {
@@ -153,7 +154,7 @@ export async function savedModelSizes(
   if (!cache) return [];
   const owner = new Map<string, string>();
   for (const model of ON_DEVICE_MODELS)
-    for (const file of model.files) owner.set(modelFileUrl(model, file), model.lang);
+    for (const file of model.files) owner.set(modelFileUrl(model, file), modelKey(model));
   const sizes = new Map<string, number>();
   const present = new Map<string, number>();
   for (const request of await cache.keys()) {
@@ -164,29 +165,30 @@ export async function savedModelSizes(
   const result: Array<{ lang: string; bytes: number }> = [];
   let leftovers = sizes.get('') ?? 0;
   for (const model of ON_DEVICE_MODELS) {
-    const bytes = sizes.get(model.lang);
+    const key = modelKey(model);
+    const bytes = sizes.get(key);
     if (bytes === undefined) continue;
     // Only some files of a model (an older, interrupted save): count them as leftovers
-    if (present.get(model.lang) === model.files.length) result.push({ lang: model.lang, bytes });
+    if (present.get(key) === model.files.length) result.push({ lang: key, bytes });
     else leftovers += bytes;
   }
   if (leftovers > 0) result.push({ lang: '', bytes: leftovers });
   return result;
 }
 
-/** Delete one language's model, or with '' every file that isn't part of a complete model. */
+/** Delete one model (by key, see pairKey), or with '' every file not in a complete model. */
 export async function removeSavedModel(lang: string, storage: CachesLike | null = getCaches()): Promise<void> {
   const cache = await openCache(storage, false);
   if (!cache) return;
   if (lang) {
-    const model = ON_DEVICE_MODELS.find((m) => m.lang === lang);
+    const model = ON_DEVICE_MODELS.find((m) => modelKey(m) === lang);
     for (const file of model?.files ?? []) await cache.delete(modelFileUrl(model!, file));
     return;
   }
   const complete = new Set((await savedModelSizes(storage)).map((size) => size.lang).filter(Boolean));
   const keep = new Set<string>();
   for (const model of ON_DEVICE_MODELS) {
-    if (complete.has(model.lang)) for (const file of model.files) keep.add(modelFileUrl(model, file));
+    if (complete.has(modelKey(model))) for (const file of model.files) keep.add(modelFileUrl(model, file));
   }
   for (const request of await cache.keys()) if (!keep.has(request.url)) await cache.delete(request);
 }

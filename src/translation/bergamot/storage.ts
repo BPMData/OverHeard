@@ -14,11 +14,17 @@ const isEnginePath = (pathname: string) => pathname.startsWith('/bergamot/');
 type CacheLike = Pick<CacheStorage, 'open' | 'has'>;
 const getCaches = (): CacheLike | null => (typeof caches === 'undefined' ? null : (caches as CacheLike));
 
-/** "English → Urdu", with a note for a model that only approximates the language. */
-export function bergamotItemLabel(lang: string): string {
-  const name = LANGUAGE_MAP[lang as LanguageCode]?.name ?? lang;
-  const note = BERGAMOT_APPROXIMATE[lang];
-  return `English → ${name}${note ? ` (${note})` : ''}`;
+const languageName = (code: string): string =>
+  code === 'en' ? 'English' : (LANGUAGE_MAP[code as LanguageCode]?.name ?? code);
+
+/**
+ * "English → Urdu" for a model key ('ur', or 'ur>en' for Urdu → English; see pairKey), with a
+ * note for a model that only approximates the language.
+ */
+export function bergamotItemLabel(key: string): string {
+  const [source, target] = key.includes('>') ? key.split('>') : ['en', key];
+  const note = BERGAMOT_APPROXIMATE[key];
+  return `${languageName(source)} → ${languageName(target)}${note ? ` (${note})` : ''}`;
 }
 
 /** Bytes of the translation engine files the service worker saved. */

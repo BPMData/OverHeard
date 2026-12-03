@@ -14,13 +14,15 @@ const engine = vi.hoisted(() => ({
   })),
 }));
 
+// Status is keyed like pairKey: 'ur' for English → Urdu, 'ur>en' for Urdu → English
+const key = (lang: string, source = 'en') => (source === 'en' ? lang : `${source}>${lang}`);
 vi.mock('./translation/bergamot/engine', () => ({
   isBergamotRunnable: () => engine.runnable,
-  hasBergamotModel: (lang: string, source = 'en') => engine.runnable && source === 'en' && engine.status.has(lang),
-  bergamotAvailability: async (lang: string) => engine.status.get(lang) ?? 'unavailable',
-  downloadBergamotModel: (lang: string, onProgress?: (f: number) => void) =>
+  hasBergamotModel: (lang: string, source = 'en') => engine.runnable && engine.status.has(key(lang, source)),
+  bergamotAvailability: async (lang: string, source = 'en') => engine.status.get(key(lang, source)) ?? 'unavailable',
+  downloadBergamotModel: (lang: string, onProgress?: (f: number) => void, source = 'en') =>
     engine.download(lang, onProgress).then(() => {
-      engine.status.set(lang, 'available');
+      engine.status.set(key(lang, source), 'available');
     }),
   createBergamotTranslator: engine.create,
   isBergamotTranslator: (v: unknown) => (v as { engine?: string })?.engine === 'bergamot',
@@ -35,6 +37,7 @@ beforeEach(() => {
     ['ur', 'available'],
     ['es', 'downloadable'],
     ['prs', 'downloadable'],
+    ['ur>en', 'downloadable'],
   ]);
   engine.runnable = true;
   engine.download.mockClear();
@@ -94,6 +97,22 @@ describe('on-device translation with Bergamot as the fallback', () => {
     m.prepareOnDeviceTranslators(['prs'], () => {});
     await vi.waitFor(() => expect(m.waitingPackSize('prs')).not.toBeNull());
     expect(m.waitingPackSize('prs')).toEqual({ size: '21 MB', note: 'approximate: Iranian Persian, not Afghan Dari' });
+  });
+
+  it('offers Urdu → English for Two-way under its own key, apart from English → Urdu', async () => {
+    g.Translator = { availability: async () => 'unavailable', create: vi.fn() };
+    const m = await load();
+    const progress: Array<[string, number | null]> = [];
+    m.prepareOnDeviceConversation({ a: 'en', b: 'ur' }, (code, fraction) => progress.push([code, fraction]), {
+      speech: false,
+    });
+    await vi.waitFor(() => expect(progress).toContainEqual(['ur>en', m.PACK_NEEDS_CLICK]));
+    expect(m.waitingPackSize('ur>en')).toEqual({ size: '34 MB', note: undefined });
+    m.startWaitingPack('ur>en');
+    await vi.waitFor(() => expect(progress).toContainEqual(['ur>en', 1]));
+    await expect(m.translateOnDevice('سلام', 'en', 'ur')).resolves.toBe('en(bergamot):سلام');
+    // English → Urdu was already saved and never waited for a click
+    expect(progress).not.toContainEqual(['ur', m.PACK_NEEDS_CLICK]);
   });
 
   it('never downloads unasked: without a progress callback a missing model is just unavailable', async () => {

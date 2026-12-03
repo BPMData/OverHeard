@@ -7,9 +7,16 @@ device with its own models, in Web Workers. Background: [`offline-translation-sp
 | Engine | Languages | Download | Warm sentence (M-series, Chrome) | License |
 |---|---|---|---|---|
 | Bergamot (Firefox Translations) | es, pt, fr, uk, ru, ar, zh, vi, hi, bn, ur, id, ja, tr, Dari via Persian (approximate) | 20–48 MB each | ~25–120 ms | MPL-2.0 |
+| Bergamot, into English (Two-way) | Urdu → English, Dari → English (via Persian) | 34 MB, 21 MB | | MPL-2.0 |
 | Opus-MT (Helsinki-NLP), int8 ONNX via Transformers.js | Swahili | 132 MB | ~200–360 ms | Apache-2.0 |
 
-Haitian Creole, Somali and Pashto stay online: no small model is good enough yet.
+Haitian Creole, Somali and Pashto stay online: no small model is good enough yet. Swahili →
+English also stays online in Two-way (no Bergamot model; Opus-MT has only multilingual ones).
+
+Most models translate English → X. Two-way also needs X → English, which Chrome lacks for Urdu
+and Dari, so `catalog.ts` adds `uren` and `faen` with `source` set (`lang: 'en'`). A model's
+key (`pairKey`) is its language for English → X (`ur`) and `source>target` otherwise (`ur>en`);
+downloads, Settings rows and the download panel use that key.
 
 ## How it fits together (`src/translation/bergamot/`)
 

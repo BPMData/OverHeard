@@ -1,4 +1,5 @@
-// English → X models that OverHeard can run on this device: Bergamot (Firefox Translations)
+// Models that OverHeard can run on this device, mostly English → X (plus X → English for
+// Two-way conversations where Chrome lacks the language): Bergamot (Firefox Translations)
 // for most languages, and Opus-MT (via Transformers.js) for Swahili, which Bergamot lacks.
 // They're the fallback when Chrome's built-in translator can't do a language: Safari, Firefox,
 // managed or older Chromebooks, and languages Chrome lacks (Urdu, Dari, Swahili).
@@ -18,8 +19,10 @@ export interface BergamotFile {
 }
 
 export interface BergamotModel {
-  /** OverHeard language code */
+  /** OverHeard language code translated into ('en' for a model that translates into English) */
   lang: string;
+  /** Language translated from. Default 'en'. */
+  source?: string;
   /** Bergamot pair, e.g. 'enur' (Dari uses the Persian model, 'enfa'); for Opus-MT the model name */
   pair: string;
   /** Which runtime runs it. Default 'bergamot'. */
@@ -126,19 +129,29 @@ export function maxNewTokens(text: string): number {
   return Math.min(256, words * 4 + 16);
 }
 
-const byLang = new Map(ON_DEVICE_MODELS.map((model) => [model.lang, model]));
+/**
+ * A translation direction's key: the language for English → it ('ur'), else 'source>target'
+ * ('ur>en'). It names a model's download, its Settings row and its download-panel entry.
+ */
+export const pairKey = (lang: string, source = 'en'): string => (source === 'en' ? lang : `${source}>${lang}`);
 
-/** The model for English → `lang`, or null when Bergamot has none. */
+export const modelKey = (model: BergamotModel): string => pairKey(model.lang, model.source);
+
+const byKey = new Map(ON_DEVICE_MODELS.map((model) => [modelKey(model), model]));
+
+/** The model for `source` → `lang`, or null when there is none. */
 export function bergamotModelFor(lang: string, source = 'en'): BergamotModel | null {
-  if (source !== 'en') return null;
-  return byLang.get(lang) ?? null;
+  return byKey.get(pairKey(lang, source)) ?? null;
 }
+
+/** The model a key (see pairKey) names, or null. */
+export const modelForKey = (key: string): BergamotModel | null => byKey.get(key) ?? null;
 
 export const modelBytes = (model: BergamotModel): number => model.files.reduce((sum, file) => sum + file.bytes, 0);
 
 /** "35 MB" for the download button and Settings. */
-export function bergamotDownloadLabel(lang: string): string {
-  const model = bergamotModelFor(lang);
+export function bergamotDownloadLabel(key: string): string {
+  const model = modelForKey(key);
   return model ? formatBytes(modelBytes(model)) : '';
 }
 
@@ -149,4 +162,5 @@ export function bergamotDownloadLabel(lang: string): string {
  */
 export const BERGAMOT_APPROXIMATE: Readonly<Record<string, string>> = {
   prs: 'approximate: Iranian Persian, not Afghan Dari',
+  'prs>en': 'reads Dari as Iranian Persian',
 };
