@@ -58,6 +58,11 @@ export const PORTUGUESE_TEXT: PageStrings = {
   help: 'Acompanhe as legendas do seu docente no seu idioma. Abra-as em uma janela flutuante para continuar lendo enquanto trabalha.',
   connecting: 'Conectando com o seu docente…',
   waitingForRoom: 'Esperando o seu docente abrir a sala {code}…',
+  limitListenEnglish:
+    'O seu docente configurou este link para ouvir em inglês. As legendas podem estar no seu idioma, mas a leitura em voz alta é em inglês.',
+  limitEnglishOnly:
+    'O seu docente configurou este link só em inglês. As legendas e a leitura em voz alta são em inglês.',
+  setByTeacher: 'Definido pelo seu docente',
   waitingHint: 'Esta página se conecta automaticamente quando o seu docente começar. Mantenha-a aberta.',
   connectionLost: 'A conexão caiu. Reconectando…',
   streamUnreadable: 'Não foi possível ler a transmissão da aula. Entre na sala novamente.',

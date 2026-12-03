@@ -34,6 +34,8 @@ interface LectureTranscriptProps {
   page?: PageText;
   activePlayback?: ActivePlayback | null;
   onPlayFrom?: (entryId: string, lang: ConversationLanguage) => void;
+  /** Read-aloud buttons only on English lines (a teacher's limit on a student link) */
+  englishAudioOnly?: boolean;
   onTogglePause?: () => void;
   onStopPlayback?: () => void;
 }
@@ -63,6 +65,7 @@ export function LectureTranscript({
   page = ENGLISH_PAGE,
   activePlayback,
   onPlayFrom,
+  englishAudioOnly = false,
   onTogglePause,
   onStopPlayback,
 }: LectureTranscriptProps) {
@@ -73,7 +76,7 @@ export function LectureTranscript({
   const followingRef = useRef(true);
 
   const renderCellActions = (entryId: string, rowNum: number, langCode: ConversationLanguage, langName: string) => {
-    if (!onPlayFrom) return null;
+    if (!onPlayFrom || (englishAudioOnly && langCode !== 'en')) return null;
     const isActive = activePlayback?.entryId === entryId && activePlayback.lang === langCode;
     const isPaused = isActive && activePlayback?.status === 'paused';
     const isDownloading = isActive && activePlayback?.status === 'downloading';
@@ -264,7 +267,7 @@ export function LectureTranscript({
                         dir={lang.dir}
                         lang={code}
                       >
-                        {(stacked || (translated && onPlayFrom)) && (
+                        {(stacked || (translated && onPlayFrom && !englishAudioOnly)) && (
                           <div className="lecture-meta" dir="ltr">
                             {stacked && langIndex === 0 ? lineLabel : <span />}
                             {translated && renderCellActions(entry.id, idx + 1, code, page.languageName(code))}

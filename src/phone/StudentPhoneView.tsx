@@ -31,7 +31,12 @@ interface StudentPhoneViewProps {
   page: PageText;
   code: string;
   isDark: boolean;
+  /** The caption language (English when the teacher's link is English only) */
   language: LanguageCode | 'en';
+  /** The language tapped lines are read aloud in (English on a limited link) */
+  speechLanguage?: LanguageCode | 'en';
+  /** The teacher's link fixes the language: no picker */
+  languageLocked?: boolean;
   onLanguage: (lang: LanguageCode | 'en') => void;
   fontSize: number;
   onFontSize: (size: number) => void;
@@ -79,6 +84,8 @@ export function StudentPhoneView({
   code,
   isDark,
   language,
+  speechLanguage = language,
+  languageLocked = false,
   onLanguage,
   fontSize,
   onFontSize,
@@ -113,7 +120,7 @@ export function StudentPhoneView({
   const lines = lectureStreamLines(entries, {
     language,
     showEnglish,
-    onTap: STUDENT_PHONE.tapLineToRead ? (id) => playback.playFrom(id, language) : undefined,
+    onTap: STUDENT_PHONE.tapLineToRead ? (id) => playback.playFrom(id, speechLanguage) : undefined,
     tapLabel: t('readLineTip'),
   });
   const liveLine = connected
@@ -180,7 +187,13 @@ export function StudentPhoneView({
         keepMounted
       >
         <SheetSection title={t('languageSection')}>
-          <button type="button" className="oh-sheet-pick" onClick={() => setPicking(true)}>
+          <button
+            type="button"
+            className="oh-sheet-pick"
+            disabled={languageLocked}
+            title={languageLocked ? t('setByTeacher') : undefined}
+            onClick={() => setPicking(true)}
+          >
             <span>
               <small>{t('myLanguage')}</small>
               <strong
@@ -190,7 +203,7 @@ export function StudentPhoneView({
                 {languageName}
               </strong>
             </span>
-            <ChevronRight size={20} aria-hidden="true" />
+            {!languageLocked && <ChevronRight size={20} aria-hidden="true" />}
           </button>
           {settings.pageLanguageButton}
           {language !== 'en' && (

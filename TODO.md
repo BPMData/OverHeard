@@ -13,6 +13,14 @@
 
 ## Open
 
+### Student link limits: listen in the teacher's spoken language
+
+Student links (`ROOMS.md`, "Student links with limits") can limit read-aloud to English. "English"
+really means "the language the teacher speaks", which is always English today.
+
+- [ ] When lectures can be spoken in another language, make the limited read-aloud language follow
+      the lecture's spoken language, and let the teacher choose it per link if needed.
+
 ### Student page language: more languages
 
 Students can switch the student room's own words (buttons, labels, status messages) to another

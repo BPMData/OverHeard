@@ -71,7 +71,7 @@ export function JoinRoomForm({ page: { t } = ENGLISH_PAGE }: { page?: PageText }
 }
 
 export function StudentRoom({ code }: { code: string }) {
-  const { snapshot, connected, error, waiting } = useStudentRoom(code);
+  const { snapshot, connected, error, waiting, limit } = useStudentRoom(code);
   const phone = usePhoneLayout();
   const [prefs] = useState(loadStudentPrefs);
   // A phone's first visit guesses the language from the phone itself, then remembers it
@@ -79,6 +79,9 @@ export function StudentRoom({ code }: { code: string }) {
   const [language, setLanguage] = useState<LanguageCode | 'en'>(() =>
     languageChosen.current ? prefs.language : (guessDeviceLanguage() ?? prefs.language)
   );
+  // The teacher's limit for this link wins over the student's own choice, which stays saved
+  const captionLanguage: LanguageCode | 'en' = limit === 'english-only' ? 'en' : language;
+  const speechLanguage: LanguageCode | 'en' = limit === 'full' ? captionLanguage : 'en';
   const [showEnglish, setShowEnglish] = useState(prefs.showEnglish);
   // A phone set to English gets the teacher's first room language instead of a fixed default
   useEffect(() => {
@@ -112,16 +115,19 @@ export function StudentRoom({ code }: { code: string }) {
         page: 'Student room',
         view: 'Student room',
         translator: onDeviceOnly ? 'on-device only' : 'auto',
-        languages: [language],
+        languages: [captionLanguage],
         isDark,
       }),
-    [onDeviceOnly, language, isDark]
+    [onDeviceOnly, captionLanguage, isDark]
   );
   const [voicePrefs, updateVoicePref] = useVoicePreferences();
   const [isVoiceSettingsOpen, setIsVoiceSettingsOpen] = useState(false);
   const [readAloud, setReadAloud] = useState(false);
   // A direct room link can restore a language before Chrome has a download gesture.
-  const needsLocalPack = !!snapshot && language !== 'en' && (readAloud || !snapshot.selectedLangs.includes(language));
+  const needsLocalPack =
+    !!snapshot &&
+    captionLanguage !== 'en' &&
+    ((readAloud && speechLanguage !== 'en') || !snapshot.selectedLangs.includes(captionLanguage));
   const [downloadOffer, setDownloadOffer] = useState<LanguageCode | null>(null);
   // Percent of an on-device model download this page started, shown next to the language
   const [downloadPct, setDownloadPct] = useState<number | null>(null);
@@ -132,21 +138,21 @@ export function StudentRoom({ code }: { code: string }) {
     setDownloadOffer(null);
     setDownloadPct(null);
     if (needsLocalPack) {
-      void getOnDeviceAvailability(language).then(async (status) => {
+      void getOnDeviceAvailability(captionLanguage).then(async (status) => {
         if (!active || status !== 'downloadable') return;
-        const viaChrome = (await getChromeAvailability(language)) !== 'unavailable';
+        const viaChrome = (await getChromeAvailability(captionLanguage)) !== 'unavailable';
         if (!active) return;
-        setOfferIsModel(!viaChrome && hasBergamotModel(language));
-        setDownloadOffer(language);
+        setOfferIsModel(!viaChrome && hasBergamotModel(captionLanguage));
+        setDownloadOffer(captionLanguage);
       });
     }
     return () => {
       active = false;
     };
-  }, [language, needsLocalPack]);
-  const translations = useStudentTranslations(snapshot, language, { onDeviceOnly });
+  }, [captionLanguage, needsLocalPack]);
+  const translations = useStudentTranslations(snapshot, captionLanguage, { onDeviceOnly });
   const needOnline = useLanguagesNeedingOnline(
-    language === 'en' ? [] : fromEnglish([language]),
+    captionLanguage === 'en' ? [] : fromEnglish([captionLanguage]),
     onDeviceOnly && isOnDeviceTranslationSupported()
   );
   const studentTranslate = translations.translate;
@@ -158,7 +164,7 @@ export function StudentRoom({ code }: { code: string }) {
   const state = {
     ...(snapshot || emptyLecture()),
     entries: translations.entries,
-    selectedLangs: language === 'en' ? [] : [language],
+    selectedLangs: captionLanguage === 'en' ? [] : [captionLanguage],
     interim: connected ? snapshot?.interim || '' : '',
     liveTranslations: connected ? translations.liveTranslations : {},
     isListening: connected && !!snapshot?.teacherOnline && !!snapshot?.isListening && !snapshot?.ended,
@@ -167,23 +173,36 @@ export function StudentRoom({ code }: { code: string }) {
     entries: state.entries,
     voicePrefs,
     readAloud,
-    liveLang: language,
+    liveLang: speechLanguage,
     // Students listen on their own device, so read along while the teacher is still talking
     live: connected ? { interim: snapshot?.interim || '', translate: translateLive, suspendSpeech: true } : null,
   });
   const adjustFont = (delta: number) => setFontSize((value) => clampStudentFontSize(value + delta));
   const chooseLanguage = (next: LanguageCode | 'en') => {
+    if (limit === 'english-only') return;
     languageChosen.current = true;
     setLanguage(next);
     // Language selection supplies the user gesture required for model downloads.
     if (next !== 'en' && !snapshot?.selectedLangs.includes(next)) prepareOnDeviceTranslators([next]);
   };
+  // Read-aloud buttons on a limited link read the English line
+  const playLine = playback.playFrom;
+  const playFrom = useCallback(
+    (entryId: string, lang: ConversationLanguage) => playLine(entryId, limit === 'full' ? lang : 'en'),
+    [limit, playLine]
+  );
+  const limitNote = limit !== 'full' && (
+    <p className="room-limit-note" role="note">
+      {t(limit === 'english-only' ? 'limitEnglishOnly' : 'limitListenEnglish')}
+    </p>
+  );
   const languageSelect = (
-    <label>
+    <label title={limit === 'english-only' ? t('setByTeacher') : undefined}>
       {t('myLanguage')}
       <select
         aria-label={t('myLanguage')}
-        value={language}
+        value={captionLanguage}
+        disabled={limit === 'english-only'}
         onChange={(event) => chooseLanguage(event.target.value as LanguageCode | 'en')}
       >
         <option value="en">{t('englishOnly')}</option>
@@ -210,7 +229,7 @@ export function StudentRoom({ code }: { code: string }) {
       <span>{pageTextFor(otherPageLanguage).t('pageInThisLanguage')}</span>
     </button>
   );
-  const translateSelect = (
+  const translateSelect = limit !== 'english-only' && (
     <label title={onDeviceOnly ? t('onlyDeviceTip') : t('deviceFirstTip')}>
       {t('translate')}
       <select
@@ -220,7 +239,7 @@ export function StudentRoom({ code }: { code: string }) {
           const next = event.target.value === 'on-device';
           setOnDeviceOnly(next);
           // Choosing it is a click, so start this language's download now
-          if (next && language !== 'en') prepareOnDeviceTranslators([language]);
+          if (next && captionLanguage !== 'en') prepareOnDeviceTranslators([captionLanguage]);
         }}
       >
         <option value="auto" title={t('deviceFirstTip')}>
@@ -234,18 +253,18 @@ export function StudentRoom({ code }: { code: string }) {
   );
   const downloadControls = (
     <>
-      {needsLocalPack && downloadOffer === language && (
+      {needsLocalPack && downloadOffer === captionLanguage && (
         <button
           type="button"
           onClick={() => {
             setDownloadOffer(null);
-            prepareOnDeviceTranslators([language], (code, progress) => {
-              if (code !== language) return;
+            prepareOnDeviceTranslators([captionLanguage], (code, progress) => {
+              if (code !== captionLanguage) return;
               // A Bergamot model waits for a click on a button that shows its size: this one.
               if (progress === PACK_NEEDS_CLICK && waitingPackSize(code)) startWaitingPack(code);
               else if (progress === null) {
                 setDownloadPct(null);
-                setDownloadOffer(language);
+                setDownloadOffer(captionLanguage);
               } else if (progress >= 1) setDownloadPct(null);
               else if (progress >= 0) setDownloadPct(Math.round(progress * 100));
             });
@@ -253,15 +272,15 @@ export function StudentRoom({ code }: { code: string }) {
         >
           {offerIsModel
             ? t('downloadLanguageSize', {
-                language: page.languageName(language),
-                size: `${BERGAMOT_APPROXIMATE[language] ? `${t('dariIsApproximate')}, ` : ''}${bergamotDownloadLabel(language)}`,
+                language: page.languageName(captionLanguage),
+                size: `${BERGAMOT_APPROXIMATE[captionLanguage] ? `${t('dariIsApproximate')}, ` : ''}${bergamotDownloadLabel(captionLanguage)}`,
               })
             : t('downloadLanguage')}
         </button>
       )}
       {downloadPct !== null && (
         <span role="status">
-          {t('downloadingLanguage', { language: page.languageName(language), percent: downloadPct })}
+          {t('downloadingLanguage', { language: page.languageName(captionLanguage), percent: downloadPct })}
         </span>
       )}
     </>
@@ -270,11 +289,11 @@ export function StudentRoom({ code }: { code: string }) {
     <label>
       {t('voice')}
       <VoiceSelect
-        lang={language}
+        lang={speechLanguage}
         ariaLabel={t('voice')}
-        value={resolveVoiceId(language, voicePrefs)}
+        value={resolveVoiceId(speechLanguage, voicePrefs)}
         onChange={(nextVoice) => {
-          updateVoicePref(language, nextVoice);
+          updateVoicePref(speechLanguage, nextVoice);
           if (nextVoice !== BROWSER_VOICE_ID) {
             piperClient.preloadVoice(nextVoice);
           }
@@ -303,7 +322,7 @@ export function StudentRoom({ code }: { code: string }) {
           setReadAloud(checked);
           if (checked) {
             piperClient.unlockAudio();
-            const activeVoice = resolveVoiceId(language, voicePrefs);
+            const activeVoice = resolveVoiceId(speechLanguage, voicePrefs);
             if (activeVoice !== BROWSER_VOICE_ID) {
               piperClient.preloadVoice(activeVoice);
             }
@@ -336,7 +355,13 @@ export function StudentRoom({ code }: { code: string }) {
     <ExportLectureButton
       state={{
         entries: state.entries,
-        selectedLangs: language !== 'en' ? [language] : (snapshot?.selectedLangs ?? []),
+        // English only: the export stays English, like the page
+        selectedLangs:
+          captionLanguage !== 'en'
+            ? [captionLanguage]
+            : limit === 'english-only'
+              ? []
+              : (snapshot?.selectedLangs ?? []),
       }}
       roomCode={code}
       page={page}
@@ -389,9 +414,9 @@ export function StudentRoom({ code }: { code: string }) {
     <p
       role="alert"
       className="lecture-translator-warning"
-      title={t('needsOnlineTip', { language: page.languageName(language) })}
+      title={t('needsOnlineTip', { language: page.languageName(captionLanguage) })}
     >
-      ⚠ {t('needsOnline', { language: page.languageName(language) })}
+      ⚠ {t('needsOnline', { language: page.languageName(captionLanguage) })}
     </p>
   );
   const voiceSettingsModal = (
@@ -407,7 +432,9 @@ export function StudentRoom({ code }: { code: string }) {
         page={page}
         code={code}
         isDark={isDark}
-        language={language}
+        language={captionLanguage}
+        speechLanguage={speechLanguage}
+        languageLocked={limit === 'english-only'}
         onLanguage={chooseLanguage}
         fontSize={fontSize}
         onFontSize={(size) => setFontSize(clampStudentFontSize(size))}
@@ -423,6 +450,7 @@ export function StudentRoom({ code }: { code: string }) {
         playback={playback}
         banners={
           <>
+            {limitNote}
             {downloadControls}
             {needOnlineWarning}
             {waiting && <p className="room-waiting">{t('waitingHint')}</p>}
@@ -446,7 +474,7 @@ export function StudentRoom({ code }: { code: string }) {
           pipButton,
           exportButton,
           reportButton,
-          translatedBy: translations.translatedBy && language !== 'en' && (
+          translatedBy: translations.translatedBy && captionLanguage !== 'en' && (
             <TranslatedByBadge provider={translations.translatedBy} page={page} />
           ),
         }}
@@ -493,9 +521,10 @@ export function StudentRoom({ code }: { code: string }) {
         )}
       </div>
       <p className="conversation-help">{t('help')}</p>
+      {limitNote}
       <p aria-live="polite">{statusText}</p>
       {needOnlineWarning}
-      {translations.translatedBy && language !== 'en' && (
+      {translations.translatedBy && captionLanguage !== 'en' && (
         <p className="text-xs">
           <TranslatedByBadge provider={translations.translatedBy} page={page} />
         </p>
@@ -519,7 +548,8 @@ export function StudentRoom({ code }: { code: string }) {
         interim={state.interim}
         liveTranslations={state.liveTranslations}
         activePlayback={playback.activePlayback}
-        onPlayFrom={playback.playFrom}
+        onPlayFrom={playFrom}
+        englishAudioOnly={limit !== 'full'}
         onTogglePause={playback.togglePause}
         onStopPlayback={playback.stop}
       />

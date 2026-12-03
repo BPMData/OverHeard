@@ -326,3 +326,51 @@ describe('TeacherRoomControls class codes', () => {
     expect((screen.getByLabelText('Room PIN') as HTMLInputElement).type).toBe('text');
   });
 });
+
+describe('student links', () => {
+  it('adds a limited link with a suggested name, shows its join info, and removes it', async () => {
+    sessionStorage.setItem('overheard.teacherRoom', JSON.stringify({ code: 'murphy-p3', token: 'tok' }));
+    let aliases: { code: string; limit: string }[] = [];
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      const json = (data: unknown, status = 200) => ({ ok: status < 400, status, json: async () => data });
+      if (url === '/api/rooms/murphy-p3/aliases' && init?.method === 'POST') {
+        aliases = [...aliases, JSON.parse(String(init.body))];
+        return json({ aliases }, 201);
+      }
+      if (url === '/api/rooms/murphy-p3/aliases/murphy-p3-esl3' && init?.method === 'DELETE') {
+        aliases = [];
+        return json({ aliases });
+      }
+      if (url === '/api/rooms/murphy-p3/aliases') return json({ aliases });
+      if (url === '/api/config') return json({});
+      return json({ revision: 1 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<TeacherRoomControls state={emptyLecture()} visible />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Student links' }));
+    expect((screen.getByLabelText('New student link code') as HTMLInputElement).value).toBe('murphy-p3-esl3');
+    expect((screen.getByLabelText('Student link limit') as HTMLSelectElement).value).toBe('listen-english');
+    fireEvent.click(screen.getByRole('button', { name: 'Add a student link' }));
+    await screen.findByText('murphy-p3-esl3');
+    expect(screen.getByText('murphy-p3-esl3').nextElementSibling?.textContent).toBe('English audio only');
+    expect((screen.getByLabelText('New student link code') as HTMLInputElement).value).toBe('murphy-p3-esl2');
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/rooms/murphy-p3/aliases',
+      expect.objectContaining({
+        method: 'POST',
+        body: JSON.stringify({ code: 'murphy-p3-esl3', limit: 'listen-english' }),
+      })
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show join info for murphy-p3-esl3' }));
+    const card = screen.getByRole('dialog', { name: 'Join this room' });
+    expect(card.textContent).toContain('murphy-p3-esl3');
+    expect(card.textContent).toContain('English audio only');
+    fireEvent.click(screen.getByRole('button', { name: 'Close join info' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Student links (1)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove link murphy-p3-esl3' }));
+    await waitFor(() => expect(screen.queryByText('murphy-p3-esl3')).toBeNull());
+  });
+});

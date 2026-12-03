@@ -500,6 +500,84 @@ describe('student waiting for the teacher', () => {
   });
 });
 
+const stubSpeech = () => {
+  class FakeUtterance {
+    text: string;
+    lang = '';
+    voice: { lang: string } | null = null;
+    onend: (() => void) | null = null;
+    onerror: (() => void) | null = null;
+    constructor(text: string) {
+      this.text = text;
+    }
+  }
+  const spoken: FakeUtterance[] = [];
+  vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance);
+  vi.stubGlobal('speechSynthesis', {
+    speak: vi.fn((u: FakeUtterance) => spoken.push(u)),
+    pause: vi.fn(),
+    resume: vi.fn(),
+    cancel: vi.fn(() => {
+      spoken.length = 0;
+    }),
+    getVoices: () => [{ lang: 'en-US' }, { lang: 'es-MX' }],
+    get speaking() {
+      return spoken.length > 0;
+    },
+    get pending() {
+      return spoken.length > 1;
+    },
+  });
+  return spoken;
+};
+const join = async (limit: string, data = snapshot()) => {
+  await act(async () => FakeEvents.instances[0].emit('access', { limit }));
+  await emit(data);
+};
+
+describe('teacher limits on a student link', () => {
+  it('full support: no note, and translated lines can be read aloud', async () => {
+    render(<StudentRoom code="murphy-p3" />);
+    await join('full');
+    expect(screen.queryByRole('note')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Read from #1 in Spanish' })).toBeTruthy();
+  });
+
+  it('English audio only: captions stay in my language, but only English is read aloud', async () => {
+    const spoken = stubSpeech();
+    localStorage.setItem('overheard.voices', JSON.stringify({ en: 'browser' }));
+    render(<StudentRoom code="murphy-p3-esl3" />);
+    await join('listen-english');
+    expect(screen.getByRole('note').textContent).toMatch(/English listening/);
+    expect(screen.getByText('Bienvenidos a ciencias')).toBeTruthy();
+    expect((screen.getByLabelText('My language') as HTMLSelectElement).disabled).toBe(false);
+    expect(screen.queryByRole('button', { name: 'Read from #1 in Spanish' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Read from #1 in English' }));
+    await waitFor(() => expect(spoken[0]?.text).toBe('Welcome to science'));
+    // The big toolbar Pause works as usual
+    const toolbar = screen.getByRole('group', { name: 'Reading aloud' });
+    fireEvent.click(within(toolbar).getByRole('button', { name: /Pause/ }));
+    expect(within(toolbar).getByRole('button', { name: /Resume/ })).toBeTruthy();
+  });
+
+  it('English only: no translation at all, and the saved language choice is kept', async () => {
+    localStorage.setItem('overheard.studentPrefs', JSON.stringify({ language: 'es' }));
+    render(<StudentRoom code="murphy-p3-eng" />);
+    await join('english-only', { ...snapshot(), interim: 'Today', liveTranslations: { es: 'Hoy' } });
+    expect(screen.getByRole('note').textContent).toMatch(/English only/);
+    const select = screen.getByLabelText('My language') as HTMLSelectElement;
+    expect(select.value).toBe('en');
+    expect(select.disabled).toBe(true);
+    expect(screen.queryByLabelText('Translate')).toBeNull();
+    expect(screen.queryByText('Bienvenidos a ciencias')).toBeNull();
+    expect(screen.queryByText('Hoy')).toBeNull();
+    expect(screen.getByText('Welcome to science')).toBeTruthy();
+    expect(translate).not.toHaveBeenCalled();
+    expect(prepare).not.toHaveBeenCalled();
+    expect(JSON.parse(localStorage.getItem('overheard.studentPrefs')!).language).toBe('es');
+  });
+});
+
 describe('student phone layout', () => {
   beforeEach(() => window.history.replaceState(null, '', '/?layout=phone'));
   afterEach(() => window.history.replaceState(null, '', '/'));
@@ -528,5 +606,27 @@ describe('student phone layout', () => {
     const log = screen.getByRole('log', { name: /captions/i });
     expect(within(log).getByText('سائنس')).toBeTruthy();
     await waitFor(() => expect(JSON.parse(localStorage.getItem('overheard.studentPrefs')!).language).toBe('ur'));
+  });
+
+  it('applies a teacher limit: English only locks the language, English audio reads English on tap', async () => {
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['es-MX']);
+    const { unmount } = render(<StudentRoom code="murphy-p3-eng" />);
+    await join('english-only');
+    let log = screen.getByRole('log', { name: /captions/i });
+    expect(within(log).queryByText('Bienvenidos a ciencias')).toBeNull();
+    expect(within(log).getByText('Welcome to science')).toBeTruthy();
+    expect(screen.getByRole('note')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    expect((screen.getByRole('button', { name: /My language/ }) as HTMLButtonElement).disabled).toBe(true);
+    unmount();
+    FakeEvents.instances = [];
+
+    const spoken = stubSpeech();
+    localStorage.setItem('overheard.voices', JSON.stringify({ en: 'browser' }));
+    render(<StudentRoom code="murphy-p3-esl3" />);
+    await join('listen-english');
+    log = screen.getByRole('log', { name: /captions/i });
+    fireEvent.click(within(log).getByText('Bienvenidos a ciencias'));
+    await waitFor(() => expect(spoken[0]?.text).toBe('Welcome to science'));
   });
 });

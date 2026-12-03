@@ -69,6 +69,11 @@ export const ENGLISH_TEXT = {
   help: 'Follow your teacher’s captions in your language. Pop them out to keep reading while you work.',
   connecting: 'Connecting to your teacher…',
   waitingForRoom: 'Waiting for your teacher to start room {code}…',
+  // Limits a teacher can set on a student link
+  limitListenEnglish:
+    'Your teacher set this link to English listening. Captions can be in your language, but read aloud is in English.',
+  limitEnglishOnly: 'Your teacher set this link to English only. Captions and read aloud are in English.',
+  setByTeacher: 'Set by your teacher',
   waitingHint: 'This page joins automatically when your teacher starts. Keep it open.',
   connectionLost: 'Connection lost. Reconnecting…',
   streamUnreadable: 'Could not read the lecture stream. Rejoin the room.',

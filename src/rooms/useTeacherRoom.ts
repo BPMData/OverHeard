@@ -5,8 +5,10 @@ import {
   validPin,
   validRoomCode,
   type LectureState,
+  type RoomAlias,
   type RoomPatch,
   type RoomRejoinResponse,
+  type StudentLimit,
 } from './protocol';
 
 import { recordRoomHistory } from './roomHistory';
@@ -140,6 +142,9 @@ export function useTeacherRoom(
   const [busy, setBusy] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [canRetry, setCanRetry] = useState(false);
+  // Extra student links for this room, each with a limit (the server keeps the real list)
+  const [aliases, setAliases] = useState<RoomAlias[]>([]);
+  const [aliasStatus, setAliasStatus] = useState('');
   const awaitingRestoreRef = useRef(false);
   const rejoinedBaselineRef = useRef<{ token: string; state: LectureState } | null>(null);
   const lastFailedActionRef = useRef<FailedAction | null>(null);
@@ -161,6 +166,67 @@ export function useTeacherRoom(
     }
     if (room?.code) recordRoomHistory(room.code);
   }, [room]);
+
+  // Load this room's student links after create, rejoin or a reload of this tab
+  useEffect(() => {
+    setAliases([]);
+    setAliasStatus('');
+    if (!room) return;
+    let current = true;
+    void request(`/${room.code}/aliases`, 'GET', undefined, room.token).then(
+      (data) => {
+        if (current) setAliases(((data as { aliases?: RoomAlias[] }).aliases ?? []).slice());
+      },
+      () => {
+        /* The list stays empty; adding a link still works */
+      }
+    );
+    return () => {
+      current = false;
+    };
+  }, [room]);
+
+  const addAlias = useCallback(
+    async (code: string, limit: StudentLimit) => {
+      if (!room) return false;
+      const clean = normalizeRoomCode(code);
+      if (!validRoomCode(clean)) {
+        setAliasStatus('Use 3–40 letters, numbers, or hyphens for the link code.');
+        return false;
+      }
+      setAliasStatus('');
+      try {
+        const data = (await request(`/${room.code}/aliases`, 'POST', { code: clean, limit }, room.token)) as {
+          aliases: RoomAlias[];
+        };
+        if (mountedRef.current) setAliases(data.aliases);
+        return true;
+      } catch (error) {
+        if (mountedRef.current) setAliasStatus(formatRoomError(error, 'Could not add the student link.'));
+        return false;
+      }
+    },
+    [room]
+  );
+
+  const removeAlias = useCallback(
+    async (code: string) => {
+      if (!room) return;
+      setAliasStatus('');
+      try {
+        const data = (await request(
+          `/${room.code}/aliases/${encodeURIComponent(code)}`,
+          'DELETE',
+          undefined,
+          room.token
+        )) as { aliases: RoomAlias[] };
+        if (mountedRef.current) setAliases(data.aliases);
+      } catch (error) {
+        if (mountedRef.current) setAliasStatus(formatRoomError(error, 'Could not remove the student link.'));
+      }
+    },
+    [room]
+  );
 
   useEffect(() => {
     if (!room) return;
@@ -402,5 +468,20 @@ export function useTeacherRoom(
     }
   }, [clearRetry, requestWithRetry, room, unavailable]);
 
-  return { room, status, busy, unavailable, canRetry, create, rejoin, end, retryLast, clearRetry };
+  return {
+    room,
+    status,
+    busy,
+    unavailable,
+    canRetry,
+    create,
+    rejoin,
+    end,
+    retryLast,
+    clearRetry,
+    aliases,
+    aliasStatus,
+    addAlias,
+    removeAlias,
+  };
 }
