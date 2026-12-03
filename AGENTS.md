@@ -3,9 +3,11 @@
 OverHeard runs entirely on **Google Cloud Run** (service `overheard`, region `us-east1`; it was
 `over-heard` until 2026-11-28, see README's Deployment Notes).
 Google AI Studio is no longer part of the workflow: nothing is built, synced, or deployed
-from it. Pushes to `main` with changes outside Markdown run `.github/workflows/deploy.yml`, which repeats the checks
-below on Node 22 and then deploys with `gcloud run deploy --source .`. Merging a pull
-request is the deploy; there is no manual rebuild step.
+from it. Merging to `main` does **not** deploy. The owner runs `.github/workflows/deploy.yml` by
+hand (Actions → Deploy to Cloud Run → Run workflow, or `gh workflow run deploy.yml`), at a time when
+no class is using OverHeard, because a deploy restarts the server and ends every live room. It
+repeats the checks below on Node 22 and then deploys `main` with `gcloud run deploy --source .`.
+Never start a deploy without the owner's go-ahead.
 
 Follow these rules before making changes. Keep work in OverHeard; AllAboard may be read as
 a reference but must not be edited.

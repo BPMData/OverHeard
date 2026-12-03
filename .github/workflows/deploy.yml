@@ -1,17 +1,16 @@
 name: Deploy to Cloud Run
 
+# Deploys only when run by hand (Actions → Deploy to Cloud Run → Run workflow, or
+# `gh workflow run deploy.yml`). A deploy restarts the server and ends every live room, so
+# merging to main never deploys by itself: pick a time when no class is using OverHeard.
+# ci.yml still tests every pull request and every push to main.
 on:
-  push:
-    branches: [main]
-    # Docs-only pushes (TODO.md, ROOMS.md, ...) don't redeploy: a deploy restarts the server and
-    # ends every live room. Run the workflow by hand (workflow_dispatch) if one ever must.
-    paths-ignore:
-      - '**.md'
   workflow_dispatch:
 
+# One deploy at a time. A second run waits instead of cancelling one that is mid-deploy.
 concurrency:
-  group: deploy-cloudrun-${{ github.ref }}
-  cancel-in-progress: true
+  group: deploy-cloudrun
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -20,6 +19,8 @@ permissions:
 jobs:
   deploy:
     name: Verify and deploy overheard
+    # Production is always main, even if the workflow is started from another branch
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
