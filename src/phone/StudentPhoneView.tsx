@@ -63,6 +63,7 @@ interface StudentPhoneViewProps {
     fontButtons: ReactNode;
     themeButton: ReactNode;
     pipButton: ReactNode;
+    pasteButton: ReactNode;
     exportButton: ReactNode;
     reportButton: ReactNode;
     translatedBy: ReactNode;
@@ -230,6 +231,10 @@ export function StudentPhoneView({
         <SheetSection title={t('roomSection')}>
           <span className="oh-room-code">{t('room', { code })}</span>
           {settings.pipButton}
+          {/* The panel opens under the sheet, so close the sheet first */}
+          <span className="contents" onClick={() => setOpen(false)}>
+            {settings.pasteButton}
+          </span>
           {settings.exportButton}
           {settings.reportButton}
           <a href="/" className="oh-leave">

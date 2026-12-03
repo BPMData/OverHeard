@@ -152,4 +152,28 @@ export const SPANISH_TEXT: PageStrings = {
   phoneLayoutTip: 'Volver al diseño sencillo de subtítulos para teléfonos',
   lineUnavailable: 'Traducción no disponible',
   latest: 'Lo más reciente',
+
+  // Paste text to translate (translates on this device only)
+  pasteText: 'Pegar texto',
+  pasteTextTip: 'Pega texto para traducirlo y escucharlo. Se traduce solo en este dispositivo.',
+  pasteTitle: 'Pegar texto para traducir',
+  pasteClose: 'Cerrar',
+  pasteFrom: 'De',
+  pasteTo: 'A',
+  pasteTranslate: 'Traducir',
+  pasteShowSentences: 'Mostrar oraciones',
+  pasteClear: 'Borrar',
+  pasteDeviceOnly: 'Se traduce solo en este dispositivo. Nada de lo que pegues se envía a un servicio de traducción.',
+  pastePlaceholder: 'Pega o escribe el texto aquí',
+  pasteCount: '{count} / {max} caracteres',
+  pasteDownloading: 'Descargando el traductor de {language}… {percent}%',
+  pasteTranslating: 'Traduciendo {done} de {total}…',
+  pasteNoDevice:
+    'Este dispositivo no puede traducir de {from} a {to} por sí solo, y esta herramienta nunca usa un traductor en línea. Prueba otro idioma o un navegador más nuevo.',
+  pasteFailed: 'La traducción se detuvo. Inténtalo de nuevo.',
+  pasteReadFrom: 'Leer desde el n.º {row} en {language}',
+  pasteSaveMp3: 'Guardar {language} como MP3',
+  pasteSavingMp3: 'Creando el MP3… {done} de {total}',
+  pasteNoMp3Voice: 'Elige una voz que no sea la del navegador para guardar {language} como archivo',
+  pasteMp3Failed: 'No se pudo crear el MP3. Inténtalo de nuevo.',
 };

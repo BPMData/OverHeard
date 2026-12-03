@@ -341,6 +341,22 @@ export class PiperPlaybackClient implements SpeechClient {
     return { jobId, promise };
   }
 
+  /**
+   * One sentence as a WAV file, for saving audio (MP3 export). Downloads the voice if needed and
+   * reports its progress (0–1, or null when unknown). Rejects for browser voices, which can't be saved.
+   */
+  synthesizeWav = (text: string, voiceId: string, onDownloading?: (progress: number | null) => void) => {
+    const voice = findPiperVoice(voiceId);
+    if (!this.isPiperSupported() || !voice) return Promise.reject(new Error('This voice cannot be saved as audio'));
+    const unsubscribe = onDownloading
+      ? this.subscribeStatus((st) => {
+          if (st.modelId === voice.modelId && st.status === 'downloading') onDownloading(st.progress);
+        })
+      : () => undefined;
+    const { promise } = this.synthesize(text.trim(), voice.modelId, voice.speakerId);
+    return promise.finally(unsubscribe);
+  };
+
   prefetch = (text: string, voiceId: string): void => {
     const trimmed = text.trim();
     if (!trimmed || !this.isPiperSupported() || voiceId === BROWSER_VOICE_ID) return;
