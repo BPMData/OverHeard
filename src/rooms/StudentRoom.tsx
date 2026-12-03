@@ -26,6 +26,7 @@ import { BROWSER_VOICE_ID, resolveVoiceId, useVoicePreferences } from '../tts/vo
 import { PlaybackToolbar, VoiceSelect } from '../tts/VoiceSelect';
 import type { ConversationLanguage, LanguageCode } from '../types';
 import { ExportLectureButton } from './LectureFiles';
+import { SaveLectureToDriveControl } from '../components/DriveLectureActions';
 import { LecturePip } from './LecturePip';
 import { useStudentRoom } from './useStudentRoom';
 import { useStudentTranslations } from './useStudentTranslations';
@@ -74,6 +75,8 @@ export function StudentRoom({ code }: { code: string }) {
   const { snapshot, connected, error, waiting, limit } = useStudentRoom(code);
   const phone = usePhoneLayout();
   const [prefs] = useState(loadStudentPrefs);
+  /** The last Save to Drive: the saved file, or that it failed (an English detail is kept for English pages) */
+  const [driveNote, setDriveNote] = useState<{ name?: string; link?: string; error?: string } | null>(null);
   // A phone's first visit guesses the language from the phone itself, then remembers it
   const languageChosen = useRef(!phone || hasSavedStudentPrefs());
   const [language, setLanguage] = useState<LanguageCode | 'en'>(() =>
@@ -351,21 +354,37 @@ export function StudentRoom({ code }: { code: string }) {
       prefsPrefix="overheard.studentPip"
     />
   );
+  const exportState = {
+    entries: state.entries,
+    // English only: the export stays English, like the page
+    selectedLangs:
+      captionLanguage !== 'en' ? [captionLanguage] : limit === 'english-only' ? [] : (snapshot?.selectedLangs ?? []),
+  };
   const exportButton = (
-    <ExportLectureButton
-      state={{
-        entries: state.entries,
-        // English only: the export stays English, like the page
-        selectedLangs:
-          captionLanguage !== 'en'
-            ? [captionLanguage]
-            : limit === 'english-only'
-              ? []
-              : (snapshot?.selectedLangs ?? []),
-      }}
-      roomCode={code}
-      page={page}
-    />
+    <>
+      <ExportLectureButton state={exportState} roomCode={code} page={page} />
+      <SaveLectureToDriveControl
+        label={t('saveToDrive')}
+        title={t('saveToDriveTip')}
+        state={exportState}
+        roomCode={code}
+        saveKey={`student-${code}`}
+        onSaved={(result) => setDriveNote({ name: result.file.name, link: result.file.webViewLink })}
+        onError={(msg) => setDriveNote(msg ? { error: msg } : null)}
+      />
+      {driveNote?.name && (
+        <span role="status">
+          {t('savedToDrive', { name: driveNote.name })}{' '}
+          {driveNote.link && (
+            <a href={driveNote.link} target="_blank" rel="noopener noreferrer">
+              {t('openInDrive')}
+            </a>
+          )}
+        </span>
+      )}
+      {/* Google's error detail is in English only */}
+      {driveNote?.error && <span role="alert">{(page.lang === 'en' && driveNote.error) || t('driveFailed')}</span>}
+    </>
   );
   const fontButtons = (
     <>

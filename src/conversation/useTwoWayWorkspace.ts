@@ -12,6 +12,7 @@ import {
 import { speechLocale } from './locales';
 import { speechLocality } from '../offline';
 import { conversationJson, parseConversationJson } from '../components/conversationSettings';
+import { exportFileName } from '../lib/exportFileName';
 import { useTwoWayPlayback } from '../tts/useSpeechPlayback';
 import { piperClient } from '../tts/piperClient';
 import { resolveVoiceId } from '../tts/voices';
@@ -182,13 +183,25 @@ export function useTwoWayWorkspace({
       (reason) => onPermissionDenied(reason)
     );
   };
+  /** The conversation as the JSON file the download and Save to Drive write */
+  const exportContent = () => conversationJson(messages, settings);
   const exportJson = () => {
-    const url = URL.createObjectURL(new Blob([conversationJson(messages, settings)], { type: 'application/json' }));
+    const url = URL.createObjectURL(new Blob([exportContent()], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = `conversation-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = exportFileName('two-way');
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  /** Reads a two-way JSON file; throws a readable error when it isn't one */
+  const parseImport = (content: string) => parseConversationJson(content, settings);
+  /** Replaces the conversation with imported messages, without reading them aloud again */
+  const applyImport = (imported: Message[]) => {
+    setUiError('');
+    imported.forEach((m) => {
+      if (m.status === 'done') spoken.current.add(`${m.id}:${m.revision}`);
+    });
+    dispatch({ type: 'import', messages: imported });
   };
   const importJson = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -196,12 +209,7 @@ export function useTwoWayWorkspace({
     if (!file) return;
     try {
       const content = typeof file.text === 'function' ? await file.text() : await new Response(file).text();
-      const imported = parseConversationJson(content, settings);
-      setUiError('');
-      imported.forEach((m) => {
-        if (m.status === 'done') spoken.current.add(`${m.id}:${m.revision}`);
-      });
-      dispatch({ type: 'import', messages: imported });
+      applyImport(parseImport(content));
     } catch (err) {
       setUiError(err instanceof Error ? err.message : 'Could not import JSON.');
     }
@@ -230,7 +238,10 @@ export function useTwoWayWorkspace({
     start,
     startFrom,
     exportJson,
+    exportContent,
     importJson,
+    parseImport,
+    applyImport,
     stopTwoWayWorkspace,
   };
 }

@@ -270,19 +270,23 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
                 <strong className="text-slate-800 dark:text-slate-200">Local JSON Export &amp; Import:</strong> Both
                 teachers and students can export portable{' '}
                 <code className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">.json</code>{' '}
-                transcripts (named cleanly by room and date). Re-open them anytime via{' '}
-                <strong className="text-slate-800 dark:text-slate-200">Import JSON</strong> on the main screen or in
-                Lecture mode — no Google account required.
+                transcripts, named by mode, room and date (for example{' '}
+                <code className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">
+                  overheard_lecture_cs-1_2026-12-03.json
+                </code>
+                ). Re-open them anytime via <strong className="text-slate-800 dark:text-slate-200">Import JSON</strong>{' '}
+                in Columns, Subtitle, Lecture, or Two-way — no Google account required.
               </li>
               <li className="flex items-start gap-2">
                 <Cloud className="w-4 h-4 shrink-0 text-[#5843A5] dark:text-[#A78BFA] mt-0.5" />
                 <span>
-                  <strong className="text-slate-800 dark:text-slate-200">Google Drive Saves:</strong> In Lecture mode,{' '}
+                  <strong className="text-slate-800 dark:text-slate-200">Google Drive Saves:</strong> Everywhere Export
+                  JSON is (Columns, Subtitle, Lecture, Two-way, and the student page),{' '}
                   <strong className="text-slate-800 dark:text-slate-200">Save to Drive</strong> automatically creates or
                   reuses an <strong className="text-slate-800 dark:text-slate-200">OverHeard Saves</strong> folder in
                   your Drive (or lets you pick/create another folder, update an existing file in place, or save a new
-                  copy). <strong className="text-slate-800 dark:text-slate-200">Open from Drive</strong> works from both
-                  the main bar and Lecture mode. Saved files never contain teacher room PINs or credentials.
+                  copy). <strong className="text-slate-800 dark:text-slate-200">Open from Drive</strong> sits beside
+                  every Import JSON. Saved files never contain teacher room PINs or credentials.
                 </span>
               </li>
             </ul>

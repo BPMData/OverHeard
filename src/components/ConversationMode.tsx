@@ -247,6 +247,7 @@ export function ConversationMode({
       setIsVoiceSettingsOpen={setIsVoiceSettingsOpen}
       setIsGuideOpen={setIsGuideOpen}
       returnViewName={returnViewName}
+      setUiError={setUiError}
     />
   );
   const translatorWarning =
@@ -396,6 +397,8 @@ export function ConversationMode({
           isDark={isDark}
           packPanel={packPanel}
           uiError={uiError}
+          driveStatus={driveStatus}
+          onDismissDriveStatus={() => setDriveStatus(null)}
           thread={thread}
           following={following}
           messages={messages}
