@@ -180,6 +180,7 @@ export const ENGLISH_TEXT = {
   pastePlaceholder: 'Paste or type text here',
   pasteCount: '{count} / {max} characters',
   pasteDownloading: 'Downloading the {language} translator… {percent}%',
+  pasteDownloadingWait: 'Downloading the {language} translator…',
   pasteTranslating: 'Translating {done} of {total}…',
   pasteNoDevice:
     'This device can’t translate {from} to {to} by itself, and this tool never uses an online translator. Try another language or a newer browser.',

@@ -176,7 +176,9 @@ export function PastePage({
     setPhase({ kind: 'working', done: 0 });
     // No await before this call: a pack download needs this click
     translatePasted(split, from, to, {
-      onPack: (fraction) => run === runRef.current && setPackPct(fraction === null ? null : Math.round(fraction * 100)),
+      // A negative fraction means it's downloading but the browser gives no progress
+      onPack: (fraction) =>
+        run === runRef.current && setPackPct(fraction === null ? null : fraction < 0 ? -1 : Math.round(fraction * 100)),
       onRow: (next, done) => {
         if (run !== runRef.current) return;
         setRows(next);
@@ -350,7 +352,13 @@ export function PastePage({
         </div>
 
         <div className="paste-status" aria-live="polite">
-          {packPct !== null && <p>{t('pasteDownloading', { language: languageName(to), percent: packPct })}</p>}
+          {packPct !== null && (
+            <p>
+              {packPct < 0
+                ? t('pasteDownloadingWait', { language: languageName(shown.to) })
+                : t('pasteDownloading', { language: languageName(shown.to), percent: packPct })}
+            </p>
+          )}
           {working && packPct === null && <p>{t('pasteTranslating', { done: phase.done, total })}</p>}
           {phase.kind === 'error' && <p role="alert">{phase.message}</p>}
           {mp3 && <p>{t('pasteSavingMp3', { done: mp3.done, total: mp3.total })}</p>}

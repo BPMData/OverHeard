@@ -168,6 +168,7 @@ export const PORTUGUESE_TEXT: PageStrings = {
   pastePlaceholder: 'Cole ou digite o texto aqui',
   pasteCount: '{count} / {max} caracteres',
   pasteDownloading: 'Baixando o tradutor de {language}… {percent}%',
+  pasteDownloadingWait: 'Baixando o tradutor de {language}…',
   pasteTranslating: 'Traduzindo {done} de {total}…',
   pasteNoDevice:
     'Este dispositivo não consegue traduzir de {from} para {to} sozinho, e esta ferramenta nunca usa um tradutor on-line. Tente outro idioma ou um navegador mais novo.',
