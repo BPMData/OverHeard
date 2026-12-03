@@ -44,6 +44,8 @@ import { ClearTranscriptButton } from './header/ClearTranscriptButton';
 import { TestInputBar } from './captions/TestInputBar';
 import { BringOverOffer } from './captions/BringOverOffer';
 import { useBringOverOffer } from './captions/useBringOverOffer';
+import { PastePage } from './paste/PastePage';
+import { onPastePageRequest } from './paste/PasteTextButton';
 
 export default function App() {
   const {
@@ -69,6 +71,9 @@ export default function App() {
   const [isLangModalOpen, setIsLangModalOpen] = useState<boolean>(false);
   const [isVoiceSettingsOpen, setIsVoiceSettingsOpen] = useState<boolean>(false);
   const [isAboutModalOpen, setIsAboutModalOpen] = useState<boolean>(false);
+  // Paste text page: opened by the gold Paste text button on any teacher view
+  const [isPasteOpen, setIsPasteOpen] = useState(false);
+  useEffect(() => onPastePageRequest(() => setIsPasteOpen(true)), []);
   const [isTestBarOpen, setIsTestBarOpen] = useState<boolean>(false);
   const [importError, setImportError] = useState<string>('');
   const [driveNotice, setDriveNotice] = useState<DriveNotice | null>(null);
@@ -497,6 +502,14 @@ export default function App() {
       >
         <LectureControlsSetting initialLanguage={selectedLangs[0] ?? 'es'} />
       </VoiceSettingsModal>
+
+      <PastePage
+        isOpen={isPasteOpen}
+        onClose={() => setIsPasteOpen(false)}
+        isDark={isDark}
+        defaultTo={selectedLangs[0] ?? 'es'}
+        allowMp3
+      />
 
       <AboutModal
         isOpen={isAboutModalOpen}

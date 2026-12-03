@@ -21,6 +21,7 @@ import { FontSizeControls } from './FontSizeControls';
 import { ClearTranscriptButton } from './ClearTranscriptButton';
 import { DisplayModeSwitch } from './DisplayModeSwitch';
 import { PhoneLayoutReturn } from '../phone/PhoneLayoutReturn';
+import { openPastePage, PasteTextButton } from '../paste/PasteTextButton';
 
 interface AppHeaderProps {
   selectedLangs: LanguageCode[];
@@ -125,6 +126,11 @@ export function AppHeader({
               <span>Prev Line</span>
             </button>
             <DisplayModeSwitch {...modes} />
+            <PasteTextButton
+              onClick={openPastePage}
+              className="oh-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] text-xs font-semibold border border-[#CBD5E1] dark:border-[#2B3952] bg-[#F8FAFC] dark:bg-[#162033] text-[#A16207] dark:text-[#FACC15] hover:bg-[#EDF2F7] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
+              labelClassName="hidden xl:inline"
+            />
             {hasPipApi && (
               <button
                 type="button"

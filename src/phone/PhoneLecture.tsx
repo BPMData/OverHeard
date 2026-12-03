@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Pause, Radio, Settings } from 'lucide-react';
+import { openPastePage, PasteTextButton } from '../paste/PasteTextButton';
 import { MAX_LANGUAGES } from '../constants';
 import type { useLectureMode } from '../conversation/useLectureMode';
 import type { useLecturePlayback } from '../tts/useSpeechPlayback';
@@ -92,6 +93,7 @@ export function PhoneLecture({
             {activeRoomCode}
           </button>
         )}
+        <PasteTextButton onClick={openPastePage} className="oh-phone-icon-btn" labelClassName="hidden" iconSize={22} />
         <button
           type="button"
           className="oh-phone-icon-btn oh-gear"
