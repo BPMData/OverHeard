@@ -194,6 +194,7 @@ export function ConversationToolbar({
           driveControls={
             <>
               <SaveJsonToDriveControl
+                className="inline-flex items-center justify-center gap-1.5"
                 title="Save this conversation as an OverHeard JSON file in Google Drive"
                 getJson={exportContent}
                 canSave={messages.length > 0}
@@ -212,6 +213,7 @@ export function ConversationToolbar({
                 }}
               />
               <OpenJsonFromDriveButton
+                className="inline-flex items-center justify-center gap-1.5"
                 parse={parseImport}
                 pickerTitle="Open an OverHeard two-way conversation JSON from Google Drive"
                 title="Open a saved two-way conversation JSON file from Google Drive"
