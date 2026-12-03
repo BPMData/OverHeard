@@ -27,21 +27,9 @@ it('validates a local JSON file before replacing the lecture', async () => {
   expect(screen.queryByRole('alert')).toBeNull();
 });
 
-it('formats legible export filenames with room name, weekday, month, ordinal day, and year', () => {
+it('names lecture exports overheard_lecture, the room, and a sortable date', () => {
   expect(formatLectureFilename('piper-test-001', new Date(2026, 10, 11))).toBe(
-    'Lecture for piper-test-001 on Wednesday, November 11th, 2026.json'
+    'overheard_lecture_piper-test-001_2026-11-11.json'
   );
-  expect(formatLectureFilename('cs-1', new Date(2026, 10, 1))).toBe(
-    'Lecture for cs-1 on Sunday, November 1st, 2026.json'
-  );
-  expect(formatLectureFilename('cs-2', new Date(2026, 10, 2))).toBe(
-    'Lecture for cs-2 on Monday, November 2nd, 2026.json'
-  );
-  expect(formatLectureFilename('cs-3', new Date(2026, 10, 3))).toBe(
-    'Lecture for cs-3 on Tuesday, November 3rd, 2026.json'
-  );
-  expect(formatLectureFilename('cs-21', new Date(2026, 10, 21))).toBe(
-    'Lecture for cs-21 on Saturday, November 21st, 2026.json'
-  );
-  expect(formatLectureFilename(undefined, new Date(2026, 10, 10))).toBe('Lecture on Tuesday, November 10th, 2026.json');
+  expect(formatLectureFilename(undefined, new Date(2026, 10, 10))).toBe('overheard_lecture_2026-11-10.json');
 });

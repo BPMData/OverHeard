@@ -259,7 +259,7 @@ it('downloads the spoken caption and translation in the version 1 lecture format
   expect(download).toHaveBeenCalledTimes(1);
   const link = download.mock.instances[0] as HTMLAnchorElement;
   expect(link.href).toBe('blob:lecture');
-  expect(link.download).toMatch(/^Lecture on .+\.json$/);
+  expect(link.download).toMatch(/^overheard_columns_\d{4}-\d{2}-\d{2}\.json$/);
   const [[blob]] = createObjectURL.mock.calls;
   expect(blob.type).toBe('application/json');
   const reader = new FileReader();

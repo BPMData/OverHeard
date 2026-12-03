@@ -1,30 +1,11 @@
 import { useRef, useState } from 'react';
+import { exportFileName } from '../lib/exportFileName';
 import { ENGLISH_PAGE, type PageText } from './pageText';
 import { MAX_ROOM_FILE_BYTES, parseRoomJson, roomJson, type LectureState } from './protocol';
 
-function ordinalDay(day: number): string {
-  const mod100 = day % 100;
-  if (mod100 >= 11 && mod100 <= 13) return `${day}th`;
-  switch (day % 10) {
-    case 1:
-      return `${day}st`;
-    case 2:
-      return `${day}nd`;
-    case 3:
-      return `${day}rd`;
-    default:
-      return `${day}th`;
-  }
-}
-
+/** Lecture exports (teacher and student): overheard_lecture[_<room>]_<YYYY-MM-DD>.json */
 export function formatLectureFilename(roomCode?: string | null, date: Date = new Date()): string {
-  const weekday = date.toLocaleDateString('en-US', { weekday: 'long' });
-  const month = date.toLocaleDateString('en-US', { month: 'long' });
-  const day = ordinalDay(date.getDate());
-  const year = date.getFullYear();
-  const cleanRoom = roomCode?.trim().replace(/[\\/:*?"<>|]+/g, '-');
-  const prefix = cleanRoom ? `Lecture for ${cleanRoom}` : 'Lecture';
-  return `${prefix} on ${weekday}, ${month} ${day}, ${year}.json`;
+  return exportFileName('lecture', roomCode, date);
 }
 
 export function ExportLectureButton({

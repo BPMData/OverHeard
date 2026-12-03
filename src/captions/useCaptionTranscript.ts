@@ -1,7 +1,7 @@
-import { useCallback, useRef, useState, type FormEvent, type RefObject } from 'react';
+import { useCallback, useMemo, useRef, useState, type FormEvent, type RefObject } from 'react';
 import { formatTimestamp, LIVE_INTERIM_TRANSLATION } from '../app/settings';
 import type { LectureEntry } from '../conversation/lectureState';
-import { formatLectureFilename } from '../rooms/LectureFiles';
+import { exportFileName } from '../lib/exportFileName';
 import { roomJson } from '../rooms/protocol';
 import type { CaptionSegment, LanguageCode } from '../types';
 import { useLiveTranslations } from '../useLiveTranslations';
@@ -123,10 +123,8 @@ export function useCaptionTranscript({
     [translateSegment]
   );
 
-  // Lecture-compatible JSON Transcript Export
-  const handleExportJson = () => {
-    if (segments.length === 0) return;
-
+  // Lecture-compatible JSON transcript (the same file the download and Save to Drive write)
+  const exportState = useMemo(() => {
     const toEpochMs = (hhmmss: string): number => {
       const match = /^(\d{2}):(\d{2}):(\d{2})$/.exec(hhmmss.trim());
       if (!match) return Date.now();
@@ -158,14 +156,17 @@ export function useCaptionTranscript({
       });
     }
 
-    if (entries.length === 0) return;
+    return { selectedLangs, entries };
+  }, [segments, selectedLangs]);
 
-    const jsonContent = roomJson({ selectedLangs, entries });
+  const handleExportJson = (kind: 'columns' | 'subtitle') => {
+    if (exportState.entries.length === 0) return;
+    const jsonContent = roomJson(exportState);
     const blob = new Blob([jsonContent], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = formatLectureFilename();
+    link.download = exportFileName(kind);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -221,6 +222,7 @@ export function useCaptionTranscript({
     setConfirmClear,
     handleClearConfirm,
     handleExportJson,
+    exportState,
     manualInput,
     setManualInput,
     handleManualSubmit,

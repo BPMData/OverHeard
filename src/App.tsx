@@ -14,7 +14,7 @@ import type { ConversationLanguage, LanguageCode } from './types';
 import { translateConversationMessage } from './conversation/translateMessage';
 import { saveLectureEntries, type LectureEntry } from './conversation/lectureState';
 import { ConversationMode } from './components/ConversationMode';
-import { updateConversationSettings } from './components/useConversationSettings';
+import { updateConversationSettings, useConversationSettings } from './components/useConversationSettings';
 import { LectureControlsSetting } from './components/LectureControlsSetting';
 import { LanguageModal } from './components/LanguageModal';
 import { VoiceSettingsModal } from './components/VoiceSettingsModal';
@@ -29,7 +29,7 @@ import { usePackProgress } from './app/usePackProgress';
 import { usePipWindow } from './pip/usePipWindow';
 
 import { useAppSettings } from './app/useAppSettings';
-import { AppBanners } from './app/AppBanners';
+import { AppBanners, type DriveNotice } from './app/AppBanners';
 import { PermissionBanner } from './app/PermissionBanner';
 import { useColumnPlayback } from './captions/useColumnPlayback';
 import { ColumnsView } from './captions/ColumnsView';
@@ -42,6 +42,8 @@ import { PhoneCaptions } from './phone/PhoneCaptions';
 import { FileMenu } from './header/FileMenu';
 import { ClearTranscriptButton } from './header/ClearTranscriptButton';
 import { TestInputBar } from './captions/TestInputBar';
+import { BringOverOffer } from './captions/BringOverOffer';
+import { useBringOverOffer } from './captions/useBringOverOffer';
 
 export default function App() {
   const {
@@ -69,6 +71,7 @@ export default function App() {
   const [isAboutModalOpen, setIsAboutModalOpen] = useState<boolean>(false);
   const [isTestBarOpen, setIsTestBarOpen] = useState<boolean>(false);
   const [importError, setImportError] = useState<string>('');
+  const [driveNotice, setDriveNotice] = useState<DriveNotice | null>(null);
   const [importedLecture, setImportedLecture] = useState<{ seq: number; entries: LectureEntry[] } | null>(null);
   const importSeqRef = useRef<number>(0);
 
@@ -120,6 +123,7 @@ export default function App() {
     setConfirmClear,
     handleClearConfirm,
     handleExportJson,
+    exportState,
     manualInput,
     setManualInput,
     handleManualSubmit,
@@ -145,6 +149,15 @@ export default function App() {
     });
 
   useCaptionHotkey(displayMode, toggleListening);
+
+  // Switching to Lecture after talking in Columns or Subtitle view offers to bring those lines over
+  const [conversationSettings] = useConversationSettings(selectedLangs[0] ?? 'es');
+  const bringOverOffer = useBringOverOffer({
+    segments,
+    selectedLangs,
+    inLecture: displayMode === 'conversation' && conversationSettings.mode === 'lecture',
+    setLecture: (entries) => setImportedLecture({ seq: ++importSeqRef.current, entries }),
+  });
 
   // Correcting a caption pauses the microphone, then listening picks up again when the edit ends
   const resumeAfterEditRef = useRef(false);
@@ -256,6 +269,8 @@ export default function App() {
       hasSpeechApi={hasSpeechApi}
       isSupportedBrowser={isSupportedBrowser}
       importError={importError}
+      driveNotice={driveNotice}
+      setDriveNotice={setDriveNotice}
       pipNotice={pipNotice}
       permissionBanner={permissionBanner}
       setImportError={setImportError}
@@ -263,6 +278,24 @@ export default function App() {
     />
   );
   const phoneCaptions = phone && displayMode !== 'conversation';
+  const fileMenu = (
+    <FileMenu
+      canExport={segments.length > 0}
+      canClear={segments.length > 0 || !!interimTranscript}
+      applyImportedLecture={applyImportedLecture}
+      setImportError={setImportError}
+      exportKind={displayMode === 'subtitle' ? 'subtitle' : 'columns'}
+      exportState={exportState}
+      handleExportJson={handleExportJson}
+      onDriveSaved={(result) =>
+        setDriveNotice({
+          message: `${result.updatedExisting ? 'Updated' : 'Saved'} "${result.file.name}" in Google Drive (${result.folder.name}).`,
+          link: result.file.webViewLink,
+        })
+      }
+      requestClear={() => setConfirmClear(true)}
+    />
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-[#EAEFF6] dark:bg-[#070B12] text-[#0F172A] dark:text-[#F8FAFC] transition-colors">
@@ -295,16 +328,7 @@ export default function App() {
           speechStatusNotice={speechStatusNotice}
           packPanel={<PackProgressPanel progress={packProgress} startedAt={packStartedAt} />}
           translatorPicker={translatorPicker}
-          fileMenu={
-            <FileMenu
-              canExport={segments.length > 0}
-              canClear={segments.length > 0 || !!interimTranscript}
-              applyImportedLecture={applyImportedLecture}
-              setImportError={setImportError}
-              handleExportJson={handleExportJson}
-              requestClear={() => setConfirmClear(true)}
-            />
-          }
+          fileMenu={fileMenu}
           clearConfirm={
             <ClearTranscriptButton
               confirmClear={confirmClear}
@@ -337,17 +361,15 @@ export default function App() {
             pipWindow={pipWindow}
             speechStatusNotice={speechStatusNotice}
             translatorPicker={translatorPicker}
-            applyImportedLecture={applyImportedLecture}
+            fileMenu={fileMenu}
             setIsDark={setIsDark}
             setIsTestBarOpen={setIsTestBarOpen}
             setShowPreviousLine={setShowPreviousLine}
             setDisplayMode={setDisplayMode}
             handleTogglePip={handleTogglePip}
-            setImportError={setImportError}
             setIsVoiceSettingsOpen={setIsVoiceSettingsOpen}
             setIsLangModalOpen={setIsLangModalOpen}
             setIsAboutModalOpen={setIsAboutModalOpen}
-            handleExportJson={handleExportJson}
             listen={{ isListening, toggleListening }}
             sizing={{ fontSize, handleAdjustFont }}
             modes={{ displayMode, setDisplayMode, enterConversation }}
@@ -413,7 +435,10 @@ export default function App() {
           onPackProgress={reportPack}
           packPanel={<PackProgressPanel progress={packProgress} startedAt={packStartedAt} />}
           importedLecture={importedLecture}
-          onStartAttempt={() => setMicPermissionDenied(false)}
+          onStartAttempt={() => {
+            setMicPermissionDenied(false);
+            bringOverOffer.onLectureStart();
+          }}
           onPermissionDenied={(reason) => {
             setMicInsecure(reason === 'insecure');
             setMicPermissionDenied(true);
@@ -427,6 +452,15 @@ export default function App() {
             setMicPermissionDenied(false);
             setDisplayMode('columns');
           }}
+        />
+      )}
+
+      {bringOverOffer.count > 0 && (
+        <BringOverOffer
+          count={bringOverOffer.count}
+          onBringOver={bringOverOffer.bringOver}
+          onDismiss={bringOverOffer.dismiss}
+          phone={phone}
         />
       )}
 
