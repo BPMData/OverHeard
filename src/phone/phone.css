@@ -850,3 +850,10 @@
   width: 44px;
   padding: 0;
 }
+
+/* The File button sits at the left of the phone sheet, so open its menu
+   rightward; the desktop header keeps it right-aligned. */
+.oh-phone-sheet .oh-file-menu-panel {
+  left: 0;
+  right: auto;
+}
