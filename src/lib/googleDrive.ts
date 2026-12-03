@@ -608,7 +608,9 @@ export async function pickDriveFolder(): Promise<DriveFolderRef | null> {
   });
 }
 
-export async function pickDriveJsonFile(): Promise<PickedDriveFile | null> {
+export async function pickDriveJsonFile(
+  title = 'Open an OverHeard lecture JSON from Google Drive'
+): Promise<PickedDriveFile | null> {
   const token = await getAccessToken();
   const pickerApi = await ensurePickerLoaded();
   const { apiKey, appId } = getGoogleConfig();
@@ -641,7 +643,7 @@ export async function pickDriveJsonFile(): Promise<PickedDriveFile | null> {
         .setOAuthToken(token)
         .setDeveloperKey(apiKey)
         .setAppId(appId)
-        .setTitle('Open an OverHeard lecture JSON from Google Drive');
+        .setTitle(title);
       tryCall(builder, 'setOrigin', pickerOrigin());
 
       const picker = builder

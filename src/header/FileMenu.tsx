@@ -1,15 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Download, FolderOpen, Trash2, Upload } from 'lucide-react';
-import { parseRoomJson, MAX_ROOM_FILE_BYTES } from '../rooms/protocol';
+import { parseRoomJson, MAX_ROOM_FILE_BYTES, roomJson, type LectureState } from '../rooms/protocol';
 import { loadLectureEntries } from '../conversation/lectureState';
-import { OpenFromDriveButton } from '../components/DriveLectureActions';
+import { OpenFromDriveButton, SaveJsonToDriveControl } from '../components/DriveLectureActions';
+import { exportFileName } from '../lib/exportFileName';
+import type { SaveLectureToDriveResult } from '../lib/googleDrive';
 
 interface FileMenuProps {
   canExport: boolean;
   canClear: boolean;
   applyImportedLecture: (imported: ReturnType<typeof parseRoomJson>) => void;
   setImportError: (text: string) => void;
-  handleExportJson: () => void;
+  /** Which view is exporting: it names the file (overheard_columns_<date>.json) */
+  exportKind: 'columns' | 'subtitle';
+  /** The captions as a lecture file, for Save to Drive */
+  exportState: Pick<LectureState, 'entries' | 'selectedLangs'>;
+  handleExportJson: (kind: 'columns' | 'subtitle') => void;
+  /** Tells the teacher where the Drive copy went */
+  onDriveSaved: (result: SaveLectureToDriveResult) => void;
   /** Opens the inline "Clear all?" confirmation in the toolbar */
   requestClear: () => void;
 }
@@ -24,7 +32,10 @@ export function FileMenu({
   canClear,
   applyImportedLecture,
   setImportError,
+  exportKind,
+  exportState,
   handleExportJson,
+  onDriveSaved,
   requestClear,
 }: FileMenuProps) {
   const [open, setOpen] = useState(false);
@@ -69,7 +80,7 @@ export function FileMenu({
       {/* Kept mounted while closed so a Drive pick in progress survives the menu closing */}
       <div
         hidden={!open}
-        className="absolute right-0 top-full mt-1 z-40 min-w-[200px] p-1 rounded-[3px] border border-[#CBD5E1] dark:border-[#2B3952] bg-white dark:bg-[#111827] shadow-lg shadow-black/20 dark:shadow-black/50"
+        className="oh-file-menu-panel absolute right-0 top-full mt-1 z-40 min-w-[200px] p-1 rounded-[3px] border border-[#CBD5E1] dark:border-[#2B3952] bg-white dark:bg-[#111827] shadow-lg shadow-black/20 dark:shadow-black/50"
       >
         <button
           type="button"
@@ -99,7 +110,7 @@ export function FileMenu({
           onClick={() => {
             setOpen(false);
             try {
-              handleExportJson();
+              handleExportJson(exportKind);
               setImportError('');
             } catch (err) {
               setImportError(err instanceof Error ? err.message : 'Could not export the transcript.');
@@ -111,6 +122,21 @@ export function FileMenu({
           <Download className={ICON} aria-hidden="true" />
           <span>Export JSON</span>
         </button>
+        <SaveJsonToDriveControl
+          title="Save the captions as an OverHeard JSON file in Google Drive"
+          getJson={() => roomJson(exportState)}
+          canSave={canExport && exportState.entries.length > 0}
+          fileName={() => exportFileName(exportKind)}
+          saveKey={exportKind}
+          onSaved={(result) => {
+            setOpen(false);
+            setImportError('');
+            onDriveSaved(result);
+          }}
+          onError={(msg) => setImportError(msg)}
+          className={ITEM}
+          iconClassName={ICON}
+        />
         <div className="my-1 h-px bg-[#E2E8F0] dark:bg-[#243044]" role="separator" />
         <button
           type="button"

@@ -29,7 +29,7 @@ import { usePackProgress } from './app/usePackProgress';
 import { usePipWindow } from './pip/usePipWindow';
 
 import { useAppSettings } from './app/useAppSettings';
-import { AppBanners } from './app/AppBanners';
+import { AppBanners, type DriveNotice } from './app/AppBanners';
 import { PermissionBanner } from './app/PermissionBanner';
 import { useColumnPlayback } from './captions/useColumnPlayback';
 import { ColumnsView } from './captions/ColumnsView';
@@ -69,6 +69,7 @@ export default function App() {
   const [isAboutModalOpen, setIsAboutModalOpen] = useState<boolean>(false);
   const [isTestBarOpen, setIsTestBarOpen] = useState<boolean>(false);
   const [importError, setImportError] = useState<string>('');
+  const [driveNotice, setDriveNotice] = useState<DriveNotice | null>(null);
   const [importedLecture, setImportedLecture] = useState<{ seq: number; entries: LectureEntry[] } | null>(null);
   const importSeqRef = useRef<number>(0);
 
@@ -120,6 +121,7 @@ export default function App() {
     setConfirmClear,
     handleClearConfirm,
     handleExportJson,
+    exportState,
     manualInput,
     setManualInput,
     handleManualSubmit,
@@ -256,6 +258,8 @@ export default function App() {
       hasSpeechApi={hasSpeechApi}
       isSupportedBrowser={isSupportedBrowser}
       importError={importError}
+      driveNotice={driveNotice}
+      setDriveNotice={setDriveNotice}
       pipNotice={pipNotice}
       permissionBanner={permissionBanner}
       setImportError={setImportError}
@@ -263,6 +267,24 @@ export default function App() {
     />
   );
   const phoneCaptions = phone && displayMode !== 'conversation';
+  const fileMenu = (
+    <FileMenu
+      canExport={segments.length > 0}
+      canClear={segments.length > 0 || !!interimTranscript}
+      applyImportedLecture={applyImportedLecture}
+      setImportError={setImportError}
+      exportKind={displayMode === 'subtitle' ? 'subtitle' : 'columns'}
+      exportState={exportState}
+      handleExportJson={handleExportJson}
+      onDriveSaved={(result) =>
+        setDriveNotice({
+          message: `${result.updatedExisting ? 'Updated' : 'Saved'} "${result.file.name}" in Google Drive (${result.folder.name}).`,
+          link: result.file.webViewLink,
+        })
+      }
+      requestClear={() => setConfirmClear(true)}
+    />
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-[#EAEFF6] dark:bg-[#070B12] text-[#0F172A] dark:text-[#F8FAFC] transition-colors">
@@ -295,16 +317,7 @@ export default function App() {
           speechStatusNotice={speechStatusNotice}
           packPanel={<PackProgressPanel progress={packProgress} startedAt={packStartedAt} />}
           translatorPicker={translatorPicker}
-          fileMenu={
-            <FileMenu
-              canExport={segments.length > 0}
-              canClear={segments.length > 0 || !!interimTranscript}
-              applyImportedLecture={applyImportedLecture}
-              setImportError={setImportError}
-              handleExportJson={handleExportJson}
-              requestClear={() => setConfirmClear(true)}
-            />
-          }
+          fileMenu={fileMenu}
           clearConfirm={
             <ClearTranscriptButton
               confirmClear={confirmClear}
@@ -337,17 +350,15 @@ export default function App() {
             pipWindow={pipWindow}
             speechStatusNotice={speechStatusNotice}
             translatorPicker={translatorPicker}
-            applyImportedLecture={applyImportedLecture}
+            fileMenu={fileMenu}
             setIsDark={setIsDark}
             setIsTestBarOpen={setIsTestBarOpen}
             setShowPreviousLine={setShowPreviousLine}
             setDisplayMode={setDisplayMode}
             handleTogglePip={handleTogglePip}
-            setImportError={setImportError}
             setIsVoiceSettingsOpen={setIsVoiceSettingsOpen}
             setIsLangModalOpen={setIsLangModalOpen}
             setIsAboutModalOpen={setIsAboutModalOpen}
-            handleExportJson={handleExportJson}
             listen={{ isListening, toggleListening }}
             sizing={{ fontSize, handleAdjustFont }}
             modes={{ displayMode, setDisplayMode, enterConversation }}

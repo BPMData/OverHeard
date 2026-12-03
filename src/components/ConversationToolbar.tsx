@@ -1,6 +1,8 @@
 import { LANGUAGE_MAP } from '../constants';
 import { OFFLINE_TITLE } from '../app/useOnline';
 import { TwoWayReadAloud, TwoWaySettings } from './TwoWayView';
+import { OpenJsonFromDriveButton, SaveJsonToDriveControl } from './DriveLectureActions';
+import { exportFileName } from '../lib/exportFileName';
 import { WhiteboatIcon } from './WhiteboatIcon';
 import { HelpCircle, Maximize2, Minimize2, Moon, Radio, Settings as SettingsIcon, Sun } from 'lucide-react';
 import type { Dispatch, SetStateAction } from 'react';
@@ -34,6 +36,7 @@ type Props = Common &
     setIsVoiceSettingsOpen: Dispatch<SetStateAction<boolean>>;
     setIsGuideOpen: Dispatch<SetStateAction<boolean>>;
     returnViewName: string;
+    setUiError: (message: string) => void;
   };
 export function ConversationToolbar({
   settings,
@@ -70,7 +73,13 @@ export function ConversationToolbar({
   start,
   dispatch,
   exportJson,
+  exportContent,
   importJson,
+  parseImport,
+  applyImport,
+  messages,
+  setDriveStatus,
+  setUiError,
   fileInput,
   twoWayPlayback,
   lectureToolsId,
@@ -182,6 +191,43 @@ export function ConversationToolbar({
           exportJson={exportJson}
           importJson={importJson}
           fileInput={fileInput}
+          driveControls={
+            <>
+              <SaveJsonToDriveControl
+                className="inline-flex items-center justify-center gap-1.5"
+                title="Save this conversation as an OverHeard JSON file in Google Drive"
+                getJson={exportContent}
+                canSave={messages.length > 0}
+                fileName={() => exportFileName('two-way')}
+                saveKey="two-way"
+                onSaved={(result) => {
+                  setUiError('');
+                  setDriveStatus({
+                    message: `${result.updatedExisting ? 'Updated' : 'Saved'} "${result.file.name}" in Google Drive (${result.folder.name}).`,
+                    link: result.file.webViewLink,
+                  });
+                }}
+                onError={(msg) => {
+                  if (msg) setDriveStatus(null);
+                  setUiError(msg);
+                }}
+              />
+              <OpenJsonFromDriveButton
+                className="inline-flex items-center justify-center gap-1.5"
+                parse={parseImport}
+                pickerTitle="Open an OverHeard two-way conversation JSON from Google Drive"
+                title="Open a saved two-way conversation JSON file from Google Drive"
+                onImport={(imported, file) => {
+                  applyImport(imported);
+                  setDriveStatus({ message: `Opened "${file.name}" from Google Drive.` });
+                }}
+                onError={(msg) => {
+                  if (msg) setDriveStatus(null);
+                  setUiError(msg);
+                }}
+              />
+            </>
+          }
         />
       )}
       <div className="conversation-control-group" role="group" aria-label="Display settings">

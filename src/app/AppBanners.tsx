@@ -4,12 +4,20 @@ import { AlertTriangle, ExternalLink } from 'lucide-react';
 import { isAppleMobile, isAppleMobileNotSafari } from './appleDevice';
 import { AppleSpeechSteps } from './AppleSpeechHelp';
 
+/** A Drive save that went through, with a link to the file */
+export interface DriveNotice {
+  message: string;
+  link?: string;
+}
+
 interface AppBannersProps {
   displayMode: DisplayMode;
   isEmbeddedIframe: boolean;
   hasSpeechApi: boolean;
   isSupportedBrowser: boolean;
   importError: string;
+  driveNotice: DriveNotice | null;
+  setDriveNotice: (notice: DriveNotice | null) => void;
   pipNotice: string | null;
   permissionBanner: ReactNode;
   setImportError: (text: string) => void;
@@ -22,6 +30,8 @@ export function AppBanners({
   hasSpeechApi,
   isSupportedBrowser,
   importError,
+  driveNotice,
+  setDriveNotice,
   pipNotice,
   permissionBanner,
   setImportError,
@@ -85,6 +95,25 @@ export function AppBanners({
               </a>
             )}
             <button type="button" onClick={() => setPipNotice(null)} className="underline hover:opacity-80">
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
+
+      {driveNotice && displayMode !== 'conversation' && (
+        <div
+          role="status"
+          className="bg-[#5843A5]/15 border-b border-[#5843A5]/30 px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[#3F2E80] dark:text-[#DDD6FE]"
+        >
+          <span className="min-w-0 break-words">{driveNotice.message}</span>
+          <div className="flex items-center gap-3 shrink-0">
+            {driveNotice.link && (
+              <a href={driveNotice.link} target="_blank" rel="noopener noreferrer" className="underline">
+                Open in Drive
+              </a>
+            )}
+            <button type="button" onClick={() => setDriveNotice(null)} className="underline hover:opacity-80">
               Dismiss
             </button>
           </div>

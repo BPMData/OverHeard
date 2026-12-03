@@ -28,6 +28,8 @@ interface TwoWaySettingsProps {
   exportJson: () => void;
   importJson: (event: ChangeEvent<HTMLInputElement>) => Promise<void>;
   fileInput: RefObject<HTMLInputElement | null>;
+  /** Save to Drive and Open from Drive, beside Export and Import JSON */
+  driveControls?: ReactNode;
 }
 
 export function TwoWaySettings({
@@ -42,6 +44,7 @@ export function TwoWaySettings({
   exportJson,
   importJson,
   fileInput,
+  driveControls,
 }: TwoWaySettingsProps) {
   const sameLanguage = settings.a.lang === settings.b.lang;
   return (
@@ -161,6 +164,7 @@ export function TwoWaySettings({
       <button type="button" onClick={() => fileInput.current?.click()}>
         Import JSON
       </button>
+      {driveControls}
       <input
         ref={fileInput}
         type="file"
@@ -223,6 +227,9 @@ interface TwoWayViewProps {
   isDark: boolean;
   packPanel?: ReactNode;
   uiError: string;
+  /** Where the last Drive save or open went, with a link to the file */
+  driveStatus?: { message: string; link?: string } | null;
+  onDismissDriveStatus?: () => void;
   thread: RefObject<HTMLDivElement | null>;
   following: RefObject<boolean>;
   messages: Message[];
@@ -349,6 +356,8 @@ export function TwoWayView({
   isDark,
   packPanel,
   uiError,
+  driveStatus,
+  onDismissDriveStatus,
   thread,
   following,
   messages,
@@ -379,6 +388,19 @@ export function TwoWayView({
         Use ⇄ to move a message to the other speaker.
       </p>
       {packPanel}
+      {driveStatus && (
+        <p role="status">
+          <span>{driveStatus.message}</span>{' '}
+          {driveStatus.link && (
+            <a href={driveStatus.link} target="_blank" rel="noopener noreferrer">
+              Open in Drive
+            </a>
+          )}{' '}
+          <button type="button" onClick={onDismissDriveStatus}>
+            Dismiss
+          </button>
+        </p>
+      )}
       {(uiError || speech.error || !speech.supported) && (
         <p role="alert">
           {uiError || speech.error || 'Speech recognition is unavailable. You can type messages below.'}
