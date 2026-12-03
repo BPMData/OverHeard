@@ -15,13 +15,11 @@ import { openProblemReport } from '../report/ProblemReportModal';
 import { PackProgressPanel } from '../components/PackProgressPanel';
 import { WhiteboatIcon } from '../components/WhiteboatIcon';
 import { JoinRoomForm } from '../rooms/StudentRoom';
-import type { parseRoomJson } from '../rooms/protocol';
 import { TestInputBar } from '../captions/TestInputBar';
 import { ListenButton } from './ListenButton';
 import { FontSizeControls } from './FontSizeControls';
 import { ClearTranscriptButton } from './ClearTranscriptButton';
 import { DisplayModeSwitch } from './DisplayModeSwitch';
-import { FileMenu } from './FileMenu';
 import { PhoneLayoutReturn } from '../phone/PhoneLayoutReturn';
 
 interface AppHeaderProps {
@@ -36,17 +34,16 @@ interface AppHeaderProps {
   pipWindow: Window | null;
   speechStatusNotice: string | null;
   translatorPicker: ReactNode;
-  applyImportedLecture: (imported: ReturnType<typeof parseRoomJson>) => void;
+  /** File menu: import, export, Drive and clear (built by App, shared with the phone sheet) */
+  fileMenu: ReactNode;
   setIsDark: Dispatch<SetStateAction<boolean>>;
   setIsTestBarOpen: Dispatch<SetStateAction<boolean>>;
   setShowPreviousLine: Dispatch<SetStateAction<boolean>>;
   setDisplayMode: (mode: DisplayMode) => void;
   handleTogglePip: () => Promise<void>;
-  setImportError: (text: string) => void;
   setIsVoiceSettingsOpen: (open: boolean) => void;
   setIsLangModalOpen: (open: boolean) => void;
   setIsAboutModalOpen: (open: boolean) => void;
-  handleExportJson: () => void;
   listen: ComponentProps<typeof ListenButton>;
   sizing: ComponentProps<typeof FontSizeControls>;
   modes: ComponentProps<typeof DisplayModeSwitch>;
@@ -66,17 +63,15 @@ export function AppHeader({
   pipWindow,
   speechStatusNotice,
   translatorPicker,
-  applyImportedLecture,
+  fileMenu,
   setIsDark,
   setIsTestBarOpen,
   setShowPreviousLine,
   setDisplayMode,
   handleTogglePip,
-  setImportError,
   setIsVoiceSettingsOpen,
   setIsLangModalOpen,
   setIsAboutModalOpen,
-  handleExportJson,
   listen,
   sizing,
   modes,
@@ -182,14 +177,7 @@ export function AppHeader({
           <div className="flex flex-wrap items-center gap-2">
             <PhoneLayoutReturn className="oh-btn px-3 py-2 rounded-[2px] text-xs font-semibold border border-[#CBD5E1] dark:border-[#2B3952] bg-[#F8FAFC] dark:bg-[#162033] text-[#0F172A] dark:text-[#F8FAFC]" />
             <JoinRoomForm />
-            <FileMenu
-              canExport={segments.length > 0}
-              canClear={clear.segments.length > 0 || !!clear.interimTranscript}
-              applyImportedLecture={applyImportedLecture}
-              setImportError={setImportError}
-              handleExportJson={handleExportJson}
-              requestClear={() => clear.setConfirmClear(true)}
-            />
+            {fileMenu}
             <ClearTranscriptButton {...clear} />
             <button
               type="button"

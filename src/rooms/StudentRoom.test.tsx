@@ -432,7 +432,9 @@ describe('student lecture view', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Export JSON' }));
     expect(clickSpy).toHaveBeenCalledTimes(1);
     const anchor = clickSpy.mock.instances[0] as HTMLAnchorElement;
-    expect(anchor.download).toMatch(/^Lecture for piper-test-001 on .+\.json$/);
+    expect(anchor.download).toMatch(/^overheard_lecture_piper-test-001_\d{4}-\d{2}-\d{2}\.json$/);
+    // Students can save the same file to their own Google Drive
+    expect(screen.getByRole('button', { name: 'Save to Drive' })).toBeTruthy();
 
     const homeLink = screen.getByRole('link', { name: /OverHeard/i }) as HTMLAnchorElement;
     expect(homeLink.getAttribute('href')).toBe('/');

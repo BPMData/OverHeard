@@ -196,7 +196,7 @@ describe('App conversation integration', () => {
 
       expect(clickSpy).toHaveBeenCalledTimes(1);
       const anchor = clickSpy.mock.instances[0] as HTMLAnchorElement;
-      expect(anchor.download).toMatch(/^Lecture on .+\.json$/);
+      expect(anchor.download).toMatch(/^overheard_columns_\d{4}-\d{2}-\d{2}\.json$/);
       expect(exportedBlob).not.toBeNull();
       expect(exportedBlob!.type).toBe('application/json');
 

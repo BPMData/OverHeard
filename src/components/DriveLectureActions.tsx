@@ -26,23 +26,35 @@ import { OFFLINE_TITLE, useOnline } from '../app/useOnline';
 
 type ParsedLecture = Pick<LectureState, 'entries' | 'selectedLangs'>;
 
-interface OpenFromDriveButtonProps {
-  onImport: (imported: ParsedLecture, file: PickedDriveFile) => void;
+interface OpenJsonFromDriveButtonProps<T> {
+  /** Turns the downloaded file into what the caller imports; throws a readable error when it can't */
+  parse: (content: string) => T;
+  onImport: (imported: T, file: PickedDriveFile) => void;
   hasExistingEntries?: () => boolean;
+  /** Asked before replacing what is on screen; gets the Drive file's name */
+  confirmReplace?: (fileName: string) => string;
   onError?: (message: string) => void;
   className?: string;
   iconClassName?: string;
   label?: string;
+  title?: string;
+  pickerTitle?: string;
 }
 
-export const OpenFromDriveButton: React.FC<OpenFromDriveButtonProps> = ({
+/** Picks an OverHeard JSON file in Google Drive and hands its parsed contents to the caller. */
+export function OpenJsonFromDriveButton<T>({
+  parse,
   onImport,
   hasExistingEntries,
+  confirmReplace = (name) =>
+    `Replace what is on screen with "${name}" from Google Drive? Export or save first to keep it.`,
   onError,
   className,
   iconClassName,
   label = 'Open from Drive',
-}) => {
+  title = 'Open a saved OverHeard JSON file from Google Drive',
+  pickerTitle,
+}: OpenJsonFromDriveButtonProps<T>) {
   const [busy, setBusy] = useState(false);
   const online = useOnline();
   if (!isGoogleDriveConfigured()) return null;
@@ -52,16 +64,11 @@ export const OpenFromDriveButton: React.FC<OpenFromDriveButtonProps> = ({
     setBusy(true);
     try {
       await ensureDriveSession();
-      const picked = await pickDriveJsonFile();
+      const picked = await pickDriveJsonFile(pickerTitle);
       if (!picked) return;
       const downloaded = await downloadDriveJsonFile(picked.id);
-      const imported = parseRoomJson(downloaded.content);
-      if (
-        hasExistingEntries?.() &&
-        !window.confirm(
-          `Replace the current lecture with "${downloaded.name}" from Google Drive? Export or save first to keep the current transcript.`
-        )
-      ) {
+      const imported = parse(downloaded.content);
+      if (hasExistingEntries?.() && !window.confirm(confirmReplace(downloaded.name))) {
         return;
       }
       onError?.('');
@@ -79,30 +86,64 @@ export const OpenFromDriveButton: React.FC<OpenFromDriveButtonProps> = ({
       onClick={() => void handleClick()}
       disabled={busy || !online}
       className={className}
-      title={online ? 'Open a saved OverHeard lecture JSON file from Google Drive' : OFFLINE_TITLE}
+      title={online ? title : OFFLINE_TITLE}
     >
-      <CloudDownload className={iconClassName ?? 'w-3.5 h-3.5'} />
+      <CloudDownload className={iconClassName ?? 'w-3.5 h-3.5'} aria-hidden="true" />
       <span>{busy ? 'Opening...' : label}</span>
     </button>
   );
-};
+}
 
-interface SaveLectureToDriveControlProps {
+interface OpenFromDriveButtonProps {
+  onImport: (imported: ParsedLecture, file: PickedDriveFile) => void;
+  hasExistingEntries?: () => boolean;
+  onError?: (message: string) => void;
+  className?: string;
+  iconClassName?: string;
   label?: string;
-  state: Pick<LectureState, 'entries' | 'selectedLangs'>;
-  roomCode?: string | null;
+}
+
+/** Opens a lecture JSON (the format Columns, Subtitle and Lecture export) from Google Drive. */
+export const OpenFromDriveButton: React.FC<OpenFromDriveButtonProps> = (props) => (
+  <OpenJsonFromDriveButton
+    {...props}
+    parse={parseRoomJson}
+    title="Open a saved OverHeard lecture JSON file from Google Drive"
+    confirmReplace={(name) =>
+      `Replace the current lecture with "${name}" from Google Drive? Export or save first to keep the current transcript.`
+    }
+  />
+);
+
+interface SaveJsonToDriveControlProps {
+  label?: string;
+  title?: string;
+  /** Builds the file's contents when the teacher confirms the save */
+  getJson: () => string;
+  /** False while there is nothing to save */
+  canSave: boolean;
+  /** Suggested file name each time the save dialog opens */
+  fileName: () => string;
+  /** Remembers the last file saved for this key, so the dialog can offer to update it */
+  saveKey: string;
   onSaved?: (result: SaveLectureToDriveResult) => void;
   onError?: (message: string) => void;
   className?: string;
+  iconClassName?: string;
 }
 
-export const SaveLectureToDriveControl: React.FC<SaveLectureToDriveControlProps> = ({
+/** Saves an OverHeard JSON file to Google Drive through the folder and file name dialog. */
+export const SaveJsonToDriveControl: React.FC<SaveJsonToDriveControlProps> = ({
   label = 'Save to Drive',
-  state,
-  roomCode,
+  title = 'Save this JSON to Google Drive',
+  getJson,
+  canSave,
+  fileName,
+  saveKey,
   onSaved,
   onError,
   className,
+  iconClassName,
 }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [openingAuth, setOpeningAuth] = useState(false);
@@ -112,14 +153,12 @@ export const SaveLectureToDriveControl: React.FC<SaveLectureToDriveControlProps>
   const [account, setAccount] = useState<DriveAccount | null>(null);
   const [folder, setFolder] = useState<DriveFolderRef>(() => getDefaultDriveFolderSelection(null));
   const [lastSave, setLastSave] = useState<SavedDriveFile | null>(null);
-  const [initialFileName, setInitialFileName] = useState(() => formatLectureFilename(roomCode));
+  const [initialFileName, setInitialFileName] = useState(fileName);
 
   if (!isGoogleDriveConfigured()) return null;
 
-  const saveKey = roomCode?.trim() || 'local';
-
   const handleOpenModal = async () => {
-    if (openingAuth || state.entries.length === 0) return;
+    if (openingAuth || !canSave) return;
     setOpeningAuth(true);
     onError?.('');
     setModalError(null);
@@ -128,7 +167,7 @@ export const SaveLectureToDriveControl: React.FC<SaveLectureToDriveControlProps>
       setAccount(activeAccount);
       setFolder(getDefaultDriveFolderSelection(activeAccount));
       setLastSave(getRoomDriveSave(saveKey, activeAccount));
-      setInitialFileName(formatLectureFilename(roomCode));
+      setInitialFileName(fileName());
       setModalOpen(true);
     } catch (err) {
       onError?.(friendlyGoogleError(err));
@@ -188,7 +227,7 @@ export const SaveLectureToDriveControl: React.FC<SaveLectureToDriveControlProps>
     try {
       const result = await saveLectureJsonToDrive({
         fileName,
-        jsonContent: roomJson(state),
+        jsonContent: getJson(),
         folder,
         saveKey,
         updateFileId: mode === 'update' ? lastSave?.id : undefined,
@@ -210,11 +249,11 @@ export const SaveLectureToDriveControl: React.FC<SaveLectureToDriveControlProps>
       <button
         type="button"
         onClick={() => void handleOpenModal()}
-        disabled={openingAuth || state.entries.length === 0 || !online}
+        disabled={openingAuth || !canSave || !online}
         className={className}
-        title={online ? 'Save this lecture JSON to Google Drive' : OFFLINE_TITLE}
+        title={online ? title : OFFLINE_TITLE}
       >
-        <Cloud className="w-3.5 h-3.5" />
+        <Cloud className={iconClassName ?? 'w-3.5 h-3.5'} aria-hidden="true" />
         <span>{openingAuth ? 'Connecting...' : label}</span>
       </button>
 
@@ -237,3 +276,34 @@ export const SaveLectureToDriveControl: React.FC<SaveLectureToDriveControlProps>
     </>
   );
 };
+
+interface SaveLectureToDriveControlProps {
+  label?: string;
+  title?: string;
+  state: Pick<LectureState, 'entries' | 'selectedLangs'>;
+  roomCode?: string | null;
+  /** Defaults to the room code, or "local" without one */
+  saveKey?: string;
+  onSaved?: (result: SaveLectureToDriveResult) => void;
+  onError?: (message: string) => void;
+  className?: string;
+  iconClassName?: string;
+}
+
+/** Saves a lecture JSON (the format Columns, Subtitle and Lecture export) to Google Drive. */
+export const SaveLectureToDriveControl: React.FC<SaveLectureToDriveControlProps> = ({
+  state,
+  roomCode,
+  saveKey,
+  title = 'Save this lecture JSON to Google Drive',
+  ...rest
+}) => (
+  <SaveJsonToDriveControl
+    {...rest}
+    title={title}
+    getJson={() => roomJson(state)}
+    canSave={state.entries.length > 0}
+    fileName={() => formatLectureFilename(roomCode)}
+    saveKey={saveKey ?? (roomCode?.trim() || 'local')}
+  />
+);

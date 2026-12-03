@@ -25,6 +25,8 @@ const banners = (hasSpeechApi = true) =>
       hasSpeechApi={hasSpeechApi}
       isSupportedBrowser={false}
       importError=""
+      driveNotice={null}
+      setDriveNotice={() => {}}
       pipNotice={null}
       permissionBanner={null}
       setImportError={() => {}}
