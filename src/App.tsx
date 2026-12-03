@@ -14,7 +14,7 @@ import type { ConversationLanguage, LanguageCode } from './types';
 import { translateConversationMessage } from './conversation/translateMessage';
 import { saveLectureEntries, type LectureEntry } from './conversation/lectureState';
 import { ConversationMode } from './components/ConversationMode';
-import { updateConversationSettings } from './components/useConversationSettings';
+import { updateConversationSettings, useConversationSettings } from './components/useConversationSettings';
 import { LectureControlsSetting } from './components/LectureControlsSetting';
 import { LanguageModal } from './components/LanguageModal';
 import { VoiceSettingsModal } from './components/VoiceSettingsModal';
@@ -42,6 +42,8 @@ import { PhoneCaptions } from './phone/PhoneCaptions';
 import { FileMenu } from './header/FileMenu';
 import { ClearTranscriptButton } from './header/ClearTranscriptButton';
 import { TestInputBar } from './captions/TestInputBar';
+import { BringOverOffer } from './captions/BringOverOffer';
+import { useBringOverOffer } from './captions/useBringOverOffer';
 
 export default function App() {
   const {
@@ -147,6 +149,15 @@ export default function App() {
     });
 
   useCaptionHotkey(displayMode, toggleListening);
+
+  // Switching to Lecture after talking in Columns or Subtitle view offers to bring those lines over
+  const [conversationSettings] = useConversationSettings(selectedLangs[0] ?? 'es');
+  const bringOverOffer = useBringOverOffer({
+    segments,
+    selectedLangs,
+    inLecture: displayMode === 'conversation' && conversationSettings.mode === 'lecture',
+    setLecture: (entries) => setImportedLecture({ seq: ++importSeqRef.current, entries }),
+  });
 
   // Correcting a caption pauses the microphone, then listening picks up again when the edit ends
   const resumeAfterEditRef = useRef(false);
@@ -424,7 +435,10 @@ export default function App() {
           onPackProgress={reportPack}
           packPanel={<PackProgressPanel progress={packProgress} startedAt={packStartedAt} />}
           importedLecture={importedLecture}
-          onStartAttempt={() => setMicPermissionDenied(false)}
+          onStartAttempt={() => {
+            setMicPermissionDenied(false);
+            bringOverOffer.onLectureStart();
+          }}
           onPermissionDenied={(reason) => {
             setMicInsecure(reason === 'insecure');
             setMicPermissionDenied(true);
@@ -438,6 +452,15 @@ export default function App() {
             setMicPermissionDenied(false);
             setDisplayMode('columns');
           }}
+        />
+      )}
+
+      {bringOverOffer.count > 0 && (
+        <BringOverOffer
+          count={bringOverOffer.count}
+          onBringOver={bringOverOffer.bringOver}
+          onDismiss={bringOverOffer.dismiss}
+          phone={phone}
         />
       )}
 
