@@ -156,14 +156,14 @@ export function AppHeader({
             <button
               type="button"
               onClick={() => setIsLangModalOpen(true)}
-              aria-label={`Languages (${selectedLangs.join(', ')})`}
+              aria-label={`Languages (${selectedLangs.length > 0 ? selectedLangs.join(', ') : 'none, English only'})`}
               title="Choose which languages the captions are translated into"
               className="oh-btn oh-beckon inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] text-xs font-semibold border border-[#CBD5E1] dark:border-[#2B3952] bg-[#F8FAFC] dark:bg-[#162033] text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#EDF2F7] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
             >
               <Globe className="w-3.5 h-3.5 text-[#5843A5] dark:text-[#A78BFA]" />
               <span className="hidden 2xl:inline">Languages</span>
               <span className="px-1.5 py-px rounded-[2px] bg-[#EAEFF6] dark:bg-[#0B111C] text-[10.5px] font-bold uppercase tracking-wide text-[#475569] dark:text-[#A5B4CB]">
-                {selectedLangs.join(' · ')}
+                {selectedLangs.length > 0 ? selectedLangs.join(' · ') : 'EN only'}
               </span>
             </button>
             {translatorPicker}

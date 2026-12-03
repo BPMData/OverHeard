@@ -48,6 +48,7 @@ import { PastePage } from './paste/PastePage';
 import { onPastePageRequest } from './paste/PasteTextButton';
 
 export default function App() {
+  const phone = usePhoneLayout();
   const {
     selectedLangs,
     setSelectedLangs,
@@ -61,8 +62,9 @@ export default function App() {
     setDisplayMode,
     showPreviousLine,
     setShowPreviousLine,
-  } = useAppSettings();
-  const phone = usePhoneLayout();
+    canChooseNoLanguages,
+    languagesOrLast,
+  } = useAppSettings(phone);
   const [conversationVisited, setConversationVisited] = useState(false);
   const previousMode = useRef<'columns' | 'subtitle'>('columns');
   const { columnPlayback, speakColumnTranslation, stopColumnPlayback } = useColumnPlayback(displayMode);
@@ -156,7 +158,7 @@ export default function App() {
   useCaptionHotkey(displayMode, toggleListening);
 
   // Switching to Lecture after talking in Columns or Subtitle view offers to bring those lines over
-  const [conversationSettings] = useConversationSettings(selectedLangs[0] ?? 'es');
+  const [conversationSettings] = useConversationSettings(languagesOrLast[0]);
   const bringOverOffer = useBringOverOffer({
     segments,
     selectedLangs,
@@ -211,7 +213,7 @@ export default function App() {
       saveLectureEntries(imported.entries);
       updateConversationSettings(
         (current) => (current.mode === 'lecture' ? current : { ...current, mode: 'lecture' }),
-        selectedLangs[0] ?? 'es'
+        languagesOrLast[0]
       );
       if (imported.selectedLangs.length > 0) {
         setSelectedLangs(imported.selectedLangs.slice(0, MAX_LANGUAGES));
@@ -226,7 +228,7 @@ export default function App() {
       setConversationVisited(true);
       setDisplayMode('conversation');
     },
-    [displayMode, closePipForConversation, selectedLangs, stopListening]
+    [displayMode, closePipForConversation, languagesOrLast, stopListening]
   );
 
   const enterConversation = () => {
@@ -243,7 +245,7 @@ export default function App() {
   const openWorkspace = (mode: 'lecture' | 'two-way') => {
     updateConversationSettings(
       (current) => (current.mode === mode ? current : { ...current, mode }),
-      selectedLangs[0] ?? 'es'
+      languagesOrLast[0]
     );
     enterConversation();
   };
@@ -429,8 +431,8 @@ export default function App() {
           isDark={isDark}
           onToggleDark={() => setIsDark((d) => !d)}
           translate={translateConversation}
-          initialLanguage={selectedLangs[0] ?? 'es'}
-          selectedLangs={selectedLangs}
+          initialLanguage={languagesOrLast[0]}
+          selectedLangs={languagesOrLast}
           onOpenLanguages={() => setIsLangModalOpen(true)}
           onSetLanguages={setSelectedLangs}
           mtPreference={effectiveMtPreference}
@@ -474,6 +476,7 @@ export default function App() {
         isOpen={isLangModalOpen}
         onClose={() => setIsLangModalOpen(false)}
         selectedLangs={selectedLangs}
+        allowNone={canChooseNoLanguages}
         downloadsPacks={
           onDeviceSupported && (effectiveMtPreference === 'auto' || effectiveMtPreference === 'on-device')
         }
@@ -500,14 +503,14 @@ export default function App() {
         isDark={isDark}
         showPrivacy
       >
-        <LectureControlsSetting initialLanguage={selectedLangs[0] ?? 'es'} />
+        <LectureControlsSetting initialLanguage={languagesOrLast[0]} />
       </VoiceSettingsModal>
 
       <PastePage
         isOpen={isPasteOpen}
         onClose={() => setIsPasteOpen(false)}
         isDark={isDark}
-        defaultTo={selectedLangs[0] ?? 'es'}
+        defaultTo={languagesOrLast[0]}
         allowMp3
       />
 

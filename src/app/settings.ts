@@ -2,11 +2,18 @@ import { DEFAULT_LANGUAGES, MAX_LANGUAGES, VALID_LANGUAGE_CODES } from '../const
 import type { LanguageCode } from '../types';
 import type { ServerMtProvider } from '../translation/protocol';
 
+/** ?langs= value for no translation languages (Columns view showing English only) */
+export const NO_LANGUAGES_PARAM = 'none';
+
+/** The ?langs= value for a selection: codes joined by commas, or "none" for English only */
+export const langsParam = (langs: LanguageCode[]): string => (langs.length > 0 ? langs.join(',') : NO_LANGUAGES_PARAM);
+
 export function parseInitialLanguages(): LanguageCode[] {
   if (typeof window === 'undefined') return DEFAULT_LANGUAGES;
   const params = new URLSearchParams(window.location.search);
   const raw = params.get('langs');
   if (!raw) return DEFAULT_LANGUAGES;
+  if (raw.trim().toLowerCase() === NO_LANGUAGES_PARAM) return [];
 
   const codes = raw
     .split(',')
