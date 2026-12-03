@@ -1,6 +1,7 @@
 // Generated from https://bpmdata.github.io/overheard-voices/bergamot/registry.json (a copy of
 // Mozilla's Firefox Translations models, MPL-2.0). Sizes are the decompressed bytes on disk.
 // To add or update a model: put it in a new v<N>/ folder there, then update this table.
+// Entries with `source` translate into English (lang 'en'); the rest translate from English.
 import type { BergamotModel } from './models';
 
 export const BERGAMOT_MODELS: readonly BergamotModel[] = [
@@ -373,6 +374,58 @@ export const BERGAMOT_MODELS: readonly BergamotModel[] = [
         path: 'v1/enfa/vocab.enfa.spm',
         bytes: 843133,
         sha256: '6435d3d9d766159fe192ab90892540b438ad7adb7ab4ea4049f68d0b4cdea3bd',
+      },
+    ],
+  },
+  // Urdu → English, for Two-way conversations (Chrome lacks it)
+  {
+    lang: 'en',
+    source: 'ur',
+    pair: 'uren',
+    files: [
+      {
+        part: 'lex',
+        path: 'v1/uren/lex.50.50.uren.s2t.bin',
+        bytes: 3518528,
+        sha256: 'afe891a57dc54974e322fc30feda41f32b5d7d2697a03bfc649dac5e079ae81e',
+      },
+      {
+        part: 'model',
+        path: 'v1/uren/model.uren.intgemm.alphas.bin',
+        bytes: 31561787,
+        sha256: '4915518d1699fb72c390603605d3ead9fb87a8c2f70092089a27df22a7c540d0',
+      },
+      {
+        part: 'vocab',
+        path: 'v1/uren/vocab.uren.spm',
+        bytes: 843115,
+        sha256: '48304e0f0e30cd69a0d50f0fc61ba6ac2d75f86bab70d7ee59f7af14099e2e28',
+      },
+    ],
+  },
+  // Dari, read as Iranian Persian → English, for Two-way conversations (Chrome lacks it)
+  {
+    lang: 'en',
+    source: 'prs',
+    pair: 'faen',
+    files: [
+      {
+        part: 'lex',
+        path: 'v1/faen/lex.50.50.faen.s2t.bin',
+        bytes: 3896420,
+        sha256: '4828cb060bd4375f8aabb85fed39c18aca52b738838394546f2ddbf707a6f28e',
+      },
+      {
+        part: 'model',
+        path: 'v1/faen/model.faen.intgemm.alphas.bin',
+        bytes: 17141051,
+        sha256: 'aa326306c177e11129de5bfeba518abc499c0b6005492766748a9c9ea6f4c712',
+      },
+      {
+        part: 'vocab',
+        path: 'v1/faen/vocab.faen.spm',
+        bytes: 843153,
+        sha256: 'bf36943053883d6c0fc98c2985f676a0a37042e796bad0e3df0a813d9d5393f4',
       },
     ],
   },

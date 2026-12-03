@@ -16,7 +16,7 @@ import {
 
 describe('Bergamot model catalog', () => {
   it('covers Urdu, Dari and the languages with Mozilla models, and nothing OverHeard lacks', () => {
-    const langs = BERGAMOT_MODELS.map((m) => m.lang).sort();
+    const langs = BERGAMOT_MODELS.filter((m) => !m.source).map((m) => m.lang).sort();
     expect(langs).toEqual(['ar', 'bn', 'es', 'fr', 'hi', 'id', 'ja', 'prs', 'pt', 'ru', 'tr', 'uk', 'ur', 'vi', 'zh']);
     for (const lang of langs) expect(VALID_LANGUAGE_CODES.has(lang)).toBe(true);
     // No small model good enough yet for these; Swahili uses Opus-MT instead (below)
@@ -29,8 +29,14 @@ describe('Bergamot model catalog', () => {
     expect(BERGAMOT_APPROXIMATE.prs).toMatch(/Iranian Persian/);
   });
 
-  it('only translates from English', () => {
+  it('translates from English, plus Urdu and Dari into English for Two-way', () => {
     expect(bergamotModelFor('ur', 'es')).toBeNull();
+    expect(bergamotModelFor('en', 'ur')?.pair).toBe('uren');
+    expect(bergamotModelFor('en', 'prs')?.pair).toBe('faen');
+    expect(bergamotModelFor('en', 'es')).toBeNull();
+    expect(BERGAMOT_APPROXIMATE['prs>en']).toMatch(/Iranian Persian/);
+    expect(bergamotDownloadLabel('ur>en')).toBe('34 MB');
+    expect(bergamotDownloadLabel('ur')).not.toBe('');
   });
 
   it('has complete file entries with exact sizes and hashes', () => {

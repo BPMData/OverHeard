@@ -14,7 +14,7 @@ import {
   isBergamotRunnable,
   isBergamotTranslator,
 } from './translation/bergamot/engine';
-import { BERGAMOT_APPROXIMATE, bergamotDownloadLabel } from './translation/bergamot/models';
+import { BERGAMOT_APPROXIMATE, bergamotDownloadLabel, pairKey } from './translation/bergamot/models';
 
 type Availability = 'unavailable' | 'downloadable' | 'downloading' | 'available';
 
@@ -109,6 +109,7 @@ const CHROME_CHECK_WITH_FALLBACK_MS = 3000;
  * a click to start, and null when it ended without a pack.
  */
 export type PackProgress = (code: string, fraction: number | null) => void;
+// `code` is the pack's key: the language for English → it, else 'source>target' (see pairKey)
 
 /**
  * Chrome lets each click start only one language pack download: create() uses up the click
@@ -248,25 +249,26 @@ async function getBergamotTranslator(
   onProgress?: PackProgress
 ): Promise<TranslatorInstance | null> {
   if (!hasBergamotModel(code, source)) return null;
+  const pack = pairKey(code, source);
   const status = await bergamotAvailability(code, source);
   if (status === 'available') return createBergamotTranslator(code, source);
-  const report = (fraction: number) => onProgress?.(code, fraction);
+  const report = (fraction: number) => onProgress?.(pack, fraction);
   if (status === 'downloading') {
     report(0);
-    await downloadBergamotModel(code, report);
+    await downloadBergamotModel(code, report, source);
     return createBergamotTranslator(code, source);
   }
   if (status !== 'downloadable' || !onProgress) return null;
   return new Promise<TranslatorInstance>((resolve, reject) => {
     const start = () => {
       report(0);
-      downloadBergamotModel(code, report)
+      downloadBergamotModel(code, report, source)
         .then(() => createBergamotTranslator(code, source))
         .then(resolve, reject);
     };
-    waitingForClick.set(code, start);
-    waitingBergamot.add(code);
-    onProgress(code, PACK_NEEDS_CLICK);
+    waitingForClick.set(pack, start);
+    waitingBergamot.add(pack);
+    onProgress(pack, PACK_NEEDS_CLICK);
   });
 }
 
@@ -279,12 +281,13 @@ async function getChromeTranslator(
   checkMs: number
 ): Promise<TranslatorInstance | null> {
   const langs = { sourceLanguage: toTranslatorCode(source), targetLanguage: toTranslatorCode(code) };
+  const pack = pairKey(code, source);
   // These caps use the strict mode's budget. Auto callers apply their own shorter deadline.
   const availability = await rejectAfter(api.availability(langs), checkMs);
   if (availability === 'unavailable') return null;
   if (availability === 'available') return createWithin(api, langs, ON_DEVICE_TIMEOUT_MS);
 
-  onProgress?.(code, 0);
+  onProgress?.(pack, 0);
   let sawProgress = false;
   let settled = false;
   let waiting = false;
@@ -298,7 +301,7 @@ async function getChromeTranslator(
           if (settled) return;
           const fraction = progressFraction(e as unknown as { loaded: number; total?: number });
           if (fraction > 0) sawProgress = true;
-          onProgress?.(code, fraction);
+          onProgress?.(pack, fraction);
         }),
     });
 
@@ -307,7 +310,7 @@ async function getChromeTranslator(
       if (settled) return;
       settled = true;
       clearInterval(pollTimer);
-      if (waitingForClick.get(code) === resume) waitingForClick.delete(code);
+      if (waitingForClick.get(pack) === resume) waitingForClick.delete(pack);
       fn();
     };
 
@@ -329,7 +332,7 @@ async function getChromeTranslator(
             finish(() => resolve(null));
           } else if (!waiting && !sawProgress && Date.now() - startedAt >= STALLED_PROGRESS_MS) {
             sawProgress = true;
-            onProgress?.(code, -1);
+            onProgress?.(pack, -1);
           }
         },
         () => {
@@ -350,8 +353,8 @@ async function getChromeTranslator(
           }
           // Another pack took this click. Wait for a click of its own (see PACK_NEEDS_CLICK).
           waiting = true;
-          onProgress?.(code, PACK_NEEDS_CLICK);
-          waitingForClick.set(code, resume);
+          onProgress?.(pack, PACK_NEEDS_CLICK);
+          waitingForClick.set(pack, resume);
         }
       );
     function resume() {
@@ -359,7 +362,7 @@ async function getChromeTranslator(
       waiting = false;
       sawProgress = false;
       startedAt = Date.now();
-      onProgress?.(code, 0);
+      onProgress?.(pack, 0);
       begin();
     }
     begin();
@@ -378,9 +381,11 @@ export function prepareOnDeviceTranslators(
   const source = typeof sourceOrProgress === 'string' ? sourceOrProgress : 'en';
   const onProgress = typeof sourceOrProgress === 'function' ? sourceOrProgress : progress;
   for (const code of codes) {
+    // Progress is reported under the pair's key: 'es', or 'ur>en' for Urdu → English
+    const pack = pairKey(code, source);
     getOnDeviceTranslator(code, source, onProgress).then(
-      (translator) => onProgress?.(code, translator ? 1 : null),
-      () => onProgress?.(code, null)
+      (translator) => onProgress?.(pack, translator ? 1 : null),
+      () => onProgress?.(pack, null)
     );
   }
 }
