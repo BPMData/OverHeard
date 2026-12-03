@@ -3,30 +3,52 @@ import { Link2, Presentation, X } from 'lucide-react';
 import { MAX_ROOM_ALIASES, type RoomAlias, type StudentLimit } from './protocol';
 import { studentRoomUrl } from './roomLink';
 
+/** Support levels, most support first: the order of the dropdown and of the suggested codes */
+export const LIMIT_ORDER: readonly StudentLimit[] = ['full', 'listen-english', 'english-only'];
+
 /** Teacher-facing names for what a student link allows */
 export const LIMIT_LABELS: Record<StudentLimit, string> = {
-  full: 'Full support',
-  'listen-english': 'English audio only',
-  'english-only': 'English only',
+  full: 'Full audio and text translations',
+  'listen-english': 'English audio with text translations',
+  'english-only': 'English only; no translations',
 };
 const LIMIT_HINTS: Record<StudentLimit, string> = {
   full: 'Captions in their language, read aloud in their language',
   'listen-english': 'Captions in their language, but read aloud only in English',
   'english-only': 'English captions and English audio; no translation',
 };
+/** The suggested code ending for each level: Full is -esl1, English audio -esl2, English only -esl3 */
+const LIMIT_SUFFIX: Record<StudentLimit, string> = {
+  full: 'esl1',
+  'listen-english': 'esl2',
+  'english-only': 'esl3',
+};
 
-/** A free code for a new link: `<room>-esl3` first, then numbered ones. Never past 40 characters. */
-export function suggestAliasCode(roomCode: string, taken: readonly string[]): string {
-  const names = ['esl3', 'esl2', 'esl1', 'eng', ...Array.from({ length: 9 }, (_, i) => `link${i + 2}`)];
-  for (const suffix of names) {
+/**
+ * A free code for a new link at this level: `<room>-esl1` for Full, `-esl2` for English audio,
+ * `-esl3` for English only. A second link at a level gets `-esl1-2`, `-esl1-3`… Never past 40 characters.
+ */
+export function suggestAliasCode(roomCode: string, taken: readonly string[], limit: StudentLimit): string {
+  const base = LIMIT_SUFFIX[limit];
+  const suffixes = [base, ...Array.from({ length: 9 }, (_, i) => `${base}-${i + 2}`)];
+  for (const suffix of suffixes) {
     const candidate = `${roomCode.slice(0, 39 - suffix.length).replace(/-+$/, '')}-${suffix}`;
-    if (!taken.includes(candidate)) return candidate;
+    if (candidate !== roomCode && !taken.includes(candidate)) return candidate;
   }
   return '';
 }
 
 /**
- * Extra join links for the live room, each with a limit (e.g. ESL3: English audio only).
+ * The level a new link most likely needs: the first one (most support first) that no link has yet,
+ * so the links go -esl1, -esl2, -esl3 in turn even if one was deleted or made out of order.
+ */
+export function suggestLimit(aliases: readonly RoomAlias[]): StudentLimit {
+  return LIMIT_ORDER.find((limit) => !aliases.some((alias) => alias.limit === limit)) ?? 'full';
+}
+
+/**
+ * Join links for the live room: the room's own code (always full support, cannot be removed),
+ * plus extra links each with a limit (e.g. -esl2: English audio with text translations).
  * Students on every link see the same live captions; nothing else changes for the teacher.
  */
 export function StudentLinks({
@@ -48,7 +70,9 @@ export function StudentLinks({
 }) {
   const [open, setOpen] = useState(false);
   const [code, setCode] = useState('');
-  const [limit, setLimit] = useState<StudentLimit>('listen-english');
+  // A code the teacher typed themselves is kept when they change the level; a suggested one follows it
+  const [codeTyped, setCodeTyped] = useState(false);
+  const [limit, setLimit] = useState<StudentLimit>('full');
   const [adding, setAdding] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -71,10 +95,52 @@ export function StudentLinks({
     };
   }, [open]);
 
+  /** Pick the next level and fill in its code, e.g. after -esl1 is made, English audio and -esl2 */
+  const suggestNext = (nextAliases: readonly RoomAlias[]) => {
+    const nextLimit = suggestLimit(nextAliases);
+    setLimit(nextLimit);
+    setCode(
+      suggestAliasCode(
+        roomCode,
+        nextAliases.map((alias) => alias.code),
+        nextLimit
+      )
+    );
+    setCodeTyped(false);
+  };
+
   const openPanel = () => {
-    if (!open) setCode(suggestAliasCode(roomCode, taken));
+    if (!open) suggestNext(aliases);
     setOpen((value) => !value);
   };
+
+  const copyLink = async (linkCode: string) => {
+    try {
+      await navigator.clipboard.writeText(studentRoomUrl(linkCode, shortBase));
+      setCopied(linkCode);
+    } catch {
+      setCopied(null);
+    }
+  };
+
+  const linkButtons = (linkCode: string) => (
+    <>
+      <button type="button" aria-label={`Copy link for ${linkCode}`} onClick={() => void copyLink(linkCode)}>
+        {copied === linkCode ? 'Copied' : 'Copy'}
+      </button>
+      <button
+        type="button"
+        aria-label={`Show join info for ${linkCode}`}
+        title="Show join info"
+        onClick={() => {
+          setOpen(false);
+          onShowJoin(linkCode);
+        }}
+      >
+        <Presentation size={14} aria-hidden="true" />
+      </button>
+    </>
+  );
 
   return (
     <div className="room-setup-anchor" ref={rootRef}>
@@ -82,7 +148,7 @@ export function StudentLinks({
         type="button"
         className={`inline-flex items-center gap-1.5${open ? ' is-open' : ''}`}
         aria-expanded={open}
-        title="Extra join links for this room, e.g. one for ESL3 that reads aloud only in English"
+        title="Join links for this room, e.g. one for ESL students that reads aloud only in English"
         onClick={openPanel}
       >
         <Link2 size={14} aria-hidden="true" />
@@ -100,54 +166,34 @@ export function StudentLinks({
             <X size={16} aria-hidden="true" />
           </button>
           <p className="room-links-hint">
-            Extra links to this room for different groups. Everyone sees the same live captions.{' '}
-            <strong>{roomCode}</strong> keeps full support.
+            Links to this room for different groups. Everyone sees the same live captions.
           </p>
-          {aliases.length > 0 && (
-            <ul className="room-links-list">
-              {aliases.map((alias) => (
-                <li key={alias.code}>
-                  <span className="room-links-code" title={LIMIT_HINTS[alias.limit]}>
-                    <strong>{alias.code}</strong>
-                    <small>{LIMIT_LABELS[alias.limit]}</small>
-                  </span>
-                  <button
-                    type="button"
-                    aria-label={`Copy link for ${alias.code}`}
-                    onClick={async () => {
-                      try {
-                        await navigator.clipboard.writeText(studentRoomUrl(alias.code, shortBase));
-                        setCopied(alias.code);
-                      } catch {
-                        setCopied(null);
-                      }
-                    }}
-                  >
-                    {copied === alias.code ? 'Copied' : 'Copy'}
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`Show join info for ${alias.code}`}
-                    title="Show join info"
-                    onClick={() => {
-                      setOpen(false);
-                      onShowJoin(alias.code);
-                    }}
-                  >
-                    <Presentation size={14} aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`Remove link ${alias.code}`}
-                    title="Remove this link (students on it are disconnected)"
-                    onClick={() => onRemove(alias.code)}
-                  >
-                    <X size={14} aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ul className="room-links-list">
+            <li className="room-links-main">
+              <span className="room-links-code" title={`The room's own link, always live. ${LIMIT_HINTS.full}.`}>
+                <strong>{roomCode}</strong>
+                <small>{LIMIT_LABELS.full}</small>
+              </span>
+              {linkButtons(roomCode)}
+            </li>
+            {aliases.map((alias) => (
+              <li key={alias.code}>
+                <span className="room-links-code" title={LIMIT_HINTS[alias.limit]}>
+                  <strong>{alias.code}</strong>
+                  <small>{LIMIT_LABELS[alias.limit]}</small>
+                </span>
+                {linkButtons(alias.code)}
+                <button
+                  type="button"
+                  aria-label={`Remove link ${alias.code}`}
+                  title="Remove this link (students on it are disconnected)"
+                  onClick={() => onRemove(alias.code)}
+                >
+                  <X size={14} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
           {full ? (
             <small>A room can have up to {MAX_ROOM_ALIASES} extra links.</small>
           ) : (
@@ -159,26 +205,24 @@ export function StudentLinks({
                 setAdding(true);
                 const ok = await onAdd(code, limit);
                 setAdding(false);
-                if (ok) setCode(suggestAliasCode(roomCode, [...taken, code.trim().toLowerCase()]));
+                if (ok) suggestNext([...aliases, { code: code.trim().toLowerCase(), limit }]);
               }}
             >
-              <label className="room-setup-field">
-                <span>New link code</span>
-                <input
-                  aria-label="New student link code"
-                  value={code}
-                  maxLength={40}
-                  onChange={(event) => setCode(event.target.value)}
-                />
-              </label>
               <label className="room-setup-field" title={LIMIT_HINTS[limit]}>
                 <span>Students on this link get</span>
                 <select
                   aria-label="Student link limit"
                   value={limit}
-                  onChange={(event) => setLimit(event.target.value as StudentLimit)}
+                  onChange={(event) => {
+                    const nextLimit = event.target.value as StudentLimit;
+                    setLimit(nextLimit);
+                    if (!codeTyped || !code.trim()) {
+                      setCode(suggestAliasCode(roomCode, taken, nextLimit));
+                      setCodeTyped(false);
+                    }
+                  }}
                 >
-                  {(['listen-english', 'english-only', 'full'] as const).map((value) => (
+                  {LIMIT_ORDER.map((value) => (
                     <option key={value} value={value} title={LIMIT_HINTS[value]}>
                       {LIMIT_LABELS[value]}
                     </option>
@@ -186,6 +230,18 @@ export function StudentLinks({
                 </select>
               </label>
               <small className="room-links-hint">{LIMIT_HINTS[limit]}.</small>
+              <label className="room-setup-field">
+                <span>New link code</span>
+                <input
+                  aria-label="New student link code"
+                  value={code}
+                  maxLength={40}
+                  onChange={(event) => {
+                    setCode(event.target.value);
+                    setCodeTyped(true);
+                  }}
+                />
+              </label>
               <button type="submit" className="room-setup-submit" disabled={adding || !code.trim()}>
                 Add a student link
               </button>

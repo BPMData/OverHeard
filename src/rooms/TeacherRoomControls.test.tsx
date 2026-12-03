@@ -328,7 +328,7 @@ describe('TeacherRoomControls class codes', () => {
 });
 
 describe('student links', () => {
-  it('adds a limited link with a suggested name, shows its join info, and removes it', async () => {
+  it('adds links in order -esl1, -esl2, -esl3, shows join info, and removes one', async () => {
     sessionStorage.setItem('overheard.teacherRoom', JSON.stringify({ code: 'murphy-p3', token: 'tok' }));
     let aliases: { code: string; limit: string }[] = [];
     const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
@@ -337,8 +337,8 @@ describe('student links', () => {
         aliases = [...aliases, JSON.parse(String(init.body))];
         return json({ aliases }, 201);
       }
-      if (url === '/api/rooms/murphy-p3/aliases/murphy-p3-esl3' && init?.method === 'DELETE') {
-        aliases = [];
+      if (url === '/api/rooms/murphy-p3/aliases/murphy-p3-esl2' && init?.method === 'DELETE') {
+        aliases = aliases.filter((alias) => alias.code !== 'murphy-p3-esl2');
         return json({ aliases });
       }
       if (url === '/api/rooms/murphy-p3/aliases') return json({ aliases });
@@ -349,28 +349,79 @@ describe('student links', () => {
     render(<TeacherRoomControls state={emptyLecture()} visible />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Student links' }));
-    expect((screen.getByLabelText('New student link code') as HTMLInputElement).value).toBe('murphy-p3-esl3');
-    expect((screen.getByLabelText('Student link limit') as HTMLSelectElement).value).toBe('listen-english');
+    const codeBox = () => screen.getByLabelText('New student link code') as HTMLInputElement;
+    const levelBox = () => screen.getByLabelText('Student link limit') as HTMLSelectElement;
+    // The room's own code is always listed first, as full support, with no remove button
+    expect(screen.getByText('murphy-p3').nextElementSibling?.textContent).toBe('Full audio and text translations');
+    expect(screen.getByRole('button', { name: 'Copy link for murphy-p3' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Show join info for murphy-p3' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Remove link murphy-p3' })).toBeNull();
+    // Levels read most support first
+    expect(Array.from(levelBox().options).map((option) => option.textContent)).toEqual([
+      'Full audio and text translations',
+      'English audio with text translations',
+      'English only; no translations',
+    ]);
+    expect(levelBox().value).toBe('full');
+    expect(codeBox().value).toBe('murphy-p3-esl1');
+
     fireEvent.click(screen.getByRole('button', { name: 'Add a student link' }));
-    await screen.findByText('murphy-p3-esl3');
-    expect(screen.getByText('murphy-p3-esl3').nextElementSibling?.textContent).toBe('English audio only');
-    expect((screen.getByLabelText('New student link code') as HTMLInputElement).value).toBe('murphy-p3-esl2');
+    await screen.findByText('murphy-p3-esl1');
+    expect(levelBox().value).toBe('listen-english');
+    expect(codeBox().value).toBe('murphy-p3-esl2');
+    fireEvent.click(screen.getByRole('button', { name: 'Add a student link' }));
+    await screen.findByText('murphy-p3-esl2');
+    expect(screen.getByText('murphy-p3-esl2').nextElementSibling?.textContent).toBe(
+      'English audio with text translations'
+    );
+    expect(levelBox().value).toBe('english-only');
+    expect(codeBox().value).toBe('murphy-p3-esl3');
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/rooms/murphy-p3/aliases',
       expect.objectContaining({
         method: 'POST',
-        body: JSON.stringify({ code: 'murphy-p3-esl3', limit: 'listen-english' }),
+        body: JSON.stringify({ code: 'murphy-p3-esl2', limit: 'listen-english' }),
       })
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Show join info for murphy-p3-esl3' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show join info for murphy-p3-esl2' }));
     const card = screen.getByRole('dialog', { name: 'Join this room' });
-    expect(card.textContent).toContain('murphy-p3-esl3');
-    expect(card.textContent).toContain('English audio only');
+    expect(card.textContent).toContain('murphy-p3-esl2');
+    expect(card.textContent).toContain('English audio with text translations');
     fireEvent.click(screen.getByRole('button', { name: 'Close join info' }));
 
+    fireEvent.click(screen.getByRole('button', { name: 'Student links (2)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove link murphy-p3-esl2' }));
+    await waitFor(() => expect(screen.queryByText('murphy-p3-esl2')).toBeNull());
+    // Reopening suggests the level that is missing again
+    fireEvent.click(screen.getByRole('button', { name: 'Close student links' }));
     fireEvent.click(screen.getByRole('button', { name: 'Student links (1)' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Remove link murphy-p3-esl3' }));
-    await waitFor(() => expect(screen.queryByText('murphy-p3-esl3')).toBeNull());
+    expect(levelBox().value).toBe('listen-english');
+    expect(codeBox().value).toBe('murphy-p3-esl2');
+  });
+
+  it('fills the code from the level, but keeps a code the teacher typed', () => {
+    sessionStorage.setItem('overheard.teacherRoom', JSON.stringify({ code: 'murphy-p3', token: 'tok' }));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => ({
+        ok: true,
+        status: 200,
+        json: async () => (url === '/api/rooms/murphy-p3/aliases' ? { aliases: [] } : {}),
+      }))
+    );
+    render(<TeacherRoomControls state={emptyLecture()} visible />);
+    fireEvent.click(screen.getByRole('button', { name: 'Student links' }));
+    const codeBox = screen.getByLabelText('New student link code') as HTMLInputElement;
+    const levelBox = screen.getByLabelText('Student link limit') as HTMLSelectElement;
+
+    fireEvent.change(levelBox, { target: { value: 'english-only' } });
+    expect(codeBox.value).toBe('murphy-p3-esl3');
+    fireEvent.change(levelBox, { target: { value: 'listen-english' } });
+    expect(codeBox.value).toBe('murphy-p3-esl2');
+
+    fireEvent.change(codeBox, { target: { value: 'murphy-p3-newcomers' } });
+    fireEvent.change(levelBox, { target: { value: 'full' } });
+    expect(codeBox.value).toBe('murphy-p3-newcomers');
   });
 });
