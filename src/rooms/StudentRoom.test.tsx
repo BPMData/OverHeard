@@ -560,6 +560,8 @@ describe('teacher limits on a student link', () => {
     const toolbar = screen.getByRole('group', { name: 'Reading aloud' });
     fireEvent.click(within(toolbar).getByRole('button', { name: /Pause/ }));
     expect(within(toolbar).getByRole('button', { name: /Resume/ })).toBeTruthy();
+    // Paste text still translates here; the panel limits what it reads aloud
+    expect(screen.getByRole('button', { name: /Paste text/ })).toBeTruthy();
   });
 
   it('English only: no translation at all, and the saved language choice is kept', async () => {
@@ -577,6 +579,8 @@ describe('teacher limits on a student link', () => {
     expect(translate).not.toHaveBeenCalled();
     expect(prepare).not.toHaveBeenCalled();
     expect(JSON.parse(localStorage.getItem('overheard.studentPrefs')!).language).toBe('es');
+    // Paste text would translate, so it isn't offered
+    expect(screen.queryByRole('button', { name: /Paste text/ })).toBeNull();
   });
 });
 

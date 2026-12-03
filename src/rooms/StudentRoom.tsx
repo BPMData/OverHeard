@@ -409,7 +409,8 @@ export function StudentRoom({ code }: { code: string }) {
       {isDark ? <Sun size={16} /> : <Moon size={16} />}
     </button>
   );
-  const pasteButton = (
+  // Paste text translates, so an English-only link doesn't offer it
+  const pasteButton = limit !== 'english-only' && (
     <button
       type="button"
       className="inline-flex items-center gap-1.5"
@@ -420,13 +421,14 @@ export function StudentRoom({ code }: { code: string }) {
       <span>{t('pasteText')}</span>
     </button>
   );
-  const pasteModal = (
+  const pasteModal = limit !== 'english-only' && (
     <PasteTranslateModal
       isOpen={isPasteOpen}
       onClose={() => setIsPasteOpen(false)}
       isDark={isDark}
       page={page}
       defaultTo={language}
+      englishAudioOnly={limit === 'listen-english'}
     />
   );
   const reportButton = (

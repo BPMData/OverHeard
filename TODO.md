@@ -85,7 +85,6 @@ or MMS voices; encoder ported from AllHail's `mp3Export.ts`).
 - [ ] Try a full-length handout on a school Chromebook: translation speed and MP3 time.
 - [ ] Languages with no on-device model (Haitian Creole, Somali, Pashto) show a "can't translate
       on this device" message. Revisit if small models appear.
-- [ ] Once alias join links with student limits land, hide or limit the panel under `english-only`.
 
 ### Rework the column view for the "laptop on the desk" use case
 
