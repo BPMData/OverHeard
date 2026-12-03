@@ -1097,7 +1097,7 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 .conversation-mode
   button:not(.conversation-start):not(.conversation-new):not(.conversation-brand):not(.room-pin-toggle):not(
     .conversation-submode button
-  ):not(.oh-menu-item):not(.oh-info-btn),
+  ):not(.oh-menu-item):not(.oh-info-btn):not(.oh-paste-strong),
 .room-join button {
   background: linear-gradient(180deg, #ffffff 0%, #f3f6fb 49%, #e6ecf5 50%, #eef3f9 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -1106,7 +1106,7 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 .conversation-dark
   button:not(.conversation-start):not(.conversation-new):not(.conversation-brand):not(.room-pin-toggle):not(
     .conversation-submode button
-  ):not(.oh-menu-item):not(.oh-info-btn),
+  ):not(.oh-menu-item):not(.oh-info-btn):not(.oh-paste-strong),
 .dark .room-join button,
 .conversation-dark .room-join button {
   background: linear-gradient(180deg, #243149 0%, #1b2538 49%, #141c2c 50%, #1a2436 100%);

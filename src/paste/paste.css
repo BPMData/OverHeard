@@ -15,14 +15,16 @@ button.lecture-paste-btn.lecture-paste-btn {
 .dark button.lecture-paste-btn.lecture-paste-btn {
   color: #facc15;
 }
-/* Student pages (-esl1 and -esl2): solid gold so students notice it */
-button.oh-paste-strong.oh-paste-strong {
+/* Student pages (-esl1 and -esl2): solid gold so students notice it. The toolbar's shiny button
+   gradient skips this class (ConversationMode.css); the repeated class outranks the phone's round
+   icon button style. */
+button.oh-paste-strong.oh-paste-strong.oh-paste-strong {
   background: #facc15;
   border: 1px solid #ca8a04;
   color: #422006;
   font-weight: 700;
 }
-button.oh-paste-strong.oh-paste-strong:hover:not(:disabled) {
+button.oh-paste-strong.oh-paste-strong.oh-paste-strong:hover:not(:disabled) {
   background: #fde047;
 }
 /* Phone top bars: a gold clipboard beside the gear */
