@@ -47,6 +47,7 @@ export function TeacherRoomControls({
   archiveControls,
   onRestore,
   onRoomCodeChange,
+  onSetupClosed,
 }: {
   state: LectureState;
   visible: boolean;
@@ -58,6 +59,8 @@ export function TeacherRoomControls({
   showSetup?: boolean;
   onRestore?: (restored: Pick<LectureState, 'entries' | 'selectedLangs'>) => void;
   onRoomCodeChange?: (code: string | null) => void;
+  /** The Create or Rejoin form closed without a room being made */
+  onSetupClosed?: () => void;
 }) {
   const { room, status, busy, unavailable, canRetry, create, rejoin, end, retryLast, clearRetry } = useTeacherRoom(
     state,
@@ -168,6 +171,16 @@ export function TeacherRoomControls({
   useEffect(() => {
     if (room) setSetupMode(null);
   }, [room]);
+  const wasSetupOpen = useRef(false);
+  useEffect(() => {
+    if (setupMode) wasSetupOpen.current = true;
+    else if (wasSetupOpen.current) {
+      wasSetupOpen.current = false;
+      if (!room) onSetupClosed?.();
+    }
+    // Only when the form opens or closes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [setupMode]);
   useEffect(() => {
     if (createRequest > 0 && !room) setSetupMode('create');
     // Only on a new request, not when the room changes
