@@ -16,7 +16,9 @@ import {
 
 describe('Bergamot model catalog', () => {
   it('covers Urdu, Dari and the languages with Mozilla models, and nothing OverHeard lacks', () => {
-    const langs = BERGAMOT_MODELS.filter((m) => !m.source).map((m) => m.lang).sort();
+    const langs = BERGAMOT_MODELS.filter((m) => !m.source)
+      .map((m) => m.lang)
+      .sort();
     expect(langs).toEqual(['ar', 'bn', 'es', 'fr', 'hi', 'id', 'ja', 'prs', 'pt', 'ru', 'tr', 'uk', 'ur', 'vi', 'zh']);
     for (const lang of langs) expect(VALID_LANGUAGE_CODES.has(lang)).toBe(true);
     // No small model good enough yet for these; Swahili uses Opus-MT instead (below)
