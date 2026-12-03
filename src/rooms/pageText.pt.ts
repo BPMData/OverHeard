@@ -142,4 +142,29 @@ export const PORTUGUESE_TEXT: PageStrings = {
   phoneLayoutTip: 'Voltar para o layout simples de legendas para celular',
   lineUnavailable: 'Tradução indisponível',
   latest: 'Mais recente',
+
+  // Paste text to translate (translates on this device only)
+  pasteText: 'Colar texto',
+  pasteTextTip: 'Cole um texto para traduzir e ouvir. A tradução é feita só neste dispositivo.',
+  pasteTitle: 'Colar texto para traduzir',
+  pasteClose: 'Fechar',
+  pasteFrom: 'De',
+  pasteTo: 'Para',
+  pasteTranslate: 'Traduzir',
+  pasteShowSentences: 'Mostrar frases',
+  pasteClear: 'Limpar',
+  pasteDeviceOnly:
+    'A tradução é feita só neste dispositivo. Nada do que você colar é enviado para um serviço de tradução.',
+  pastePlaceholder: 'Cole ou digite o texto aqui',
+  pasteCount: '{count} / {max} caracteres',
+  pasteDownloading: 'Baixando o tradutor de {language}… {percent}%',
+  pasteTranslating: 'Traduzindo {done} de {total}…',
+  pasteNoDevice:
+    'Este dispositivo não consegue traduzir de {from} para {to} sozinho, e esta ferramenta nunca usa um tradutor on-line. Tente outro idioma ou um navegador mais novo.',
+  pasteFailed: 'A tradução parou. Tente de novo.',
+  pasteReadFrom: 'Ler a partir do nº {row} em {language}',
+  pasteSaveMp3: 'Salvar {language} como MP3',
+  pasteSavingMp3: 'Criando o MP3… {done} de {total}',
+  pasteNoMp3Voice: 'Escolha uma voz diferente da do navegador para salvar {language} como arquivo',
+  pasteMp3Failed: 'Não foi possível criar o MP3. Tente de novo.',
 };

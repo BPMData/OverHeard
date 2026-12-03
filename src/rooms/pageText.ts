@@ -155,6 +155,30 @@ export const ENGLISH_TEXT = {
   phoneLayoutTip: 'Go back to the simple captions layout for phones',
   lineUnavailable: 'Translation unavailable',
   latest: 'Latest',
+
+  // Paste text to translate (translates on this device only)
+  pasteText: 'Paste text',
+  pasteTextTip: 'Paste text to translate and read aloud. Translates on this device only.',
+  pasteTitle: 'Paste text to translate',
+  pasteClose: 'Close',
+  pasteFrom: 'From',
+  pasteTo: 'To',
+  pasteTranslate: 'Translate',
+  pasteShowSentences: 'Show sentences',
+  pasteClear: 'Clear',
+  pasteDeviceOnly: 'Translates on this device only. Nothing you paste is sent to a translation service.',
+  pastePlaceholder: 'Paste or type text here',
+  pasteCount: '{count} / {max} characters',
+  pasteDownloading: 'Downloading the {language} translator… {percent}%',
+  pasteTranslating: 'Translating {done} of {total}…',
+  pasteNoDevice:
+    'This device can’t translate {from} to {to} by itself, and this tool never uses an online translator. Try another language or a newer browser.',
+  pasteFailed: 'Translation stopped. Try again.',
+  pasteReadFrom: 'Read from #{row} in {language}',
+  pasteSaveMp3: 'Save {language} as MP3',
+  pasteSavingMp3: 'Making the MP3… {done} of {total}',
+  pasteNoMp3Voice: 'Pick a voice other than the browser voice to save {language} as a file',
+  pasteMp3Failed: 'The MP3 could not be made. Try again.',
 };
 
 export type PageTextKey = keyof typeof ENGLISH_TEXT;

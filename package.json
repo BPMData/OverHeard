@@ -21,6 +21,7 @@
     "gcp-build": "npm run build"
   },
   "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
     "pinyin-pro": "3.29.5"
