@@ -212,6 +212,7 @@ describe('googleDrive helpers', () => {
 
       const setOrigin = vi.fn();
       const setSelectFolderEnabled = vi.fn();
+      const views: Array<{ label?: string; ownedByMe?: boolean }> = [];
       window.google = {
         accounts: {
           oauth2: {
@@ -234,10 +235,22 @@ describe('googleDrive helpers', () => {
               setSelectFolderEnabled(v);
               return this;
             }
+            label?: string;
+            ownedByMe?: boolean;
+            setLabel(label: string) {
+              this.label = label;
+              return this;
+            }
+            setOwnedByMe(owned: boolean) {
+              this.ownedByMe = owned;
+              return this;
+            }
           },
           PickerBuilder: class {
             private cb: ((data: { action: string; docs?: Array<{ id: string; name?: string }> }) => void) | null = null;
-            addView() {
+            addView(view: object) {
+              const { label, ownedByMe } = view as { label?: string; ownedByMe?: boolean };
+              views.push({ label, ownedByMe });
               return this;
             }
             setOAuthToken() {
@@ -275,6 +288,12 @@ describe('googleDrive helpers', () => {
       expect(picked).toEqual({ id: 'doc-1', name: 'lecture.json', mimeType: undefined });
       expect(setOrigin).toHaveBeenCalledWith('https://over-heard.ai.studio');
       expect(setSelectFolderEnabled).toHaveBeenCalledWith(false);
+      // A teacher's shared folder lives in the student's "Shared with me", not My Drive.
+      expect(views).toEqual([
+        { label: 'My lecture saves', ownedByMe: true },
+        { label: 'Shared with me', ownedByMe: false },
+        { label: 'Browse Drive', ownedByMe: undefined },
+      ]);
     } finally {
       Object.defineProperty(window, 'location', {
         configurable: true,

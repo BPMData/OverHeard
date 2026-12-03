@@ -625,6 +625,17 @@ export async function pickDriveJsonFile(): Promise<PickedDriveFile | null> {
       tryCall(mySavesView, 'setOwnedByMe', true);
       if (listMode) tryCall(mySavesView, 'setMode', listMode);
 
+      // Files someone else shared, such as a teacher's shared "OverHeard Saves" folder. They sit
+      // in the student's "Shared with me", not My Drive, so the other two tabs never show them.
+      // Picking a file grants drive.file access to that one file, so no wider scope is needed.
+      const sharedView = new pickerApi.DocsView(pickerApi.ViewId.DOCS)
+        .setIncludeFolders(true)
+        .setSelectFolderEnabled(false)
+        .setMimeTypes(JSON_MIME);
+      tryCall(sharedView, 'setLabel', 'Shared with me');
+      tryCall(sharedView, 'setOwnedByMe', false);
+      if (listMode) tryCall(sharedView, 'setMode', listMode);
+
       const browseView = new pickerApi.DocsView(pickerApi.ViewId.DOCS)
         .setIncludeFolders(true)
         .setSelectFolderEnabled(false)
@@ -637,6 +648,7 @@ export async function pickDriveJsonFile(): Promise<PickedDriveFile | null> {
 
       const builder = new pickerApi.PickerBuilder()
         .addView(mySavesView)
+        .addView(sharedView)
         .addView(browseView)
         .setOAuthToken(token)
         .setDeveloperKey(apiKey)
