@@ -1,0 +1,322 @@
+/* Paste text: the gold buttons that open it, and the page itself */
+
+/* ---- Opening buttons ---- */
+.oh-paste-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* Teacher Lecture toolbar: gold icon and label, like Pop out lecture beside it */
+button.lecture-paste-btn.lecture-paste-btn {
+  color: #854d0e;
+  font-weight: 650;
+}
+.conversation-dark button.lecture-paste-btn.lecture-paste-btn,
+.dark button.lecture-paste-btn.lecture-paste-btn {
+  color: #facc15;
+}
+/* Student pages (-esl1 and -esl2): solid gold so students notice it */
+button.oh-paste-strong.oh-paste-strong {
+  background: #facc15;
+  border: 1px solid #ca8a04;
+  color: #422006;
+  font-weight: 700;
+}
+button.oh-paste-strong.oh-paste-strong:hover:not(:disabled) {
+  background: #fde047;
+}
+/* Phone top bars: a gold clipboard beside the gear */
+.oh-phone button.oh-phone-icon-btn.oh-paste-btn:not(.oh-paste-strong) {
+  color: #a16207;
+}
+.oh-phone.conversation-dark button.oh-phone-icon-btn.oh-paste-btn:not(.oh-paste-strong) {
+  color: #facc15;
+}
+
+/* ---- The page ---- */
+.paste-page {
+  --paste-bg: #eaeff6;
+  --paste-panel: #ffffff;
+  --paste-fg: #0f172a;
+  --paste-muted: #475569;
+  --paste-line: #cbd5e1;
+  --paste-btn: #f8fafc;
+  --paste-btn-hover: #edf2f7;
+  --paste-gold: #a16207;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paste-bg);
+  color: var(--paste-fg);
+  font-family: inherit;
+  text-align: start;
+}
+.paste-page.is-dark {
+  --paste-bg: #070b12;
+  --paste-panel: #111827;
+  --paste-fg: #f8fafc;
+  --paste-muted: #a5b4cb;
+  --paste-line: #2b3952;
+  --paste-btn: #162033;
+  --paste-btn-hover: #1e293b;
+  --paste-gold: #facc15;
+  color-scheme: dark;
+}
+.paste-page-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px;
+  background: var(--paste-panel);
+  border-bottom: 1px solid var(--paste-line);
+}
+.paste-page-bar h1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.paste-title-icon {
+  color: var(--paste-gold);
+  flex-shrink: 0;
+}
+.paste-page button,
+.paste-page select {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--paste-line);
+  border-radius: 3px;
+  background: var(--paste-btn);
+  color: var(--paste-fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+.paste-page button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.paste-page button:hover:not(:disabled) {
+  background: var(--paste-btn-hover);
+}
+.paste-page button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.paste-page select {
+  max-width: 100%;
+}
+.paste-page button:focus-visible,
+.paste-page select:focus-visible,
+.paste-page textarea:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 1px;
+}
+.paste-page button.paste-go {
+  background: #5843a5;
+  border-color: #4b3891;
+  color: #fff;
+  font-weight: 700;
+}
+.paste-page button.paste-go:hover:not(:disabled) {
+  background: #4b3891;
+}
+
+.paste-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 20px 48px;
+}
+.paste-controls,
+.paste-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 12px;
+}
+.paste-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--paste-muted);
+}
+.paste-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--paste-muted);
+}
+
+/* The pasted text and the whole translation: two boxes that look the same, side by side when
+   there is room (like the rows below), stacked on narrow screens */
+.paste-boxes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 900px) {
+  .paste-boxes.is-two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.paste-box {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--paste-line);
+  border-radius: 4px;
+  background: var(--paste-panel);
+  overflow: hidden;
+}
+.paste-input {
+  display: block;
+  width: 100%;
+  height: clamp(10rem, 34vh, 24rem);
+  min-height: 8rem;
+  resize: vertical;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.paste-box-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 6px 8px 6px 14px;
+  border-top: 1px solid var(--paste-line);
+}
+.paste-count {
+  font-size: 12px;
+  color: var(--paste-muted);
+}
+.paste-page button.paste-copy {
+  margin-inline-start: auto;
+  min-height: 32px;
+  padding: 3px 10px;
+  color: var(--paste-gold);
+}
+.paste-page button.paste-copy.is-copied {
+  color: #059669;
+  border-color: #10b981;
+}
+.paste-page.is-dark button.paste-copy.is-copied {
+  color: #34d399;
+}
+.paste-copy-failed {
+  font-size: 12px;
+  color: #b91c1c;
+}
+.paste-page.is-dark .paste-copy-failed {
+  color: #fca5a5;
+}
+
+.paste-status p {
+  margin: 0;
+  font-size: 14px;
+}
+.paste-status [role='alert'] {
+  color: #b91c1c;
+  font-weight: 600;
+}
+.paste-page.is-dark .paste-status [role='alert'] {
+  color: #fca5a5;
+}
+
+/* Paragraph rows to read aloud */
+.paste-toolbar {
+  align-items: center;
+  border-top: 1px solid var(--paste-line);
+  padding-top: 12px;
+  margin-top: 4px;
+}
+.paste-toolbar-col {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.paste-toolbar .student-reading-bar {
+  margin-left: auto;
+}
+.paste-sentences {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.paste-sentences li {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--paste-line);
+}
+.paste-sentences.is-two li {
+  grid-template-columns: 1fr 1fr;
+}
+/* The rest of a paragraph too long for one row: no line between, so it reads as one */
+.paste-sentences li.paste-continued {
+  padding-top: 0;
+}
+.paste-sentences li:has(+ li.paste-continued) {
+  border-bottom: 0;
+}
+.paste-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.paste-cell.is-reading {
+  background: rgba(88, 67, 165, 0.18);
+  box-shadow: inset 3px 0 0 #5843a5;
+}
+.paste-page button.paste-play {
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 4px 7px;
+}
+.paste-pending {
+  opacity: 0.45;
+}
+@media (max-width: 640px) {
+  .paste-page-bar {
+    padding: 8px 12px;
+  }
+  .paste-page-bar h1 {
+    font-size: 17px;
+  }
+  .paste-body {
+    padding: 12px 12px 40px;
+  }
+  .paste-sentences.is-two li {
+    grid-template-columns: 1fr;
+  }
+  .paste-input {
+    height: clamp(8rem, 28vh, 16rem);
+  }
+}

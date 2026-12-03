@@ -1,11 +1,11 @@
-import { useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
-import { BookOpen, ClipboardPaste, FolderOpen } from 'lucide-react';
+import { type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import { BookOpen, FolderOpen } from 'lucide-react';
 import { LANGUAGE_MAP } from '../constants';
 import { DropdownMenu } from './DropdownMenu';
 import type { useLectureMode } from '../conversation/useLectureMode';
 import { LectureFiles } from '../rooms/LectureFiles';
 import { LecturePip } from '../rooms/LecturePip';
-import { PasteTranslateModal } from '../paste/PasteTranslateModal';
+import { openPastePage, PasteTextButton } from '../paste/PasteTextButton';
 import type { LectureState } from '../rooms/protocol';
 import { piperClient } from '../tts/piperClient';
 import type { useLecturePlayback } from '../tts/useSpeechPlayback';
@@ -75,18 +75,11 @@ export function LectureTools({
   fileMenuExtras,
 }: LectureToolsProps) {
   const readMode = !lectureReadAloud ? 'off' : settings.lectureLiveReadAloud ? 'live' : 'after';
-  const [isPasteOpen, setIsPasteOpen] = useState(false);
   return (
     <>
-      <PasteTranslateModal
-        isOpen={isPasteOpen}
-        onClose={() => setIsPasteOpen(false)}
-        isDark={isDark}
-        defaultTo={lectureLangs.find((lang) => lang !== 'en') ?? 'es'}
-        allowMp3
-      />
       {translatorPicker && <div className="conversation-lecture-translator">{translatorPicker}</div>}
       <div className="conversation-control-group" role="group" aria-label="Lecture actions">
+        <PasteTextButton onClick={openPastePage} className="lecture-paste-btn" />
         <LecturePip
           state={lectureState}
           isDark={isDark}
@@ -96,15 +89,6 @@ export function LectureTools({
           onEditLine={lecture.editLine}
           onEditingChange={lecture.setEditing}
         />
-        <button
-          type="button"
-          className="inline-flex items-center gap-1.5"
-          title="Paste text to translate on this computer, read aloud, or save as MP3"
-          onClick={() => setIsPasteOpen(true)}
-        >
-          <ClipboardPaste className="w-3.5 h-3.5" aria-hidden="true" />
-          Paste text
-        </button>
         <DropdownMenu
           label="File"
           icon={<FolderOpen className="w-3.5 h-3.5" aria-hidden="true" />}

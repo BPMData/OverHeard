@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { BookOpen, Captions, HelpCircle, MessageSquareWarning, Moon, Pause, Settings, Sun, Users } from 'lucide-react';
+import { openPastePage, PasteTextButton } from '../paste/PasteTextButton';
 import { LANGUAGE_MAP, MAX_LANGUAGES } from '../constants';
 import { openProblemReport } from '../report/ProblemReportModal';
 import { JoinRoomForm } from '../rooms/StudentRoom';
@@ -149,6 +150,7 @@ export function PhoneCaptions({
     >
       <div className="oh-top">
         <LanguagePills target={target} recent={selectedLangs} onChange={chooseTarget} />
+        <PasteTextButton onClick={openPastePage} className="oh-phone-icon-btn" labelClassName="hidden" iconSize={22} />
         <button
           type="button"
           className="oh-phone-icon-btn oh-gear"

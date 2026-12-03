@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ClipboardPaste, Languages, MessageSquareWarning, Moon, Settings, Sun } from 'lucide-react';
+import { Languages, MessageSquareWarning, Moon, Settings, Sun } from 'lucide-react';
 import { applyTheme } from '../app/useTheme';
 import { setReportContext } from '../report/diagnostics';
 import { openProblemReport } from '../report/ProblemReportModal';
@@ -41,7 +41,8 @@ import {
   saveStudentPrefs,
 } from './studentPrefs';
 import { usePhoneLayout } from '../phone/usePhoneLayout';
-import { PasteTranslateModal } from '../paste/PasteTranslateModal';
+import { PastePage } from '../paste/PastePage';
+import { PasteTextButton } from '../paste/PasteTextButton';
 import { StudentPhoneView } from '../phone/StudentPhoneView';
 import { PhoneLayoutReturn } from '../phone/PhoneLayoutReturn';
 import '../components/ConversationMode.css';
@@ -409,20 +410,14 @@ export function StudentRoom({ code }: { code: string }) {
       {isDark ? <Sun size={16} /> : <Moon size={16} />}
     </button>
   );
-  // Paste text translates, so an English-only link doesn't offer it
-  const pasteButton = limit !== 'english-only' && (
-    <button
-      type="button"
-      className="inline-flex items-center gap-1.5"
-      title={t('pasteTextTip')}
-      onClick={() => setIsPasteOpen(true)}
-    >
-      <ClipboardPaste className="w-3.5 h-3.5" aria-hidden="true" />
-      <span>{t('pasteText')}</span>
-    </button>
+  // Paste text translates, so an English-only link (-esl3) doesn't offer it. On the others it's
+  // gold like Pop out, with a gold outline so students notice it.
+  const offersPaste = limit !== 'english-only';
+  const pasteButton = offersPaste && (
+    <PasteTextButton page={page} onClick={() => setIsPasteOpen(true)} className="oh-paste-strong" />
   );
-  const pasteModal = limit !== 'english-only' && (
-    <PasteTranslateModal
+  const pastePage = offersPaste && (
+    <PastePage
       isOpen={isPasteOpen}
       onClose={() => setIsPasteOpen(false)}
       isDark={isDark}
@@ -506,6 +501,17 @@ export function StudentRoom({ code }: { code: string }) {
           </>
         }
         playbackControls={playbackControls}
+        pasteButton={
+          offersPaste && (
+            <PasteTextButton
+              page={page}
+              onClick={() => setIsPasteOpen(true)}
+              className="oh-phone-icon-btn oh-paste-strong"
+              labelClassName="hidden"
+              iconSize={22}
+            />
+          )
+        }
         settings={{
           pageLanguageButton,
           translateSelect,
@@ -515,7 +521,6 @@ export function StudentRoom({ code }: { code: string }) {
           fontButtons,
           themeButton,
           pipButton,
-          pasteButton,
           exportButton,
           reportButton,
           translatedBy: translations.translatedBy && captionLanguage !== 'en' && (
@@ -525,7 +530,7 @@ export function StudentRoom({ code }: { code: string }) {
         voiceSettingsModal={
           <>
             {voiceSettingsModal}
-            {pasteModal}
+            {pastePage}
           </>
         }
       />
@@ -547,8 +552,8 @@ export function StudentRoom({ code }: { code: string }) {
         {voiceSelect}
         {settingsButton}
         {readAloudToggle}
-        {pipButton}
         {pasteButton}
+        {pipButton}
         {exportButton}
         {fontButtons}
         {themeButton}
@@ -604,7 +609,7 @@ export function StudentRoom({ code }: { code: string }) {
         onStopPlayback={playback.stop}
       />
       {voiceSettingsModal}
-      {pasteModal}
+      {pastePage}
     </main>
   );
 }

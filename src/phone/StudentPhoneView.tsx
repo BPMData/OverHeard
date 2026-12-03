@@ -54,6 +54,8 @@ interface StudentPhoneViewProps {
   /** Things that need a tap or a read before the captions make sense (downloads, warnings) */
   banners: ReactNode;
   playbackControls: ReactNode;
+  /** Gold Paste text icon beside the gear (left out on English-only links) */
+  pasteButton?: ReactNode;
   settings: {
     pageLanguageButton: ReactNode;
     translateSelect: ReactNode;
@@ -63,7 +65,6 @@ interface StudentPhoneViewProps {
     fontButtons: ReactNode;
     themeButton: ReactNode;
     pipButton: ReactNode;
-    pasteButton: ReactNode;
     exportButton: ReactNode;
     reportButton: ReactNode;
     translatedBy: ReactNode;
@@ -102,6 +103,7 @@ export function StudentPhoneView({
   playback,
   banners,
   playbackControls,
+  pasteButton,
   settings,
   voiceSettingsModal,
 }: StudentPhoneViewProps) {
@@ -138,6 +140,7 @@ export function StudentPhoneView({
           <span className="oh-status-dot" aria-hidden="true" />
           <span>{status}</span>
         </p>
+        {pasteButton}
         <button
           type="button"
           className="oh-phone-icon-btn oh-gear"
@@ -231,10 +234,6 @@ export function StudentPhoneView({
         <SheetSection title={t('roomSection')}>
           <span className="oh-room-code">{t('room', { code })}</span>
           {settings.pipButton}
-          {/* The panel opens under the sheet, so close the sheet first */}
-          <span className="contents" onClick={() => setOpen(false)}>
-            {settings.pasteButton}
-          </span>
           {settings.exportButton}
           {settings.reportButton}
           <a href="/" className="oh-leave">
