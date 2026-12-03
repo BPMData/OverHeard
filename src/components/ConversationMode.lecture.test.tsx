@@ -47,6 +47,93 @@ it('opens and focuses room setup before starting a lecture with simple controls'
   expect(speech.instances).toHaveLength(0);
 });
 
+function stubRoomServer() {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: string, init?: RequestInit) => {
+      if (url === '/api/rooms' && init?.method === 'POST') {
+        return new Response(JSON.stringify({ code: 'bio-p2', token: 'tok' }), { status: 201 });
+      }
+      return new Response(JSON.stringify({ revision: 1, ok: true }), { status: 200 });
+    })
+  );
+}
+
+function renderLecture() {
+  render(
+    <ConversationMode
+      active
+      fontSize={32}
+      isDark
+      translate={vi.fn(async (text: string) => `es:${text}`)}
+      selectedLangs={['es']}
+      mtPreference="auto"
+      onExit={vi.fn()}
+      onPermissionDenied={vi.fn()}
+    />
+  );
+}
+
+describe('making a room from Start lecture', () => {
+  beforeEach(() => {
+    vi.useRealTimers();
+    sessionStorage.clear();
+    stubRoomServer();
+  });
+  afterEach(() => sessionStorage.clear());
+
+  it('starts the lecture as soon as the room is made, with no second press', async () => {
+    renderLecture();
+    fireEvent.click(screen.getByRole('button', { name: 'Lecture' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start lecture' }));
+    fireEvent.change(screen.getByLabelText('Room PIN'), { target: { value: '1234' } });
+    fireEvent.submit(screen.getByLabelText('Room PIN'));
+    await waitFor(() => expect(screen.getByText('Room: bio-p2')).toBeTruthy());
+    await waitFor(() => expect(speech.instances.length).toBeGreaterThan(0));
+    expect(screen.getByRole('button', { name: 'Pause lecture' })).toBeTruthy();
+  });
+
+  it('only makes the room when the form was opened by Create student room', async () => {
+    renderLecture();
+    fireEvent.click(screen.getByRole('button', { name: 'Lecture' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Create student room' }));
+    fireEvent.change(screen.getByLabelText('Room PIN'), { target: { value: '1234' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+    await waitFor(() => expect(screen.getByText('Room: bio-p2')).toBeTruthy());
+    expect(speech.instances).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Start lecture' })).toBeTruthy();
+  });
+
+  it('forgets the Start lecture press once the form is closed without a room', async () => {
+    renderLecture();
+    fireEvent.click(screen.getByRole('button', { name: 'Lecture' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start lecture' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close without creating a room' }));
+    expect(screen.queryByRole('dialog', { name: 'Create a room' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Create room' }));
+    fireEvent.change(screen.getByLabelText('Room PIN'), { target: { value: '1234' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+    await waitFor(() => expect(screen.getByText('Room: bio-p2')).toBeTruthy());
+    expect(speech.instances).toHaveLength(0);
+  });
+
+  it('on a phone, starts the lecture and closes the settings sheet once the room is made', async () => {
+    localStorage.setItem('overheard.conversation', JSON.stringify({ mode: 'lecture' }));
+    window.history.replaceState(null, '', '/?layout=phone');
+    try {
+      renderLecture();
+      fireEvent.click(screen.getByRole('button', { name: /^Start lecture\. Press and hold/ }));
+      const sheet = screen.getByRole('dialog', { name: 'Lecture settings and room' });
+      fireEvent.change(within(sheet).getByLabelText('Room PIN'), { target: { value: '1234' } });
+      fireEvent.click(within(sheet).getByRole('button', { name: 'Create' }));
+      await waitFor(() => expect(speech.instances.length).toBeGreaterThan(0));
+      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Lecture settings and room' })).toBeNull());
+    } finally {
+      window.history.replaceState(null, '', '/');
+    }
+  });
+});
+
 it('shows Clear lecture in simple controls only after the room is ended', async () => {
   vi.useRealTimers();
   vi.stubGlobal(

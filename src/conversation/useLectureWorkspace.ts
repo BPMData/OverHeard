@@ -21,6 +21,8 @@ type Options = Shared & {
   showAllControls: boolean;
   setSettings: Dispatch<SetStateAction<ConversationSettings>>;
   importedLecture: ConversationModeProps['importedLecture'];
+  /** Called when a lecture starts on its own because the room Start lecture asked for now exists */
+  onStartedAfterRoom?: () => void;
 };
 export function useLectureWorkspace({
   active,
@@ -35,6 +37,7 @@ export function useLectureWorkspace({
   targetLangs,
   showAllControls,
   importedLecture,
+  onStartedAfterRoom,
 }: Options) {
   const isLecture = settings.mode === 'lecture';
   const [driveStatus, setDriveStatus] = useState<{ message: string; link?: string } | null>(null);
@@ -45,24 +48,40 @@ export function useLectureWorkspace({
   const roomControlsId = useId();
   // Each request opens the room bar straight onto the Create form (code and PIN)
   const [createRoomRequest, setCreateRoomRequest] = useState(0);
-  const openRoomSetup = useCallback(() => {
+  // Set when Start lecture opened the room form, so making the room also starts the lecture
+  const startAfterRoom = useRef(false);
+  const showRoomForm = useCallback((thenStart: boolean) => {
+    startAfterRoom.current = thenStart;
     setShareSetupOpen(true);
     setCreateRoomRequest((n) => n + 1);
   }, []);
+  /** Opens the room form on its own: making the room doesn't start the lecture */
+  const openRoomSetup = useCallback(() => showRoomForm(false), [showRoomForm]);
+  const cancelStartAfterRoom = useCallback(() => {
+    startAfterRoom.current = false;
+  }, []);
   const toggleRoomSetup = () => {
-    if (shareSetupOpen) setShareSetupOpen(false);
-    else openRoomSetup();
+    if (shareSetupOpen) {
+      cancelStartAfterRoom();
+      setShareSetupOpen(false);
+    } else openRoomSetup();
   };
   const lectureToolsId = useId();
   // Simple controls hide Clear lecture until the teacher ends the room, so a live class
   // can't be wiped by accident but the next class can start from an empty transcript.
   const [roomJustEnded, setRoomJustEnded] = useState(false);
   const previousRoomCode = useRef<string | null>(null);
+  const startAfterRoomActions = useRef<{ start: () => void; onStarted?: () => void }>({ start: () => {} });
   const handleRoomCodeChange = useCallback((code: string | null) => {
     setRoomJustEnded(!code && previousRoomCode.current !== null);
     previousRoomCode.current = code;
     setActiveRoomCode(code);
     if (code) setShareSetupOpen(false);
+    if (code && startAfterRoom.current) {
+      startAfterRoom.current = false;
+      startAfterRoomActions.current.start();
+      startAfterRoomActions.current.onStarted?.();
+    }
   }, []);
   const [lecturePlaybackLang, setLecturePlaybackLang] = useState<ConversationLanguage>(() => targetLangs[0] ?? 'en');
   const [lectureReadAloud, setLectureReadAloud] = useState(false);
@@ -75,6 +94,7 @@ export function useLectureWorkspace({
     onPermissionDenied,
     onPackProgress,
   });
+  startAfterRoomActions.current = { start: lecture.start, onStarted: onStartedAfterRoom };
   const translateLiveSpeech = useCallback(
     (text: string, lang: ConversationLanguage) => translate(text, lang, 'en', { live: true }),
     [translate]
@@ -121,7 +141,7 @@ export function useLectureWorkspace({
     // Simple controls normally start from a room, but rooms need the server, so offline
     // the lecture runs on this device only.
     if (!showAllControls && !activeRoomCode && online) {
-      openRoomSetup();
+      showRoomForm(true);
       return 'needs-room';
     }
     lecture.start();
@@ -144,6 +164,7 @@ export function useLectureWorkspace({
     activeRoomCode,
     shareSetupOpen,
     openRoomSetup,
+    cancelStartAfterRoom,
     toggleRoomSetup,
     createRoomRequest,
     roomJustEnded,

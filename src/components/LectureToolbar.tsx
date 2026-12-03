@@ -48,6 +48,7 @@ export function LectureToolbar({
   createRoomRequest,
   shareSetupOpen,
   handleRoomCodeChange,
+  cancelStartAfterRoom,
   lectureToolsId,
   effectiveLectureLang,
   setLecturePlaybackLang,
@@ -106,6 +107,7 @@ export function LectureToolbar({
           state={lectureState}
           visible={isLecture}
           onRoomCodeChange={handleRoomCodeChange}
+          onSetupClosed={cancelStartAfterRoom}
           onRestore={(restored) => {
             lecture.replace(restored.entries, { preserveIds: true });
             if (restored.selectedLangs.length > 0) onSetLanguages?.(restored.selectedLangs);

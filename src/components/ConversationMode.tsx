@@ -138,6 +138,10 @@ export function ConversationMode({
     targetLangs,
     showAllControls,
     importedLecture,
+    // On a phone the lecture starts behind the settings sheet, so close it
+    onStartedAfterRoom: () => {
+      if (phone) setControlsOpen(false);
+    },
   });
   const { lecture, lecturePlayback, driveStatus, setDriveStatus, stopLectureWorkspace } = lectureWorkspace;
   const twoWayWorkspace = useTwoWayWorkspace({
