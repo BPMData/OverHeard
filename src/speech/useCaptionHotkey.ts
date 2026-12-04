@@ -2,17 +2,29 @@ import { useEffect } from 'react';
 import type { DisplayMode } from '../types';
 
 export function useCaptionHotkey(displayMode: DisplayMode, toggleListening: () => void) {
-  // Spacebar toggles Start/Stop unless focus is inside <input>, <textarea>, or <select>
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (displayMode === 'conversation' || e.code !== 'Space') return;
-      const target = e.target as HTMLElement | null;
-      const tagName = target?.tagName?.toLowerCase();
-      if (tagName === 'input' || tagName === 'textarea' || tagName === 'select' || target?.isContentEditable) {
+      if (
+        displayMode === 'conversation' ||
+        e.code !== 'Space' ||
+        e.defaultPrevented ||
+        e.altKey ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey
+      ) {
         return;
       }
+      if (
+        e.target instanceof Element &&
+        e.target.closest('button, a[href], summary, input, textarea, select, [contenteditable], [tabindex]')
+      ) {
+        return;
+      }
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+
       e.preventDefault();
-      toggleListening();
+      if (!e.repeat) toggleListening();
     };
 
     window.addEventListener('keydown', handleKeyDown);
