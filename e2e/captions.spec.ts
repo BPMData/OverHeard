@@ -35,6 +35,34 @@ test('Space activates a focused Settings button without requesting the microphon
   expect(await microphoneRequests.jsonValue()).toEqual([]);
 });
 
+test('Space starts the mic after a mouse click on a button, but a tabbed-to button keeps Space', async ({ page }) => {
+  await page.goto('/');
+  const microphoneRequests = await page.evaluateHandle(() => {
+    const requests: MediaStreamConstraints[] = [];
+    navigator.mediaDevices.getUserMedia = async (constraints) => {
+      if (constraints) requests.push(constraints);
+      throw new DOMException('Microphone denied in test', 'NotAllowedError');
+    };
+    return requests;
+  });
+  const testInput = page.getByRole('button', { name: 'Test Input' });
+  const testBar = page.getByPlaceholder(/Type an English classroom sentence/);
+
+  await testInput.click();
+  await expect(testBar).toBeVisible();
+  await expect(testInput).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect.poll(async () => (await microphoneRequests.jsonValue()).length).toBe(1);
+  await expect(testBar).toBeVisible();
+
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(testInput).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(testBar).toBeHidden();
+  expect(await microphoneRequests.jsonValue()).toHaveLength(1);
+});
+
 test('long caption tokens wrap inside their columns', async ({ page }) => {
   const url = 'https://school.example/' + 'classterm'.repeat(14);
   await page.route('**/api/mt', (route) => route.fulfill({ json: { translation: url, provider: 'gtx', ms: 1 } }));
