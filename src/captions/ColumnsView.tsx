@@ -89,7 +89,7 @@ export function ColumnsView({
                 {previousSegment ? (
                   <p
                     style={{ fontSize: `${previousFontSize}px` }}
-                    className={`font-medium caption-text-ltr transition-all ${
+                    className={`font-medium caption-text-ltr wrap-anywhere transition-all ${
                       previousSegment.edited
                         ? 'text-amber-700 dark:text-orange-300'
                         : 'text-[#64748B] dark:text-[#94A3B8]'
@@ -241,7 +241,7 @@ export function ColumnsView({
                     {previousSegment ? (
                       <p
                         style={{ fontSize: `${previousFontSize}px` }}
-                        className={`font-medium text-[#64748B] dark:text-[#94A3B8] ${
+                        className={`font-medium wrap-anywhere text-[#64748B] dark:text-[#94A3B8] ${
                           isRtl ? 'caption-text-rtl' : 'caption-text-ltr'
                         }`}
                       >

@@ -101,9 +101,9 @@ export function EditableCaption({ text, onSave, onEditingChange, children, class
       aria-label={`Correct line: ${text}`}
       onClick={begin}
       onKeyDown={(e) => {
-        if (e.key === 'Enter') {
+        if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          begin();
+          if (!e.repeat) begin();
         }
       }}
       className="oh-caption-editable cursor-text rounded-[2px] hover:outline hover:outline-2 hover:outline-dashed hover:outline-amber-500/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500"

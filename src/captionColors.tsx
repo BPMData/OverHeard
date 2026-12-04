@@ -49,7 +49,7 @@ export function captionTextStyle(color: string, isDark: boolean): React.CSSPrope
  * (the dots under Arabic ي and ج, for example, which change the letter).
  */
 export const CaptionGlyphs: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span style={{ position: 'relative' }}>{children}</span>
+  <span style={{ position: 'relative', overflowWrap: 'anywhere' }}>{children}</span>
 );
 
 /** Inline caption text in a palette color (wrap inside the block that sets size and layout). */
