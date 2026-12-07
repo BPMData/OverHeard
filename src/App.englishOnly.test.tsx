@@ -87,3 +87,19 @@ it('opens English only from a bookmarked ?langs=none link', async () => {
   expect(screen.queryByRole('region', { name: /Translation$/ })).toBeNull();
   expect(screen.getByRole('region', { name: 'English Captions' })).toBeTruthy();
 });
+
+it('lets Lecture drop every language and show only the English column', async () => {
+  localStorage.setItem('overheard.conversation', JSON.stringify({ mode: 'lecture' }));
+  await act(async () => {
+    render(<App />);
+  });
+  fireEvent.click(screen.getByRole('button', { name: /Lecture/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Languages: Spanish/ }));
+  const spanish = within(screen.getByRole('dialog')).getByRole('checkbox', { name: /Spanish/ }) as HTMLInputElement;
+  expect(spanish.disabled).toBe(false);
+  fireEvent.click(spanish);
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Done' }));
+  expect(screen.getByRole('button', { name: 'Languages: English only' })).toBeTruthy();
+  expect(screen.queryByText('Spanish')).toBeNull();
+  expect(new URL(window.location.href).searchParams.get('langs')).toBe('none');
+});

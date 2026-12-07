@@ -84,6 +84,8 @@ export function ConversationToolbar({
   twoWayPlayback,
   lectureToolsId,
 }: Props) {
+  const langNames =
+    targetLangs.length > 0 ? targetLangs.map((code) => LANGUAGE_MAP[code].name).join(', ') : 'English only';
   const voiceSettingsButton = (
     <button
       type="button"
@@ -146,17 +148,13 @@ export function ConversationToolbar({
               type="button"
               className="conversation-langs-btn oh-beckon"
               onClick={onOpenLanguages}
-              aria-label={`Languages${targetLangs.length > 0 ? `: ${targetLangs.map((code) => LANGUAGE_MAP[code].name).join(', ')}` : ''}`}
+              aria-label={`Languages: ${langNames}`}
             >
               Languages
-              <span className="oh-wide-xl">
-                {targetLangs.length > 0 && `: ${targetLangs.map((code) => LANGUAGE_MAP[code].name).join(', ')}`}
+              <span className="oh-wide-xl">: {langNames}</span>
+              <span className="oh-narrow-xl conversation-lang-chip">
+                {targetLangs.length > 0 ? targetLangs.map((code) => code.toUpperCase()).join(' · ') : 'EN'}
               </span>
-              {targetLangs.length > 0 && (
-                <span className="oh-narrow-xl conversation-lang-chip">
-                  {targetLangs.map((code) => code.toUpperCase()).join(' · ')}
-                </span>
-              )}
             </button>
           )}
           {!showAllControls && !activeRoomCode && (

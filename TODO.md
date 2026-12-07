@@ -23,13 +23,11 @@ really means "the language the teacher speaks", which is always English today.
 
 ### End-of-lecture summary
 
-Started: the teacher sees how many students are connected (now, per link, and the most at once), and
-**End room** reports the peak (`ROOMS.md`, "Connected students").
+Started: the teacher sees how many students are connected (now, per link, the most at once, and how
+many different students joined), and **End room** reports them (`ROOMS.md`, "Connected students").
 
 - [ ] Decide what else the summary shows (length, lines, languages used…) and whether it goes into
-      the JSON export. The peak is server-side today and is not exported.
-- [ ] Count different students over a lecture, not just open streams: a random per-tab ID (no names)
-      would stop reconnects counting twice.
+      the JSON export. The counts are server-side today and are not exported.
 
 ### Student page language: more languages
 

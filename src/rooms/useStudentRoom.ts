@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { applyPatch, isStudentLimit, type RoomSnapshot, type StudentLimit } from './protocol';
 import type { PageTextKey } from './pageText';
+import { loadReaderId } from './readerId';
 
 /** How often a student page checks whether the teacher has opened the room. */
 export const ROOM_WAIT_POLL_MS = 4000;
@@ -25,7 +26,7 @@ export function useStudentRoom(code: string) {
     let disposed = false;
     let pollTimer: ReturnType<typeof setTimeout> | undefined;
     const path = `/api/rooms/${encodeURIComponent(code)}`;
-    const events = new EventSource(`${path}/events`);
+    const events = new EventSource(`${path}/events?reader=${encodeURIComponent(loadReaderId())}`);
     const accept = () => {
       setConnected(true);
       setWaiting(false);

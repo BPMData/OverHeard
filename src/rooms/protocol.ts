@@ -94,17 +94,24 @@ export interface RoomSnapshot extends LectureState {
 }
 
 /**
- * Student pages connected to a room, for the teacher only. A page counts while its stream is
- * open, even in a background tab; phones drop and reopen the stream when the screen locks.
+ * Students connected to a room, for the teacher only. Each student browser sends a random reader
+ * ID (`src/rooms/readerId.ts`), so a reconnect or a second tab counts once. A student counts while
+ * a page is open, even in a background tab; phones drop and reopen the stream when the screen locks.
  */
 export interface RoomReaders {
-  /** Connected right now, on every link */
+  /** Students connected right now, on every link */
   now: number;
-  /** The most connected at once since the room was created */
+  /** The most students connected at once since the room was created */
   peak: number;
-  /** Connected right now on each link: the room's own code and every extra link (0 if none) */
+  /** Different students that have joined since the room was created */
+  joined: number;
+  /** Students connected right now on each link: the room's own code and every extra link (0 if none) */
   byLink: Record<string, number>;
 }
+
+/** A reader ID as a student page sends it: random letters, digits and hyphens */
+export const validReaderId = (value: unknown): value is string =>
+  typeof value === 'string' && /^[A-Za-z0-9-]{8,64}$/.test(value);
 
 /** The server's answer to a teacher update (PUT) */
 export interface RoomPublishResponse {

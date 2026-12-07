@@ -554,9 +554,13 @@ export function TeacherRoomControls({
               {readers && (
                 <span
                   className="room-readers"
-                  title="Student pages open on this room now, and the most at once. An open tab counts even if no one is looking at it. Updated every few seconds."
+                  title="Students with this room open now, the most at once, and how many different students have joined. A student counts once however many tabs or reconnects, and an open tab counts even if no one is looking at it. Updated every few seconds."
                 >
-                  · {readers.now} connected<span className="oh-wide-xl"> (most at once: {readers.peak})</span>
+                  · {readers.now} connected
+                  <span className="oh-wide-xl">
+                    {' '}
+                    (most at once: {readers.peak}, {readers.joined} joined in all)
+                  </span>
                 </span>
               )}
             </span>

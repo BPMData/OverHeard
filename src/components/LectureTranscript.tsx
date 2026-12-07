@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Trash2 } from 'lucide-react';
 import {
   CaptionSwatch,
   CaptionText,
@@ -27,6 +28,8 @@ interface LectureTranscriptProps {
   onAddLine?: (text: string) => void;
   /** Teacher pages: click an English line to correct it. Student pages leave this out. */
   onEditLine?: (id: string, text: string) => void;
+  /** Teacher pages: delete a whole line (trash button, or empty its correction). Asks first. */
+  onDeleteLine?: (id: string) => void;
   onEditingChange?: (editing: boolean) => void;
   /** Student pages: on a phone, show each translation above its English instead of beside it */
   stackWhenNarrow?: boolean;
@@ -60,6 +63,7 @@ export function LectureTranscript({
   liveTranslations,
   onAddLine,
   onEditLine,
+  onDeleteLine,
   onEditingChange,
   stackWhenNarrow = false,
   page = ENGLISH_PAGE,
@@ -74,6 +78,13 @@ export function LectureTranscript({
   const [hasNewContent, setHasNewContent] = useState(false);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const followingRef = useRef(true);
+
+  const deleteLine =
+    onDeleteLine &&
+    ((id: string, rowNum: number, english: string) => {
+      const preview = english.length > 80 ? `${english.slice(0, 80)}…` : english;
+      if (window.confirm(`Delete line #${rowNum} and its translations?\n\n“${preview}”`)) onDeleteLine(id);
+    });
 
   const renderCellActions = (entryId: string, rowNum: number, langCode: ConversationLanguage, langName: string) => {
     if (!onPlayFrom || (englishAudioOnly && langCode !== 'en')) return null;
@@ -241,11 +252,23 @@ export function LectureTranscript({
                       {stacked ? <span /> : lineLabel}
                       {entry.edited && <EditedBadge label={t('edited')} title={t('editedTip')} />}
                       {renderCellActions(entry.id, idx + 1, 'en', t('english'))}
+                      {deleteLine && (
+                        <button
+                          type="button"
+                          className="lecture-play-btn lecture-delete-btn"
+                          aria-label={`Delete line #${idx + 1}`}
+                          title="Delete this line and its translations"
+                          onClick={() => deleteLine(entry.id, idx + 1, entry.english)}
+                        >
+                          <Trash2 size={12} aria-hidden="true" />
+                        </button>
+                      )}
                     </div>
                     <div lang="en" style={{ fontSize }} className="caption-text-ltr font-semibold">
                       <EditableCaption
                         text={entry.english}
                         onSave={onEditLine && ((text) => onEditLine(entry.id, text))}
+                        onDelete={deleteLine && (() => deleteLine(entry.id, idx + 1, entry.english))}
                         onEditingChange={onEditingChange}
                       >
                         <CaptionText color={englishCaptionColor(entry.edited)} isDark={isDark}>

@@ -248,6 +248,7 @@ export function LectureView({
         liveTranslations={lecture.liveTranslations}
         onAddLine={lecture.addLine}
         onEditLine={lecture.editLine}
+        onDeleteLine={lecture.deleteLine}
         onEditingChange={lecture.setEditing}
         activePlayback={lecturePlayback.activePlayback}
         onPlayFrom={lecturePlayback.playFrom}

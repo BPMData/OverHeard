@@ -795,3 +795,48 @@ it('translates a correction once when it is saved, not for each letter typed', a
   ]);
   expect(screen.getByText('es:Hello class')).toBeTruthy();
 });
+
+it('deletes a whole lecture line from its trash button or by emptying its correction, after asking', async () => {
+  const translate = vi.fn(async (text: string, target: string) => `${target}:${text}`);
+  const confirm = vi.fn(() => false);
+  vi.stubGlobal('confirm', confirm);
+  render(
+    <ConversationMode
+      active
+      fontSize={32}
+      isDark
+      translate={translate}
+      selectedLangs={['es']}
+      mtPreference="auto"
+      onExit={vi.fn()}
+      onPermissionDenied={vi.fn()}
+    />
+  );
+  fireEvent.click(screen.getByRole('button', { name: /^Lecture$/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Show all controls' }));
+  for (const line of ['Good morning', 'Oops, that was private', 'Open your books']) {
+    fireEvent.change(screen.getByLabelText('Lecture line text'), { target: { value: line } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+  }
+  await act(async () => {});
+
+  // Cancelling the question keeps the line
+  fireEvent.click(screen.getByRole('button', { name: 'Delete line #2' }));
+  expect(confirm).toHaveBeenCalledWith(expect.stringContaining('Oops, that was private'));
+  expect(screen.getByText('Oops, that was private')).toBeTruthy();
+
+  confirm.mockReturnValue(true);
+  fireEvent.click(screen.getByRole('button', { name: 'Delete line #2' }));
+  expect(screen.queryByText('Oops, that was private')).toBeNull();
+  expect(screen.queryByText('es:Oops, that was private')).toBeNull();
+  expect(screen.getByText('Open your books')).toBeTruthy();
+
+  // Selecting all the text in a correction and deleting it removes the line too
+  fireEvent.click(screen.getByRole('button', { name: 'Correct line: Good morning' }));
+  const box = screen.getByRole('textbox', { name: 'Correct this English line' });
+  fireEvent.change(box, { target: { value: '' } });
+  fireEvent.keyDown(box, { key: 'Enter' });
+  expect(screen.queryByText('Good morning')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Delete line #1' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Delete line #2' })).toBeNull();
+});

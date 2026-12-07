@@ -31,6 +31,8 @@ export type LectureAction =
   | { type: 'replace'; entries: LectureEntry[] }
   | { type: 'add'; entry: LectureEntry }
   | { type: 'edit'; id: string; english: string }
+  /** The teacher deleted a line, e.g. something said that should not have been recorded */
+  | { type: 'remove'; id: string }
   /** `english` is the text that was translated: a result for text since edited is dropped */
   | { type: 'resolve'; id: string; lang: LanguageCode; english?: string; translation: string | null }
   | { type: 'clear' };
@@ -43,6 +45,10 @@ export function lectureReducer(entries: LectureEntry[], action: LectureAction): 
       return [];
     case 'add':
       return action.entry.english ? [...entries, action.entry] : entries;
+    case 'remove':
+      return entries.some((entry) => entry.id === action.id)
+        ? entries.filter((entry) => entry.id !== action.id)
+        : entries;
     case 'edit': {
       const english = action.english.trim().slice(0, 500);
       if (!english) return entries;

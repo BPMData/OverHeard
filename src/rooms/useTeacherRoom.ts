@@ -468,9 +468,13 @@ export function useTeacherRoom(
       rejoinedBaselineRef.current = null;
       clearRetry();
       setRoom(null);
-      // A first end-of-lecture summary: the most students that had the room open at once
-      const peak = data?.readers?.peak;
-      setStatus(typeof peak === 'number' ? `Room ${room.code} ended. Most students connected at once: ${peak}.` : '');
+      // A first end-of-lecture summary: how many students joined, and the most at once
+      const summary = data?.readers;
+      setStatus(
+        summary && typeof summary.peak === 'number' && typeof summary.joined === 'number'
+          ? `Room ${room.code} ended. ${summary.joined} ${summary.joined === 1 ? 'student' : 'different students'} joined; most at once: ${summary.peak}.`
+          : ''
+      );
       setUnavailable(false);
     } catch (error) {
       if (mountedRef.current) setStatus(formatRoomError(error, 'Could not end room.'));

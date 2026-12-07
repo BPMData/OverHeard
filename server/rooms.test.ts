@@ -52,10 +52,11 @@ const patch = (text = 'Gravity pulls objects down.') => ({
   liveTranslations: { es: 'Nuestro siguiente tema' },
 });
 
-async function stream(code: string) {
+async function stream(code: string, readerId?: string) {
   const controller = new AbortController();
   streams.push(controller);
-  const response = await fetch(`${base}/${code}/events`, { signal: controller.signal });
+  const query = readerId ? `?reader=${readerId}` : '';
+  const response = await fetch(`${base}/${code}/events${query}`, { signal: controller.signal });
   expect(response.status).toBe(200);
   const reader = response.body!.getReader();
   const decoder = new TextDecoder();
@@ -321,19 +322,58 @@ describe('connected students (teacher only)', () => {
   it('counts students per link, keeps the peak, and reports it when the room ends', async () => {
     const { code, token } = await create('murphy-p3');
     await request(`/${code}/aliases`, 'POST', { code: 'murphy-p3-esl2', limit: 'listen-english' }, token);
-    expect(await readers(code, token)).toEqual({ now: 0, peak: 0, byLink: { 'murphy-p3': 0, 'murphy-p3-esl2': 0 } });
+    expect(await readers(code, token)).toEqual({
+      now: 0,
+      peak: 0,
+      joined: 0,
+      byLink: { 'murphy-p3': 0, 'murphy-p3-esl2': 0 },
+    });
 
-    const opened = [await stream(code), await stream(code), await stream('murphy-p3-esl2')];
+    const opened = [
+      await stream(code, 'student-aaaa'),
+      await stream(code, 'student-bbbb'),
+      await stream('murphy-p3-esl2', 'student-cccc'),
+    ];
     for (const next of opened) await next();
-    expect(await readers(code, token)).toEqual({ now: 3, peak: 3, byLink: { 'murphy-p3': 2, 'murphy-p3-esl2': 1 } });
+    expect(await readers(code, token)).toEqual({
+      now: 3,
+      peak: 3,
+      joined: 3,
+      byLink: { 'murphy-p3': 2, 'murphy-p3-esl2': 1 },
+    });
 
-    // A student closes their tab: the count drops, the peak stays
+    // A student closes their tab: the count drops, the peak and the different students stay
     streams[0].abort();
     await expect.poll(async () => (await readers(code, token)).now).toBe(2);
-    expect((await readers(code, token)).peak).toBe(3);
+    expect(await readers(code, token)).toMatchObject({ peak: 3, joined: 3 });
 
     const ended = await (await request(`/${code}`, 'DELETE', undefined, token)).json();
-    expect(ended).toEqual({ ok: true, readers: { now: 2, peak: 3, byLink: { 'murphy-p3': 1, 'murphy-p3-esl2': 1 } } });
+    expect(ended).toEqual({
+      ok: true,
+      readers: { now: 2, peak: 3, joined: 3, byLink: { 'murphy-p3': 1, 'murphy-p3-esl2': 1 } },
+    });
+  });
+
+  it('counts one student once across reconnects and second tabs', async () => {
+    const { code, token } = await create('murphy-p3');
+    // The same browser twice at once (a second tab, or a reconnect before the old stream closed)
+    for (const next of [await stream(code, 'student-aaaa'), await stream(code, 'student-aaaa')]) await next();
+    expect(await readers(code, token)).toMatchObject({ now: 1, peak: 1, joined: 1 });
+
+    // It leaves and comes back: still one different student
+    for (const controller of streams.splice(0)) controller.abort();
+    await expect.poll(async () => (await readers(code, token)).now).toBe(0);
+    await (
+      await stream(code, 'student-aaaa')
+    )();
+    // A page with no (or a malformed) reader ID still counts, once per connection
+    await (
+      await stream(code)
+    )();
+    await (
+      await stream(code, 'bad%20id!')
+    )();
+    expect(await readers(code, token)).toMatchObject({ now: 3, peak: 3, joined: 3 });
   });
 
   it('never shows the counts to students', async () => {
