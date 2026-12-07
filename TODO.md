@@ -33,8 +33,10 @@ many different students joined), and **End room** reports them (`ROOMS.md`, "Con
 
 Both need a text-generating AI model. The server has none today (translation is MT only).
 
-**Model: Claude Haiku 5.5, on the server (owner's decision, 2026-12-07).** Local or on-device models
-(e.g. Chrome's Gemini Nano) are ruled out: school Chromebooks can't run them.
+**Model: start with Claude Haiku 5.5, on the server (owner's decision, 2026-12-07).** Local or
+on-device models (e.g. Chrome's Gemini Nano) are ruled out: school Chromebooks can't run them. Haiku
+won AllHail's image tests, which doesn't prove it's the best or cheapest for lecture text, so a
+bake-off (below) can still replace it.
 
 Copy AllHail's setup (`BPMData/AllHail`, read as a reference only): `server/describe.ts` calls
 OpenRouter (`https://openrouter.ai/api/v1/chat/completions`) as `anthropic/claude-haiku-5.5` with
@@ -46,6 +48,10 @@ bake-offs (its `PLAN.md`) Haiku answered in about 0.5 s and gave the most natura
 - [ ] Haiku made confident factual slips in AllHail (wrong titles, wrong series numbers). Tell it to
       use only what the transcript says, and try the prompts on a few real exported lectures before
       release (summary and both kinds of questions), checking each fact against the transcript.
+- [ ] Run a text bake-off before or soon after release, like AllHail's `tools/vision-bakeoff/`: a few
+      real exported lectures, the summary and both kinds of questions, from Haiku 5.5 and cheaper or
+      different candidates (e.g. GLM 5.3 Flash, Gemini 3.5 Flash-Lite, Qwen 3.7 Flash). Judge them
+      blind against the transcript, and compare cost and speed per lecture.
 - [ ] Decide whether to keep a fallback model for Haiku outages, the way AllHail does (GLM 5.3 Flash,
       Gemini 3.5 Flash-Lite), or show "not available right now".
 - [ ] Add `OPENROUTER_API_KEY` to Secret Manager, `deploy.yml` (`--set-secrets`) and the
