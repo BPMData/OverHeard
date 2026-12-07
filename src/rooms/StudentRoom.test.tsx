@@ -790,18 +790,21 @@ describe('Ask AI study buttons', () => {
     const [url, target, features] = open.mock.calls[0] as unknown as [string, string, string];
     expect(url).toMatch(/^https:\/\/www\.google\.com\/search\?udm=50&q=/);
     expect([target, features]).toEqual(['_blank', 'noopener,noreferrer']);
-    expect(query(open)).toMatch(/\(my home language is Spanish\).*Excerpt: ">>> Welcome to science <<<"$/);
+    expect(query(open)).toMatch(
+      /My home language is Spanish\. Ask your questions and explain in Spanish.*Excerpt: ">>> Welcome to science <<<"$/
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Ask AI: Content' }));
     expect(new URL((open.mock.calls[1] as unknown as [string])[0]).searchParams.get('q')).toMatch(/high school tutor/);
   });
 
-  it('leaves the home language out on an English-only link', async () => {
+  it('asks for English only on an English-only link', async () => {
     localStorage.setItem('overheard.studentPrefs', JSON.stringify({ language: 'es' }));
     const open = opened();
     render(<StudentRoom code="murphy-p3-eng" />);
     await join('english-only');
     fireEvent.click(screen.getByRole('button', { name: 'Ask AI: Language' }));
     expect(query(open)).not.toContain('home language');
+    expect(query(open)).toContain('explain in English only');
   });
 
   it('puts the buttons beside each phone caption, not inside the tap-to-read line', async () => {

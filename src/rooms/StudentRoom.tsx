@@ -214,7 +214,7 @@ export function StudentRoom({ code }: { code: string }) {
   // Ask AI study buttons: Google AI Mode in a new tab with the lines around this one. No await
   // before the tab opens, or popup blockers stop it.
   const askAi = (entryId: string, kind: AskAiKind) => {
-    const url = aiModeUrlForLine(state.entries, entryId, kind, captionLanguage);
+    const url = aiModeUrlForLine(state.entries, entryId, kind, captionLanguage, limit);
     if (url) openAiMode(url);
   };
   const limitNote = limit !== 'full' && (

@@ -30,11 +30,27 @@ describe('Ask AI Mode links', () => {
     }
   });
 
-  it('names the home language in the Language prompt, and leaves it out for English', () => {
-    expect(aiModeInstruction('language', 'pt')).toContain('(my home language is Portuguese)');
-    expect(aiModeInstruction('language', 'en')).not.toContain('home language');
-    expect(aiModeInstruction('language')).not.toContain('home language');
-    expect(aiModeInstruction('content', 'pt')).not.toContain('home language');
+  it('sets the answer language by link level, keeping the prompt in English', () => {
+    for (const kind of ['content', 'language'] as const) {
+      // -esl1: questions and explanations in the home language
+      expect(aiModeInstruction(kind, 'pt', 'full')).toContain(
+        'My home language is Portuguese. Ask your questions and explain in Portuguese; the excerpt stays in English.'
+      );
+      // -esl2: simple English, home-language help when stuck
+      expect(aiModeInstruction(kind, 'pt', 'listen-english')).toContain(
+        'Ask your questions in simple English, and help me in Portuguese if I get stuck.'
+      );
+      // -esl3, or no home language: English only
+      for (const english of [aiModeInstruction(kind, 'pt', 'english-only'), aiModeInstruction(kind, 'en')]) {
+        expect(english).toContain('explain in English only');
+        expect(english).not.toContain('home language');
+      }
+    }
+  });
+
+  it('passes the link level through to the link', () => {
+    const url = aiModeUrlForLine([line(1, 'Hi.')], 'l1', 'language', 'es', 'listen-english')!;
+    expect(query(url)).toContain('help me in Spanish if I get stuck');
   });
 
   it('sends every line when the whole lecture fits, in order, with the clicked one marked', () => {

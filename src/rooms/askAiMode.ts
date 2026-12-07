@@ -1,6 +1,7 @@
 import { LANGUAGE_MAP } from '../constants';
 import type { LectureEntry } from '../conversation/lectureState';
 import type { ConversationLanguage } from '../types';
+import type { StudentLimit } from './protocol';
 
 /**
  * "Ask AI" study buttons: open Google Search's AI Mode (`udm=50`) in a new tab with a tutor prompt
@@ -39,21 +40,36 @@ const MARKED =
   `My question is about the line between ${MARK_START} and ${MARK_END}; ` +
   'the rest of the excerpt is what was said around it, for context.';
 
-/** The tutor instruction, which comes just before the excerpt */
-export function aiModeInstruction(kind: AskAiKind, homeLanguage?: ConversationLanguage): string {
-  if (kind === 'content') {
-    return (
-      `You are a helpful high school tutor. Read this excerpt from my class lecture. ${MARKED} ` +
-      'Ask me 3 short check-for-understanding questions about the main ideas and concepts in that line, ' +
-      'using the context to help. Wait for my answers before explaining.'
-    );
-  }
+/**
+ * Which language AI Mode should answer in, following the teacher's link level:
+ * - `full` (-esl1): questions and explanations in the student's home language
+ * - `listen-english` (-esl2): simple English, with home-language help when they're stuck
+ * - `english-only` (-esl3), or no home language: English only
+ * The excerpt always stays in English, as it was said.
+ */
+export function answerLanguageNote(limit: StudentLimit, homeLanguage?: ConversationLanguage): string {
   const language = homeLanguage && homeLanguage !== 'en' ? LANGUAGE_MAP[homeLanguage]?.name : undefined;
-  return (
-    `You are an ESL language coach. Read this excerpt from my class lecture. ${MARKED} ` +
-    'Ask me 3 short questions about key vocabulary, idioms, or sentence structure used in that line' +
-    `${language ? ` (my home language is ${language})` : ''}. Wait for my answers before explaining.`
-  );
+  if (!language || limit === 'english-only') return 'Ask your questions and explain in English only.';
+  if (limit === 'listen-english') {
+    return `My home language is ${language}. Ask your questions in simple English, and help me in ${language} if I get stuck.`;
+  }
+  return `My home language is ${language}. Ask your questions and explain in ${language}; the excerpt stays in English.`;
+}
+
+/** The tutor instruction, which comes just before the excerpt */
+export function aiModeInstruction(
+  kind: AskAiKind,
+  homeLanguage?: ConversationLanguage,
+  limit: StudentLimit = 'full'
+): string {
+  const task =
+    kind === 'content'
+      ? 'You are a helpful high school tutor. Read this excerpt from my class lecture. ' +
+        `${MARKED} Ask me 3 short check-for-understanding questions about the main ideas and concepts in that ` +
+        'line, using the context to help.'
+      : 'You are an ESL language coach. Read this excerpt from my class lecture. ' +
+        `${MARKED} Ask me 3 short questions about key vocabulary, idioms, or sentence structure used in that line.`;
+  return `${task} ${answerLanguageNote(limit, homeLanguage)} Wait for my answers before explaining.`;
 }
 
 function urlFor(instruction: string, excerpt: string): string {
@@ -128,7 +144,8 @@ export function aiModeUrlForLine(
   entries: LectureEntry[],
   entryId: string,
   kind: AskAiKind,
-  homeLanguage?: ConversationLanguage
+  homeLanguage?: ConversationLanguage,
+  limit: StudentLimit = 'full'
 ): string | null {
   const index = entries.findIndex((entry) => entry.id === entryId);
   if (index < 0) return null;
@@ -140,7 +157,7 @@ export function aiModeUrlForLine(
     if (i === index) clicked = lines.length;
     if (text || i === index) lines.push(text);
   });
-  return buildAiModeUrl(aiModeInstruction(kind, homeLanguage), lines, clicked);
+  return buildAiModeUrl(aiModeInstruction(kind, homeLanguage, limit), lines, clicked);
 }
 
 /**
