@@ -314,6 +314,35 @@ describe('live classroom rooms', () => {
   });
 });
 
+describe('connected students (teacher only)', () => {
+  const readers = async (code: string, token: string) =>
+    (await (await request(`/${code}`, 'PUT', patch(), token)).json()).readers;
+
+  it('counts students per link, keeps the peak, and reports it when the room ends', async () => {
+    const { code, token } = await create('murphy-p3');
+    await request(`/${code}/aliases`, 'POST', { code: 'murphy-p3-esl2', limit: 'listen-english' }, token);
+    expect(await readers(code, token)).toEqual({ now: 0, peak: 0, byLink: { 'murphy-p3': 0, 'murphy-p3-esl2': 0 } });
+
+    const opened = [await stream(code), await stream(code), await stream('murphy-p3-esl2')];
+    for (const next of opened) await next();
+    expect(await readers(code, token)).toEqual({ now: 3, peak: 3, byLink: { 'murphy-p3': 2, 'murphy-p3-esl2': 1 } });
+
+    // A student closes their tab: the count drops, the peak stays
+    streams[0].abort();
+    await expect.poll(async () => (await readers(code, token)).now).toBe(2);
+    expect((await readers(code, token)).peak).toBe(3);
+
+    const ended = await (await request(`/${code}`, 'DELETE', undefined, token)).json();
+    expect(ended).toEqual({ ok: true, readers: { now: 2, peak: 3, byLink: { 'murphy-p3': 1, 'murphy-p3-esl2': 1 } } });
+  });
+
+  it('never shows the counts to students', async () => {
+    const { code } = await create('murphy-p3');
+    expect(await (await request(`/${code}`)).json()).toEqual({ ended: false, limit: 'full' });
+    expect((await request(`/${code}`, 'PUT', patch())).status).toBe(403);
+  });
+});
+
 describe('extra student links (aliases)', () => {
   const addAlias = (code: string, token: string, alias: string, limit = 'listen-english') =>
     request(`/${code}/aliases`, 'POST', { code: alias, limit }, token);

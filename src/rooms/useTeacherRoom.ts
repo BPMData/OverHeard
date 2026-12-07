@@ -6,7 +6,10 @@ import {
   validRoomCode,
   type LectureState,
   type RoomAlias,
+  type RoomEndResponse,
   type RoomPatch,
+  type RoomPublishResponse,
+  type RoomReaders,
   type RoomRejoinResponse,
   type StudentLimit,
 } from './protocol';
@@ -145,6 +148,8 @@ export function useTeacherRoom(
   // Extra student links for this room, each with a limit (the server keeps the real list)
   const [aliases, setAliases] = useState<RoomAlias[]>([]);
   const [aliasStatus, setAliasStatus] = useState('');
+  // Student pages connected now and at most, from the server's answer to each update (≤10 s old)
+  const [readers, setReaders] = useState<RoomReaders | null>(null);
   const awaitingRestoreRef = useRef(false);
   const rejoinedBaselineRef = useRef<{ token: string; state: LectureState } | null>(null);
   const lastFailedActionRef = useRef<FailedAction | null>(null);
@@ -229,6 +234,7 @@ export function useTeacherRoom(
   );
 
   useEffect(() => {
+    setReaders(null);
     if (!room) return;
     let disposed = false;
     let previous: LectureState | null =
@@ -264,8 +270,9 @@ export function useTeacherRoom(
       };
       pending = true;
       try {
-        await request(`/${room.code}`, 'PUT', patch, room.token);
+        const data = (await request(`/${room.code}`, 'PUT', patch, room.token)) as Partial<RoomPublishResponse>;
         if (!disposed) {
+          if (data.readers) setReaders(data.readers);
           previous = current;
           lastSent = Date.now();
           setStatus('Sharing live');
@@ -454,12 +461,16 @@ export function useTeacherRoom(
     if (!room) return;
     setBusy(true);
     try {
-      if (!unavailable) await requestWithRetry(`/${room.code}`, 'DELETE', undefined, room.token);
+      const data = unavailable
+        ? null
+        : ((await requestWithRetry(`/${room.code}`, 'DELETE', undefined, room.token)) as Partial<RoomEndResponse>);
       awaitingRestoreRef.current = false;
       rejoinedBaselineRef.current = null;
       clearRetry();
       setRoom(null);
-      setStatus('');
+      // A first end-of-lecture summary: the most students that had the room open at once
+      const peak = data?.readers?.peak;
+      setStatus(typeof peak === 'number' ? `Room ${room.code} ended. Most students connected at once: ${peak}.` : '');
       setUnavailable(false);
     } catch (error) {
       if (mountedRef.current) setStatus(formatRoomError(error, 'Could not end room.'));
@@ -483,5 +494,6 @@ export function useTeacherRoom(
     aliasStatus,
     addAlias,
     removeAlias,
+    readers,
   };
 }

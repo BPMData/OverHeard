@@ -1443,6 +1443,9 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 .conversation-dark .room-live {
   color: #6ee7b7;
 }
+.room-readers {
+  font-weight: 400;
+}
 .room-live-dot {
   width: 8px;
   height: 8px;

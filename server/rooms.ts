@@ -14,6 +14,9 @@ import {
   validRoomCode,
   type RoomAccess,
   type RoomAlias,
+  type RoomEndResponse,
+  type RoomPublishResponse,
+  type RoomReaders,
   type RoomSnapshot,
   type StudentLimit,
 } from '../src/rooms/protocol.ts';
@@ -28,6 +31,8 @@ interface Room {
   publishedAt: number;
   /** Each connected student and the code they joined with (the room's own code or an alias) */
   clients: Map<Response, string>;
+  /** The most students connected at once since the room was created (kept through End and Rejoin) */
+  peakReaders: number;
   /** Extra student codes for this room and what each one allows */
   aliases: Map<string, StudentLimit>;
   /** Set while a teacher page that said it was closing has a few seconds to come back */
@@ -80,6 +85,13 @@ export function createRoomRouter({
     const room = roomCode ? rooms.get(roomCode) : undefined;
     const limit = room?.aliases.get(code);
     return room && roomCode && limit ? { room, roomCode, limit } : null;
+  };
+  /** Who is connected, for the teacher. Counts only: students have no names or accounts. */
+  const readersOf = (room: Room, roomCode: string): RoomReaders => {
+    const byLink: Record<string, number> = { [roomCode]: 0 };
+    for (const alias of room.aliases.keys()) byLink[alias] = 0;
+    for (const joined of room.clients.values()) if (Object.hasOwn(byLink, joined)) byLink[joined]++;
+    return { now: room.clients.size, peak: room.peakReaders, byLink };
   };
   const aliasList = (room: Room): RoomAlias[] => [...room.aliases].map(([code, limit]) => ({ code, limit }));
   const creates = createRateLimiter(createsPerMinute, 60_000, now);
@@ -208,6 +220,7 @@ export function createRoomRouter({
       touchedAt: now(),
       publishedAt: now(),
       clients: new Map(),
+      peakReaders: 0,
       aliases: new Map(),
       leaves: 0,
       snapshot: { ...emptyLecture(), revision: 0, teacherOnline: true, ended: false },
@@ -265,6 +278,7 @@ export function createRoomRouter({
     res.flushHeaders();
     res.write('retry: 2000\n\n');
     room.clients.set(res, normalizeRoomCode(req.params.code));
+    room.peakReaders = Math.max(room.peakReaders, room.clients.size);
     res.on('close', () => room.clients.delete(res));
     // Before the first snapshot, so a limited page never shows what its link does not allow
     const access: RoomAccess = { limit };
@@ -330,7 +344,11 @@ export function createRoomRouter({
       // The teacher is back, unless this update was already on its way when their page closed
       if (res.locals.leaves === room.leaves) cancelLeave(room);
       broadcast(room, 'patch', { ...patch, revision: next.revision, teacherOnline: true, ended: false });
-      res.json({ revision: next.revision });
+      const body: RoomPublishResponse = {
+        revision: next.revision,
+        readers: readersOf(room, normalizeRoomCode(req.params.code)),
+      };
+      res.json(body);
     } catch (error) {
       res.status(400).json({ error: error instanceof Error ? error.message : 'Invalid room update.' });
     }
@@ -389,7 +407,7 @@ export function createRoomRouter({
     }
     res.json({ aliases: aliasList(room) });
   });
-  router.delete('/:code', (_req, res) => {
+  router.delete('/:code', (req, res) => {
     const room: Room = res.locals.room;
     cancelLeave(room);
     room.snapshot = {
@@ -403,7 +421,8 @@ export function createRoomRouter({
     };
     room.touchedAt = now();
     broadcast(room, 'snapshot', room.snapshot);
-    res.json({ ok: true });
+    const body: RoomEndResponse = { ok: true, readers: readersOf(room, normalizeRoomCode(req.params.code)) };
+    res.json(body);
   });
 
   return {

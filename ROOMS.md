@@ -22,6 +22,10 @@ The server decides the limit from the code the student joined (an `access` event
 
 Alias codes follow the room-code rules, cannot use reserved names, and cannot be another live room's code or link (and a new room cannot take a code that is a link). They last as long as the room: **Rejoin room** keeps them, they stay readable while an ended room lasts, and they expire with it. Removing a link sends its students to the waiting page. All links share the room's 200-reader limit and its per-minute join limit. Teacher routes (`GET`/`POST /api/rooms/:code/aliases`, `DELETE /api/rooms/:code/aliases/:alias`) need the teacher token and the room's own code.
 
+### Connected students
+
+While a room is live, the teacher's status reads *Sharing live · 4 connected (most at once: 6)*, and **Student links** shows how many are connected on each link. **End room** then says *Room murphy-p3 ended. Most students connected at once: 6.* The server answers each teacher update (`PUT`, at least every 10 seconds) and `DELETE` with `readers: { now, peak, byLink }` (`RoomReaders` in `src/rooms/protocol.ts`), so the counts are at most about 10 seconds old. Only the teacher sees them. They are counts of open event streams, not people: a tab left open in the background counts, phones drop and reopen the stream when the screen locks, and a student with two tabs counts twice. The peak lasts as long as the room (through **End room** and **Rejoin room**) and is lost on a server restart.
+
 Room creation shares the teacher's current lecture history, including an imported lecture. Clear the lecture first to start with an empty transcript. Any student with the room code/link can read the shared transcript; there are no student accounts or names.
 
 ## Lifetime and deployment

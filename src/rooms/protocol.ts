@@ -93,6 +93,31 @@ export interface RoomSnapshot extends LectureState {
   ended: boolean;
 }
 
+/**
+ * Student pages connected to a room, for the teacher only. A page counts while its stream is
+ * open, even in a background tab; phones drop and reopen the stream when the screen locks.
+ */
+export interface RoomReaders {
+  /** Connected right now, on every link */
+  now: number;
+  /** The most connected at once since the room was created */
+  peak: number;
+  /** Connected right now on each link: the room's own code and every extra link (0 if none) */
+  byLink: Record<string, number>;
+}
+
+/** The server's answer to a teacher update (PUT) */
+export interface RoomPublishResponse {
+  revision: number;
+  readers: RoomReaders;
+}
+
+/** The server's answer to End room (DELETE) */
+export interface RoomEndResponse {
+  ok: true;
+  readers: RoomReaders;
+}
+
 export interface RoomRejoinResponse {
   code: string;
   token: string;
