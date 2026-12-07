@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Languages, MessageSquareWarning, Moon, Settings, Sun } from 'lucide-react';
+import { GuidedTour } from '../tour/GuidedTour';
+import { useTour } from '../tour/useTour';
+import { studentTourLabels, studentTourSteps } from '../tour/studentSteps';
+import { TourReplayButton } from '../tour/TourReplayButton';
 import { applyTheme } from '../app/useTheme';
 import { setReportContext } from '../report/diagnostics';
 import { openProblemReport } from '../report/ProblemReportModal';
@@ -90,6 +94,8 @@ export function StudentRoom({ code }: { code: string }) {
   // The class went live while the student reads a file: offer it, don't pull the file away
   const liveNow = !!saved && live.connected && !!live.snapshot && !live.snapshot.ended;
   const phone = usePhoneLayout();
+  // A short tour of the page on a student's first visit (Replay tour in Settings shows it again)
+  const tour = useTour('student');
   const [prefs] = useState(loadStudentPrefs);
   /** The last Save to Drive: the saved file, or that it failed (an English detail is kept for English pages) */
   const [driveNote, setDriveNote] = useState<{ name?: string; link?: string; error?: string } | null>(null);
@@ -246,7 +252,7 @@ export function StudentRoom({ code }: { code: string }) {
     </p>
   );
   const languageSelect = (
-    <label title={limit === 'english-only' ? t('setByTeacher') : undefined}>
+    <label title={limit === 'english-only' ? t('setByTeacher') : undefined} data-tour="student-language">
       {t('myLanguage')}
       <select
         aria-label={t('myLanguage')}
@@ -354,6 +360,7 @@ export function StudentRoom({ code }: { code: string }) {
     <button
       type="button"
       className="inline-flex items-center gap-1.5 oh-settings-btn"
+      data-tour="student-settings"
       onClick={() => setIsVoiceSettingsOpen(true)}
       title={t('settingsTip')}
     >
@@ -362,7 +369,7 @@ export function StudentRoom({ code }: { code: string }) {
     </button>
   );
   const readAloudToggle = (
-    <label>
+    <label data-tour="student-read">
       <input
         type="checkbox"
         checked={readAloud}
@@ -418,7 +425,7 @@ export function StudentRoom({ code }: { code: string }) {
   };
   const exportButton = (
     <>
-      <ExportLectureButton state={exportState} roomCode={code} page={page} />
+      <ExportLectureButton state={exportState} roomCode={code} page={page} tourId="student-save" />
       <SaveLectureToDriveControl
         label={t('saveToDrive')}
         title={t('saveToDriveTip')}
@@ -543,7 +550,25 @@ export function StudentRoom({ code }: { code: string }) {
   const voiceSettingsModal = (
     // The settings dialog is still in English; `contents` adds no box of its own
     <div lang="en" className="contents">
-      <VoiceSettingsModal isOpen={isVoiceSettingsOpen} onClose={() => setIsVoiceSettingsOpen(false)} isDark={isDark} />
+      <VoiceSettingsModal isOpen={isVoiceSettingsOpen} onClose={() => setIsVoiceSettingsOpen(false)} isDark={isDark}>
+        <div lang={page.lang}>
+          <TourReplayButton
+            kind="student"
+            label={t('tourReplay')}
+            hint={t('tourReplayHint')}
+            onBeforeReplay={() => setIsVoiceSettingsOpen(false)}
+          />
+        </div>
+      </VoiceSettingsModal>
+      <GuidedTour
+        key={tour.run}
+        open={tour.open}
+        steps={studentTourSteps(page, { englishOnly: limit === 'english-only', phone })}
+        labels={studentTourLabels(page)}
+        lang={page.lang}
+        onClose={tour.close}
+        isDark={isDark}
+      />
     </div>
   );
 

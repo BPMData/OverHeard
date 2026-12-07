@@ -14,6 +14,7 @@ export function DropdownMenu({
   align = 'left',
   panelLabel,
   ariaLabel,
+  tourId,
 }: {
   label: ReactNode;
   ariaLabel?: string;
@@ -24,6 +25,8 @@ export function DropdownMenu({
   closeOnClick?: boolean;
   align?: 'left' | 'right';
   panelLabel?: string;
+  /** Marks the menu for the guided tour (data-tour) */
+  tourId?: string;
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -45,7 +48,7 @@ export function DropdownMenu({
   }, [open]);
 
   return (
-    <div ref={rootRef} className="oh-menu">
+    <div ref={rootRef} className="oh-menu" data-tour={tourId}>
       <button
         type="button"
         className={`oh-menu-trigger${open ? ' is-open' : ''}`}

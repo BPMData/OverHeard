@@ -116,6 +116,7 @@ export function ConversationToolbar({
             aria-pressed={!isLecture}
             className={!isLecture ? 'is-active' : ''}
             onClick={() => switchSubMode('two-way')}
+            data-tour="conversation-mode"
             aria-label="Conversation"
           >
             <span className="submode-long">Conversation</span>
@@ -139,6 +140,7 @@ export function ConversationToolbar({
             type="button"
             className={`conversation-start ${lecture.speech.isListening ? 'is-listening' : ''}`}
             onClick={lecture.speech.isListening ? lecture.stop : startLecture}
+            data-tour="start-lecture"
             disabled={!lecture.speech.supported}
           >
             {lecture.speech.isListening ? 'Pause lecture' : 'Start lecture'}
@@ -165,6 +167,7 @@ export function ConversationToolbar({
               disabled={!online}
               title={online ? undefined : OFFLINE_TITLE}
               className="conversation-room-btn oh-beckon"
+              data-tour="create-room"
               onClick={toggleRoomSetup}
             >
               <Radio size={16} aria-hidden="true" />
@@ -314,6 +317,7 @@ export function ConversationToolbar({
           type="button"
           className="inline-flex items-center gap-1.5"
           onClick={() => setIsGuideOpen(true)}
+          data-tour="help"
           aria-label="How to use OverHeard: Guide, FAQ, and Privacy"
           title="How to use OverHeard: Guide, FAQ, and Privacy Notice"
         >

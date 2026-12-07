@@ -23,7 +23,7 @@ export function AskAiButtons({
     </button>
   );
   return (
-    <span className={`ask-ai-actions ${className}`.trim()} dir="ltr" lang={page.lang}>
+    <span className={`ask-ai-actions ${className}`.trim()} data-tour="ask-ai" dir="ltr" lang={page.lang}>
       {button('content', t('askAiContent'), t('askAiContentTip'))}
       {button('language', t('askAiLanguage'), t('askAiLanguageTip'))}
     </span>

@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AboutModal } from './AboutModal';
+import { TOUR_REPLAY_EVENT } from '../tour/tourStorage';
 
 afterEach(() => {
   cleanup();
@@ -15,8 +16,8 @@ describe('AboutModal (Guide & FAQ)', () => {
 
     expect(screen.getByText(/How to Use OverHeard — Guide & FAQ/i)).toBeTruthy();
 
-    // Clarifies Spacebar does not toggle Start/Stop in Two-Way Manual or Lecture mode
-    expect(screen.getAllByText(/Manual \(Press Space\)/i).length).toBeGreaterThan(0);
+    // Clarifies Spacebar does not toggle Start/Stop in Conversation (tap to switch) or Lecture mode
+    expect(screen.getAllByText(/Tap to switch \(or Space\)/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Spacebar in Conversation \/ Lecture Mode/i)).toBeTruthy();
 
     // Clarifies Pop out captions floats above everything on screen (not just slides)
@@ -33,5 +34,21 @@ describe('AboutModal (Guide & FAQ)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('describes student links and starts the tour once the guide closes', () => {
+    const onClose = vi.fn();
+    const replays: unknown[] = [];
+    const listener = (event: Event) => replays.push((event as CustomEvent).detail);
+    window.addEventListener(TOUR_REPLAY_EVENT, listener);
+    render(<AboutModal isOpen onClose={onClose} isEmbeddedIframe={false} />);
+
+    expect(screen.getByText(/English audio with text translations/)).toBeTruthy();
+    expect(screen.getByText(/Reuse the room name every class/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Take the tour' }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(replays).toEqual([{ kind: 'teacher', afterModalClose: true }]);
+    window.removeEventListener(TOUR_REPLAY_EVENT, listener);
   });
 });

@@ -406,6 +406,20 @@ describe('student lecture view', () => {
     expect(screen.queryByRole('button', { name: 'Stop' })).toBeNull();
   });
 
+  it('replays the student tour from Settings, in the page language', async () => {
+    render(<StudentRoom code="tour-room" />);
+    await emit();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Replay tour' }));
+    expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull();
+    const tour = await screen.findByRole('dialog', { name: 'Page tour' });
+    expect(within(tour).getByText('Welcome!')).toBeTruthy();
+    // jsdom lays nothing out, so the steps that point at a control are skipped and Welcome is the last
+    fireEvent.click(within(tour).getByRole('button', { name: 'Done' }));
+    expect(screen.queryByRole('dialog', { name: 'Page tour' })).toBeNull();
+  });
+
   it('lets students configure voices via the Voice settings modal and export lecture JSON with a legible room filename', async () => {
     const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
     const originalCreateObjectURL = URL.createObjectURL;

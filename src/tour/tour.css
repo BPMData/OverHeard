@@ -1,0 +1,137 @@
+/* Guided tour: a dimmed page, a ring around one control, and a small card. Above every modal. */
+.oh-tour {
+  --tour-bg: #ffffff;
+  --tour-text: #0f172a;
+  --tour-muted: #475569;
+  --tour-border: #94a3b8;
+  --tour-accent: #5843a5;
+  --tour-accent-border: #443180;
+  --tour-ring: #facc15;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  font-family: inherit;
+}
+.dark .oh-tour,
+.oh-tour.oh-tour-dark {
+  --tour-bg: #111827;
+  --tour-text: #f8fafc;
+  --tour-muted: #cbd5e1;
+  --tour-border: #334155;
+  --tour-accent: #6d56c6;
+  --tour-accent-border: #a78bfa;
+}
+
+.oh-tour-blocker {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+.oh-tour-blocker.is-dim {
+  background: rgba(2, 6, 23, 0.6);
+}
+
+/* The huge shadow dims everything except the control inside the ring */
+.oh-tour-spotlight {
+  position: fixed;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 3px var(--tour-ring),
+    0 0 0 9999px rgba(2, 6, 23, 0.6);
+  pointer-events: none;
+  transition:
+    top 0.2s ease,
+    left 0.2s ease,
+    width 0.2s ease,
+    height 0.2s ease;
+}
+
+.oh-tour-card {
+  position: fixed;
+  width: min(360px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 14px 16px 12px;
+  border-radius: 4px;
+  border: 2px solid var(--tour-border);
+  background: var(--tour-bg);
+  color: var(--tour-text);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  text-align: left;
+}
+.oh-tour-count {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tour-muted);
+}
+.oh-tour-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.oh-tour-body {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--tour-text);
+}
+.oh-tour-body p {
+  margin: 0 0 6px;
+}
+.oh-tour-body ul {
+  margin: 4px 0 6px;
+  padding-left: 18px;
+  list-style: disc;
+}
+.oh-tour-body li {
+  margin: 2px 0;
+}
+.oh-tour-body strong {
+  font-weight: 700;
+}
+
+.oh-tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.oh-tour-spacer {
+  flex: 1;
+}
+.oh-tour-actions button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--tour-border);
+  background: transparent;
+  color: var(--tour-text);
+}
+.oh-tour-actions .oh-tour-skip {
+  border-color: transparent;
+  color: var(--tour-muted);
+  text-decoration: underline;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+.oh-tour-actions .oh-tour-next {
+  border-color: var(--tour-accent-border);
+  background: var(--tour-accent);
+  color: #ffffff;
+  min-width: 80px;
+}
+.oh-tour-actions button:focus-visible {
+  outline: 3px solid var(--tour-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oh-tour-spotlight {
+    transition: none;
+  }
+}

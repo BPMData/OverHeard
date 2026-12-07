@@ -59,7 +59,7 @@ export function FileMenu({
   }, [open]);
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className="relative" data-tour="file">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

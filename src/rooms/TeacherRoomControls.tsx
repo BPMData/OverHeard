@@ -266,7 +266,7 @@ export function TeacherRoomControls({
   const link = room ? studentRoomUrl(room.code, shortBase) : '';
   const joinLimit = aliases.find((alias) => alias.code === joinCode)?.limit;
   return (
-    <div id={id} className="room-controls" hidden={!visible || (!room && !showSetup)}>
+    <div id={id} className="room-controls" data-tour="room-controls" hidden={!visible || (!room && !showSetup)}>
       {room ? (
         <>
           <strong>Room: {room.code}</strong>

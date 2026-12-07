@@ -23,6 +23,8 @@ interface PasteTextButtonProps {
   /** Classes on the label, e.g. to hide it where the toolbar is tight (the icon always shows) */
   labelClassName?: string;
   iconSize?: number;
+  /** The guided tour finds the button by this */
+  tourId?: string;
 }
 
 export function PasteTextButton({
@@ -31,12 +33,14 @@ export function PasteTextButton({
   className = '',
   labelClassName,
   iconSize = 14,
+  tourId = 'paste',
 }: PasteTextButtonProps) {
   return (
     <button
       type="button"
       className={`oh-paste-btn ${className}`.trim()}
       onClick={onClick}
+      data-tour={tourId}
       aria-label={page.t('pasteText')}
       title={page.t('pasteTextTip')}
     >

@@ -28,6 +28,7 @@ import { LectureView } from './LectureView';
 import { TwoWayView } from './TwoWayView';
 import { FaceToFaceView } from './FaceToFaceView';
 import { VoiceSettingsModal } from './VoiceSettingsModal';
+import { TourReplayButton } from '../tour/TourReplayButton';
 import { LectureControlsSetting } from './LectureControlsSetting';
 import { useConversationSettings } from './useConversationSettings';
 import './ConversationMode.css';
@@ -465,6 +466,7 @@ export function ConversationMode({
         showPrivacy
       >
         <LectureControlsSetting initialLanguage={initialLanguage} />
+        <TourReplayButton className="mt-4" kind="teacher" onBeforeReplay={() => setIsVoiceSettingsOpen(false)} />
       </VoiceSettingsModal>
       <AboutModal isOpen={isGuideOpen} onClose={() => setIsGuideOpen(false)} />
       {isLecture && summaryTools.offerVisible && !endOfLectureSave.openingAuth && (

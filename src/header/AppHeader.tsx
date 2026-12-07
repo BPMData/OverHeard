@@ -135,6 +135,7 @@ export function AppHeader({
               <button
                 type="button"
                 onClick={handleTogglePip}
+                data-tour="pop-out"
                 className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] text-xs font-semibold border transition-colors whitespace-nowrap ${
                   pipWindow
                     ? 'border-emerald-600 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
@@ -156,6 +157,7 @@ export function AppHeader({
             <button
               type="button"
               onClick={() => setIsLangModalOpen(true)}
+              data-tour="languages"
               aria-label={`Languages (${selectedLangs.length > 0 ? selectedLangs.join(', ') : 'none, English only'})`}
               title="Choose which languages the captions are translated into"
               className="oh-btn oh-beckon inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] text-xs font-semibold border border-[#CBD5E1] dark:border-[#2B3952] bg-[#F8FAFC] dark:bg-[#162033] text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#EDF2F7] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
@@ -221,6 +223,7 @@ export function AppHeader({
             <button
               type="button"
               onClick={() => setIsAboutModalOpen(true)}
+              data-tour="help"
               className="oh-btn p-2 rounded-[2px] border border-[#CBD5E1] dark:border-[#2B3952] bg-[#F8FAFC] dark:bg-[#162033] text-[#5843A5] dark:text-[#A78BFA] hover:bg-[#EDF2F7] dark:hover:bg-[#1E293B] transition-colors"
               aria-label="How to use OverHeard: Guide, FAQ, and Privacy"
               title="Guide & FAQ: how to use OverHeard, plus the privacy notice"

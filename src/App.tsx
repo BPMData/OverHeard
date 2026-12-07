@@ -47,6 +47,10 @@ import { useBringOverOffer } from './captions/useBringOverOffer';
 import { PastePage } from './paste/PastePage';
 import type { LectureSummary } from './summary/protocol';
 import { onPastePageRequest } from './paste/PasteTextButton';
+import { GuidedTour, type TourStep } from './tour/GuidedTour';
+import { useTour } from './tour/useTour';
+import { PHONE_TEACHER_TOUR_STEPS, TEACHER_TOUR_STEPS, type TeacherTourView } from './tour/teacherSteps';
+import { TourReplayButton } from './tour/TourReplayButton';
 
 export default function App() {
   const phone = usePhoneLayout();
@@ -256,6 +260,45 @@ export default function App() {
       languagesOrLast[0]
     );
     enterConversation();
+  };
+
+  // First-visit guided tour. It opens each view it talks about, then puts the page back.
+  const tour = useTour('teacher');
+  const tourReturnRef = useRef<{ displayMode: typeof displayMode; workspace: 'lecture' | 'two-way' } | null>(null);
+  const displayModeRef = useRef(displayMode);
+  displayModeRef.current = displayMode;
+  const workspaceRef = useRef(conversationMode);
+  workspaceRef.current = conversationMode;
+  const showTourView = (view: TeacherTourView) => {
+    if (view === 'columns') {
+      if (displayModeRef.current === 'conversation') setDisplayMode('columns');
+      return;
+    }
+    const mode = view === 'lecture' ? 'lecture' : 'two-way';
+    if (displayModeRef.current === 'conversation' && workspaceRef.current === mode) return;
+    openWorkspace(mode);
+  };
+  const onTourStep = (step: TourStep<TeacherTourView>) => {
+    if (!tourReturnRef.current) {
+      tourReturnRef.current = { displayMode: displayModeRef.current, workspace: workspaceRef.current };
+    }
+    if (step.view) showTourView(step.view);
+  };
+  const closeTour = () => {
+    tour.close();
+    const back = tourReturnRef.current;
+    tourReturnRef.current = null;
+    if (!back) return;
+    if (back.displayMode === 'conversation') {
+      showTourView(back.workspace === 'lecture' ? 'lecture' : 'conversation');
+    } else {
+      setDisplayMode(back.displayMode);
+      // Remember the workspace they had, not the last one the tour showed
+      updateConversationSettings(
+        (current) => (current.mode === back.workspace ? current : { ...current, mode: back.workspace }),
+        languagesOrLast[0]
+      );
+    }
   };
 
   const permissionBanner = micPermissionDenied && (
@@ -514,7 +557,17 @@ export default function App() {
         showPrivacy
       >
         <LectureControlsSetting initialLanguage={languagesOrLast[0]} />
+        <TourReplayButton className="mt-4" kind="teacher" onBeforeReplay={() => setIsVoiceSettingsOpen(false)} />
       </VoiceSettingsModal>
+
+      <GuidedTour
+        key={tour.run}
+        open={tour.open}
+        steps={phone ? PHONE_TEACHER_TOUR_STEPS : TEACHER_TOUR_STEPS}
+        onShowStep={onTourStep}
+        onClose={closeTour}
+        isDark={isDark}
+      />
 
       <PastePage
         isOpen={isPasteOpen}

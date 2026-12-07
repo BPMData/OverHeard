@@ -509,6 +509,7 @@ export function TwoWayView({
           <button
             type="button"
             className="conversation-face-to-face"
+            data-tour="face-to-face"
             onClick={onFaceToFace}
             title="For two people sitting across the device from each other: the far half turns upside down"
           >
