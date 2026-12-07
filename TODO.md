@@ -29,6 +29,48 @@ many different students joined), and **End room** reports them (`ROOMS.md`, "Con
 - [ ] Decide what else the summary shows (length, lines, languages used…) and whether it goes into
       the JSON export. The counts are server-side today and are not exported.
 
+### Practice questions and lecture summaries (teacher feedback, 2026-12-07)
+
+Both need a text-generating AI model. The server has none today (translation is MT only), so the
+first decision is which model and provider to use, and how its key stays server-only with a daily
+budget like `CLOUD_TRANSLATE_DAILY_CHARS` (see `AGENTS.md`: no new key may be required to start the
+app; without one, these features are hidden).
+
+**1. Follow-up practice questions (student room).** A student selects some lines, or the whole
+transcript, and asks for practice questions.
+
+- [ ] Decide the kinds: **content** (about what the lecture said) and/or **language** (vocabulary,
+      grammar or comprehension practice built from the sentences, whatever the topic). Possibly a
+      choice in the request.
+- [ ] Decide which language the questions are in: the student's caption language, English, or both
+      (useful for ESL).
+- [ ] Decide where it runs and who pays: a server route, rate-limited per room and per student
+      (a reader ID, as for the counts), or on the device (Chrome's built-in model, where available;
+      free, but not on every Chromebook).
+- [ ] Decide whether the teacher can turn it off per room or per student link (e.g. not during a
+      test), and whether the teacher sees what was asked.
+- [ ] Cache identical requests (same lines, kind and language) so a class asking for "the whole
+      lecture" at the bell does not make 30 calls.
+
+**2. Lecture summary, generated once per lecture.** The teacher and every student get the same
+summary from one model call.
+
+- [ ] Decide when it is made: at **End room** (automatic), when the teacher clicks a button, or
+      the first time anyone asks (then shared).
+- [ ] Store it on the room (server memory, like the transcript) and send it to students as a
+      room event, so it reaches them without extra calls. It is lost on a restart unless it goes
+      into the JSON export / Drive save too, which seems right.
+- [ ] Translate the summary into each student's language with the existing MT path (cheap, and
+      cached per language) instead of asking the model once per language.
+- [ ] Decide whether the teacher can review or edit it before students see it.
+- [ ] Decide what happens when the transcript is edited or lines are deleted after the summary
+      was made (mark it out of date; let the teacher make it again).
+- [ ] Rooms that end after an hour drop the summary with the transcript; students who come back
+      later need the teacher's export. Revisit with durable storage (`If many teachers use it`).
+
+Both should fit the end-of-lecture summary above: the counts, the summary and maybe the practice
+questions could be one "after class" panel.
+
 ### Student page language: more languages
 
 Students can switch the student room's own words (buttons, labels, status messages) to another
