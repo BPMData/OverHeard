@@ -153,6 +153,22 @@
 .oh-phone .oh-stream-empty p {
   margin: 0 0 6px;
 }
+/* A line with buttons under it (Ask AI): the pair keeps its place in the stream */
+.oh-phone .oh-stream-item {
+  flex-shrink: 0;
+}
+.oh-phone .ask-ai-actions.oh-ask-ai {
+  display: flex;
+  margin: 6px 0 0;
+  padding: 0 6px;
+}
+.oh-phone .oh-ask-ai .ask-ai-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--oh-phone-muted);
+  border-radius: 999px;
+}
 .oh-phone .oh-stream-line,
 .oh-phone button.oh-stream-line {
   flex-shrink: 0;

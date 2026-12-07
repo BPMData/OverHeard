@@ -5,6 +5,8 @@ import type { LectureEntry } from '../conversation/lectureState';
 import type { PageText } from '../rooms/pageText';
 import type { useLecturePlayback } from '../tts/useSpeechPlayback';
 import type { LanguageCode } from '../types';
+import { AskAiButtons } from '../rooms/AskAiButtons';
+import type { AskAiKind } from '../rooms/askAiMode';
 import { CaptionStream } from './CaptionStream';
 import { LanguageList } from './LanguagePills';
 import { lectureStreamLines, liveStreamLine } from './lectureLines';
@@ -60,6 +62,8 @@ interface StudentPhoneViewProps {
     pageLanguageButton: ReactNode;
     translateSelect: ReactNode;
     readAloudToggle: ReactNode;
+    /** Show or hide the Ask AI buttons under each line */
+    askAiToggle: ReactNode;
     voiceSelect: ReactNode;
     settingsButton: ReactNode;
     fontButtons: ReactNode;
@@ -70,6 +74,8 @@ interface StudentPhoneViewProps {
     translatedBy: ReactNode;
   };
   voiceSettingsModal: ReactNode;
+  /** Ask AI study buttons under each finished line. Must open its tab synchronously. */
+  onAskAi?: (entryId: string, kind: AskAiKind) => void;
 }
 
 function tipSeen(): boolean {
@@ -106,6 +112,7 @@ export function StudentPhoneView({
   pasteButton,
   settings,
   voiceSettingsModal,
+  onAskAi,
 }: StudentPhoneViewProps) {
   const { t } = page;
   const [open, setOpen] = useState(false);
@@ -164,6 +171,9 @@ export function StudentPhoneView({
         isDark={isDark}
         activeId={playback.activePlayback?.entryId}
         label={t('lectureCaptions')}
+        lineActions={
+          onAskAi && ((id) => <AskAiButtons page={page} className="oh-ask-ai" onAsk={(kind) => onAskAi(id, kind)} />)
+        }
         empty={
           <>
             <p>{t('waitingForTeacher')}</p>
@@ -225,6 +235,7 @@ export function StudentPhoneView({
             <span aria-live="polite">{fontSize}px</span>
           </span>
           {settings.themeButton}
+          {settings.askAiToggle}
         </SheetSection>
         <SheetSection title={t('soundSection')}>
           {settings.readAloudToggle}

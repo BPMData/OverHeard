@@ -70,6 +70,14 @@ export const ENGLISH_TEXT = {
   resumeLineTip: 'Resume reading',
   stopLineTip: 'Stop reading',
 
+  // Study buttons on each line: Google AI Mode in a new tab
+  askAiContent: 'Ask AI: Content',
+  askAiContentTip: 'Google AI asks you 3 questions about the ideas here. Opens a new tab.',
+  askAiLanguage: 'Ask AI: Language',
+  askAiLanguageTip: 'Google AI asks you 3 questions about the words and grammar here. Opens a new tab.',
+  showAskAi: 'Show Ask AI buttons',
+  showAskAiTip: 'Buttons on each line that open Google AI to quiz you. Untick to hide them.',
+
   // Connection and lecture status
   help: 'Follow your teacher’s captions in your language. Pop them out to keep reading while you work.',
   connecting: 'Connecting to your teacher…',

@@ -12,6 +12,8 @@ import { EditableCaption, ReadOnlyCaption } from './EditableCaption';
 import { LANGUAGE_MAP } from '../constants';
 import { useNarrowScreen } from '../rooms/useNarrowScreen';
 import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
+import { AskAiButtons } from '../rooms/AskAiButtons';
+import type { AskAiKind } from '../rooms/askAiMode';
 import type { LectureEntry } from '../conversation/lectureState';
 import type { LectureSummary } from '../summary/protocol';
 import { SummaryRow } from '../summary/SummaryRow';
@@ -43,6 +45,8 @@ interface LectureTranscriptProps {
   englishAudioOnly?: boolean;
   onTogglePause?: () => void;
   onStopPlayback?: () => void;
+  /** Student pages: Ask AI study buttons on each finished line. Must open its tab synchronously. */
+  onAskAi?: (entryId: string, kind: AskAiKind) => void;
   /** The lecture's AI summary, shown above the first line */
   summary?: LectureSummary | null;
   summaryFailedLangs?: Partial<Record<LanguageCode, boolean>>;
@@ -81,6 +85,7 @@ export function LectureTranscript({
   englishAudioOnly = false,
   onTogglePause,
   onStopPlayback,
+  onAskAi,
   summary = null,
   summaryFailedLangs,
   summaryWriting = false,
@@ -275,6 +280,7 @@ export function LectureTranscript({
                       {/* The label starts the pair, so when stacked it goes with the translation */}
                       {stacked ? <span /> : lineLabel}
                       {entry.edited && <EditedBadge label={t('edited')} title={t('editedTip')} />}
+                      {onAskAi && <AskAiButtons page={page} onAsk={(kind) => onAskAi(entry.id, kind)} />}
                       {renderCellActions(entry.id, idx + 1, 'en', t('english'))}
                       {deleteLine && (
                         <button
