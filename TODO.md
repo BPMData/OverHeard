@@ -33,27 +33,21 @@ many different students joined), and **End room** reports them (`ROOMS.md`, "Con
 
 Both need a text-generating AI model. The server has none today (translation is MT only).
 
-**Starting point: copy AllHail's setup** (`BPMData/AllHail`, read as a reference only):
-`server/describe.ts` calls OpenRouter (`https://openrouter.ai/api/v1/chat/completions`) with
-`OPENROUTER_API_KEY`, and `server/visionConfig.ts` keeps the model chains in config. When a model
-gives a blank answer, an answer cut off at the length limit, a provider error or a refusal, the next
-model is tried at once. AllHail's bake-offs (its `PLAN.md`, `tools/vision-bakeoff/`) found:
+**Model: Claude Haiku 5.5, on the server (owner's decision, 2026-12-07).** Local or on-device models
+(e.g. Chrome's Gemini Nano) are ruled out: school Chromebooks can't run them.
 
-- **Claude Haiku 5.5** (`anthropic/claude-haiku-5.5`): about 0.5 s and the most natural answers to
-  listen to. Send `reasoning: { enabled: false }`: with thinking on it can think until it runs out of
-  room and return nothing. It also made confident factual slips (wrong titles, wrong series numbers),
-  which matters for a summary.
-- **GLM 5.3 Flash** (`z-ai/glm-5.3-flash`): very cheap, scored best on AllHail's long answers.
-- **Gemini 3.5 Flash-Lite**: a different company as the last fallback, so one outage doesn't take out
-  every model.
+Copy AllHail's setup (`BPMData/AllHail`, read as a reference only): `server/describe.ts` calls
+OpenRouter (`https://openrouter.ai/api/v1/chat/completions`) as `anthropic/claude-haiku-5.5` with
+`OPENROUTER_API_KEY`, and `server/visionConfig.ts` keeps the model settings in config. In AllHail's
+bake-offs (its `PLAN.md`) Haiku answered in about 0.5 s and gave the most natural answers.
 
-A likely chain here: Haiku 5.5 (thinking off) → GLM 5.3 Flash → Gemini 3.5 Flash-Lite.
-
-- [ ] Those tests were about images. Run a small text bake-off on a few real exported lectures
-      (summary and both kinds of questions) before choosing, in the style of AllHail's
-      `tools/vision-bakeoff/` (blind judging, a fact check against the transcript).
-- [ ] Ask each model to use only what the transcript says, and never add facts from outside it: a
-      summary built on the lecture is easier to keep accurate than one built on an image.
+- [ ] Send `reasoning: { enabled: false }`: with thinking on, Haiku can think until it runs out of
+      room and return nothing (AllHail).
+- [ ] Haiku made confident factual slips in AllHail (wrong titles, wrong series numbers). Tell it to
+      use only what the transcript says, and try the prompts on a few real exported lectures before
+      release (summary and both kinds of questions), checking each fact against the transcript.
+- [ ] Decide whether to keep a fallback model for Haiku outages, the way AllHail does (GLM 5.3 Flash,
+      Gemini 3.5 Flash-Lite), or show "not available right now".
 - [ ] Add `OPENROUTER_API_KEY` to Secret Manager, `deploy.yml` (`--set-secrets`) and the
       `overheard-run` service account, like the other secrets. Add a daily budget like
       `CLOUD_TRANSLATE_DAILY_CHARS`. Without a key, the app still starts and these features are hidden
@@ -69,11 +63,7 @@ transcript, and asks for practice questions.
       choice in the request.
 - [ ] Decide which language the questions are in: the student's caption language, English, or both
       (useful for ESL).
-- [ ] Run it on the server with the chain above, rate-limited per room and per student (the reader
-      ID used for the counts). Chrome's built-in Gemini Nano (Summarizer and Prompt APIs) would be
-      free, but on ChromeOS it needs a Chromebook Plus (ChromeOS 141+) with 22 GB free, so almost no
-      school Chromebook can run it. At most an extra for teacher laptops; and on-device, every student
-      would make their own summary anyway.
+- [ ] Rate-limit it per room and per student (the reader ID used for the counts).
 - [ ] Decide whether the teacher can turn it off per room or per student link (e.g. not during a
       test), and whether the teacher sees what was asked.
 - [ ] Cache identical requests (same lines, kind and language) so a class asking for "the whole
