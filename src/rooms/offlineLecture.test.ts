@@ -7,6 +7,7 @@ import {
   savedLectureLimit,
   savedLectureSnapshot,
 } from './offlineLecture';
+import { parseRoomJson, roomJson } from './protocol';
 
 beforeEach(() => localStorage.clear());
 
@@ -41,11 +42,13 @@ describe('a saved lecture on a link whose room has ended', () => {
   });
 
   it('shows the file as an ended room, without its link list', () => {
-    const lecture = {
-      entries: [{ id: 'a', timestamp: 1, english: 'Hi', translations: {}, failedLangs: {} }],
-      selectedLangs: ['es' as const],
-      studentLinks: [{ code: 'murphy-p3', limit: 'full' as const }],
-    };
+    const lecture = parseRoomJson(
+      roomJson({
+        entries: [{ id: 'a', timestamp: 1, english: 'Hi', translations: {}, failedLangs: {} }],
+        selectedLangs: ['es'],
+        studentLinks: [{ code: 'murphy-p3', limit: 'full' }],
+      })
+    );
     const snapshot = savedLectureSnapshot(lecture);
     expect(snapshot).toMatchObject({ entries: lecture.entries, ended: true, teacherOnline: false, isListening: false });
     expect(snapshot).not.toHaveProperty('studentLinks');
