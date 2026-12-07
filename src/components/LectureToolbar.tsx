@@ -66,6 +66,7 @@ export function LectureToolbar({
         className={className}
         onSaved={(result) => {
           setUiError('');
+          summaryTools.markSaved(lecture.entries.length);
           setDriveStatus({
             message: `${result.updatedExisting ? 'Updated' : 'Saved'} "${result.file.name}" in Google Drive (${result.folder.name}).`,
             link: result.file.webViewLink,

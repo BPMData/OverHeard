@@ -7,8 +7,13 @@ Not said in class.", so nobody mistakes it for something the teacher said.
 ## How it works
 
 - **Offer.** When the teacher stops listening (or ends the room) and the lecture has 20 or more
-  lines, a green bar asks "Add a summary at the top for students?". **File → Make summary** does the
-  same at any time. Shorter lectures don't get the offer (`MIN_SUMMARY_LINES`,
+  lines, one green bar asks "Add a summary at the top and save it to Google Drive?". One click on
+  **Summarize and save** signs in to Google first (while the click still counts, so the sign-in
+  window isn't blocked), writes the summary into the lecture, then opens the usual Drive save
+  window (default folder, file name, update or new copy). Without an AI key the bar offers only
+  **Save to Drive**; where Drive isn't set up, only **Make summary**. Once the lecture is summarized
+  and saved, the bar stays away until lines are added. **File → Make summary** still works on its
+  own. Shorter lectures (a quick mic test) never get the bar (`MIN_SUMMARY_LINES`,
   `src/summary/protocol.ts`).
 - **Model.** The server sends the transcript to Claude Haiku 5.5 through OpenRouter
   (`server/summary.ts`), with thinking off and `data_collection: deny`. The prompt keeps it to the

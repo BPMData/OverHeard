@@ -80,8 +80,8 @@ transcript, and asks for practice questions.
 **2. Lecture summary, generated once per lecture.** The teacher and every student get the same
 summary from one model call.
 
-- [x] Made when the teacher clicks: a bar offers it when listening stops or the room ends (20+
-      lines), and File → Make summary.
+- [x] Made when the teacher clicks: one bar, when listening stops or the room ends (20+ lines),
+      makes the summary and then opens the Drive save window. Also File → Make summary.
 - [x] Stored on the room and sent with room updates, and saved at the top of the JSON export and
       Drive save.
 - [x] Translated point by point with the existing MT path, not by the model.

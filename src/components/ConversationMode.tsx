@@ -15,6 +15,9 @@ import { useWakeLock } from '../wakeLock';
 import { useLectureWorkspace } from '../conversation/useLectureWorkspace';
 import type { LectureSummary } from '../summary/protocol';
 import { SummaryOffer } from '../summary/SummaryOffer';
+import { useDriveSaveDialog } from './DriveLectureActions';
+import { formatLectureFilename } from '../rooms/LectureFiles';
+import { roomJson } from '../rooms/protocol';
 import { useTwoWayWorkspace } from '../conversation/useTwoWayWorkspace';
 import { piperClient } from '../tts/piperClient';
 import { BROWSER_VOICE_ID, useVoicePreferences } from '../tts/voices';
@@ -147,6 +150,37 @@ export function ConversationMode({
     },
   });
   const { lecture, lecturePlayback, driveStatus, setDriveStatus, stopLectureWorkspace } = lectureWorkspace;
+  const { summaryTools } = lectureWorkspace;
+  // The end-of-lecture offer's Drive save window: opens once the summary is in the lecture
+  const endOfLectureSave = useDriveSaveDialog({
+    getJson: () => roomJson(lectureWorkspace.lectureState),
+    fileName: () => formatLectureFilename(lectureWorkspace.activeRoomCode),
+    saveKey: lectureWorkspace.activeRoomCode?.trim() || 'local',
+    onSaved: (result) => {
+      setUiError('');
+      summaryTools.markSaved(lecture.entries.length);
+      setDriveStatus({
+        message: `${result.updatedExisting ? 'Updated' : 'Saved'} "${result.file.name}" in Google Drive (${result.folder.name}).`,
+        link: result.file.webViewLink,
+      });
+    },
+    onError: (message) => {
+      if (message) setDriveStatus(null);
+      setUiError(message);
+    },
+  });
+  /** One click: write the summary into the lecture, then open the Drive save window */
+  const acceptEndOfLecture = () => {
+    const { wantsSummary, wantsSave } = summaryTools;
+    summaryTools.dismissOffer();
+    if (!wantsSave) {
+      void summaryTools.make();
+      return;
+    }
+    void endOfLectureSave.open(async () => {
+      if (wantsSummary) await summaryTools.make();
+    });
+  };
   const twoWayWorkspace = useTwoWayWorkspace({
     active,
     translate,
@@ -433,15 +467,18 @@ export function ConversationMode({
         <LectureControlsSetting initialLanguage={initialLanguage} />
       </VoiceSettingsModal>
       <AboutModal isOpen={isGuideOpen} onClose={() => setIsGuideOpen(false)} />
-      {isLecture && lectureWorkspace.summaryTools.offerVisible && (
+      {isLecture && summaryTools.offerVisible && !endOfLectureSave.openingAuth && (
         <SummaryOffer
           lineCount={lecture.entries.length}
-          outOfDate={lectureWorkspace.summaryTools.outOfDate}
-          onMake={() => void lectureWorkspace.summaryTools.make()}
-          onDismiss={lectureWorkspace.summaryTools.dismissOffer}
+          wantsSummary={summaryTools.wantsSummary}
+          wantsSave={summaryTools.wantsSave}
+          changed={summaryTools.changed}
+          onAccept={acceptEndOfLecture}
+          onDismiss={summaryTools.dismissOffer}
           phone={phone}
         />
       )}
+      {endOfLectureSave.dialog}
     </div>
   );
 }

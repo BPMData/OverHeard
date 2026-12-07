@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { LectureEntry } from '../conversation/lectureState';
 import { MIN_SUMMARY_LINES, type LectureSummary } from './protocol';
 import { requestSummary, summariesAvailable } from './summaryApi';
+import { isGoogleDriveConfigured } from '../lib/googleConfig';
 
 interface Options {
   entries: LectureEntry[];
@@ -13,18 +14,30 @@ interface Options {
   roomJustEnded: boolean;
   /** Lecture is on screen */
   inLecture: boolean;
+  /** Drive saves are set up on this site (tests turn it off) */
+  driveAvailable?: boolean;
 }
 
 /**
- * The end-of-lecture summary: whether one can be made, the offer that appears when a long lecture
- * stops, and asking the server for it.
+ * The end-of-lecture summary and Drive save: whether a summary can be made, the one offer that
+ * appears when a long lecture stops (summary, Drive save or both), and asking the server.
  */
-export function useLectureSummary({ entries, summary, setSummary, isListening, roomJustEnded, inLecture }: Options) {
+export function useLectureSummary({
+  entries,
+  summary,
+  setSummary,
+  isListening,
+  roomJustEnded,
+  inLecture,
+  driveAvailable = isGoogleDriveConfigured(),
+}: Options) {
   const [available, setAvailable] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   // The offer shows once the lecture stops (or the room ends), until it is used or put away
   const [offerArmed, setOfferArmed] = useState(false);
+  // The lecture (by its first line) and how many lines it had when last saved to Drive
+  const [saved, setSaved] = useState<{ firstId: string; lineCount: number } | null>(null);
   const wasListening = useRef(isListening);
   const mounted = useRef(true);
 
@@ -51,9 +64,16 @@ export function useLectureSummary({ entries, summary, setSummary, isListening, r
   // Lines were added or deleted after the summary was made
   const outOfDate = !!summary && summary.lineCount !== entries.length;
   const canMake = available && longEnough && !busy;
+  const firstId = entries[0]?.id ?? '';
+  // What the offer would do: a new or updated summary, and a Drive save of what changed
+  const wantsSummary = available && (!summary || outOfDate);
+  const wantsSave = driveAvailable && !(saved && saved.firstId === firstId && saved.lineCount === entries.length);
+  // This lecture was summarized or saved before and has more lines now
+  const changed = outOfDate || (!!saved && saved.firstId === firstId && saved.lineCount !== entries.length);
 
-  const make = useCallback(async () => {
-    if (busy) return;
+  /** Asks for a summary; true when one was made */
+  const make = useCallback(async (): Promise<boolean> => {
+    if (busy) return false;
     setOfferArmed(false);
     setBusy(true);
     setError('');
@@ -61,8 +81,10 @@ export function useLectureSummary({ entries, summary, setSummary, isListening, r
     try {
       const english = await requestSummary(entries.map((entry) => entry.english));
       if (mounted.current) setSummary({ english, createdAt: Date.now(), lineCount, translations: {} });
+      return true;
     } catch (err) {
       if (mounted.current) setError(err instanceof Error ? err.message : 'Couldn’t make the summary.');
+      return false;
     } finally {
       if (mounted.current) setBusy(false);
     }
@@ -85,7 +107,12 @@ export function useLectureSummary({ entries, summary, setSummary, isListening, r
     clearError: () => setError(''),
     make,
     remove,
-    offerVisible: inLecture && canMake && offerArmed && !isListening && (!summary || outOfDate),
+    wantsSummary,
+    wantsSave,
+    changed,
+    offerVisible: inLecture && longEnough && !busy && offerArmed && !isListening && (wantsSummary || wantsSave),
     dismissOffer: () => setOfferArmed(false),
+    /** A Drive save of this lecture finished: don't offer to save it again until it changes */
+    markSaved: useCallback((lineCount: number) => setSaved(firstId ? { firstId, lineCount } : null), [firstId]),
   };
 }
