@@ -65,6 +65,8 @@ export const SPANISH_TEXT: PageStrings = {
   askAiLanguage: 'Preguntar a la IA: idioma',
   askAiLanguageTip:
     'La IA de Google te hace 3 preguntas sobre el vocabulario y la gramática de esta parte. Se abre en una pestaña nueva.',
+  showAskAi: 'Mostrar los botones de Preguntar a la IA',
+  showAskAiTip: 'Botones en cada línea que abren la IA de Google para hacerte preguntas. Desmárcalo para ocultarlos.',
 
   help: 'Sigue los subtítulos de tu docente en tu idioma. Ábrelos en una ventana flotante para seguir leyendo mientras trabajas.',
   connecting: 'Conectando con tu docente…',

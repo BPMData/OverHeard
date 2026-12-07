@@ -102,6 +102,7 @@ export function StudentRoom({ code }: { code: string }) {
   const captionLanguage: LanguageCode | 'en' = limit === 'english-only' ? 'en' : language;
   const speechLanguage: LanguageCode | 'en' = limit === 'full' ? captionLanguage : 'en';
   const [showEnglish, setShowEnglish] = useState(prefs.showEnglish);
+  const [showAskAi, setShowAskAi] = useState(prefs.showAskAi);
   // A phone set to English gets the teacher's first room language instead of a fixed default
   useEffect(() => {
     if (languageChosen.current || !snapshot) return;
@@ -115,8 +116,16 @@ export function StudentRoom({ code }: { code: string }) {
   useEffect(() => {
     // Until a phone's language guess is settled, keep it a guess so the next visit guesses again
     if (languageChosen.current)
-      saveStudentPrefs({ isDark, language, fontSize, pageLanguage: savedPageLanguage, onDeviceOnly, showEnglish });
-  }, [isDark, language, fontSize, savedPageLanguage, onDeviceOnly, showEnglish]);
+      saveStudentPrefs({
+        isDark,
+        language,
+        fontSize,
+        pageLanguage: savedPageLanguage,
+        onDeviceOnly,
+        showEnglish,
+        showAskAi,
+      });
+  }, [isDark, language, fontSize, savedPageLanguage, onDeviceOnly, showEnglish, showAskAi]);
   // A language no longer offered (a withdrawn translation, say) shows as English
   const pageLanguage = isPageLanguageOffered(savedPageLanguage) ? savedPageLanguage : 'en';
   const page = useMemo(() => pageTextFor(pageLanguage), [pageLanguage]);
@@ -217,6 +226,20 @@ export function StudentRoom({ code }: { code: string }) {
     const url = aiModeUrlForLine(state.entries, entryId, kind, captionLanguage, limit);
     if (url) openAiMode(url);
   };
+  const askAiToggle = (
+    <label title={t('showAskAiTip')}>
+      <input
+        type="checkbox"
+        checked={showAskAi}
+        onChange={(event) => {
+          // A saved choice, even if a phone's caption language was still a guess
+          languageChosen.current = true;
+          setShowAskAi(event.target.checked);
+        }}
+      />
+      {t('showAskAi')}
+    </label>
+  );
   const limitNote = limit !== 'full' && (
     <p className="room-limit-note" role="note">
       {t(limit === 'english-only' ? 'limitEnglishOnly' : 'limitListenEnglish')}
@@ -577,6 +600,7 @@ export function StudentRoom({ code }: { code: string }) {
           pageLanguageButton,
           translateSelect,
           readAloudToggle,
+          askAiToggle,
           voiceSelect,
           settingsButton,
           fontButtons,
@@ -594,7 +618,7 @@ export function StudentRoom({ code }: { code: string }) {
             {pastePage}
           </>
         }
-        onAskAi={askAi}
+        onAskAi={showAskAi ? askAi : undefined}
       />
     );
   }
@@ -614,6 +638,7 @@ export function StudentRoom({ code }: { code: string }) {
         {voiceSelect}
         {settingsButton}
         {readAloudToggle}
+        {askAiToggle}
         {pasteButton}
         {pipButton}
         {exportButton}
@@ -670,7 +695,7 @@ export function StudentRoom({ code }: { code: string }) {
         englishAudioOnly={limit !== 'full'}
         onTogglePause={playback.togglePause}
         onStopPlayback={playback.stop}
-        onAskAi={askAi}
+        onAskAi={showAskAi ? askAi : undefined}
         summary={translations.summary}
         summaryFailedLangs={translations.summaryFailedLangs}
       />

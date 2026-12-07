@@ -62,6 +62,8 @@ interface StudentPhoneViewProps {
     pageLanguageButton: ReactNode;
     translateSelect: ReactNode;
     readAloudToggle: ReactNode;
+    /** Show or hide the Ask AI buttons under each line */
+    askAiToggle: ReactNode;
     voiceSelect: ReactNode;
     settingsButton: ReactNode;
     fontButtons: ReactNode;
@@ -233,6 +235,7 @@ export function StudentPhoneView({
             <span aria-live="polite">{fontSize}px</span>
           </span>
           {settings.themeButton}
+          {settings.askAiToggle}
         </SheetSection>
         <SheetSection title={t('soundSection')}>
           {settings.readAloudToggle}

@@ -823,4 +823,43 @@ describe('Ask AI study buttons', () => {
       window.history.replaceState(null, '', '/');
     }
   });
+
+  it('lets a student hide the buttons, remembers it on this device, and brings them back', async () => {
+    const { unmount } = render(<StudentRoom code="murphy-p3" />);
+    await join('full');
+    const toggle = screen.getByRole('checkbox', { name: 'Show Ask AI buttons' }) as HTMLInputElement;
+    expect(toggle.checked).toBe(true);
+    fireEvent.click(toggle);
+    expect(screen.queryByRole('button', { name: 'Ask AI: Content' })).toBeNull();
+    expect(JSON.parse(localStorage.getItem('overheard.studentPrefs')!).showAskAi).toBe(false);
+    unmount();
+    FakeEvents.instances = [];
+
+    render(<StudentRoom code="murphy-p3" />);
+    await join('full');
+    const again = screen.getByRole('checkbox', { name: 'Show Ask AI buttons' }) as HTMLInputElement;
+    expect(again.checked).toBe(false);
+    expect(screen.queryByRole('button', { name: 'Ask AI: Language' })).toBeNull();
+    fireEvent.click(again);
+    expect(screen.getByRole('button', { name: 'Ask AI: Language' })).toBeTruthy();
+    expect(JSON.parse(localStorage.getItem('overheard.studentPrefs')!).showAskAi).toBe(true);
+  });
+
+  it('has the same switch in the phone settings sheet', async () => {
+    window.history.replaceState(null, '', '/?layout=phone');
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['en-US']);
+    try {
+      render(<StudentRoom code="phonetest" />);
+      await emit();
+      const log = screen.getByRole('log', { name: /captions/i });
+      expect(within(log).getByRole('button', { name: 'Ask AI: Content' })).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+      const sheet = screen.getByRole('dialog', { name: 'Settings' });
+      fireEvent.click(within(sheet).getByRole('checkbox', { name: 'Show Ask AI buttons' }));
+      expect(within(log).queryByRole('button', { name: 'Ask AI: Content' })).toBeNull();
+      expect(JSON.parse(localStorage.getItem('overheard.studentPrefs')!).showAskAi).toBe(false);
+    } finally {
+      window.history.replaceState(null, '', '/');
+    }
+  });
 });

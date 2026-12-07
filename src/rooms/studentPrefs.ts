@@ -15,6 +15,8 @@ export interface StudentPrefs {
   onDeviceOnly: boolean;
   /** Phone layout: show the English that was said under each translated line */
   showEnglish: boolean;
+  /** The Ask AI study buttons on each line (on unless the student hides them) */
+  showAskAi: boolean;
 }
 
 export interface PipPrefs {
@@ -29,6 +31,7 @@ const DEFAULT_STUDENT_PREFS: StudentPrefs = {
   pageLanguage: 'en',
   onDeviceOnly: false,
   showEnglish: true,
+  showAskAi: true,
 };
 
 /** True once this device has saved student settings (a choice was made or remembered). */
@@ -85,7 +88,8 @@ export function loadStudentPrefs(): StudentPrefs {
         ? parsed.pageLanguage
         : DEFAULT_STUDENT_PREFS.pageLanguage;
     const showEnglish = parsed.showEnglish !== false;
-    return { isDark, language, fontSize, pageLanguage, onDeviceOnly, showEnglish };
+    const showAskAi = parsed.showAskAi !== false;
+    return { isDark, language, fontSize, pageLanguage, onDeviceOnly, showEnglish, showAskAi };
   } catch {
     return DEFAULT_STUDENT_PREFS;
   }
