@@ -849,6 +849,17 @@
   line-height: 1.4;
   opacity: 0.9;
 }
+/* Without play buttons beside it, the trash button still sits at the right edge */
+.lecture-delete-btn {
+  margin-left: auto;
+}
+.lecture-play-actions + .lecture-delete-btn {
+  margin-left: 0;
+}
+.lecture-delete-btn:hover {
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
 .lecture-play-btn:hover,
 .conversation-play-btn:hover,
 .conversation-play-btn.is-playing,
@@ -1442,6 +1453,9 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 }
 .conversation-dark .room-live {
   color: #6ee7b7;
+}
+.room-readers {
+  font-weight: 400;
 }
 .room-live-dot {
   width: 8px;

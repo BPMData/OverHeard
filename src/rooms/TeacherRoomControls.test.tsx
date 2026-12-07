@@ -432,3 +432,34 @@ describe('student links', () => {
     expect(codeBox.value).toBe('murphy-p3-newcomers');
   });
 });
+
+describe('connected students', () => {
+  it('shows how many students are connected, per link, and the peak when the room ends', async () => {
+    sessionStorage.setItem('overheard.teacherRoom', JSON.stringify({ code: 'murphy-p3', token: 'tok' }));
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      const json = (data: unknown) => ({ ok: true, status: 200, json: async () => data });
+      const readers = { now: 4, peak: 6, joined: 9, byLink: { 'murphy-p3': 3, 'murphy-p3-esl2': 1 } };
+      if (url === '/api/rooms/murphy-p3/aliases')
+        return json({ aliases: [{ code: 'murphy-p3-esl2', limit: 'listen-english' }] });
+      if (url === '/api/rooms/murphy-p3' && init?.method === 'DELETE') return json({ ok: true, readers });
+      if (url === '/api/rooms/murphy-p3' && init?.method === 'PUT') return json({ revision: 1, readers });
+      return json({});
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<TeacherRoomControls state={emptyLecture()} visible />);
+
+    expect((await screen.findByText(/4 connected/)).textContent).toBe(
+      '· 4 connected (most at once: 6, 9 joined in all)'
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Student links (1)' }));
+    expect(screen.getByText('murphy-p3').nextElementSibling?.textContent).toBe(
+      'Full audio and text translations · 3 connected'
+    );
+    expect(screen.getByText('murphy-p3-esl2').nextElementSibling?.textContent).toBe(
+      'English audio with text translations · 1 connected'
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'End room' }));
+    expect(await screen.findByText('Room murphy-p3 ended. 9 different students joined; most at once: 6.')).toBeTruthy();
+  });
+});

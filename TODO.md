@@ -21,6 +21,14 @@ really means "the language the teacher speaks", which is always English today.
 - [ ] When lectures can be spoken in another language, make the limited read-aloud language follow
       the lecture's spoken language, and let the teacher choose it per link if needed.
 
+### End-of-lecture summary
+
+Started: the teacher sees how many students are connected (now, per link, the most at once, and how
+many different students joined), and **End room** reports them (`ROOMS.md`, "Connected students").
+
+- [ ] Decide what else the summary shows (length, lines, languages used…) and whether it goes into
+      the JSON export. The counts are server-side today and are not exported.
+
 ### Student page language: more languages
 
 Students can switch the student room's own words (buttons, labels, status messages) to another

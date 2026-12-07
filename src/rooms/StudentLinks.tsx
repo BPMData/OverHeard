@@ -65,6 +65,7 @@ export function StudentLinks({
   onAdd,
   onRemove,
   onShowJoin,
+  readersByLink,
 }: {
   roomCode: string;
   aliases: RoomAlias[];
@@ -73,6 +74,8 @@ export function StudentLinks({
   onAdd: (code: string, limit: StudentLimit) => Promise<boolean>;
   onRemove: (code: string) => void;
   onShowJoin: (code: string) => void;
+  /** Student pages connected on each link now; missing until the first update after joining */
+  readersByLink?: Record<string, number>;
 }) {
   const [open, setOpen] = useState(false);
   const [code, setCode] = useState('');
@@ -84,6 +87,8 @@ export function StudentLinks({
   const rootRef = useRef<HTMLDivElement>(null);
   const taken = aliases.map((alias) => alias.code);
   const full = aliases.length >= MAX_PANEL_LINKS;
+  const connected = (linkCode: string) =>
+    readersByLink && Object.hasOwn(readersByLink, linkCode) ? ` · ${readersByLink[linkCode]} connected` : '';
 
   useEffect(() => {
     if (!open) return;
@@ -178,7 +183,10 @@ export function StudentLinks({
             <li className="room-links-main">
               <span className="room-links-code" title={`The room's own link, always live. ${LIMIT_HINTS.full}.`}>
                 <strong>{roomCode}</strong>
-                <small>{LIMIT_LABELS.full}</small>
+                <small>
+                  {LIMIT_LABELS.full}
+                  {connected(roomCode)}
+                </small>
               </span>
               {linkButtons(roomCode)}
             </li>
@@ -186,7 +194,10 @@ export function StudentLinks({
               <li key={alias.code}>
                 <span className="room-links-code" title={LIMIT_HINTS[alias.limit]}>
                   <strong>{alias.code}</strong>
-                  <small>{LIMIT_LABELS[alias.limit]}</small>
+                  <small>
+                    {LIMIT_LABELS[alias.limit]}
+                    {connected(alias.code)}
+                  </small>
                 </span>
                 {linkButtons(alias.code)}
                 <button

@@ -11,13 +11,26 @@ import {
   MAX_ROOM_ALIASES,
   parsePatch,
   validPin,
+  validReaderId,
   validRoomCode,
   type RoomAccess,
   type RoomAlias,
+  type RoomEndResponse,
+  type RoomPublishResponse,
+  type RoomReaders,
   type RoomSnapshot,
   type StudentLimit,
 } from '../src/rooms/protocol.ts';
 import { createRateLimiter } from './rateLimit.ts';
+
+interface Client {
+  code: string;
+  /** The page's reader ID, or a one-off ID when it sent none, so it still counts once */
+  reader: string;
+}
+
+/** Different students remembered per room; past this, `joined` stops growing (rooms hold 200 at once) */
+const MAX_SEEN_READERS = 2000;
 
 interface Room {
   token: string;
@@ -26,8 +39,12 @@ interface Room {
   snapshot: RoomSnapshot;
   touchedAt: number;
   publishedAt: number;
-  /** Each connected student and the code they joined with (the room's own code or an alias) */
-  clients: Map<Response, string>;
+  /** Each connected student page: the code it joined with (the room's own code or an alias) and its reader ID */
+  clients: Map<Response, Client>;
+  /** The most students connected at once since the room was created (kept through End and Rejoin) */
+  peakReaders: number;
+  /** Reader IDs that have joined since the room was created, to count different students */
+  seenReaders: Set<string>;
   /** Extra student codes for this room and what each one allows */
   aliases: Map<string, StudentLimit>;
   /** Set while a teacher page that said it was closing has a few seconds to come back */
@@ -80,6 +97,20 @@ export function createRoomRouter({
     const room = roomCode ? rooms.get(roomCode) : undefined;
     const limit = room?.aliases.get(code);
     return room && roomCode && limit ? { room, roomCode, limit } : null;
+  };
+  /** Different students connected now: one student's reconnect or second tab counts once */
+  const connectedReaders = (room: Room) => new Set([...room.clients.values()].map((client) => client.reader)).size;
+  /** Who is connected, for the teacher. Counts only: students have no names or accounts. */
+  const readersOf = (room: Room, roomCode: string): RoomReaders => {
+    const perLink = new Map<string, Set<string>>([[roomCode, new Set()]]);
+    for (const alias of room.aliases.keys()) perLink.set(alias, new Set());
+    for (const { code, reader } of room.clients.values()) perLink.get(code)?.add(reader);
+    return {
+      now: connectedReaders(room),
+      peak: room.peakReaders,
+      joined: room.seenReaders.size,
+      byLink: Object.fromEntries([...perLink].map(([code, readers]) => [code, readers.size])),
+    };
   };
   const aliasList = (room: Room): RoomAlias[] => [...room.aliases].map(([code, limit]) => ({ code, limit }));
   const creates = createRateLimiter(createsPerMinute, 60_000, now);
@@ -208,6 +239,8 @@ export function createRoomRouter({
       touchedAt: now(),
       publishedAt: now(),
       clients: new Map(),
+      peakReaders: 0,
+      seenReaders: new Set(),
       aliases: new Map(),
       leaves: 0,
       snapshot: { ...emptyLecture(), revision: 0, teacherOnline: true, ended: false },
@@ -264,7 +297,11 @@ export function createRoomRouter({
     });
     res.flushHeaders();
     res.write('retry: 2000\n\n');
-    room.clients.set(res, normalizeRoomCode(req.params.code));
+    // A random ID from the student's browser, never shown to anyone: it only makes counts accurate
+    const reader = validReaderId(req.query.reader) ? req.query.reader : `once-${randomBytes(8).toString('hex')}`;
+    room.clients.set(res, { code: normalizeRoomCode(req.params.code), reader });
+    if (room.seenReaders.size < MAX_SEEN_READERS) room.seenReaders.add(reader);
+    room.peakReaders = Math.max(room.peakReaders, connectedReaders(room));
     res.on('close', () => room.clients.delete(res));
     // Before the first snapshot, so a limited page never shows what its link does not allow
     const access: RoomAccess = { limit };
@@ -330,7 +367,11 @@ export function createRoomRouter({
       // The teacher is back, unless this update was already on its way when their page closed
       if (res.locals.leaves === room.leaves) cancelLeave(room);
       broadcast(room, 'patch', { ...patch, revision: next.revision, teacherOnline: true, ended: false });
-      res.json({ revision: next.revision });
+      const body: RoomPublishResponse = {
+        revision: next.revision,
+        readers: readersOf(room, normalizeRoomCode(req.params.code)),
+      };
+      res.json(body);
     } catch (error) {
       res.status(400).json({ error: error instanceof Error ? error.message : 'Invalid room update.' });
     }
@@ -381,15 +422,15 @@ export function createRoomRouter({
     room.aliases.delete(alias);
     aliasOf.delete(alias);
     // Students on a removed link now see the waiting page, as if the room had expired
-    for (const [client, joined] of room.clients) {
-      if (joined !== alias) continue;
+    for (const [client, { code }] of room.clients) {
+      if (code !== alias) continue;
       send(client, 'expired', {});
       client.end();
       room.clients.delete(client);
     }
     res.json({ aliases: aliasList(room) });
   });
-  router.delete('/:code', (_req, res) => {
+  router.delete('/:code', (req, res) => {
     const room: Room = res.locals.room;
     cancelLeave(room);
     room.snapshot = {
@@ -403,7 +444,8 @@ export function createRoomRouter({
     };
     room.touchedAt = now();
     broadcast(room, 'snapshot', room.snapshot);
-    res.json({ ok: true });
+    const body: RoomEndResponse = { ok: true, readers: readersOf(room, normalizeRoomCode(req.params.code)) };
+    res.json(body);
   });
 
   return {

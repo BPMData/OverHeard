@@ -131,6 +131,11 @@ export function useLectureMode({
     dispatch({ type: 'edit', id, english: text });
   }, []);
 
+  /** Teacher deletes a whole line; a live room's students lose it with the next update */
+  const deleteLine = useCallback((id: string) => {
+    dispatch({ type: 'remove', id });
+  }, []);
+
   /** Pauses the microphone while the teacher types a correction, then picks up again */
   const setEditing = useCallback(
     (editing: boolean) => {
@@ -178,6 +183,7 @@ export function useLectureMode({
     setUiError,
     addLine,
     editLine,
+    deleteLine,
     setEditing,
     start,
     stop,

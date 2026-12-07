@@ -22,6 +22,12 @@ The server decides the limit from the code the student joined (an `access` event
 
 Alias codes follow the room-code rules, cannot use reserved names, and cannot be another live room's code or link (and a new room cannot take a code that is a link). They last as long as the room: **Rejoin room** keeps them, they stay readable while an ended room lasts, and they expire with it. Removing a link sends its students to the waiting page. All links share the room's 200-reader limit and its per-minute join limit. Teacher routes (`GET`/`POST /api/rooms/:code/aliases`, `DELETE /api/rooms/:code/aliases/:alias`) need the teacher token and the room's own code.
 
+### Connected students
+
+While a room is live, the teacher's status reads *Sharing live · 4 connected (most at once: 6, 9 joined in all)*, and **Student links** shows how many students are connected on each link. **End room** then says *Room murphy-p3 ended. 9 different students joined; most at once: 6.* The server answers each teacher update (`PUT`, at least every 10 seconds) and `DELETE` with `readers: { now, peak, joined, byLink }` (`RoomReaders` in `src/rooms/protocol.ts`), so the counts are at most about 10 seconds old. Only the teacher sees them.
+
+Each student browser keeps a random reader ID in local storage (`src/rooms/readerId.ts`) and sends it as `?reader=` on the event stream, so a reload, a reconnect after a phone's screen locks, or a second tab counts as one student. The ID is not tied to a name or account. The server keeps it only in memory, to count, never logs or returns it, and forgets it with the room. A page that sends no ID counts once per connection. Limits: an open tab counts even if no one is looking at it, two students sharing one browser count once, and one student on two devices counts twice. `peak` and `joined` last as long as the room (through **End room** and **Rejoin room**) and are lost on a server restart. `joined` stops at 2,000 per room.
+
 Room creation shares the teacher's current lecture history, including an imported lecture. Clear the lecture first to start with an empty transcript. Any student with the room code/link can read the shared transcript; there are no student accounts or names.
 
 ## Lifetime and deployment

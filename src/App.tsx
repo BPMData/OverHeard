@@ -49,6 +49,8 @@ import { onPastePageRequest } from './paste/PasteTextButton';
 
 export default function App() {
   const phone = usePhoneLayout();
+  // Only the mode is read here; the defaults that depend on a language are not
+  const [{ mode: conversationMode }] = useConversationSettings();
   const {
     selectedLangs,
     setSelectedLangs,
@@ -64,7 +66,7 @@ export default function App() {
     setShowPreviousLine,
     canChooseNoLanguages,
     languagesOrLast,
-  } = useAppSettings(phone);
+  } = useAppSettings(phone, conversationMode === 'lecture');
   const [conversationVisited, setConversationVisited] = useState(false);
   const previousMode = useRef<'columns' | 'subtitle'>('columns');
   const { columnPlayback, speakColumnTranslation, stopColumnPlayback } = useColumnPlayback(displayMode);
@@ -432,7 +434,9 @@ export default function App() {
           onToggleDark={() => setIsDark((d) => !d)}
           translate={translateConversation}
           initialLanguage={languagesOrLast[0]}
-          selectedLangs={languagesOrLast}
+          // Lecture on screen can be English only. Kept in the background (e.g. Columns showing
+          // English only), it keeps the last language so a live room goes on translating.
+          selectedLangs={displayMode === 'conversation' ? selectedLangs : languagesOrLast}
           onOpenLanguages={() => setIsLangModalOpen(true)}
           onSetLanguages={setSelectedLangs}
           mtPreference={effectiveMtPreference}

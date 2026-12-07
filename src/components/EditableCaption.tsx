@@ -12,6 +12,11 @@ interface EditableCaptionProps {
    * meanwhile cannot receive the correction.
    */
   onSave?: (text: string) => void;
+  /**
+   * Teacher pages that can delete a whole line: saving an empty correction calls this instead of
+   * changing nothing. Like `onSave`, the handler in place when editing starts is the one called.
+   */
+  onDelete?: () => void;
   /** Called with true when editing starts and false when it ends, e.g. to pause the microphone. */
   onEditingChange?: (editing: boolean) => void;
   /** The caption as normally shown. */
@@ -25,9 +30,18 @@ interface EditableCaptionProps {
  * clicking away saves, Escape cancels, Shift+Enter is a new line. Saving unchanged or empty text
  * changes nothing.
  */
-export function EditableCaption({ text, onSave, onEditingChange, children, className, style }: EditableCaptionProps) {
+export function EditableCaption({
+  text,
+  onSave,
+  onDelete,
+  onEditingChange,
+  children,
+  className,
+  style,
+}: EditableCaptionProps) {
   const [draft, setDraft] = useState<string | null>(null);
   const saveRef = useRef<((text: string) => void) | undefined>(undefined);
+  const deleteRef = useRef<(() => void) | undefined>(undefined);
   const doneRef = useRef(true);
   const editingChangeRef = useRef(onEditingChange);
   editingChangeRef.current = onEditingChange;
@@ -42,6 +56,7 @@ export function EditableCaption({ text, onSave, onEditingChange, children, class
   const begin = () => {
     if (!onSave) return;
     saveRef.current = onSave;
+    deleteRef.current = onDelete;
     doneRef.current = false;
     setDraft(text);
     onEditingChange?.(true);
@@ -54,6 +69,8 @@ export function EditableCaption({ text, onSave, onEditingChange, children, class
     if (save && next && next !== text.trim()) saveRef.current?.(next);
     setDraft(null);
     onEditingChange?.(false);
+    // After the edit has ended, so the microphone is not held paused behind a confirm dialog
+    if (save && !next) deleteRef.current?.();
   };
 
   if (draft !== null) {
@@ -86,6 +103,7 @@ export function EditableCaption({ text, onSave, onEditingChange, children, class
         />
         <span className="block pt-1 text-xs font-normal not-italic tracking-normal text-[#64748B] dark:text-[#94A3B8]">
           Enter to save · Esc to cancel · Shift+Enter for a new line
+          {onDelete && ' · Empty it to delete the line'}
         </span>
       </span>
     );

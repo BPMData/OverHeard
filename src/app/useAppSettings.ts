@@ -5,9 +5,11 @@ import { langsParam, parseInitialLanguages } from './settings';
 
 /**
  * @param phone The phone layout is showing. Its captions always need a language, so "English only"
- *   is a Columns-view choice on a larger screen.
+ *   is a choice on a larger screen.
+ * @param lectureOpen Conversation mode is on Lecture. Its transcript can be English only too; Two-way
+ *   always needs a language.
  */
-export function useAppSettings(phone = false) {
+export function useAppSettings(phone = false, lectureOpen = false) {
   // Language selection state hydrated from ?langs=
   const [chosenLangs, setSelectedLangs] = useState<LanguageCode[]>(() => parseInitialLanguages());
   const [subtitleLang, setSubtitleLang] = useState<LanguageCode>(() => parseInitialLanguages()[0] || 'es');
@@ -17,9 +19,9 @@ export function useAppSettings(phone = false) {
   const [showPreviousLine, setShowPreviousLine] = useState<boolean>(true);
   const [displayMode, setDisplayMode] = useState<DisplayMode>('columns');
 
-  // Columns view may have no translation languages (English fills the screen). Every other view
-  // needs one, so leaving Columns with none brings back the last language that was unticked.
-  const canChooseNoLanguages = displayMode === 'columns' && !phone;
+  // Columns view and Lecture may have no translation languages (English only). Every other view
+  // needs one, so leaving them with none brings back the last language that was unticked.
+  const canChooseNoLanguages = !phone && (displayMode === 'columns' || (displayMode === 'conversation' && lectureOpen));
   const lastLangRef = useRef<LanguageCode>(chosenLangs[0] ?? DEFAULT_LANGUAGES[0]);
   const needsLanguage = !canChooseNoLanguages && chosenLangs.length === 0;
   // The restored language shows from this render on, so no view ever renders without one
@@ -51,7 +53,7 @@ export function useAppSettings(phone = false) {
     window.history.replaceState(window.history.state, '', url.toString());
   }, [selectedLangs, subtitleLang]);
 
-  // Toggle a target language (maximum 3; minimum 1, or 0 in Columns view)
+  // Toggle a target language (maximum 3; minimum 1, or 0 in Columns view and Lecture)
   const handleToggleLanguage = (code: LanguageCode) => {
     setSelectedLangs((prev) => {
       if (prev.includes(code)) {

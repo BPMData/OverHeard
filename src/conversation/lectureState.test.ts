@@ -104,5 +104,11 @@ describe('lectureState', () => {
 
     saveLectureEntries(list);
     expect(loadLectureEntries()[0].edited).toBe(true);
+
+    // Removing deletes the whole line; an unknown id changes nothing
+    const other = createLectureEntry('Keep this one', 2000);
+    const two = [...list, other];
+    expect(lectureReducer(two, { type: 'remove', id: 'missing' })).toBe(two);
+    expect(lectureReducer(two, { type: 'remove', id: entry.id })).toEqual([other]);
   });
 });

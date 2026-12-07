@@ -78,6 +78,7 @@ export function TeacherRoomControls({
     aliasStatus,
     addAlias,
     removeAlias,
+    readers,
   } = useTeacherRoom(state, onRestore);
   const online = useOnline();
   useEffect(() => {
@@ -305,6 +306,7 @@ export function TeacherRoomControls({
             onAdd={addAlias}
             onRemove={(code) => void removeAlias(code)}
             onShowJoin={setJoinCode}
+            readersByLink={readers?.byLink}
           />
           {showJoinCard && joinCode && (
             <div
@@ -549,6 +551,18 @@ export function TeacherRoomControls({
               <span className="room-live-dot" aria-hidden="true" />
               <span className="oh-wide-xl">Sharing live</span>
               <span className="oh-narrow-xl">Live</span>
+              {readers && (
+                <span
+                  className="room-readers"
+                  title="Students with this room open now, the most at once, and how many different students have joined. A student counts once however many tabs or reconnects, and an open tab counts even if no one is looking at it. Updated every few seconds."
+                >
+                  · {readers.now} connected
+                  <span className="oh-wide-xl">
+                    {' '}
+                    (most at once: {readers.peak}, {readers.joined} joined in all)
+                  </span>
+                </span>
+              )}
             </span>
           ) : (
             <span>{status}</span>
