@@ -252,6 +252,30 @@ for (const size of sizes) {
 test.describe('phone gestures', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
+  test('keyboard focus stays in settings and Escape closes the active dialog', async ({ page }) => {
+    await page.goto('/');
+    const opener = page.getByRole('button', { name: 'Settings and more', exact: true });
+    await opener.press('Enter');
+    const sheet = page.getByRole('dialog', { name: 'Settings and more', exact: true });
+    const closeSheet = sheet.getByRole('button', { name: 'Close settings and more' });
+    await expect(closeSheet).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(sheet.getByRole('button', { name: 'Use the full layout on this phone' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(closeSheet).toBeFocused();
+
+    await sheet.getByRole('button', { name: 'Choose up to 3 languages' }).click();
+    const languageDialog = page.getByRole('dialog', { name: 'Target Classroom Languages' });
+    await expect(languageDialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(languageDialog).toBeHidden();
+    await expect(sheet).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
+    await expect(opener).toBeFocused();
+  });
+
   test('press, hold and slide to a mode switches to it', async ({ page }) => {
     await openApp(page);
     await holdMic(page);
