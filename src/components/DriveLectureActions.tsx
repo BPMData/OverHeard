@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Cloud, CloudDownload } from 'lucide-react';
 import { formatLectureFilename } from '../rooms/LectureFiles';
-import { parseRoomJson, roomJson, type LectureState } from '../rooms/protocol';
+import { parseRoomJson, roomJson, type LectureFile, type LectureState } from '../rooms/protocol';
 import { isGoogleDriveConfigured } from '../lib/googleConfig';
 import {
   createDriveFolder,
@@ -24,7 +24,7 @@ import {
 import { DriveSaveModal } from './DriveSaveModal';
 import { OFFLINE_TITLE, useOnline } from '../app/useOnline';
 
-type ParsedLecture = Pick<LectureState, 'entries' | 'selectedLangs'>;
+type ParsedLecture = ReturnType<typeof parseRoomJson>;
 
 interface OpenJsonFromDriveButtonProps<T> {
   /** Turns the downloaded file into what the caller imports; throws a readable error when it can't */
@@ -115,59 +115,50 @@ export const OpenFromDriveButton: React.FC<OpenFromDriveButtonProps> = (props) =
   />
 );
 
-interface SaveJsonToDriveControlProps {
-  label?: string;
-  title?: string;
+interface DriveSaveDialogOptions {
   /** Builds the file's contents when the teacher confirms the save */
   getJson: () => string;
-  /** False while there is nothing to save */
-  canSave: boolean;
   /** Suggested file name each time the save dialog opens */
   fileName: () => string;
   /** Remembers the last file saved for this key, so the dialog can offer to update it */
   saveKey: string;
   onSaved?: (result: SaveLectureToDriveResult) => void;
   onError?: (message: string) => void;
-  className?: string;
-  iconClassName?: string;
 }
 
-/** Saves an OverHeard JSON file to Google Drive through the folder and file name dialog. */
-export const SaveJsonToDriveControl: React.FC<SaveJsonToDriveControlProps> = ({
-  label = 'Save to Drive',
-  title = 'Save this JSON to Google Drive',
-  getJson,
-  canSave,
-  fileName,
-  saveKey,
-  onSaved,
-  onError,
-  className,
-  iconClassName,
-}) => {
+/**
+ * The Google Drive save dialog (folder, file name, update or new copy), opened by a button or by
+ * another flow such as the end-of-lecture offer.
+ */
+export function useDriveSaveDialog({ getJson, fileName, saveKey, onSaved, onError }: DriveSaveDialogOptions) {
   const [modalOpen, setModalOpen] = useState(false);
   const [openingAuth, setOpeningAuth] = useState(false);
   const [busy, setBusy] = useState(false);
-  const online = useOnline();
   const [modalError, setModalError] = useState<string | null>(null);
   const [account, setAccount] = useState<DriveAccount | null>(null);
   const [folder, setFolder] = useState<DriveFolderRef>(() => getDefaultDriveFolderSelection(null));
   const [lastSave, setLastSave] = useState<SavedDriveFile | null>(null);
   const [initialFileName, setInitialFileName] = useState(fileName);
+  // The latest file name builder, for a dialog that opens after an awaited step
+  const fileNameRef = useRef(fileName);
+  fileNameRef.current = fileName;
 
-  if (!isGoogleDriveConfigured()) return null;
-
-  const handleOpenModal = async () => {
-    if (openingAuth || !canSave) return;
+  /**
+   * Signs in first, while the click still counts as the teacher's (so Google's sign-in window
+   * isn't blocked), then runs `prepare` (e.g. writing a summary) and opens the dialog.
+   */
+  const open = async (prepare?: () => Promise<void>) => {
+    if (openingAuth) return;
     setOpeningAuth(true);
     onError?.('');
     setModalError(null);
     try {
       const activeAccount = await ensureDriveSession();
+      await prepare?.();
       setAccount(activeAccount);
       setFolder(getDefaultDriveFolderSelection(activeAccount));
       setLastSave(getRoomDriveSave(saveKey, activeAccount));
-      setInitialFileName(fileName());
+      setInitialFileName(fileNameRef.current());
       setModalOpen(true);
     } catch (err) {
       onError?.(friendlyGoogleError(err));
@@ -244,11 +235,57 @@ export const SaveJsonToDriveControl: React.FC<SaveJsonToDriveControlProps> = ({
     }
   };
 
+  const dialog = (
+    <DriveSaveModal
+      open={modalOpen}
+      initialFileName={initialFileName}
+      folder={folder}
+      account={account}
+      lastSave={lastSave}
+      busy={busy}
+      error={modalError}
+      onChangeFolder={handleChangeFolder}
+      onCreateFolder={handleCreateFolder}
+      onSwitchAccount={handleSwitchAccount}
+      onConfirm={handleConfirm}
+      onClose={() => {
+        if (!busy) setModalOpen(false);
+      }}
+    />
+  );
+
+  return { open, openingAuth, dialog };
+}
+
+interface SaveJsonToDriveControlProps extends DriveSaveDialogOptions {
+  label?: string;
+  title?: string;
+  /** False while there is nothing to save */
+  canSave: boolean;
+  className?: string;
+  iconClassName?: string;
+}
+
+/** Saves an OverHeard JSON file to Google Drive through the folder and file name dialog. */
+export const SaveJsonToDriveControl: React.FC<SaveJsonToDriveControlProps> = ({
+  label = 'Save to Drive',
+  title = 'Save this JSON to Google Drive',
+  canSave,
+  className,
+  iconClassName,
+  ...options
+}) => {
+  const online = useOnline();
+  const { open, openingAuth, dialog } = useDriveSaveDialog(options);
+  if (!isGoogleDriveConfigured()) return null;
+
   return (
     <>
       <button
         type="button"
-        onClick={() => void handleOpenModal()}
+        onClick={() => {
+          if (canSave) void open();
+        }}
         disabled={openingAuth || !canSave || !online}
         className={className}
         title={online ? title : OFFLINE_TITLE}
@@ -256,23 +293,7 @@ export const SaveJsonToDriveControl: React.FC<SaveJsonToDriveControlProps> = ({
         <Cloud className={iconClassName ?? 'w-3.5 h-3.5'} aria-hidden="true" />
         <span>{openingAuth ? 'Connecting...' : label}</span>
       </button>
-
-      <DriveSaveModal
-        open={modalOpen}
-        initialFileName={initialFileName}
-        folder={folder}
-        account={account}
-        lastSave={lastSave}
-        busy={busy}
-        error={modalError}
-        onChangeFolder={handleChangeFolder}
-        onCreateFolder={handleCreateFolder}
-        onSwitchAccount={handleSwitchAccount}
-        onConfirm={handleConfirm}
-        onClose={() => {
-          if (!busy) setModalOpen(false);
-        }}
-      />
+      {dialog}
     </>
   );
 };
@@ -280,7 +301,7 @@ export const SaveJsonToDriveControl: React.FC<SaveJsonToDriveControlProps> = ({
 interface SaveLectureToDriveControlProps {
   label?: string;
   title?: string;
-  state: Pick<LectureState, 'entries' | 'selectedLangs'>;
+  state: LectureFile;
   roomCode?: string | null;
   /** Defaults to the room code, or "local" without one */
   saveKey?: string;

@@ -357,11 +357,21 @@ export function StudentRoom({ code }: { code: string }) {
       prefsPrefix="overheard.studentPip"
     />
   );
+  const exportLangs =
+    captionLanguage !== 'en' ? [captionLanguage] : limit === 'english-only' ? [] : (snapshot?.selectedLangs ?? []);
   const exportState = {
     entries: state.entries,
     // English only: the export stays English, like the page
-    selectedLangs:
-      captionLanguage !== 'en' ? [captionLanguage] : limit === 'english-only' ? [] : (snapshot?.selectedLangs ?? []),
+    selectedLangs: exportLangs,
+    summary: translations.summary && {
+      ...translations.summary,
+      translations: Object.fromEntries(
+        exportLangs.flatMap((lang) => {
+          const text = translations.summary?.translations[lang];
+          return text ? [[lang, text]] : [];
+        })
+      ),
+    },
   };
   const exportButton = (
     <>
@@ -607,6 +617,8 @@ export function StudentRoom({ code }: { code: string }) {
         englishAudioOnly={limit !== 'full'}
         onTogglePause={playback.togglePause}
         onStopPlayback={playback.stop}
+        summary={translations.summary}
+        summaryFailedLangs={translations.summaryFailedLangs}
       />
       {voiceSettingsModal}
       {pastePage}

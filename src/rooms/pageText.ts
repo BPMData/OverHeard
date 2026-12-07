@@ -120,6 +120,8 @@ export const ENGLISH_TEXT = {
   edited: 'edited',
   editedTip: 'Your teacher corrected this line after it was spoken',
   translationUnavailable: 'translation unavailable',
+  summaryLabel: 'Lecture summary',
+  summaryNotSaid: 'Written by AI from the transcript. Not said in class.',
   jumpToLatest: 'Jump to latest',
 
   // Pop-out window
