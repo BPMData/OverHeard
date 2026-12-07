@@ -7,6 +7,7 @@ import type { ConversationModeProps } from '../components/ConversationMode';
 import type { ConversationSettings } from '../components/conversationSettings';
 import type { Dispatch, SetStateAction } from 'react';
 import type { VoicePreferences } from '../tts/voices';
+import type { RoomAlias } from '../rooms/protocol';
 
 type Shared = Pick<
   ConversationModeProps,
@@ -67,6 +68,9 @@ export function useLectureWorkspace({
     } else openRoomSetup();
   };
   const lectureToolsId = useId();
+  // The last room's student links and their limits, for saved lecture files. They outlast End room,
+  // since teachers save after class, and go when the lecture is cleared with no room open.
+  const [studentLinks, setStudentLinks] = useState<RoomAlias[]>([]);
   // Simple controls hide Clear lecture until the teacher ends the room, so a live class
   // can't be wiped by accident but the next class can start from an empty transcript.
   const [roomJustEnded, setRoomJustEnded] = useState(false);
@@ -123,6 +127,16 @@ export function useLectureWorkspace({
       lecture.speech.resume();
     }
   }, [lecturePlayback.status, lecture.speech.resume]);
+  useEffect(() => {
+    if (!activeRoomCode && lecture.entries.length === 0) setStudentLinks([]);
+  }, [activeRoomCode, lecture.entries.length]);
+  /** A lecture file was opened: keep its links for the next save, unless a room has its own */
+  const adoptFileLinks = useCallback(
+    (links: RoomAlias[]) => {
+      if (!activeRoomCode) setStudentLinks(links);
+    },
+    [activeRoomCode]
+  );
   const lectureState = {
     entries: lecture.entries,
     selectedLangs: targetLangs,
@@ -154,6 +168,9 @@ export function useLectureWorkspace({
   return {
     lecture,
     lectureState,
+    studentLinks,
+    setStudentLinks,
+    adoptFileLinks,
     lecturePlayback,
     lectureLangs,
     effectiveLectureLang,

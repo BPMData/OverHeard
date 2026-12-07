@@ -6,7 +6,7 @@ import type { useLectureMode } from '../conversation/useLectureMode';
 import { LectureFiles } from '../rooms/LectureFiles';
 import { LecturePip } from '../rooms/LecturePip';
 import { openPastePage, PasteTextButton } from '../paste/PasteTextButton';
-import type { LectureState } from '../rooms/protocol';
+import type { LectureState, RoomAlias } from '../rooms/protocol';
 import { piperClient } from '../tts/piperClient';
 import type { useLecturePlayback } from '../tts/useSpeechPlayback';
 import { BROWSER_VOICE_ID, resolveVoiceId, type VoicePreferences } from '../tts/voices';
@@ -44,6 +44,10 @@ interface LectureToolsProps {
   setSettings: Dispatch<SetStateAction<ConversationSettings>>;
   /** Extra File-menu items, e.g. the Google Drive archive buttons */
   fileMenuExtras?: ReactNode;
+  /** The room's student links, saved in exported files */
+  studentLinks?: RoomAlias[];
+  /** An imported file's student links */
+  onImportLinks?: (links: RoomAlias[]) => void;
 }
 
 const READ_MODE_LABEL = {
@@ -73,6 +77,8 @@ export function LectureTools({
   settings,
   setSettings,
   fileMenuExtras,
+  studentLinks,
+  onImportLinks,
 }: LectureToolsProps) {
   const readMode = !lectureReadAloud ? 'off' : settings.lectureLiveReadAloud ? 'live' : 'after';
   return (
@@ -104,12 +110,13 @@ export function LectureTools({
             Clear lecture
           </button>
           <LectureFiles
-            state={lectureState}
+            state={{ ...lectureState, studentLinks }}
             roomCode={activeRoomCode}
             itemClassName="oh-menu-item"
             onImport={(value) => {
               lecture.replace(value.entries);
               onSetLanguages?.(value.selectedLangs);
+              onImportLinks?.(value.studentLinks);
             }}
           />
           {fileMenuExtras}

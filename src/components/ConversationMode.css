@@ -1704,3 +1704,51 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
   font-size: 13px;
   opacity: 0.85;
 }
+
+/* Student link whose room isn't open: open the lecture file the teacher shared, or the notice that
+   the page stopped checking. Amber and bold so a student sees it at a glance. */
+.room-stopped-checking {
+  padding: 10px 12px;
+  border: 2px solid #d97706;
+  border-radius: 6px;
+  background: #fffbeb;
+  color: #78350f;
+  font-weight: 650;
+}
+.conversation-dark .room-stopped-checking {
+  background: #2a1a05;
+  color: #fde68a;
+}
+.room-saved-opener {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0;
+}
+.room-saved-opener p {
+  margin: 0;
+}
+.room-saved-actions,
+.room-saved-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.room-saved-opener button,
+.room-saved-status button {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+.conversation-dark .room-saved-opener button,
+.conversation-dark .room-saved-status button {
+  border-color: #2b3952;
+  background: #162033;
+}
+.room-saved-status .room-go-live {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #fff;
+  font-weight: 650;
+}

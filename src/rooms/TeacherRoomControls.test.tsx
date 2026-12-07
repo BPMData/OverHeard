@@ -462,4 +462,28 @@ describe('connected students', () => {
     fireEvent.click(screen.getByRole('button', { name: 'End room' }));
     expect(await screen.findByText('Room murphy-p3 ended. 9 different students joined; most at once: 6.')).toBeTruthy();
   });
+
+  it('reports the room code and its student links for saved files, and keeps them when the room ends', async () => {
+    sessionStorage.setItem('overheard.teacherRoom', JSON.stringify({ code: 'murphy-p3', token: 'tok' }));
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      const json = (data: unknown) => ({ ok: true, status: 200, json: async () => data });
+      if (url === '/api/rooms/murphy-p3/aliases')
+        return json({ aliases: [{ code: 'murphy-p3-esl3', limit: 'english-only' }] });
+      if (url === '/api/rooms/murphy-p3' && init?.method === 'DELETE') return json({ ok: true });
+      return json({ revision: 1 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const onStudentLinksChange = vi.fn();
+    render(<TeacherRoomControls state={emptyLecture()} visible onStudentLinksChange={onStudentLinksChange} />);
+    await waitFor(() =>
+      expect(onStudentLinksChange).toHaveBeenLastCalledWith([
+        { code: 'murphy-p3', limit: 'full' },
+        { code: 'murphy-p3-esl3', limit: 'english-only' },
+      ])
+    );
+    const calls = onStudentLinksChange.mock.calls.length;
+    fireEvent.click(screen.getByRole('button', { name: 'End room' }));
+    await screen.findByRole('button', { name: 'Create room' });
+    expect(onStudentLinksChange).toHaveBeenCalledTimes(calls);
+  });
 });

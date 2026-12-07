@@ -9,7 +9,7 @@ import {
   type RoomHistoryEntry,
   type RoomLiveStatus,
 } from './roomHistory';
-import type { LectureState } from './protocol';
+import type { LectureState, RoomAlias } from './protocol';
 import { displayRoomUrl, loadShortLinkBase, studentRoomUrl } from './roomLink';
 import { OFFLINE_TITLE, useOnline } from '../app/useOnline';
 import { InfoPopover } from '../components/DropdownMenu';
@@ -48,6 +48,7 @@ export function TeacherRoomControls({
   archiveControls,
   onRestore,
   onRoomCodeChange,
+  onStudentLinksChange,
   onSetupClosed,
 }: {
   state: LectureState;
@@ -60,6 +61,8 @@ export function TeacherRoomControls({
   showSetup?: boolean;
   onRestore?: (restored: Pick<LectureState, 'entries' | 'selectedLangs'>) => void;
   onRoomCodeChange?: (code: string | null) => void;
+  /** This room's student links: its own code (full) first, then the extra links. Not called when the room ends. */
+  onStudentLinksChange?: (links: RoomAlias[]) => void;
   /** The Create or Rejoin form closed without a room being made */
   onSetupClosed?: () => void;
 }) {
@@ -84,6 +87,10 @@ export function TeacherRoomControls({
   useEffect(() => {
     onRoomCodeChange?.(room?.code ?? null);
   }, [room?.code, onRoomCodeChange]);
+  // Saved lecture files list them, so a student link keeps its limit after the room is gone
+  useEffect(() => {
+    if (room?.code) onStudentLinksChange?.([{ code: room.code, limit: 'full' }, ...aliases]);
+  }, [room?.code, aliases, onStudentLinksChange]);
   // Prefill the most recent class code so one posted link works day after day
   const [code, setCode] = useState(() => loadRoomHistory()[0]?.code ?? '');
   // The code shown full-screen: the room's own code or one of its student links

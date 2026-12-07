@@ -29,8 +29,10 @@ import { ExportLectureButton } from './LectureFiles';
 import { SaveLectureToDriveControl } from '../components/DriveLectureActions';
 import { LecturePip } from './LecturePip';
 import { useStudentRoom } from './useStudentRoom';
+import { savedLectureLimit, savedLectureSnapshot, type SavedLecture } from './offlineLecture';
+import { SavedLectureOpener } from './SavedLectureOpener';
 import { useStudentTranslations } from './useStudentTranslations';
-import { emptyLecture, normalizeRoomCode, validRoomCode } from './protocol';
+import { emptyLecture, normalizeRoomCode, validRoomCode, type StudentLimit } from './protocol';
 import { ENGLISH_PAGE, isPageLanguageOffered, pageTextFor, type PageText } from './pageText';
 import { studentRoomUrl } from './roomLink';
 import {
@@ -74,7 +76,18 @@ export function JoinRoomForm({ page: { t } = ENGLISH_PAGE }: { page?: PageText }
 }
 
 export function StudentRoom({ code }: { code: string }) {
-  const { snapshot, connected, error, waiting, limit } = useStudentRoom(code);
+  const live = useStudentRoom(code);
+  // A lecture file opened on this link while its room isn't open: shown like an ended room,
+  // offline, with this link's limit. The page keeps checking for the live room meanwhile.
+  const [saved, setSaved] = useState<{ lecture: SavedLecture; name: string; limit: StudentLimit } | null>(null);
+  const savedSnapshot = useMemo(() => saved && savedLectureSnapshot(saved.lecture), [saved]);
+  const snapshot = savedSnapshot ?? live.snapshot;
+  const connected = !saved && live.connected;
+  const error = saved ? null : live.error;
+  const waiting = !saved && live.waiting;
+  const limit = saved?.limit ?? live.limit;
+  // The class went live while the student reads a file: offer it, don't pull the file away
+  const liveNow = !!saved && live.connected && !!live.snapshot && !live.snapshot.ended;
   const phone = usePhoneLayout();
   const [prefs] = useState(loadStudentPrefs);
   /** The last Save to Drive: the saved file, or that it failed (an English detail is kept for English pages) */
@@ -437,17 +450,19 @@ export function StudentRoom({ code }: { code: string }) {
       <span>{t('reportProblem')}</span>
     </button>
   );
-  const statusText = error
-    ? t(error, { code })
-    : t(
-        snapshot?.ended
-          ? 'lectureEnded'
-          : !snapshot?.teacherOnline
-            ? 'teacherDisconnected'
-            : state.isListening
-              ? 'lectureLive'
-              : 'lecturePaused'
-      );
+  const statusText = saved
+    ? t('savedLectureStatus', { name: saved.name })
+    : error
+      ? t(error, { code })
+      : t(
+          snapshot?.ended
+            ? 'lectureEnded'
+            : !snapshot?.teacherOnline
+              ? 'teacherDisconnected'
+              : state.isListening
+                ? 'lectureLive'
+                : 'lecturePaused'
+        );
   const needOnlineWarning = needOnline.length > 0 && (
     <p
       role="alert"
@@ -456,6 +471,34 @@ export function StudentRoom({ code }: { code: string }) {
     >
       ⚠ {t('needsOnline', { language: page.languageName(captionLanguage) })}
     </p>
+  );
+  const savedLectureBanners = (
+    <>
+      {waiting && live.stoppedChecking && (
+        <p role="alert" className="room-stopped-checking">
+          {t('stoppedChecking', { code })}
+        </p>
+      )}
+      {!saved && !live.snapshot && !live.connected && live.error !== 'connecting' && (
+        <SavedLectureOpener
+          page={page}
+          onOpen={(lecture, name) => setSaved({ lecture, name, limit: savedLectureLimit(code, lecture) })}
+        />
+      )}
+      {saved && (
+        <p className="room-saved-status">
+          {liveNow && <strong>{t('classLiveNow')} </strong>}
+          {liveNow && (
+            <button type="button" className="room-go-live" onClick={() => setSaved(null)}>
+              {t('goToLiveClass')}
+            </button>
+          )}
+          <button type="button" onClick={() => setSaved(null)}>
+            {t('closeSavedLecture')}
+          </button>
+        </p>
+      )}
+    </>
   );
   const voiceSettingsModal = (
     // The settings dialog is still in English; `contents` adds no box of its own
@@ -491,7 +534,8 @@ export function StudentRoom({ code }: { code: string }) {
             {limitNote}
             {downloadControls}
             {needOnlineWarning}
-            {waiting && <p className="room-waiting">{t('waitingHint')}</p>}
+            {waiting && !live.stoppedChecking && <p className="room-waiting">{t('waitingHint')}</p>}
+            {savedLectureBanners}
             {error && !snapshot && <JoinRoomForm page={page} />}
             {translations.hasFailures && (
               <button type="button" onClick={translations.retry}>
@@ -584,7 +628,8 @@ export function StudentRoom({ code }: { code: string }) {
           <TranslatedByBadge provider={translations.translatedBy} page={page} />
         </p>
       )}
-      {waiting && <p className="room-waiting">{t('waitingHint')}</p>}
+      {waiting && !live.stoppedChecking && <p className="room-waiting">{t('waitingHint')}</p>}
+      {savedLectureBanners}
       {error && !snapshot && <JoinRoomForm page={page} />}
       {translations.hasFailures && (
         <button type="button" onClick={translations.retry}>

@@ -23,7 +23,9 @@ it('validates a local JSON file before replacing the lecture', async () => {
   fireEvent.change(screen.getByLabelText('Import lecture JSON'), {
     target: { files: [{ size: 200, text: async () => roomJson(state) }] },
   });
-  await waitFor(() => expect(onImport).toHaveBeenCalledWith({ entries: state.entries, selectedLangs: ['ar'] }));
+  await waitFor(() =>
+    expect(onImport).toHaveBeenCalledWith({ entries: state.entries, selectedLangs: ['ar'], studentLinks: [] })
+  );
   expect(screen.queryByRole('alert')).toBeNull();
 });
 

@@ -74,6 +74,24 @@ export interface RoomAlias {
   limit: StudentLimit;
 }
 
+/**
+ * A lecture file's list of the room's student links and their limits (the room's own code is
+ * `full`). A student who opens the file later on a link whose room has ended gets that link's
+ * limit from here. Malformed or extra items are dropped, never an error: the list is optional.
+ */
+export function parseStudentLinks(value: unknown): RoomAlias[] {
+  if (!Array.isArray(value)) return [];
+  const links: RoomAlias[] = [];
+  for (const item of value.slice(0, MAX_ROOM_ALIASES + 1)) {
+    if (!item || typeof item !== 'object') continue;
+    const { code, limit } = item as Record<string, unknown>;
+    if (typeof code !== 'string' || !isStudentLimit(limit)) continue;
+    const clean = normalizeRoomCode(code);
+    if (validRoomCode(clean) && !links.some((link) => link.code === clean)) links.push({ code: clean, limit });
+  }
+  return links;
+}
+
 /** Sent to one student before their first snapshot: the limit of the code they joined with. */
 export interface RoomAccess {
   limit: StudentLimit;
@@ -241,13 +259,20 @@ export function applyPatch<T extends LectureState>(state: T, patch: RoomPatch): 
   return { ...state, ...rest, entries: [...entries.values()] };
 }
 
-// Portable data only: never export the teacher credential or a live room identity.
-export function roomJson(state: Pick<LectureState, 'entries' | 'selectedLangs'>): string {
+/** A lecture file's optional list of student links (teacher exports from a room only) */
+export interface LectureFileLinks {
+  studentLinks?: RoomAlias[];
+}
+
+// Portable data only: never export the teacher credential or a live room identity. Student link
+// codes are not secret: students already have them.
+export function roomJson(state: Pick<LectureState, 'entries' | 'selectedLangs'> & LectureFileLinks): string {
   const file = {
     format: 'overheard-lecture',
     version: 1,
     exportedAt: new Date().toISOString(),
     selectedLangs: state.selectedLangs,
+    ...(state.studentLinks?.length ? { studentLinks: state.studentLinks } : {}),
     entries: state.entries,
   };
   const pretty = JSON.stringify(file, null, 2);
@@ -257,11 +282,18 @@ export function roomJson(state: Pick<LectureState, 'entries' | 'selectedLangs'>)
   throw new Error('This lecture exceeds the 8 MB file limit. Your transcript is still open.');
 }
 
-export function parseRoomJson(text: string): Pick<LectureState, 'entries' | 'selectedLangs'> {
+export function parseRoomJson(
+  text: string
+): Pick<LectureState, 'entries' | 'selectedLangs'> & Required<LectureFileLinks> {
   if (new TextEncoder().encode(text).length > MAX_ROOM_FILE_BYTES)
     throw new Error('Room file is too large (8 MB maximum).');
   const input = record(JSON.parse(text));
   if (input.format !== 'overheard-lecture' || input.version !== 1)
     throw new Error('Choose an OverHeard lecture JSON file (version 1).');
-  return { entries: parseEntries(input.entries, 'file'), selectedLangs: parseLanguages(input.selectedLangs) };
+  return {
+    entries: parseEntries(input.entries, 'file'),
+    selectedLangs: parseLanguages(input.selectedLangs),
+    // Files from before student links, and files saved without a room, have none
+    studentLinks: parseStudentLinks(input.studentLinks),
+  };
 }

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Cloud, CloudDownload } from 'lucide-react';
 import { formatLectureFilename } from '../rooms/LectureFiles';
-import { parseRoomJson, roomJson, type LectureState } from '../rooms/protocol';
+import { parseRoomJson, roomJson, type LectureFileLinks, type LectureState } from '../rooms/protocol';
 import { isGoogleDriveConfigured } from '../lib/googleConfig';
 import {
   createDriveFolder,
@@ -24,7 +24,7 @@ import {
 import { DriveSaveModal } from './DriveSaveModal';
 import { OFFLINE_TITLE, useOnline } from '../app/useOnline';
 
-type ParsedLecture = Pick<LectureState, 'entries' | 'selectedLangs'>;
+type ParsedLecture = ReturnType<typeof parseRoomJson>;
 
 interface OpenJsonFromDriveButtonProps<T> {
   /** Turns the downloaded file into what the caller imports; throws a readable error when it can't */
@@ -37,6 +37,8 @@ interface OpenJsonFromDriveButtonProps<T> {
   className?: string;
   iconClassName?: string;
   label?: string;
+  /** Shown while the file opens */
+  busyLabel?: string;
   title?: string;
   pickerTitle?: string;
 }
@@ -52,6 +54,7 @@ export function OpenJsonFromDriveButton<T>({
   className,
   iconClassName,
   label = 'Open from Drive',
+  busyLabel = 'Opening...',
   title = 'Open a saved OverHeard JSON file from Google Drive',
   pickerTitle,
 }: OpenJsonFromDriveButtonProps<T>) {
@@ -89,7 +92,7 @@ export function OpenJsonFromDriveButton<T>({
       title={online ? title : OFFLINE_TITLE}
     >
       <CloudDownload className={iconClassName ?? 'w-3.5 h-3.5'} aria-hidden="true" />
-      <span>{busy ? 'Opening...' : label}</span>
+      <span>{busy ? busyLabel : label}</span>
     </button>
   );
 }
@@ -280,7 +283,7 @@ export const SaveJsonToDriveControl: React.FC<SaveJsonToDriveControlProps> = ({
 interface SaveLectureToDriveControlProps {
   label?: string;
   title?: string;
-  state: Pick<LectureState, 'entries' | 'selectedLangs'>;
+  state: Pick<LectureState, 'entries' | 'selectedLangs'> & LectureFileLinks;
   roomCode?: string | null;
   /** Defaults to the room code, or "local" without one */
   saveKey?: string;
