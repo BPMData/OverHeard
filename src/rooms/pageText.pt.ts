@@ -112,6 +112,8 @@ export const PORTUGUESE_TEXT: PageStrings = {
   edited: 'corrigido',
   editedTip: 'Seu professor corrigiu esta linha depois de dizê-la',
   translationUnavailable: 'tradução indisponível',
+  summaryLabel: 'Resumo da aula',
+  summaryNotSaid: 'Escrito por IA a partir da transcrição. Não foi dito em aula.',
   jumpToLatest: 'Ir para o mais recente',
 
   popOut: 'Abrir em janela flutuante',

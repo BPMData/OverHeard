@@ -9,7 +9,15 @@ import {
 import { speechLocality } from '../offline';
 import type { ConversationLanguage, LanguageCode } from '../types';
 import type { LectureEntry } from './lectureState';
-import { createLectureEntry, lectureReducer, loadLectureEntries, saveLectureEntries } from './lectureState';
+import {
+  createLectureEntry,
+  lectureReducer,
+  loadLectureEntries,
+  loadLectureSummary,
+  saveLectureEntries,
+  saveLectureSummary,
+} from './lectureState';
+import { joinSummaryPoints, summaryPoints, type LectureSummary } from '../summary/protocol';
 import { useLectureSpeech } from './useLectureSpeech';
 import { useLiveTranslations } from '../useLiveTranslations';
 
@@ -39,6 +47,13 @@ export function useLectureMode({
 }: UseLectureModeOptions) {
   const [entries, dispatch] = useReducer(lectureReducer, undefined, loadLectureEntries);
   const [uiError, setUiError] = useState('');
+  // The lecture's AI summary, shown above its first line; it travels with exports and rooms
+  const [summary, setSummaryState] = useState<LectureSummary | null>(loadLectureSummary);
+  const [summaryFailedLangs, setSummaryFailedLangs] = useState<Partial<Record<LanguageCode, boolean>>>({});
+  const setSummary = useCallback((next: LectureSummary | null) => {
+    setSummaryState(next);
+    setSummaryFailedLangs({});
+  }, []);
 
   const inFlightRef = useRef<Set<string>>(new Set());
   const generation = useRef(0);
@@ -64,6 +79,9 @@ export function useLectureMode({
   useEffect(() => {
     saveLectureEntries(entries);
   }, [entries]);
+  useEffect(() => {
+    saveLectureSummary(summary);
+  }, [summary]);
 
   // Stop active lecture microphone if user leaves Lecture mode or closes Conversation view
   useEffect(() => {
@@ -100,6 +118,36 @@ export function useLectureMode({
       }
     }
   }, [active, entries, selectedLangs, translate]);
+
+  // Translate the summary into every caption language, one point at a time (the translator takes
+  // up to 500 characters at once), like any other line
+  useEffect(() => {
+    if (!active || !summary) return;
+    for (const code of selectedLangs) {
+      if (summary.translations[code] || summaryFailedLangs[code]) continue;
+      const { english, createdAt } = summary;
+      const key = `summary:${createdAt}:${code}:${english}`;
+      if (inFlightRef.current.has(key)) continue;
+      inFlightRef.current.add(key);
+      const startedGeneration = generation.current;
+      void Promise.all(summaryPoints(english).map((point) => translate(point, code, 'en'))).then(
+        (points) => {
+          if (generation.current !== startedGeneration) return;
+          inFlightRef.current.delete(key);
+          setSummaryState((current) =>
+            current && current.english === english && current.createdAt === createdAt
+              ? { ...current, translations: { ...current.translations, [code]: joinSummaryPoints(points) } }
+              : current
+          );
+        },
+        () => {
+          if (generation.current !== startedGeneration) return;
+          inFlightRef.current.delete(key);
+          setSummaryFailedLangs((failed) => ({ ...failed, [code]: true }));
+        }
+      );
+    }
+  }, [active, summary, summaryFailedLangs, selectedLangs, translate]);
 
   const start = useCallback(() => {
     onStartAttempt?.();
@@ -153,14 +201,19 @@ export function useLectureMode({
       generation.current++;
       inFlightRef.current.clear();
       dispatch({ type: 'clear' });
+      setSummary(null);
     }
-  }, []);
+  }, [setSummary]);
 
+  /** `summary`: the new lecture's summary (null for none); leave it out to keep the current one */
   const replace = useCallback(
-    (nextEntries: LectureEntry[], options?: { preserveIds?: boolean }) => {
+    (nextEntries: LectureEntry[], options?: { preserveIds?: boolean; summary?: LectureSummary | null }) => {
       speech.stop();
       generation.current++;
       inFlightRef.current.clear();
+      if (options?.summary !== undefined) setSummary(options.summary);
+      // A summary still translating starts over (the generation changed)
+      else setSummaryFailedLangs({});
       dispatch({
         type: 'replace',
         entries: options?.preserveIds
@@ -172,11 +225,14 @@ export function useLectureMode({
             })),
       });
     },
-    [speech.stop]
+    [speech.stop, setSummary]
   );
 
   return {
     entries,
+    summary,
+    summaryFailedLangs,
+    setSummary,
     speech,
     liveTranslations,
     uiError,

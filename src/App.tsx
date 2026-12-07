@@ -12,7 +12,7 @@ import { MAX_LANGUAGES } from './constants';
 import { prepareOnDeviceTranslators } from './onDevice';
 import type { ConversationLanguage, LanguageCode } from './types';
 import { translateConversationMessage } from './conversation/translateMessage';
-import { saveLectureEntries, type LectureEntry } from './conversation/lectureState';
+import { saveLectureEntries, saveLectureSummary, type LectureEntry } from './conversation/lectureState';
 import { ConversationMode } from './components/ConversationMode';
 import { updateConversationSettings, useConversationSettings } from './components/useConversationSettings';
 import { LectureControlsSetting } from './components/LectureControlsSetting';
@@ -45,6 +45,7 @@ import { TestInputBar } from './captions/TestInputBar';
 import { BringOverOffer } from './captions/BringOverOffer';
 import { useBringOverOffer } from './captions/useBringOverOffer';
 import { PastePage } from './paste/PastePage';
+import type { LectureSummary } from './summary/protocol';
 import { onPastePageRequest } from './paste/PasteTextButton';
 
 export default function App() {
@@ -81,7 +82,11 @@ export default function App() {
   const [isTestBarOpen, setIsTestBarOpen] = useState<boolean>(false);
   const [importError, setImportError] = useState<string>('');
   const [driveNotice, setDriveNotice] = useState<DriveNotice | null>(null);
-  const [importedLecture, setImportedLecture] = useState<{ seq: number; entries: LectureEntry[] } | null>(null);
+  const [importedLecture, setImportedLecture] = useState<{
+    seq: number;
+    entries: LectureEntry[];
+    summary?: LectureSummary | null;
+  } | null>(null);
   const importSeqRef = useRef<number>(0);
 
   // Speech recognition & permission states
@@ -210,9 +215,10 @@ export default function App() {
   );
 
   const applyImportedLecture = useCallback(
-    (imported: { entries: LectureEntry[]; selectedLangs: LanguageCode[] }) => {
+    (imported: { entries: LectureEntry[]; selectedLangs: LanguageCode[]; summary: LectureSummary | null }) => {
       setImportError('');
       saveLectureEntries(imported.entries);
+      saveLectureSummary(imported.summary);
       updateConversationSettings(
         (current) => (current.mode === 'lecture' ? current : { ...current, mode: 'lecture' }),
         languagesOrLast[0]
@@ -226,7 +232,7 @@ export default function App() {
       stopListening();
       closePipForConversation();
       setMicPermissionDenied(false);
-      setImportedLecture({ seq: ++importSeqRef.current, entries: imported.entries });
+      setImportedLecture({ seq: ++importSeqRef.current, entries: imported.entries, summary: imported.summary });
       setConversationVisited(true);
       setDisplayMode('conversation');
     },

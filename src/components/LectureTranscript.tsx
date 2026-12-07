@@ -15,6 +15,8 @@ import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
 import { AskAiButtons } from '../rooms/AskAiButtons';
 import type { AskAiKind } from '../rooms/askAiMode';
 import type { LectureEntry } from '../conversation/lectureState';
+import type { LectureSummary } from '../summary/protocol';
+import { SummaryRow } from '../summary/SummaryRow';
 import type { ActivePlayback } from '../tts/useSpeechPlayback';
 import type { ConversationLanguage, LanguageCode } from '../types';
 
@@ -45,6 +47,13 @@ interface LectureTranscriptProps {
   onStopPlayback?: () => void;
   /** Student pages: Ask AI study buttons on each finished line. Must open its tab synchronously. */
   onAskAi?: (entryId: string, kind: AskAiKind) => void;
+  /** The lecture's AI summary, shown above the first line */
+  summary?: LectureSummary | null;
+  summaryFailedLangs?: Partial<Record<LanguageCode, boolean>>;
+  /** Teacher pages: a summary is being written */
+  summaryWriting?: boolean;
+  /** Teacher pages: out-of-date note, Make again and Remove */
+  summaryNote?: ReactNode;
 }
 
 function formatLectureTime(timestamp: number): string {
@@ -77,6 +86,10 @@ export function LectureTranscript({
   onTogglePause,
   onStopPlayback,
   onAskAi,
+  summary = null,
+  summaryFailedLangs,
+  summaryWriting = false,
+  summaryNote,
 }: LectureTranscriptProps) {
   const { t } = page;
   const [typedLine, setTypedLine] = useState('');
@@ -226,6 +239,17 @@ export function LectureTranscript({
               ))}
             </>
           )}
+
+          <SummaryRow
+            summary={summary}
+            selectedLangs={selectedLangs}
+            failedLangs={summaryFailedLangs}
+            fontSize={fontSize}
+            stacked={stacked}
+            page={page}
+            writing={summaryWriting}
+            teacherNote={summaryNote}
+          />
 
           {/* Empty Zero-State */}
           {entries.length === 0 && !hasInterim && (

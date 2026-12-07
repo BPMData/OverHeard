@@ -7,6 +7,7 @@ import { intFromEnv } from './server/config.ts';
 import { buildProviderChain } from './server/mt.ts';
 import { shortLinkBase } from './server/shortLink.ts';
 import { reportOptionsFromEnv } from './server/report.ts';
+import { summaryOptionsFromEnv } from './server/summary.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -49,6 +50,10 @@ const MT_PROVIDER = MT_CHAIN[0];
 // "Something not working?" reports (see docs/REPORTS.md). Both delivery paths are optional.
 const REPORT_OPTIONS = reportOptionsFromEnv(process.env);
 
+// End-of-lecture summaries by Claude Haiku 5.5 through OpenRouter (see server/summary.ts). Off,
+// with the button hidden, until OPENROUTER_API_KEY is set.
+const SUMMARY_OPTIONS = summaryOptionsFromEnv(process.env);
+
 export async function startServer({ port = PORT }: { port?: number } = {}) {
   const distPath = path.join(__dirname, 'dist');
   const isProd =
@@ -71,6 +76,7 @@ export async function startServer({ port = PORT }: { port?: number } = {}) {
       shortLinkBase: SHORT_LINK_BASE,
     },
     report: REPORT_OPTIONS,
+    summary: SUMMARY_OPTIONS,
   });
 
   if (!isProd) {

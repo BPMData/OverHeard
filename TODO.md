@@ -43,10 +43,12 @@ OpenRouter (`https://openrouter.ai/api/v1/chat/completions`) as `anthropic/claud
 `OPENROUTER_API_KEY`, and `server/visionConfig.ts` keeps the model settings in config. In AllHail's
 bake-offs (its `PLAN.md`) Haiku answered in about 0.5 s and gave the most natural answers.
 
-- [ ] Send `reasoning: { enabled: false }`: with thinking on, Haiku can think until it runs out of
+Lecture summaries are built (`docs/SUMMARIES.md`, `server/summary.ts`); practice questions are not.
+
+- [x] Send `reasoning: { enabled: false }`: with thinking on, Haiku can think until it runs out of
       room and return nothing (AllHail).
-- [ ] Haiku made confident factual slips in AllHail (wrong titles, wrong series numbers). Tell it to
-      use only what the transcript says, and try the prompts on a few real exported lectures before
+- [ ] Haiku made confident factual slips in AllHail (wrong titles, wrong series numbers). The summary
+      prompt tells it to use only what the transcript says (done). Still to do: try the prompts on a few real exported lectures before
       release (summary and both kinds of questions), checking each fact against the transcript.
 - [ ] Run a text bake-off before or soon after release, like AllHail's `tools/vision-bakeoff/`: a few
       real exported lectures, the summary and both kinds of questions, from Haiku 5.5 and cheaper or
@@ -54,10 +56,10 @@ bake-offs (its `PLAN.md`) Haiku answered in about 0.5 s and gave the most natura
       blind against the transcript, and compare cost and speed per lecture.
 - [ ] Decide whether to keep a fallback model for Haiku outages, the way AllHail does (GLM 5.3 Flash,
       Gemini 3.5 Flash-Lite), or show "not available right now".
-- [ ] Add `OPENROUTER_API_KEY` to Secret Manager, `deploy.yml` (`--set-secrets`) and the
-      `overheard-run` service account, like the other secrets. Add a daily budget like
-      `CLOUD_TRANSLATE_DAILY_CHARS`. Without a key, the app still starts and these features are hidden
-      (`AGENTS.md`).
+- [x] `deploy.yml` attaches `OPENROUTER_API_KEY` once the secret exists; `SUMMARY_DAILY_LIMIT`
+      caps summaries per day. Without a key, the app still starts and summaries are hidden.
+- [ ] Owner: create the secret `overheard-openrouter-api-key` and grant access
+      (`docs/SUMMARIES.md`).
 - [ ] Measure the cost per lecture once the prompts exist. AllHail's photo answers cost a fraction of
       a cent each; a full lecture transcript is a longer input.
 
@@ -78,16 +80,17 @@ transcript, and asks for practice questions.
 **2. Lecture summary, generated once per lecture.** The teacher and every student get the same
 summary from one model call.
 
-- [ ] Decide when it is made: at **End room** (automatic), when the teacher clicks a button, or
-      the first time anyone asks (then shared).
-- [ ] Store it on the room (server memory, like the transcript) and send it to students as a
-      room event, so it reaches them without extra calls. It is lost on a restart unless it goes
-      into the JSON export / Drive save too, which seems right.
-- [ ] Translate the summary into each student's language with the existing MT path (cheap, and
-      cached per language) instead of asking the model once per language.
-- [ ] Decide whether the teacher can review or edit it before students see it.
-- [ ] Decide what happens when the transcript is edited or lines are deleted after the summary
-      was made (mark it out of date; let the teacher make it again).
+- [x] Made when the teacher clicks: one bar, when listening stops or the room ends (20+ lines),
+      makes the summary and then opens the Drive save window. Also File → Make summary.
+- [x] Stored on the room and sent with room updates, and saved at the top of the JSON export and
+      Drive save.
+- [x] Translated point by point with the existing MT path, not by the model.
+- [ ] Decide whether the teacher can review or edit it before students see it. Today it reaches a
+      live room at once; the teacher can remove it or make it again, but not edit it.
+- [x] Lines added or deleted afterwards mark it out of date (by line count); the teacher can make
+      it again. Editing a line's words doesn't.
+- [ ] A summary made after **End room** isn't sent to students (the room no longer takes updates);
+      it's only in the export.
 - [ ] Rooms that end after an hour drop the summary with the transcript; students who come back
       later need the teacher's export. Revisit with durable storage (`If many teachers use it`).
 
