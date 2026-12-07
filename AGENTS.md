@@ -34,8 +34,8 @@ a reference but must not be edited.
 - Keep all API keys server-only. Preserve graceful fallbacks when environment variables
   are missing; do not require new keys just to start the app. Production settings are all set
   by `deploy.yml`, so a deploy can create the service from scratch and nothing is hand-set in
-  the console: secrets (`GOOGLE_TRANSLATE_API_KEY`, `REPORT_RELAY_URL`, `REPORT_RELAY_SECRET`)
-  are attached from Secret Manager with `--set-secrets`; plain settings
+  the console: secrets (`GOOGLE_TRANSLATE_API_KEY`, `REPORT_RELAY_URL`, `REPORT_RELAY_SECRET`,
+  and `OPENROUTER_API_KEY` once its secret exists) are attached from Secret Manager with `--set-secrets`; plain settings
   (`CLOUD_TRANSLATE_DAILY_CHARS`, `SHORT_LINK_BASE`) with `--update-env-vars`; the service runs
   as `overheard-run`, which can read only OverHeard's own secrets (docs/REPORTS.md). Add any new
   production setting there too.

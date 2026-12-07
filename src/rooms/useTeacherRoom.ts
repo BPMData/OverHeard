@@ -136,7 +136,7 @@ async function request(path: string, method: string, body?: unknown, token?: str
 
 export function useTeacherRoom(
   state: LectureState,
-  onRestore?: (restored: Pick<LectureState, 'entries' | 'selectedLangs'>) => void
+  onRestore?: (restored: Pick<LectureState, 'entries' | 'selectedLangs' | 'summary'>) => void
 ) {
   const latest = useRef(state);
   latest.current = state;
@@ -257,16 +257,20 @@ export function useTeacherRoom(
         previous.interim === current.interim &&
         previous.liveTranslations === current.liveTranslations &&
         previous.isListening === current.isListening &&
+        (previous.summary ?? null) === (current.summary ?? null) &&
         Date.now() - lastSent < 10_000
       )
         return;
       const old = new Map(previous?.entries.map((entry) => [entry.id, entry]));
       const ids = new Set(current.entries.map((entry) => entry.id));
+      const { summary, ...rest } = current;
       const patch: RoomPatch = {
-        ...current,
+        ...rest,
         reset: !previous,
         entries: current.entries.filter((entry) => old.get(entry.id) !== entry),
         removedIds: [...old.keys()].filter((id) => !ids.has(id)),
+        // The summary goes out only when it changed, not with every update
+        ...(!previous || (previous.summary ?? null) !== (summary ?? null) ? { summary: summary ?? null } : {}),
       };
       pending = true;
       try {
@@ -378,9 +382,14 @@ export function useTeacherRoom(
               interim: '',
               liveTranslations: {},
               isListening: false,
+              summary: result.snapshot.summary ?? null,
             },
           };
-          onRestore?.({ entries: result.snapshot.entries, selectedLangs: result.snapshot.selectedLangs });
+          onRestore?.({
+            entries: result.snapshot.entries,
+            selectedLangs: result.snapshot.selectedLangs,
+            summary: result.snapshot.summary ?? null,
+          });
         } else {
           awaitingRestoreRef.current = false;
           rejoinedBaselineRef.current = null;

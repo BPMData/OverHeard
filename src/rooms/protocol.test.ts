@@ -22,12 +22,12 @@ describe('portable lecture data', () => {
     const json = roomJson(state);
     expect(json).not.toContain('secret');
     expect(json).not.toContain('classroom');
-    expect(parseRoomJson(json)).toEqual({ entries: [entry], selectedLangs: ['es'] });
+    expect(parseRoomJson(json)).toEqual({ entries: [entry], selectedLangs: ['es'], summary: null });
   });
   it('reopens a 2,001-line file while live rooms still stop at 2,000', () => {
     const entries = Array.from({ length: MAX_ROOM_ENTRIES + 1 }, (_, i) => ({ ...entry, id: String(i) }));
     const file = { entries, selectedLangs: ['es' as const] };
-    expect(parseRoomJson(roomJson(file))).toEqual(file);
+    expect(parseRoomJson(roomJson(file))).toEqual({ ...file, summary: null });
 
     const patch = { ...emptyLecture(), entries, removedIds: [] };
     expect(() => parsePatch(patch)).toThrow(/2000/);
@@ -79,5 +79,55 @@ describe('corrected lines', () => {
     expect(
       applyPatch({ ...emptyLecture(), entries: [{ ...edited, english: 'Before', edited: undefined }] }, patch).entries
     ).toEqual([edited]);
+  });
+});
+
+describe('lecture summaries', () => {
+  const summary = {
+    english: '- Plants make food from sunlight.\n- This is called photosynthesis.',
+    createdAt: 1_700_000_000_000,
+    lineCount: 24,
+    translations: { es: '- Las plantas hacen comida con la luz del sol.\n- Esto se llama fotosíntesis.' },
+  };
+
+  it('puts the summary at the top of the file and reads it back', () => {
+    const json = roomJson({ entries: [entry], selectedLangs: ['es'], summary });
+    expect(Object.keys(JSON.parse(json))).toEqual([
+      'format',
+      'version',
+      'summary',
+      'exportedAt',
+      'selectedLangs',
+      'entries',
+    ]);
+    expect(parseRoomJson(json)).toEqual({ entries: [entry], selectedLangs: ['es'], summary });
+  });
+
+  it('still opens files from before summaries, and leaves no summary key when there is none', () => {
+    const old = JSON.stringify({ format: 'overheard-lecture', version: 1, entries: [entry], selectedLangs: ['es'] });
+    expect(parseRoomJson(old).summary).toBeNull();
+    expect(JSON.parse(roomJson({ entries: [entry], selectedLangs: ['es'], summary: null }))).not.toHaveProperty(
+      'summary'
+    );
+  });
+
+  it('rejects a malformed summary and drops languages it does not know', () => {
+    const file = (value: unknown) =>
+      JSON.stringify({ format: 'overheard-lecture', version: 1, entries: [], selectedLangs: [], summary: value });
+    expect(() => parseRoomJson(file({ ...summary, english: '' }))).toThrow(/summary/);
+    expect(() => parseRoomJson(file({ ...summary, lineCount: 2.5 }))).toThrow(/summary/);
+    expect(() => parseRoomJson(file({ ...summary, english: 'x'.repeat(5000) }))).toThrow();
+    expect(parseRoomJson(file({ ...summary, translations: { xx: 'nope', es: 'sí' } })).summary?.translations).toEqual({
+      es: 'sí',
+    });
+  });
+
+  it('sends a summary in a room update only when it is there, and null removes it', () => {
+    const base = { ...emptyLecture(), entries: [], removedIds: [] };
+    expect(parsePatch(base)).not.toHaveProperty('summary');
+    const withSummary = applyPatch(emptyLecture(), parsePatch({ ...base, summary }));
+    expect(withSummary.summary).toEqual(summary);
+    expect(applyPatch(withSummary, parsePatch(base)).summary).toEqual(summary);
+    expect(applyPatch(withSummary, parsePatch({ ...base, summary: null })).summary).toBeNull();
   });
 });

@@ -55,6 +55,7 @@ export function LectureToolbar({
   lectureLangs,
   lectureReadAloud,
   setLectureReadAloud,
+  summaryTools,
 }: Props) {
   const driveArchive = (className: string) => (
     <>
@@ -81,7 +82,7 @@ export function LectureToolbar({
         hasExistingEntries={() => lecture.entries.length > 0}
         onImport={(imported, file) => {
           setUiError('');
-          lecture.replace(imported.entries);
+          lecture.replace(imported.entries, { summary: imported.summary });
           onSetLanguages?.(imported.selectedLangs);
           setDriveStatus({
             message: `Opened "${file.name}" from Google Drive.`,
@@ -109,7 +110,7 @@ export function LectureToolbar({
           onRoomCodeChange={handleRoomCodeChange}
           onSetupClosed={cancelStartAfterRoom}
           onRestore={(restored) => {
-            lecture.replace(restored.entries, { preserveIds: true });
+            lecture.replace(restored.entries, { preserveIds: true, summary: restored.summary ?? null });
             if (restored.selectedLangs.length > 0) onSetLanguages?.(restored.selectedLangs);
           }}
         />
@@ -141,6 +142,7 @@ export function LectureToolbar({
               settings={settings}
               setSettings={setSettings}
               fileMenuExtras={driveArchive('oh-menu-item')}
+              summaryTools={summaryTools}
             />
           </div>
         )}

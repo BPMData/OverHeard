@@ -106,6 +106,8 @@ export const SPANISH_TEXT: PageStrings = {
   edited: 'corregido',
   editedTip: 'Tu maestro corrigió esta línea después de decirla',
   translationUnavailable: 'traducción no disponible',
+  summaryLabel: 'Resumen de la clase',
+  summaryNotSaid: 'Escrito por IA a partir de la transcripción. No se dijo en clase.',
   jumpToLatest: 'Ir a lo más reciente',
 
   popOut: 'Abrir en ventana flotante',

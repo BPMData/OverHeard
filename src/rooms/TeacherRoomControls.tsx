@@ -58,7 +58,7 @@ export function TeacherRoomControls({
   guideSetup?: boolean;
   archiveControls?: ReactNode;
   showSetup?: boolean;
-  onRestore?: (restored: Pick<LectureState, 'entries' | 'selectedLangs'>) => void;
+  onRestore?: (restored: Pick<LectureState, 'entries' | 'selectedLangs' | 'summary'>) => void;
   onRoomCodeChange?: (code: string | null) => void;
   /** The Create or Rejoin form closed without a room being made */
   onSetupClosed?: () => void;

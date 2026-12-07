@@ -7,7 +7,7 @@ node --version
 PORT_URL="http://localhost:3000"
 LOG="$(mktemp)"
 
-REPORT_RELAY_URL= REPORT_RELAY_SECRET= MT_PROVIDER=gtx NODE_ENV=production node server.ts >"$LOG" 2>&1 &
+REPORT_RELAY_URL= REPORT_RELAY_SECRET= OPENROUTER_API_KEY= MT_PROVIDER=gtx NODE_ENV=production node server.ts >"$LOG" 2>&1 &
 SERVER_PID=$!
 trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
 
@@ -38,6 +38,12 @@ echo "no consent -> $code"; [ "$code" = "400" ]
 code="$(curl -s -o /dev/null -w '%{http_code}' -X POST "$PORT_URL/api/report" \
   -H 'Content-Type: application/json' -d '{"category":"translation","consent":true}')"
 echo "not configured -> $code"; [ "$code" = "503" ]
+
+echo "--- lecture summaries: hidden and refused without OPENROUTER_API_KEY"
+curl -sf "$PORT_URL/api/summary/status" | grep -q '"available":false'
+code="$(curl -s -o /dev/null -w '%{http_code}' -X POST "$PORT_URL/api/summary" \
+  -H 'Content-Type: application/json' -d '{"lines":["one"]}')"
+echo "summary not configured -> $code"; [ "$code" = "503" ]
 
 echo "--- production shell, cache headers and offline engines"
 node --input-type=module <<'NODE'

@@ -6,15 +6,19 @@ import { registerMtRoutes } from './routes/mt.ts';
 import type { MtRouteOptions } from './routes/mt.ts';
 import { registerReportRoutes } from './report.ts';
 import type { ReportRouteOptions } from './report.ts';
+import { DEFAULT_SUMMARY_MODEL, registerSummaryRoutes } from './summary.ts';
+import type { SummaryRouteOptions } from './summary.ts';
 
 interface CreateAppOptions {
   trustProxyHops: number;
   mt: MtRouteOptions;
   report: ReportRouteOptions;
+  /** Leave out for no summaries (as without OPENROUTER_API_KEY) */
+  summary?: SummaryRouteOptions;
   distPath?: string;
 }
 
-export function createApp({ trustProxyHops, mt, report, distPath }: CreateAppOptions) {
+export function createApp({ trustProxyHops, mt, report, summary, distPath }: CreateAppOptions) {
   const app = express();
   // Trust only the proxy hops we expect in front of us (Cloud Run's front end is one)
   app.set('trust proxy', trustProxyHops);
@@ -29,6 +33,8 @@ export function createApp({ trustProxyHops, mt, report, distPath }: CreateAppOpt
   app.use('/api/rooms', rooms.router);
   // Before the shared 16 kB body limit: a report in another script can be larger than that.
   const closeReports = registerReportRoutes(app, report);
+  // Also before it: a lecture transcript is larger too
+  const closeSummaries = registerSummaryRoutes(app, summary ?? { model: DEFAULT_SUMMARY_MODEL, dailyLimit: 0 });
   app.use(express.json({ limit: '16kb' }));
 
   const closeMt = registerMtRoutes(app, mt);
@@ -62,6 +68,7 @@ export function createApp({ trustProxyHops, mt, report, distPath }: CreateAppOpt
     close() {
       closeMt();
       closeReports();
+      closeSummaries();
       rooms.close();
     },
   };

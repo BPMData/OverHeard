@@ -13,6 +13,8 @@ import {
 } from '../translation/useLanguagesNeedingOnline';
 import { useWakeLock } from '../wakeLock';
 import { useLectureWorkspace } from '../conversation/useLectureWorkspace';
+import type { LectureSummary } from '../summary/protocol';
+import { SummaryOffer } from '../summary/SummaryOffer';
 import { useTwoWayWorkspace } from '../conversation/useTwoWayWorkspace';
 import { piperClient } from '../tts/piperClient';
 import { BROWSER_VOICE_ID, useVoicePreferences } from '../tts/voices';
@@ -62,7 +64,8 @@ export interface ConversationModeProps {
   /** The on-device download progress panel (renders nothing when idle) */
   packPanel?: React.ReactNode;
   /** Lecture imported from the base web-page */
-  importedLecture?: { seq: number; entries: LectureEntry[] } | null;
+  /** `summary` undefined keeps the lecture's current summary; null removes it */
+  importedLecture?: { seq: number; entries: LectureEntry[]; summary?: LectureSummary | null } | null;
   /** The view that `onExit` returns to, named on the exit button */
   returnView?: 'columns' | 'subtitle';
 }
@@ -353,6 +356,8 @@ export function ConversationMode({
                     'Speech recognition is unavailable. Open ⚙ to type a line instead.'}
                 </p>
               )}
+              {lectureWorkspace.summaryTools.busy && <p role="status">Writing a summary of the lecture…</p>}
+              {lectureWorkspace.summaryTools.error && <p role="alert">{lectureWorkspace.summaryTools.error}</p>}
             </>
           }
         />
@@ -367,6 +372,7 @@ export function ConversationMode({
           fontSize={fontSize}
           isDark={isDark}
           lecturePlayback={lecturePlayback}
+          summaryTools={lectureWorkspace.summaryTools}
         />
       ) : faceToFace ? (
         <FaceToFaceView
@@ -427,6 +433,15 @@ export function ConversationMode({
         <LectureControlsSetting initialLanguage={initialLanguage} />
       </VoiceSettingsModal>
       <AboutModal isOpen={isGuideOpen} onClose={() => setIsGuideOpen(false)} />
+      {isLecture && lectureWorkspace.summaryTools.offerVisible && (
+        <SummaryOffer
+          lineCount={lecture.entries.length}
+          outOfDate={lectureWorkspace.summaryTools.outOfDate}
+          onMake={() => void lectureWorkspace.summaryTools.make()}
+          onDismiss={lectureWorkspace.summaryTools.dismissOffer}
+          phone={phone}
+        />
+      )}
     </div>
   );
 }

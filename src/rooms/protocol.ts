@@ -1,5 +1,6 @@
 import type { LectureEntry } from '../conversation/lectureState.ts';
 import type { LanguageCode } from '../types.ts';
+import { MAX_SUMMARY_CHARS, type LectureSummary } from '../summary/protocol.ts';
 
 export const ROOM_LANGUAGES = [
   'es',
@@ -85,6 +86,8 @@ export interface LectureState {
   interim: string;
   liveTranslations: Partial<Record<LanguageCode, string>>;
   isListening: boolean;
+  /** An AI summary of the lecture, shown above its first line. Absent or null: none. */
+  summary?: LectureSummary | null;
 }
 
 export interface RoomSnapshot extends LectureState {
@@ -134,6 +137,8 @@ export interface RoomRejoinResponse {
 
 export interface RoomPatch extends Omit<LectureState, 'entries'> {
   reset?: boolean;
+  /** Sent only when it changed: absent keeps the summary students have, null removes it */
+  summary?: LectureSummary | null;
   entries: LectureEntry[];
   removedIds: string[];
 }
@@ -209,6 +214,30 @@ export function parseEntries(value: unknown, source: 'live' | 'file' = 'live'): 
   });
 }
 
+/** A lecture summary from a room update or a file; anything malformed is an error. */
+export function parseSummary(value: unknown): LectureSummary {
+  const input = record(value);
+  const english = boundedText(input.english, MAX_SUMMARY_CHARS).trim();
+  const { createdAt, lineCount } = input;
+  if (
+    !english ||
+    typeof createdAt !== 'number' ||
+    !Number.isFinite(createdAt) ||
+    Math.abs(createdAt) > 8.64e15 ||
+    typeof lineCount !== 'number' ||
+    !Number.isInteger(lineCount) ||
+    lineCount < 0
+  )
+    throw new Error('Invalid lecture summary.');
+  const translations: LectureSummary['translations'] = {};
+  const rawTranslations = record(input.translations ?? {});
+  for (const code of ROOM_LANGUAGES) {
+    const text = rawTranslations[code];
+    if (text !== undefined) translations[code] = boundedText(text, MAX_SUMMARY_CHARS * 3);
+  }
+  return { english, createdAt, lineCount, translations };
+}
+
 export function parsePatch(value: unknown): RoomPatch {
   const input = record(value);
   if (
@@ -226,6 +255,7 @@ export function parsePatch(value: unknown): RoomPatch {
     interim: boundedText(input.interim, 2000),
     liveTranslations: parseTranslations(input.liveTranslations),
     isListening: input.isListening,
+    ...('summary' in input ? { summary: input.summary === null ? null : parseSummary(input.summary) } : {}),
   };
 }
 
@@ -241,11 +271,16 @@ export function applyPatch<T extends LectureState>(state: T, patch: RoomPatch): 
   return { ...state, ...rest, entries: [...entries.values()] };
 }
 
+/** What a lecture file holds */
+export type LectureFile = Pick<LectureState, 'entries' | 'selectedLangs' | 'summary'>;
+
 // Portable data only: never export the teacher credential or a live room identity.
-export function roomJson(state: Pick<LectureState, 'entries' | 'selectedLangs'>): string {
+export function roomJson(state: LectureFile): string {
   const file = {
     format: 'overheard-lecture',
     version: 1,
+    // At the top, so anyone opening the file sees what the lecture was about first
+    ...(state.summary ? { summary: state.summary } : {}),
     exportedAt: new Date().toISOString(),
     selectedLangs: state.selectedLangs,
     entries: state.entries,
@@ -257,11 +292,18 @@ export function roomJson(state: Pick<LectureState, 'entries' | 'selectedLangs'>)
   throw new Error('This lecture exceeds the 8 MB file limit. Your transcript is still open.');
 }
 
-export function parseRoomJson(text: string): Pick<LectureState, 'entries' | 'selectedLangs'> {
+export function parseRoomJson(text: string): Pick<LectureState, 'entries' | 'selectedLangs'> & {
+  summary: LectureSummary | null;
+} {
   if (new TextEncoder().encode(text).length > MAX_ROOM_FILE_BYTES)
     throw new Error('Room file is too large (8 MB maximum).');
   const input = record(JSON.parse(text));
   if (input.format !== 'overheard-lecture' || input.version !== 1)
     throw new Error('Choose an OverHeard lecture JSON file (version 1).');
-  return { entries: parseEntries(input.entries, 'file'), selectedLangs: parseLanguages(input.selectedLangs) };
+  return {
+    entries: parseEntries(input.entries, 'file'),
+    selectedLangs: parseLanguages(input.selectedLangs),
+    // Files from before summaries have none
+    summary: input.summary === undefined || input.summary === null ? null : parseSummary(input.summary),
+  };
 }

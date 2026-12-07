@@ -4,6 +4,7 @@ import { useLiveTranslations } from '../useLiveTranslations';
 import { useDeviceFirstTranslator } from '../translation/useDeviceFirstTranslator';
 import { createStudentTranslator } from './translateStudent';
 import type { RoomSnapshot } from './protocol';
+import { joinSummaryPoints, summaryPoints, type LectureSummary } from '../summary/protocol';
 
 export function useStudentTranslations(
   snapshot: RoomSnapshot | null,
@@ -33,12 +34,14 @@ export function useStudentTranslations(
   }, [onDeviceOnly]);
   const keyFor = (text: string) => `${language}\0${text}`;
 
-  // Translate recent lines first, with a bounded queue for late joins and language changes.
-  // A missing teacher translation is pending, not a reason to duplicate its request.
+  // Translate the summary first (it sits above the first line), then recent lines, with a bounded
+  // queue for late joins and language changes. A missing teacher translation of a line is
+  // pending, not a reason to duplicate its request.
   useEffect(() => {
     if (!snapshot || language === 'en') return;
+    const summary = snapshot.summary;
+    const texts = summary && !summary.translations[language] ? summaryPoints(summary.english) : [];
     for (const entry of [...snapshot.entries].reverse()) {
-      if (pending.current.size >= 3) break;
       if (
         entry.translations[language] ||
         (snapshot.teacherOnline &&
@@ -47,10 +50,14 @@ export function useStudentTranslations(
           !entry.failedLangs[language])
       )
         continue;
-      const key = keyFor(entry.english);
+      texts.push(entry.english);
+    }
+    for (const text of texts) {
+      if (pending.current.size >= 3) break;
+      const key = keyFor(text);
       if (results.current.has(key) || pending.current.has(key)) continue;
       pending.current.add(key);
-      void translate(entry.english, language)
+      void translate(text, language)
         .then(
           (value) => results.current.set(key, value),
           (error) => {
@@ -89,11 +96,28 @@ export function useStudentTranslations(
       }) || [],
     [snapshot?.entries, language, version]
   );
+  // The summary in this page's language: the teacher's translation, or this page's own
+  const summary = useMemo((): { summary: LectureSummary | null; failed: boolean } => {
+    const source = snapshot?.summary ?? null;
+    if (!source || language === 'en' || source.translations[language]) return { summary: source, failed: false };
+    const points = summaryPoints(source.english).map((point) => results.current.get(`${language}\0${point}`));
+    if (points.some((point) => point === null)) return { summary: source, failed: true };
+    if (points.some((point) => point === undefined)) return { summary: source, failed: false };
+    return {
+      summary: {
+        ...source,
+        translations: { ...source.translations, [language]: joinSummaryPoints(points as string[]) },
+      },
+      failed: false,
+    };
+  }, [snapshot?.summary, language, version]);
   const liveText = language === 'en' ? '' : snapshot?.liveTranslations[language] || studentLive[language] || '';
   return {
     translate,
     translatedBy,
     entries,
+    summary: summary.summary,
+    summaryFailedLangs: language !== 'en' && summary.failed ? { [language]: true } : {},
     liveTranslations: language === 'en' ? {} : { [language]: liveText },
     hasFailures:
       language !== 'en' && entries.some((entry) => !entry.translations[language] && entry.failedLangs[language]),
