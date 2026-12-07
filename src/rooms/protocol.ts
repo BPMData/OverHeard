@@ -264,9 +264,12 @@ export interface LectureFileLinks {
   studentLinks?: RoomAlias[];
 }
 
+/** What a lecture file holds */
+export type LectureFile = Pick<LectureState, 'entries' | 'selectedLangs'> & LectureFileLinks;
+
 // Portable data only: never export the teacher credential or a live room identity. Student link
 // codes are not secret: students already have them.
-export function roomJson(state: Pick<LectureState, 'entries' | 'selectedLangs'> & LectureFileLinks): string {
+export function roomJson(state: LectureFile): string {
   const file = {
     format: 'overheard-lecture',
     version: 1,

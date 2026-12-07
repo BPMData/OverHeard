@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { exportFileName } from '../lib/exportFileName';
 import { ENGLISH_PAGE, type PageText } from './pageText';
-import { MAX_ROOM_FILE_BYTES, parseRoomJson, roomJson, type LectureFileLinks, type LectureState } from './protocol';
+import { MAX_ROOM_FILE_BYTES, parseRoomJson, roomJson, type LectureFile } from './protocol';
 
 /** Lecture exports (teacher and student): overheard_lecture[_<room>]_<YYYY-MM-DD>.json */
 export function formatLectureFilename(roomCode?: string | null, date: Date = new Date()): string {
@@ -14,7 +14,7 @@ export function ExportLectureButton({
   className,
   page = ENGLISH_PAGE,
 }: {
-  state: Pick<LectureState, 'entries' | 'selectedLangs'> & LectureFileLinks;
+  state: LectureFile;
   roomCode?: string | null;
   className?: string;
   page?: PageText;
@@ -57,7 +57,7 @@ export function LectureFiles({
   roomCode,
   itemClassName,
 }: {
-  state: Pick<LectureState, 'entries' | 'selectedLangs'> & LectureFileLinks;
+  state: LectureFile;
   onImport: (value: ReturnType<typeof parseRoomJson>) => void;
   roomCode?: string | null;
   itemClassName?: string;

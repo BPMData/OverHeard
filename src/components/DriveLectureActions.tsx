@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Cloud, CloudDownload } from 'lucide-react';
 import { formatLectureFilename } from '../rooms/LectureFiles';
-import { parseRoomJson, roomJson, type LectureFileLinks, type LectureState } from '../rooms/protocol';
+import { parseRoomJson, roomJson, type LectureFile, type LectureState } from '../rooms/protocol';
 import { isGoogleDriveConfigured } from '../lib/googleConfig';
 import {
   createDriveFolder,
@@ -283,7 +283,7 @@ export const SaveJsonToDriveControl: React.FC<SaveJsonToDriveControlProps> = ({
 interface SaveLectureToDriveControlProps {
   label?: string;
   title?: string;
-  state: Pick<LectureState, 'entries' | 'selectedLangs'> & LectureFileLinks;
+  state: LectureFile;
   roomCode?: string | null;
   /** Defaults to the room code, or "local" without one */
   saveKey?: string;
