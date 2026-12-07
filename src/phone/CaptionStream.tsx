@@ -34,6 +34,8 @@ interface CaptionStreamProps {
   activeId?: string | null;
   label?: string;
   page?: PageText;
+  /** Buttons under a finished line (not the live one), e.g. the Ask AI study buttons */
+  lineActions?: (lineId: string) => ReactNode;
 }
 
 function Text({
@@ -75,6 +77,7 @@ export function CaptionStream({
   activeId,
   label = 'Captions',
   page = ENGLISH_PAGE,
+  lineActions,
 }: CaptionStreamProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const following = useRef(true);
@@ -103,7 +106,7 @@ export function CaptionStream({
       </>
     );
     const className = `oh-stream-line${isLive ? ' is-live' : ''}${activeId === line.id ? ' is-reading' : ''}`;
-    return line.onTap ? (
+    const element = line.onTap ? (
       <button
         key={line.id}
         type="button"
@@ -117,6 +120,16 @@ export function CaptionStream({
       <div key={line.id} className={className}>
         {body}
       </div>
+    );
+    // Beside the line, not inside it: a tappable line is itself a button
+    const actions = !isLive && lineActions?.(line.id);
+    return actions ? (
+      <div key={line.id} className="oh-stream-item">
+        {element}
+        {actions}
+      </div>
+    ) : (
+      element
     );
   };
 

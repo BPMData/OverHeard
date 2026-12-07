@@ -849,6 +849,47 @@
   line-height: 1.4;
   opacity: 0.9;
 }
+/* Ask AI study buttons (student pages): quiet until the line is pointed at or focused */
+.ask-ai-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: auto;
+  font-family: var(--font-sans, inherit);
+}
+.ask-ai-actions + .lecture-play-actions {
+  margin-left: 0;
+}
+/* A narrow column puts the buttons on a second row instead of squeezing the line number */
+.lecture-meta:has(.ask-ai-actions) {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.ask-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.lecture-cell .ask-ai-btn {
+  opacity: 0.6;
+}
+.lecture-cell:hover .ask-ai-btn,
+.lecture-cell:focus-within .ask-ai-btn {
+  opacity: 1;
+}
+.ask-ai-btn:hover {
+  border-color: #5843a5;
+  color: #5843a5;
+}
+.conversation-dark .ask-ai-btn:hover {
+  border-color: #a78bfa;
+  color: #c4b5fd;
+}
 /* Without play buttons beside it, the trash button still sits at the right edge */
 .lecture-delete-btn {
   margin-left: auto;

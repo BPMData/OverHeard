@@ -45,6 +45,7 @@ import { PastePage } from '../paste/PastePage';
 import { PasteTextButton } from '../paste/PasteTextButton';
 import { StudentPhoneView } from '../phone/StudentPhoneView';
 import { PhoneLayoutReturn } from '../phone/PhoneLayoutReturn';
+import { aiModeUrlForLine, openAiMode, type AskAiKind } from './askAiMode';
 import '../components/ConversationMode.css';
 
 export function JoinRoomForm({ page: { t } = ENGLISH_PAGE }: { page?: PageText }) {
@@ -197,6 +198,12 @@ export function StudentRoom({ code }: { code: string }) {
     (entryId: string, lang: ConversationLanguage) => playLine(entryId, limit === 'full' ? lang : 'en'),
     [limit, playLine]
   );
+  // Ask AI study buttons: Google AI Mode in a new tab with the lines around this one. No await
+  // before the tab opens, or popup blockers stop it.
+  const askAi = (entryId: string, kind: AskAiKind) => {
+    const url = aiModeUrlForLine(state.entries, entryId, kind, captionLanguage);
+    if (url) openAiMode(url);
+  };
   const limitNote = limit !== 'full' && (
     <p className="room-limit-note" role="note">
       {t(limit === 'english-only' ? 'limitEnglishOnly' : 'limitListenEnglish')}
@@ -533,6 +540,7 @@ export function StudentRoom({ code }: { code: string }) {
             {pastePage}
           </>
         }
+        onAskAi={askAi}
       />
     );
   }
@@ -607,6 +615,7 @@ export function StudentRoom({ code }: { code: string }) {
         englishAudioOnly={limit !== 'full'}
         onTogglePause={playback.togglePause}
         onStopPlayback={playback.stop}
+        onAskAi={askAi}
       />
       {voiceSettingsModal}
       {pastePage}

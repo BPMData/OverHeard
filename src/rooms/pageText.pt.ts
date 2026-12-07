@@ -60,6 +60,12 @@ export const PORTUGUESE_TEXT: PageStrings = {
   resumeLineTip: 'Retomar a leitura',
   stopLineTip: 'Parar a leitura',
 
+  askAiContent: 'Perguntar à IA: conteúdo',
+  askAiContentTip: 'A IA do Google faz 3 perguntas sobre as ideias desta parte. Abre em uma nova aba.',
+  askAiLanguage: 'Perguntar à IA: idioma',
+  askAiLanguageTip:
+    'A IA do Google faz 3 perguntas sobre o vocabulário e a gramática desta parte. Abre em uma nova aba.',
+
   help: 'Acompanhe as legendas do seu docente no seu idioma. Abra-as em uma janela flutuante para continuar lendo enquanto trabalha.',
   connecting: 'Conectando com o seu docente…',
   waitingForRoom: 'Esperando o seu docente abrir a sala {code}…',
