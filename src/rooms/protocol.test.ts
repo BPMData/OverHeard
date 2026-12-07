@@ -11,6 +11,31 @@ import {
 
 const entry = { id: 'one', timestamp: 100, english: 'Hello', translations: { es: 'Hola' }, failedLangs: {} };
 describe('portable lecture data', () => {
+  it('keeps the room student links and their limits, and drops broken ones', () => {
+    const studentLinks = [
+      { code: 'murphy-p3', limit: 'full' as const },
+      { code: 'murphy-p3-esl3', limit: 'english-only' as const },
+    ];
+    const json = roomJson({ entries: [entry], selectedLangs: ['es'], studentLinks });
+    // Before the lines, so a teacher reading the file sees them
+    expect(json.indexOf('studentLinks')).toBeLessThan(json.indexOf('"entries"'));
+    expect(parseRoomJson(json).studentLinks).toEqual(studentLinks);
+    const messy = JSON.parse(json);
+    messy.studentLinks = [
+      { code: 'Murphy-P3-ESL2', limit: 'listen-english' },
+      { code: 'x', limit: 'full' },
+      { code: 'murphy-p4', limit: 'everything' },
+      'murphy-p5',
+      { code: 'murphy-p3-esl2', limit: 'full' },
+    ];
+    expect(parseRoomJson(JSON.stringify(messy)).studentLinks).toEqual([
+      { code: 'murphy-p3-esl2', limit: 'listen-english' },
+    ]);
+    messy.studentLinks = 'murphy-p3';
+    expect(parseRoomJson(JSON.stringify(messy)).studentLinks).toEqual([]);
+    // Nothing to list: no field at all
+    expect(roomJson({ entries: [entry], selectedLangs: [], studentLinks: [] })).not.toContain('studentLinks');
+  });
   it('round trips English, translations, timestamps and languages without room credentials', () => {
     const state = {
       ...emptyLecture(),
@@ -22,12 +47,12 @@ describe('portable lecture data', () => {
     const json = roomJson(state);
     expect(json).not.toContain('secret');
     expect(json).not.toContain('classroom');
-    expect(parseRoomJson(json)).toEqual({ entries: [entry], selectedLangs: ['es'], summary: null });
+    expect(parseRoomJson(json)).toEqual({ entries: [entry], selectedLangs: ['es'], summary: null, studentLinks: [] });
   });
   it('reopens a 2,001-line file while live rooms still stop at 2,000', () => {
     const entries = Array.from({ length: MAX_ROOM_ENTRIES + 1 }, (_, i) => ({ ...entry, id: String(i) }));
     const file = { entries, selectedLangs: ['es' as const] };
-    expect(parseRoomJson(roomJson(file))).toEqual({ ...file, summary: null });
+    expect(parseRoomJson(roomJson(file))).toEqual({ ...file, summary: null, studentLinks: [] });
 
     const patch = { ...emptyLecture(), entries, removedIds: [] };
     expect(() => parsePatch(patch)).toThrow(/2000/);
@@ -100,7 +125,7 @@ describe('lecture summaries', () => {
       'selectedLangs',
       'entries',
     ]);
-    expect(parseRoomJson(json)).toEqual({ entries: [entry], selectedLangs: ['es'], summary });
+    expect(parseRoomJson(json)).toEqual({ entries: [entry], selectedLangs: ['es'], summary, studentLinks: [] });
   });
 
   it('still opens files from before summaries, and leaves no summary key when there is none', () => {

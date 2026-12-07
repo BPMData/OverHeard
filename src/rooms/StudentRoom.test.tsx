@@ -502,6 +502,141 @@ describe('student waiting for the teacher', () => {
   });
 });
 
+describe('a student link whose room has ended', () => {
+  const closedRoom = () => {
+    let open = false;
+    const fetchMock = vi.fn(async () => ({ ok: open, status: open ? 200 : 404, json: async () => ({}) }));
+    vi.stubGlobal('fetch', fetchMock);
+    return { fetchMock, setOpen: (value: boolean) => (open = value) };
+  };
+  const goDead = async () => {
+    await act(async () => {
+      FakeEvents.instances.at(-1)!.onerror?.();
+    });
+  };
+  const savedFile = (studentLinks?: unknown) =>
+    JSON.stringify({
+      format: 'overheard-lecture',
+      version: 1,
+      selectedLangs: ['es'],
+      ...(studentLinks ? { studentLinks } : {}),
+      entries: [entry],
+    });
+  const openFile = async (text: string, name = 'overheard_lecture_murphy-p3_2026-12-07.json') => {
+    fireEvent.change(screen.getByLabelText('Open lecture file'), {
+      target: { files: [{ name, size: text.length, text: async () => text }] },
+    });
+    // Works with fake timers too: only the file's text() promise has to settle
+    await act(async () => {
+      for (let i = 0; i < 5; i++) await Promise.resolve();
+    });
+    expect(screen.getByText(`Saved lecture: ${name}. Not live.`)).toBeTruthy();
+  };
+
+  it('opens a saved lecture offline with only the options of an -esl3 link', async () => {
+    closedRoom();
+    render(<StudentRoom code="murphy-p3-esl3" />);
+    await goDead();
+    expect(screen.getByText(/Class over\? Open the lecture file/)).toBeTruthy();
+    await openFile(savedFile());
+    expect(screen.getByText('Welcome to science')).toBeTruthy();
+    expect(screen.queryByText('Bienvenidos a ciencias')).toBeNull();
+    expect((screen.getByLabelText('My language') as HTMLSelectElement).value).toBe('en');
+    expect((screen.getByLabelText('My language') as HTMLSelectElement).disabled).toBe(true);
+    expect(screen.queryByRole('button', { name: /Paste text/ })).toBeNull();
+    expect(screen.getByText(/set this link to English only/)).toBeTruthy();
+    expect(screen.queryByText(/Waiting for your teacher/)).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close file' }));
+    expect(screen.getByText(/Waiting for your teacher to start room murphy-p3-esl3/)).toBeTruthy();
+    expect(screen.queryByText('Welcome to science')).toBeNull();
+  });
+
+  it('takes the level from the file list, and offers the live class without closing the file', async () => {
+    vi.useFakeTimers();
+    try {
+      const room = closedRoom();
+      render(<StudentRoom code="murphy-p3-beginners" />);
+      await goDead();
+      await openFile(savedFile([{ code: 'murphy-p3-beginners', limit: 'listen-english' }]));
+      expect(screen.getByText(/set this link to English listening/)).toBeTruthy();
+      expect(screen.getByText('Bienvenidos a ciencias')).toBeTruthy();
+
+      // Same code, next class: the page is still checking and finds it live
+      room.setOpen(true);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000);
+      });
+      await act(async () => FakeEvents.instances.at(-1)!.emit('snapshot', snapshot()));
+      expect(screen.getByText('Your class is live now.')).toBeTruthy();
+      expect(screen.getByText(/Saved lecture:/)).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: 'Go to the live class' }));
+      expect(screen.getByText('Connected · Lecture live')).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('says so when a file is not a lecture file', async () => {
+    closedRoom();
+    render(<StudentRoom code="murphy-p3" />);
+    await goDead();
+    fireEvent.change(screen.getByLabelText('Open lecture file'), {
+      target: { files: [{ name: 'notes.json', size: 2, text: async () => '{}' }] },
+    });
+    expect((await screen.findByRole('alert')).textContent).toMatch(/Could not open that file/);
+  });
+
+  it('checks less and less often, and stops for the night with a clear notice', async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetchMock } = closedRoom();
+      render(<StudentRoom code="murphy-p3" />);
+      await goDead();
+      const checks = async (ms: number) => {
+        const before = fetchMock.mock.calls.length;
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(ms);
+        });
+        return fetchMock.mock.calls.length - before;
+      };
+      // Every 4 seconds for the first 10 minutes
+      expect(await checks(60_000)).toBe(15);
+      await checks(9 * 60_000);
+      // Then every 30 seconds until an hour, then every 2 minutes
+      expect(await checks(5 * 60_000)).toBe(10);
+      await checks(45 * 60_000);
+      expect(await checks(20 * 60_000)).toBe(10);
+      expect(screen.queryByText(/stopped checking/)).toBeNull();
+      await checks(3 * 60 * 60_000);
+      expect(screen.getByRole('alert').textContent).toMatch(/Room murphy-p3 isn’t open, so this page stopped checking/);
+      expect(await checks(12 * 60 * 60_000)).toBe(0);
+
+      // The student comes back to the tab: check now and start over
+      const before = fetchMock.mock.calls.length;
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+      document.dispatchEvent(new Event('visibilitychange'));
+      expect(fetchMock.mock.calls.length).toBe(before);
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+      await act(async () => {
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      expect(fetchMock.mock.calls.length).toBe(before + 1);
+      expect(screen.queryByText(/stopped checking/)).toBeNull();
+      expect(await checks(60_000)).toBe(15);
+
+      // A hidden tab never checks
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+      await checks(4000);
+      expect(await checks(60 * 60_000)).toBe(0);
+    } finally {
+      // @ts-expect-error back to jsdom's own getter
+      delete document.visibilityState;
+      vi.useRealTimers();
+    }
+  });
+});
+
 const stubSpeech = () => {
   class FakeUtterance {
     text: string;
