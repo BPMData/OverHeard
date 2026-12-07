@@ -790,7 +790,7 @@ describe('Ask AI study buttons', () => {
     const [url, target, features] = open.mock.calls[0] as unknown as [string, string, string];
     expect(url).toMatch(/^https:\/\/www\.google\.com\/search\?udm=50&q=/);
     expect([target, features]).toEqual(['_blank', 'noopener,noreferrer']);
-    expect(query(open)).toMatch(/\(my home language is Spanish\).*Excerpt: "Welcome to science"$/);
+    expect(query(open)).toMatch(/\(my home language is Spanish\).*Excerpt: ">>> Welcome to science <<<"$/);
     fireEvent.click(screen.getByRole('button', { name: 'Ask AI: Content' }));
     expect(new URL((open.mock.calls[1] as unknown as [string])[0]).searchParams.get('q')).toMatch(/high school tutor/);
   });
@@ -815,7 +815,7 @@ describe('Ask AI study buttons', () => {
       const ask = within(log).getByRole('button', { name: 'Ask AI: Content' });
       expect(ask.closest('.oh-stream-line')).toBeNull();
       fireEvent.click(ask);
-      expect(query(open)).toMatch(/Excerpt: "Welcome to science"$/);
+      expect(query(open)).toMatch(/Excerpt: ">>> Welcome to science <<<"$/);
     } finally {
       window.history.replaceState(null, '', '/');
     }
