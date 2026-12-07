@@ -29,6 +29,71 @@ many different students joined), and **End room** reports them (`ROOMS.md`, "Con
 - [ ] Decide what else the summary shows (length, lines, languages used…) and whether it goes into
       the JSON export. The counts are server-side today and are not exported.
 
+### Practice questions and lecture summaries (teacher feedback, 2026-12-07)
+
+Both need a text-generating AI model. The server has none today (translation is MT only).
+
+**Model: start with Claude Haiku 5.5, on the server (owner's decision, 2026-12-07).** Local or
+on-device models (e.g. Chrome's Gemini Nano) are ruled out: school Chromebooks can't run them. Haiku
+won AllHail's image tests, which doesn't prove it's the best or cheapest for lecture text, so a
+bake-off (below) can still replace it.
+
+Copy AllHail's setup (`BPMData/AllHail`, read as a reference only): `server/describe.ts` calls
+OpenRouter (`https://openrouter.ai/api/v1/chat/completions`) as `anthropic/claude-haiku-5.5` with
+`OPENROUTER_API_KEY`, and `server/visionConfig.ts` keeps the model settings in config. In AllHail's
+bake-offs (its `PLAN.md`) Haiku answered in about 0.5 s and gave the most natural answers.
+
+- [ ] Send `reasoning: { enabled: false }`: with thinking on, Haiku can think until it runs out of
+      room and return nothing (AllHail).
+- [ ] Haiku made confident factual slips in AllHail (wrong titles, wrong series numbers). Tell it to
+      use only what the transcript says, and try the prompts on a few real exported lectures before
+      release (summary and both kinds of questions), checking each fact against the transcript.
+- [ ] Run a text bake-off before or soon after release, like AllHail's `tools/vision-bakeoff/`: a few
+      real exported lectures, the summary and both kinds of questions, from Haiku 5.5 and cheaper or
+      different candidates (e.g. GLM 5.3 Flash, Gemini 3.5 Flash-Lite, Qwen 3.7 Flash). Judge them
+      blind against the transcript, and compare cost and speed per lecture.
+- [ ] Decide whether to keep a fallback model for Haiku outages, the way AllHail does (GLM 5.3 Flash,
+      Gemini 3.5 Flash-Lite), or show "not available right now".
+- [ ] Add `OPENROUTER_API_KEY` to Secret Manager, `deploy.yml` (`--set-secrets`) and the
+      `overheard-run` service account, like the other secrets. Add a daily budget like
+      `CLOUD_TRANSLATE_DAILY_CHARS`. Without a key, the app still starts and these features are hidden
+      (`AGENTS.md`).
+- [ ] Measure the cost per lecture once the prompts exist. AllHail's photo answers cost a fraction of
+      a cent each; a full lecture transcript is a longer input.
+
+**1. Follow-up practice questions (student room).** A student selects some lines, or the whole
+transcript, and asks for practice questions.
+
+- [ ] Decide the kinds: **content** (about what the lecture said) and/or **language** (vocabulary,
+      grammar or comprehension practice built from the sentences, whatever the topic). Possibly a
+      choice in the request.
+- [ ] Decide which language the questions are in: the student's caption language, English, or both
+      (useful for ESL).
+- [ ] Rate-limit it per room and per student (the reader ID used for the counts).
+- [ ] Decide whether the teacher can turn it off per room or per student link (e.g. not during a
+      test), and whether the teacher sees what was asked.
+- [ ] Cache identical requests (same lines, kind and language) so a class asking for "the whole
+      lecture" at the bell does not make 30 calls.
+
+**2. Lecture summary, generated once per lecture.** The teacher and every student get the same
+summary from one model call.
+
+- [ ] Decide when it is made: at **End room** (automatic), when the teacher clicks a button, or
+      the first time anyone asks (then shared).
+- [ ] Store it on the room (server memory, like the transcript) and send it to students as a
+      room event, so it reaches them without extra calls. It is lost on a restart unless it goes
+      into the JSON export / Drive save too, which seems right.
+- [ ] Translate the summary into each student's language with the existing MT path (cheap, and
+      cached per language) instead of asking the model once per language.
+- [ ] Decide whether the teacher can review or edit it before students see it.
+- [ ] Decide what happens when the transcript is edited or lines are deleted after the summary
+      was made (mark it out of date; let the teacher make it again).
+- [ ] Rooms that end after an hour drop the summary with the transcript; students who come back
+      later need the teacher's export. Revisit with durable storage (`If many teachers use it`).
+
+Both should fit the end-of-lecture summary above: the counts, the summary and maybe the practice
+questions could be one "after class" panel.
+
 ### Student page language: more languages
 
 Students can switch the student room's own words (buttons, labels, status messages) to another
