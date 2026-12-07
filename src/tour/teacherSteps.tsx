@@ -147,7 +147,7 @@ export const TEACHER_TOUR_STEPS: TourStep<TeacherTourView>[] = [
     view: 'conversation',
     target: 'help',
     title: 'Help is always here',
-    body: where('The ? button opens the full guide. Replay this tour anytime from the guide or from Settings.'),
+    body: where('This button opens the full guide. Replay this tour anytime from the guide or from Settings.'),
   },
 ];
 

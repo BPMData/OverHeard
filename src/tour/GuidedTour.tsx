@@ -349,7 +349,7 @@ export function GuidedTour<View extends string>({
         aria-modal="true"
         aria-label={labels.name}
         aria-describedby={`${titleId} ${bodyId}`}
-        style={cardPos ? { top: cardPos.top, left: cardPos.left } : { visibility: 'hidden', top: 0, left: 0 }}
+        style={cardPos ? { top: cardPos.top, left: cardPos.left } : { opacity: 0, top: 0, left: 0 }}
         onKeyDown={onCardKeyDown}
       >
         <p className="oh-tour-count">{stepText}</p>
