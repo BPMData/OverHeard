@@ -266,6 +266,20 @@ export function GuidedTour<View extends string>({
     if (open && shownIndex !== undefined) primaryRef.current?.focus({ preventScroll: true });
   }, [open, shownIndex]);
 
+  // Focus that wanders back to the page (a closing menu handing it back to its button) returns to
+  // the card, so the keyboard and screen readers stay in the tour
+  useEffect(() => {
+    if (!open) return;
+    const onFocusIn = (event: FocusEvent) => {
+      const card = cardRef.current;
+      if (card && event.target instanceof Node && !card.contains(event.target)) {
+        primaryRef.current?.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener('focusin', onFocusIn, true);
+    return () => document.removeEventListener('focusin', onFocusIn, true);
+  }, [open]);
+
   // The phone or tablet Back button closes the tour instead of leaving the page
   useModalDismiss(open, finish);
 

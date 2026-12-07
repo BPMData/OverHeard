@@ -98,6 +98,12 @@ describe('GuidedTour', () => {
     expect(document.activeElement).toBe(skip);
   });
 
+  it('brings focus back to the card when something on the page takes it', () => {
+    render(<Page />);
+    (screen.getByText('Mic') as HTMLButtonElement).focus();
+    expect(document.activeElement?.textContent).toBe('Next');
+  });
+
   it('blocks clicks on the page underneath', () => {
     const clicked = vi.fn();
     render(
