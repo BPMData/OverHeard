@@ -59,7 +59,7 @@ export function TeacherRoomControls({
   guideSetup?: boolean;
   archiveControls?: ReactNode;
   showSetup?: boolean;
-  onRestore?: (restored: Pick<LectureState, 'entries' | 'selectedLangs'>) => void;
+  onRestore?: (restored: Pick<LectureState, 'entries' | 'selectedLangs' | 'summary'>) => void;
   onRoomCodeChange?: (code: string | null) => void;
   /** This room's student links: its own code (full) first, then the extra links. Not called when the room ends. */
   onStudentLinksChange?: (links: RoomAlias[]) => void;

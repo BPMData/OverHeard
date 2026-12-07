@@ -1,5 +1,7 @@
 import { SUPPORTED_LANGUAGES } from '../constants';
 import type { LanguageCode } from '../types';
+import { parseSummary } from '../rooms/protocol';
+import type { LectureSummary } from '../summary/protocol';
 
 export const LECTURE_STORAGE_KEY = 'overheard.lecture';
 
@@ -140,5 +142,26 @@ export function saveLectureEntries(entries: LectureEntry[]): void {
     }
   } catch {
     /* Storage quota or private mode: keep in-memory session functional. */
+  }
+}
+
+export const LECTURE_SUMMARY_STORAGE_KEY = 'overheard.lectureSummary';
+
+/** The lecture's AI summary, kept with the lecture until it is cleared or replaced */
+export function loadLectureSummary(): LectureSummary | null {
+  try {
+    const raw = localStorage.getItem(LECTURE_SUMMARY_STORAGE_KEY);
+    return raw ? parseSummary(JSON.parse(raw)) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveLectureSummary(summary: LectureSummary | null): void {
+  try {
+    if (summary) localStorage.setItem(LECTURE_SUMMARY_STORAGE_KEY, JSON.stringify(summary));
+    else localStorage.removeItem(LECTURE_SUMMARY_STORAGE_KEY);
+  } catch {
+    /* Storage quota or private mode: the summary still shows until the page closes. */
   }
 }

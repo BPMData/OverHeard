@@ -13,6 +13,11 @@ import {
 } from '../translation/useLanguagesNeedingOnline';
 import { useWakeLock } from '../wakeLock';
 import { useLectureWorkspace } from '../conversation/useLectureWorkspace';
+import type { LectureSummary } from '../summary/protocol';
+import { SummaryOffer } from '../summary/SummaryOffer';
+import { useDriveSaveDialog } from './DriveLectureActions';
+import { formatLectureFilename } from '../rooms/LectureFiles';
+import { roomJson } from '../rooms/protocol';
 import { useTwoWayWorkspace } from '../conversation/useTwoWayWorkspace';
 import { piperClient } from '../tts/piperClient';
 import { BROWSER_VOICE_ID, useVoicePreferences } from '../tts/voices';
@@ -62,7 +67,8 @@ export interface ConversationModeProps {
   /** The on-device download progress panel (renders nothing when idle) */
   packPanel?: React.ReactNode;
   /** Lecture imported from the base web-page */
-  importedLecture?: { seq: number; entries: LectureEntry[] } | null;
+  /** `summary` undefined keeps the lecture's current summary; null removes it */
+  importedLecture?: { seq: number; entries: LectureEntry[]; summary?: LectureSummary | null } | null;
   /** The view that `onExit` returns to, named on the exit button */
   returnView?: 'columns' | 'subtitle';
 }
@@ -144,6 +150,37 @@ export function ConversationMode({
     },
   });
   const { lecture, lecturePlayback, driveStatus, setDriveStatus, stopLectureWorkspace } = lectureWorkspace;
+  const { summaryTools } = lectureWorkspace;
+  // The end-of-lecture offer's Drive save window: opens once the summary is in the lecture
+  const endOfLectureSave = useDriveSaveDialog({
+    getJson: () => roomJson(lectureWorkspace.lectureState),
+    fileName: () => formatLectureFilename(lectureWorkspace.activeRoomCode),
+    saveKey: lectureWorkspace.activeRoomCode?.trim() || 'local',
+    onSaved: (result) => {
+      setUiError('');
+      summaryTools.markSaved(lecture.entries.length);
+      setDriveStatus({
+        message: `${result.updatedExisting ? 'Updated' : 'Saved'} "${result.file.name}" in Google Drive (${result.folder.name}).`,
+        link: result.file.webViewLink,
+      });
+    },
+    onError: (message) => {
+      if (message) setDriveStatus(null);
+      setUiError(message);
+    },
+  });
+  /** One click: write the summary into the lecture, then open the Drive save window */
+  const acceptEndOfLecture = () => {
+    const { wantsSummary, wantsSave } = summaryTools;
+    summaryTools.dismissOffer();
+    if (!wantsSave) {
+      void summaryTools.make();
+      return;
+    }
+    void endOfLectureSave.open(async () => {
+      if (wantsSummary) await summaryTools.make();
+    });
+  };
   const twoWayWorkspace = useTwoWayWorkspace({
     active,
     translate,
@@ -353,6 +390,8 @@ export function ConversationMode({
                     'Speech recognition is unavailable. Open ⚙ to type a line instead.'}
                 </p>
               )}
+              {lectureWorkspace.summaryTools.busy && <p role="status">Writing a summary of the lecture…</p>}
+              {lectureWorkspace.summaryTools.error && <p role="alert">{lectureWorkspace.summaryTools.error}</p>}
             </>
           }
         />
@@ -367,6 +406,7 @@ export function ConversationMode({
           fontSize={fontSize}
           isDark={isDark}
           lecturePlayback={lecturePlayback}
+          summaryTools={lectureWorkspace.summaryTools}
         />
       ) : faceToFace ? (
         <FaceToFaceView
@@ -427,6 +467,18 @@ export function ConversationMode({
         <LectureControlsSetting initialLanguage={initialLanguage} />
       </VoiceSettingsModal>
       <AboutModal isOpen={isGuideOpen} onClose={() => setIsGuideOpen(false)} />
+      {isLecture && summaryTools.offerVisible && !endOfLectureSave.openingAuth && (
+        <SummaryOffer
+          lineCount={lecture.entries.length}
+          wantsSummary={summaryTools.wantsSummary}
+          wantsSave={summaryTools.wantsSave}
+          changed={summaryTools.changed}
+          onAccept={acceptEndOfLecture}
+          onDismiss={summaryTools.dismissOffer}
+          phone={phone}
+        />
+      )}
+      {endOfLectureSave.dialog}
     </div>
   );
 }

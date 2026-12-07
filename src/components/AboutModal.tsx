@@ -389,7 +389,10 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
                 <strong className="text-slate-900 dark:text-white">Student Room</strong> (held only in temporary server
                 memory to stream JSON updates, never saved to disk or a database) or use{' '}
                 <strong className="text-slate-900 dark:text-white">Google Drive</strong> saves (which use Google&apos;s
-                narrow <code className="font-mono text-xs">drive.file</code> scope).
+                narrow <code className="font-mono text-xs">drive.file</code> scope). If you choose{' '}
+                <strong className="text-slate-900 dark:text-white">Make summary</strong>, the lecture&apos;s English
+                transcript is sent once to Anthropic&apos;s Claude through OpenRouter to write it, with data collection
+                turned off; OverHeard doesn&apos;t keep or log the transcript or the summary.
               </p>
             </div>
           </section>

@@ -65,11 +65,20 @@ jobs:
       # The service is `overheard` (renamed from `over-heard` on 2026-11-28). Every setting it needs is
       # set here, so a deploy can create it from scratch and nothing is hand-set in the console:
       # - runs as overheard-run, which can read only OverHeard's own secrets;
-      # - --set-secrets attaches the Translate key and the report-relay settings from Secret Manager;
+      # - --set-secrets attaches the Translate key and the report-relay settings from Secret Manager,
+      #   plus the OpenRouter key for lecture summaries once that secret exists (until then the
+      #   deploy still works and summaries stay hidden; docs/SUMMARIES.md);
       # - SHORT_LINK_BASE turns on bpmdata.github.io/<room> student links (server/shortLink.ts);
       # - --max-instances 1 and --session-affinity keep every live room in one process (ROOMS.md).
       - name: Deploy to Cloud Run
         run: |
+          secrets="GOOGLE_TRANSLATE_API_KEY=overheard-google-translate-api-key:latest,REPORT_RELAY_URL=overheard-report-relay-url:latest,REPORT_RELAY_SECRET=overheard-report-relay-secret:latest"
+          if gcloud secrets describe overheard-openrouter-api-key --project loyal-rookery-403218 >/dev/null 2>&1; then
+            secrets="${secrets},OPENROUTER_API_KEY=overheard-openrouter-api-key:latest"
+            echo "Lecture summaries: on (overheard-openrouter-api-key found)"
+          else
+            echo "::notice::Lecture summaries stay off: github-deployer can't see the secret overheard-openrouter-api-key (docs/SUMMARIES.md)."
+          fi
           gcloud run deploy overheard \
             --source . \
             --region us-east1 \
@@ -85,7 +94,7 @@ jobs:
             --command "" \
             --args "" \
             --service-account overheard-run@loyal-rookery-403218.iam.gserviceaccount.com \
-            --set-secrets GOOGLE_TRANSLATE_API_KEY=overheard-google-translate-api-key:latest,REPORT_RELAY_URL=overheard-report-relay-url:latest,REPORT_RELAY_SECRET=overheard-report-relay-secret:latest \
+            --set-secrets "$secrets" \
             --update-env-vars CLOUD_TRANSLATE_DAILY_CHARS=100000,SHORT_LINK_BASE=https://bpmdata.github.io \
             --update-labels "managed-by=github-actions,commit-sha=${GITHUB_SHA}" \
             --quiet

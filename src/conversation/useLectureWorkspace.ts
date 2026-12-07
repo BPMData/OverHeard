@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useOnline } from '../app/useOnline';
 import { useLectureMode } from './useLectureMode';
 import { useLecturePlayback } from '../tts/useSpeechPlayback';
+import { useLectureSummary } from '../summary/useLectureSummary';
 import type { ConversationLanguage, LanguageCode } from '../types';
 import type { ConversationModeProps } from '../components/ConversationMode';
 import type { ConversationSettings } from '../components/conversationSettings';
@@ -143,12 +144,21 @@ export function useLectureWorkspace({
     interim: active && isLecture ? lecture.speech.interim : '',
     liveTranslations: lecture.liveTranslations,
     isListening: active && isLecture && lecture.speech.isListening,
+    summary: lecture.summary,
   };
+  const summaryTools = useLectureSummary({
+    entries: lecture.entries,
+    summary: lecture.summary,
+    setSummary: lecture.setSummary,
+    isListening: lecture.speech.isListening,
+    roomJustEnded,
+    inLecture: active && isLecture,
+  });
   useEffect(() => {
     if (!importedLecture || importedLecture.seq === lastImportedSeq.current) return;
     lastImportedSeq.current = importedLecture.seq;
     setSettings((s) => (s.mode === 'lecture' ? s : { ...s, mode: 'lecture' }));
-    lecture.replace(importedLecture.entries, { preserveIds: true });
+    lecture.replace(importedLecture.entries, { preserveIds: true, summary: importedLecture.summary });
   }, [importedLecture, lecture.replace]);
   /** Returns 'needs-room' when it opened the room setup instead of starting */
   const startLecture = (): 'started' | 'needs-room' => {
@@ -171,6 +181,7 @@ export function useLectureWorkspace({
     studentLinks,
     setStudentLinks,
     adoptFileLinks,
+    summaryTools,
     lecturePlayback,
     lectureLangs,
     effectiveLectureLang,

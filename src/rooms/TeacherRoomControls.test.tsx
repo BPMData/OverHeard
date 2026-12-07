@@ -83,6 +83,7 @@ describe('TeacherRoomControls', () => {
         },
       ],
       selectedLangs: ['es'],
+      summary: null,
     });
 
     // While React has not yet committed restored entries, sync must NOT wipe the server with reset: true

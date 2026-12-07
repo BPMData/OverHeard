@@ -24,7 +24,12 @@ it('validates a local JSON file before replacing the lecture', async () => {
     target: { files: [{ size: 200, text: async () => roomJson(state) }] },
   });
   await waitFor(() =>
-    expect(onImport).toHaveBeenCalledWith({ entries: state.entries, selectedLangs: ['ar'], studentLinks: [] })
+    expect(onImport).toHaveBeenCalledWith({
+      entries: state.entries,
+      selectedLangs: ['ar'],
+      summary: null,
+      studentLinks: [],
+    })
   );
   expect(screen.queryByRole('alert')).toBeNull();
 });

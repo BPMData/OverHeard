@@ -58,6 +58,7 @@ export function LectureToolbar({
   studentLinks,
   setStudentLinks,
   adoptFileLinks,
+  summaryTools,
 }: Props) {
   const lectureFile = { ...lectureState, studentLinks };
   const driveArchive = (className: string) => (
@@ -69,6 +70,7 @@ export function LectureToolbar({
         className={className}
         onSaved={(result) => {
           setUiError('');
+          summaryTools.markSaved(lecture.entries.length);
           setDriveStatus({
             message: `${result.updatedExisting ? 'Updated' : 'Saved'} "${result.file.name}" in Google Drive (${result.folder.name}).`,
             link: result.file.webViewLink,
@@ -85,7 +87,7 @@ export function LectureToolbar({
         hasExistingEntries={() => lecture.entries.length > 0}
         onImport={(imported, file) => {
           setUiError('');
-          lecture.replace(imported.entries);
+          lecture.replace(imported.entries, { summary: imported.summary });
           onSetLanguages?.(imported.selectedLangs);
           adoptFileLinks(imported.studentLinks);
           setDriveStatus({
@@ -115,7 +117,7 @@ export function LectureToolbar({
           onStudentLinksChange={setStudentLinks}
           onSetupClosed={cancelStartAfterRoom}
           onRestore={(restored) => {
-            lecture.replace(restored.entries, { preserveIds: true });
+            lecture.replace(restored.entries, { preserveIds: true, summary: restored.summary ?? null });
             if (restored.selectedLangs.length > 0) onSetLanguages?.(restored.selectedLangs);
           }}
         />
@@ -149,6 +151,7 @@ export function LectureToolbar({
               fileMenuExtras={driveArchive('oh-menu-item')}
               studentLinks={studentLinks}
               onImportLinks={adoptFileLinks}
+              summaryTools={summaryTools}
             />
           </div>
         )}

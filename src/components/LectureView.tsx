@@ -1,5 +1,7 @@
 import { type Dispatch, type ReactNode, type SetStateAction } from 'react';
-import { BookOpen, FolderOpen } from 'lucide-react';
+import { BookOpen, FolderOpen, Sparkles } from 'lucide-react';
+import { MIN_SUMMARY_LINES } from '../summary/protocol';
+import type { useLectureSummary } from '../summary/useLectureSummary';
 import { LANGUAGE_MAP } from '../constants';
 import { DropdownMenu } from './DropdownMenu';
 import type { useLectureMode } from '../conversation/useLectureMode';
@@ -17,6 +19,7 @@ import { LectureTranscript } from './LectureTranscript';
 
 type Lecture = ReturnType<typeof useLectureMode>;
 type Playback = ReturnType<typeof useLecturePlayback>;
+type SummaryTools = ReturnType<typeof useLectureSummary>;
 
 interface DriveStatus {
   message: string;
@@ -48,6 +51,7 @@ interface LectureToolsProps {
   studentLinks?: RoomAlias[];
   /** An imported file's student links */
   onImportLinks?: (links: RoomAlias[]) => void;
+  summaryTools: SummaryTools;
 }
 
 const READ_MODE_LABEL = {
@@ -79,6 +83,7 @@ export function LectureTools({
   fileMenuExtras,
   studentLinks,
   onImportLinks,
+  summaryTools,
 }: LectureToolsProps) {
   const readMode = !lectureReadAloud ? 'off' : settings.lectureLiveReadAloud ? 'live' : 'after';
   return (
@@ -114,12 +119,36 @@ export function LectureTools({
             roomCode={activeRoomCode}
             itemClassName="oh-menu-item"
             onImport={(value) => {
-              lecture.replace(value.entries);
+              lecture.replace(value.entries, { summary: value.summary });
               onSetLanguages?.(value.selectedLangs);
               onImportLinks?.(value.studentLinks);
             }}
           />
           {fileMenuExtras}
+          {summaryTools.available && (
+            <>
+              <div className="oh-menu-sep" role="separator" />
+              <button
+                type="button"
+                className="oh-menu-item"
+                onClick={() => void summaryTools.make()}
+                disabled={!summaryTools.canMake}
+                title={
+                  summaryTools.longEnough
+                    ? 'Have AI write a short summary of the lesson. It goes at the top of the transcript and in exported files.'
+                    : `A summary needs a lecture of at least ${MIN_SUMMARY_LINES} lines.`
+                }
+              >
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                {summaryTools.busy ? 'Writing summary…' : lecture.summary ? 'Make summary again' : 'Make summary'}
+              </button>
+              {lecture.summary && (
+                <button type="button" className="oh-menu-item" onClick={summaryTools.remove}>
+                  Remove summary
+                </button>
+              )}
+            </>
+          )}
         </DropdownMenu>
       </div>
       <div className="conversation-control-group" role="group" aria-label="Read aloud controls">
@@ -207,6 +236,30 @@ interface LectureViewProps {
   fontSize: number;
   isDark: boolean;
   lecturePlayback: Playback;
+  summaryTools: SummaryTools;
+}
+
+/** Under the summary on the teacher's page: whether it is out of date, Make again, Remove */
+export function SummaryTeacherNote({ lecture, summaryTools }: { lecture: Lecture; summaryTools: SummaryTools }) {
+  const { summary } = lecture;
+  if (!summary) return null;
+  return (
+    <div className="lecture-summary-note" dir="ltr" lang="en">
+      {summaryTools.outOfDate && (
+        <span>
+          Made from {summary.lineCount} lines; the lecture has {lecture.entries.length} now.
+        </span>
+      )}
+      {summaryTools.available && summaryTools.longEnough && (
+        <button type="button" onClick={() => void summaryTools.make()} disabled={!summaryTools.canMake}>
+          {summaryTools.busy ? 'Writing…' : 'Make again'}
+        </button>
+      )}
+      <button type="button" onClick={summaryTools.remove}>
+        Remove
+      </button>
+    </div>
+  );
 }
 
 export function LectureView({
@@ -219,6 +272,7 @@ export function LectureView({
   fontSize,
   isDark,
   lecturePlayback,
+  summaryTools,
 }: LectureViewProps) {
   return (
     <>
@@ -244,6 +298,14 @@ export function LectureView({
             'Speech recognition is unavailable. You can type a line below.'}
         </p>
       )}
+      {summaryTools.error && (
+        <p role="alert" className="flex flex-wrap items-center gap-2">
+          <span>{summaryTools.error}</span>
+          <button type="button" onClick={summaryTools.clearError} className="underline">
+            Dismiss
+          </button>
+        </p>
+      )}
       <LectureTranscript
         entries={lecture.entries}
         selectedLangs={targetLangs}
@@ -261,6 +323,10 @@ export function LectureView({
         onPlayFrom={lecturePlayback.playFrom}
         onTogglePause={lecturePlayback.togglePause}
         onStopPlayback={lecturePlayback.stop}
+        summary={lecture.summary}
+        summaryFailedLangs={lecture.summaryFailedLangs}
+        summaryWriting={summaryTools.busy && !lecture.summary}
+        summaryNote={<SummaryTeacherNote lecture={lecture} summaryTools={summaryTools} />}
       />
     </>
   );

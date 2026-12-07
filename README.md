@@ -67,6 +67,8 @@ Copy `.env.example` to `.env` for local configuration. OverHeard starts with zer
 | `RATE_LIMIT_MT_PER_SESSION` | Per-minute `/api/mt` requests per browser tab | `900` |
 | `RATE_LIMIT_IP_MULTIPLIER` | Per-IP multiplier over per-session limits | `10` |
 | `REPORT_RELAY_URL` / `REPORT_RELAY_SECRET` | The shared report relay (OverBoard's Apps Script) that files problem-report issues and emails the shared inbox. Set from Secret Manager by the deploy ([docs/REPORTS.md](docs/REPORTS.md)) | Unset |
+| `OPENROUTER_API_KEY` | Lecture summaries by Claude Haiku 5.5 through OpenRouter. Set from Secret Manager by the deploy ([docs/SUMMARIES.md](docs/SUMMARIES.md)); without it the summary button is hidden | Unset |
+| `SUMMARY_MODEL` / `SUMMARY_DAILY_LIMIT` | The OpenRouter model for summaries, and summaries per day for the whole service (`0` = unlimited) | `anthropic/claude-haiku-5.5` / `200` |
 | `VITE_GOOGLE_CLIENT_ID` | Optional build-time override for Google OAuth Web Client ID | Shared default in `src/lib/googleConfig.ts` |
 | `VITE_GOOGLE_API_KEY` | Optional build-time override for Google Picker API key | Shared default in `src/lib/googleConfig.ts` |
 | `VITE_GOOGLE_APP_ID` | Optional build-time override for Google Cloud Project number | Shared default in `src/lib/googleConfig.ts` |
