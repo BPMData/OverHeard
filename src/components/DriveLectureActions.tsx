@@ -37,6 +37,8 @@ interface OpenJsonFromDriveButtonProps<T> {
   className?: string;
   iconClassName?: string;
   label?: string;
+  /** Shown while the file opens */
+  busyLabel?: string;
   title?: string;
   pickerTitle?: string;
 }
@@ -52,6 +54,7 @@ export function OpenJsonFromDriveButton<T>({
   className,
   iconClassName,
   label = 'Open from Drive',
+  busyLabel = 'Opening...',
   title = 'Open a saved OverHeard JSON file from Google Drive',
   pickerTitle,
 }: OpenJsonFromDriveButtonProps<T>) {
@@ -89,7 +92,7 @@ export function OpenJsonFromDriveButton<T>({
       title={online ? title : OFFLINE_TITLE}
     >
       <CloudDownload className={iconClassName ?? 'w-3.5 h-3.5'} aria-hidden="true" />
-      <span>{busy ? 'Opening...' : label}</span>
+      <span>{busy ? busyLabel : label}</span>
     </button>
   );
 }
