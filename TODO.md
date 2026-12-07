@@ -70,7 +70,10 @@ transcript, and asks for practice questions.
 - [ ] Decide which language the questions are in: the student's caption language, English, or both
       (useful for ESL).
 - [ ] Run it on the server with the chain above, rate-limited per room and per student (the reader
-      ID used for the counts). Chrome's built-in model would be free, but it is not on every Chromebook.
+      ID used for the counts). Chrome's built-in Gemini Nano (Summarizer and Prompt APIs) would be
+      free, but on ChromeOS it needs a Chromebook Plus (ChromeOS 141+) with 22 GB free, so almost no
+      school Chromebook can run it. At most an extra for teacher laptops; and on-device, every student
+      would make their own summary anyway.
 - [ ] Decide whether the teacher can turn it off per room or per student link (e.g. not during a
       test), and whether the teacher sees what was asked.
 - [ ] Cache identical requests (same lines, kind and language) so a class asking for "the whole
