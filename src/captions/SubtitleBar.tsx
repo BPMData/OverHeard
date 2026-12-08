@@ -3,6 +3,7 @@ import { LANGUAGE_MAP } from '../constants';
 import { CaptionSwatch, CaptionText, EditedBadge, englishCaptionColor, languageCaptionColor } from '../captionColors';
 import { EditableCaption, ReadOnlyCaption } from '../components/EditableCaption';
 import { PictureInPicture2 } from 'lucide-react';
+import { useId } from 'react';
 import { ui, uiLanguage, uiRich } from '../i18n/ui';
 import { languageName, uiDirection } from '../i18n/uiLanguage';
 
@@ -52,6 +53,7 @@ export function SubtitleBar({
   const previousFontSize = Math.max(16, Math.round(fontSize * 0.68));
   const activeSubtitleLang = selectedLangs.includes(subtitleLang) ? subtitleLang : selectedLangs[0];
   const subtitleCaptionColor = languageCaptionColor(Math.max(0, selectedLangs.indexOf(activeSubtitleLang)));
+  const transcriptHeadingId = useId();
 
   return (
     <main className="flex-1 flex flex-col justify-between p-4 lg:p-8 pb-56">
@@ -86,8 +88,11 @@ export function SubtitleBar({
         </div>
 
         {segments.length > 0 && (
-          <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#1E293B] max-h-60 overflow-y-auto space-y-2">
-            <div className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
+          <section
+            aria-labelledby={transcriptHeadingId}
+            className="pt-3 border-t border-[#E2E8F0] dark:border-[#1E293B] max-h-60 overflow-y-auto space-y-2"
+          >
+            <div id={transcriptHeadingId} className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
               {uiRich('subtitleBar.recentTranscriptLengthPhrases', { length: segments.length })}
             </div>
             {segments.slice(-5).map((seg) => (
@@ -98,7 +103,7 @@ export function SubtitleBar({
                 <span className="font-mono text-[#64748B] dark:text-[#94A3B8] shrink-0">[{seg.timestamp}]</span>
                 <span
                   lang="en"
-                  className={`flex-1 min-w-0 font-medium ${
+                  className={`flex-1 min-w-0 [overflow-wrap:anywhere] font-medium ${
                     seg.edited ? 'text-amber-700 dark:text-orange-300' : 'text-[#0F172A] dark:text-[#F8FAFC]'
                   }`}
                 >
@@ -110,7 +115,9 @@ export function SubtitleBar({
                 <span
                   dir={LANGUAGE_MAP[activeSubtitleLang].dir}
                   lang={activeSubtitleLang}
-                  className="text-[#5843A5] dark:text-[#C4B5FD]"
+                  // Shares the row with the English. Without flex-1, a long translation took its full
+                  // width and squeezed the English down to one word per line.
+                  className="flex-1 min-w-0 [overflow-wrap:anywhere] text-[#5843A5] dark:text-[#C4B5FD]"
                 >
                   →{' '}
                   <ReadOnlyCaption active={Boolean(onEditSegment)}>
@@ -119,7 +126,7 @@ export function SubtitleBar({
                 </span>
               </div>
             ))}
-          </div>
+          </section>
         )}
       </div>
 

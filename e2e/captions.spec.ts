@@ -86,3 +86,33 @@ test('long caption tokens wrap inside their columns', async ({ page }) => {
     expect(lines.every(({ left, right }) => left >= bounds.x && right <= bounds.x + bounds.width)).toBe(true);
   }
 });
+
+test('a long line in the Subtitle view transcript keeps English and its translation side by side', async ({ page }) => {
+  // A long run-on line, the kind the mic hears at the end of class. With a long translation, the
+  // English side used to shrink to one word per line (Bryan's screenshot of Dec 8).
+  const english =
+    'Okay everybody please remember to bring your laptops charged tomorrow because we are going to keep working when I am talking sorry thank you thank you have a great day';
+  await page.route('**/api/mt', async (route) => {
+    const { text, lang } = route.request().postDataJSON();
+    await route.fulfill({ json: { translation: `${lang}: ${text} ${text}`, provider: 'gtx', ms: 1 } });
+  });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/?langs=es,pt');
+  await page.getByRole('combobox').selectOption('gtx');
+  await page.getByRole('button', { name: 'Test Input' }).click();
+  await page.getByPlaceholder(/Type an English classroom sentence/).fill(english);
+  await page.getByRole('button', { name: 'Translate', exact: true }).click();
+  await page.getByRole('button', { name: 'Subtitle', exact: true }).click();
+
+  const transcript = page.getByRole('region', { name: /^Recent Transcript/ });
+  const line = transcript.getByText(english, { exact: true });
+  await expect(line).toBeVisible();
+  const translation = transcript.getByText(`es: ${english} ${english}`, { exact: true });
+  await expect(translation).toBeVisible();
+  const box = (await transcript.boundingBox())!;
+  for (const side of [line, translation]) {
+    const width = (await side.boundingBox())!.width;
+    // Each side gets a real share of the row, never a sliver one word wide
+    expect(width).toBeGreaterThan(box.width / 3);
+  }
+});
