@@ -388,6 +388,22 @@ export function layoutProbe(action: ProbeAction): LayoutFinding[] | null {
     }
     return null;
   };
+  // The part of a control its scrolling or clipping boxes let through: a row scrolled under a
+  // dialog's footer is hidden, not overlapping it
+  const visibleRect = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    let { left, top, right, bottom } = r;
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      const style = getComputedStyle(a);
+      if (style.overflowX === 'visible' && style.overflowY === 'visible') continue;
+      const box = a.getBoundingClientRect();
+      left = Math.max(left, box.left);
+      top = Math.max(top, box.top);
+      right = Math.min(right, box.right);
+      bottom = Math.min(bottom, box.bottom);
+    }
+    return right - left > 0 && bottom - top > 0 ? { left, top, right, bottom } : null;
+  };
   // Inline links in a paragraph wrap across lines, so their boxes cross their neighbours'
   const boxed = controls.filter((el) => getComputedStyle(el).display !== 'inline');
   for (let i = 0; i < boxed.length; i++) {
@@ -395,8 +411,9 @@ export function layoutProbe(action: ProbeAction): LayoutFinding[] | null {
       const a = boxed[i];
       const b = boxed[j];
       if (a.contains(b) || b.contains(a) || layerOf(a) !== layerOf(b)) continue;
-      const ra = a.getBoundingClientRect();
-      const rb = b.getBoundingClientRect();
+      const ra = visibleRect(a);
+      const rb = visibleRect(b);
+      if (!ra || !rb) continue;
       const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
       const h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
       if (w <= 2 || h <= 2) continue;
