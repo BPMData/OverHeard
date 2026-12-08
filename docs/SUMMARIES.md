@@ -41,6 +41,9 @@ Not said in class.", so nobody mistakes it for something the teacher said.
 | `SUMMARY_MODEL` | Optional env var, an OpenRouter model id | `anthropic/claude-haiku-5.5` |
 | `SUMMARY_DAILY_LIMIT` | Optional env var (`0` = unlimited) | `200` |
 
+The secret grants `overheard-run` the Secret Accessor role (to read the key) and `github-deployer`
+the Secret Viewer role (to check that it exists, without reading it).
+
 `deploy.yml` attaches the key only when the secret exists and `github-deployer` can see it, so the
 deploy never fails over it. Its log says "Lecture summaries: on" or explains why they're off. PR test
 copies (`preview.yml`) don't get the key, so summaries are hidden there.
