@@ -103,6 +103,7 @@ export function MicButton({ listening, disabled, onToggle, options, startLabel, 
                   role="menuitemradio"
                   aria-checked={!!option.current}
                   data-radial-id={option.id}
+                  data-layout-wrap-ok
                   className={`oh-radial-option${option.current ? ' is-current' : ''}${hover === option.id ? ' is-hover' : ''}`}
                   style={{ transform: `translate(${x}px, ${y}px)` }}
                   onClick={() => choose(option.id)}
