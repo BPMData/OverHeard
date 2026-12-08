@@ -1043,6 +1043,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'موتور ترجمه (مشترک برای همهٔ زبان‌ها به جز سواحلی)',
   'bergamotStorage.emptyWithChrome':
     'فعلاً اینجا چیزی لازم نیست: در این مرورگر، بسته‌های زبان Chrome که در بالا هستند ترجمه را داخل دستگاه انجام می‌دهند. OverHeard فقط برای زبانی که Chrome نمی‌تواند ترجمه کند، مثل اردو یا سواحلی، وقتی دکمهٔ دانلود آن را بزنید مدلی را اینجا ذخیره می‌کند.',
+  'languagePacks.title': 'بسته‌های زبان',
+  'languagePacks.description':
+    'یک زبان را از قبل دانلود کنید تا ترجمهٔ «فقط در این دستگاه» از لحظهٔ شروع درس، حتی بدون انترنت، آماده باشد. Chrome برای بیشتر زبان‌ها بستهٔ خودش را دانلود می‌کند؛ برای بقیه، و در مرورگرهای دیگر، OverHeard مدل خودش را ذخیره می‌کند (اندازه نشان داده می‌شود).',
+  'languagePacks.installed': 'نصب شده',
+  'languagePacks.download': 'دانلود',
+  'languagePacks.downloadLanguage': 'دانلود {language}',
+  'languagePacks.downloading': 'در حال دانلود…',
+  'languagePacks.downloadingPercent': 'در حال دانلود {percent}%',
+  'languagePacks.unavailable': 'در این دستگاه موجود نیست',
+  'languagePacks.failed': 'دانلود نشد. دوباره کوشش کنید.',
+  'languagePacks.clickAgain': 'Chrome یک کلیک دیگر لازم دارد',
   'voiceStorage.title': 'صداهای دانلودشده',
   'voiceStorage.description':
     'صداهای خواننده که در این دستگاه ذخیره شده‌اند تا بلند خواندن زود شروع شود و آفلاین کار کند. صدای پاک‌شده دفعهٔ بعد که بلند بخواند دوباره دانلود می‌شود (باید آنلاین باشید).',

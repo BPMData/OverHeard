@@ -1065,6 +1065,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'Mesin terjemahan (dipakai bersama oleh semua bahasa kecuali Swahili)',
   'bergamotStorage.emptyWithChrome':
     'Belum ada yang diperlukan di sini: di browser ini, paket bahasa Chrome di atas yang menerjemahkan di perangkat. OverHeard hanya menyimpan model di sini untuk bahasa yang tidak bisa diterjemahkan Chrome, seperti Urdu atau Swahili, setelah Anda mengeklik tombol unduhnya.',
+  'languagePacks.title': 'Paket bahasa',
+  'languagePacks.description':
+    'Unduh bahasa lebih dulu agar terjemahan “Hanya di perangkat ini” siap begitu kelas dimulai, bahkan tanpa internet. Chrome mengunduh paketnya sendiri untuk sebagian besar bahasa; untuk sisanya, dan di browser lain, OverHeard menyimpan modelnya sendiri (ukurannya ditampilkan).',
+  'languagePacks.installed': 'Terpasang',
+  'languagePacks.download': 'Unduh',
+  'languagePacks.downloadLanguage': 'Unduh {language}',
+  'languagePacks.downloading': 'Mengunduh…',
+  'languagePacks.downloadingPercent': 'Mengunduh {percent}%',
+  'languagePacks.unavailable': 'Tidak tersedia di perangkat ini',
+  'languagePacks.failed': 'Gagal mengunduh. Coba lagi.',
+  'languagePacks.clickAgain': 'Chrome perlu satu klik lagi',
   'voiceStorage.title': 'Suara yang diunduh',
   'voiceStorage.description':
     'Suara pembaca yang disimpan di perangkat ini agar bacakan cepat dimulai dan berfungsi luring. Suara yang dihapus diunduh lagi saat berikutnya membacakan (Anda perlu daring).',

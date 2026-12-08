@@ -1065,6 +1065,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'Motor de tradução (usado por todos os idiomas, menos o suaíli)',
   'bergamotStorage.emptyWithChrome':
     'Nada é necessário aqui por enquanto: neste navegador, os pacotes de idioma do Chrome acima fazem a tradução no dispositivo. O OverHeard só salva um modelo aqui para um idioma que o Chrome não consegue traduzir, como urdu ou suaíli, depois que você clica no botão de download dele.',
+  'languagePacks.title': 'Pacotes de idioma',
+  'languagePacks.description':
+    'Baixe um idioma com antecedência para que a tradução “Só neste dispositivo” esteja pronta assim que a aula começar, mesmo sem internet. O Chrome baixa o próprio pacote para a maioria dos idiomas; para os outros, e em outros navegadores, o OverHeard salva o próprio modelo (com o tamanho mostrado).',
+  'languagePacks.installed': 'Instalado',
+  'languagePacks.download': 'Baixar',
+  'languagePacks.downloadLanguage': 'Baixar {language}',
+  'languagePacks.downloading': 'Baixando…',
+  'languagePacks.downloadingPercent': 'Baixando {percent}%',
+  'languagePacks.unavailable': 'Não disponível neste dispositivo',
+  'languagePacks.failed': 'Não baixou. Tente de novo.',
+  'languagePacks.clickAgain': 'O Chrome precisa de mais um clique',
   'voiceStorage.title': 'Vozes baixadas',
   'voiceStorage.description':
     'Vozes de leitura salvas neste dispositivo para que a leitura em voz alta comece rápido e funcione sem internet. Uma voz apagada é baixada de novo na próxima vez que ler em voz alta (é preciso estar online).',

@@ -1,10 +1,23 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useModalDismiss } from './useModalDismiss';
-import { CheckCircle2, CloudDownload, Settings, ShieldCheck, Square, Volume2, X } from 'lucide-react';
+import {
+  CheckCircle2,
+  CloudDownload,
+  HardDrive,
+  Languages,
+  Settings,
+  ShieldCheck,
+  Square,
+  Volume2,
+  X,
+} from 'lucide-react';
 import { piperClient, type PlaybackHandle, type SpeechClient } from '../tts/piperClient';
 import { VoiceSelect } from '../tts/VoiceSelect';
 import { offlineTitle, useOnline } from '../app/useOnline';
 import { StorageManager } from './StorageManager';
+import { SettingsSection } from './SettingsSection';
+import { LanguagePacksSetting } from './LanguagePacksSetting';
+import { isOnDeviceTranslationSupported } from '../onDevice';
 import { openProblemReport } from '../report/ProblemReportModal';
 import { notifyStorageChanged, type StorageCategory } from '../storage/registry';
 import {
@@ -237,26 +250,17 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
 
           {showMicPicker && <MicPicker darkMode={darkMode} />}
 
-          {children && (
-            <section
-              aria-label={ui('voiceSettingsModal.controls')}
-              className={`pb-5 border-b ${darkMode ? 'border-[#1E293B]' : 'border-slate-200'}`}
-            >
-              {children}
-            </section>
-          )}
+          {children && <section aria-label={ui('voiceSettingsModal.controls')}>{children}</section>}
 
           {/* Reader Voices */}
-          <section className="space-y-3">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 font-semibold text-sm">
-                <Volume2 className="w-4 h-4 text-[#5843A5] dark:text-[#A78BFA]" />
-                <h3>{ui('voiceSettingsModal.readerVoices')}</h3>
-              </div>
-              <p className={`text-sm ${darkMode ? 'text-[#94A3B8]' : 'text-slate-600'}`}>
-                {ui('voiceSettingsModal.chooseYourDefaultReaderVoice')}
-              </p>
-            </div>
+          <SettingsSection
+            title={ui('voiceSettingsModal.readerVoices')}
+            icon={<Volume2 className="w-4 h-4 text-[#5843A5] dark:text-[#A78BFA]" aria-hidden="true" />}
+            isDark={darkMode}
+          >
+            <p className={`text-sm ${darkMode ? 'text-[#94A3B8]' : 'text-slate-600'}`}>
+              {ui('voiceSettingsModal.chooseYourDefaultReaderVoice')}
+            </p>
 
             {previewError && (
               <p role="alert" className="text-xs font-medium text-amber-500">
@@ -400,11 +404,30 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                 );
               })}
             </div>
-          </section>
+          </SettingsSection>
 
-          <div className={`pt-5 border-t ${darkMode ? 'border-[#1E293B]' : 'border-slate-200'}`}>
-            <StorageManager isDark={darkMode} categories={storageCategories} onChanged={() => void refreshSaved()} />
-          </div>
+          {isOnDeviceTranslationSupported() && (
+            <SettingsSection
+              title={ui('languagePacks.title')}
+              icon={<Languages className="w-4 h-4 text-[#5843A5] dark:text-[#A78BFA]" aria-hidden="true" />}
+              isDark={darkMode}
+            >
+              <LanguagePacksSetting isDark={darkMode} />
+            </SettingsSection>
+          )}
+
+          <SettingsSection
+            title={ui('storageManager.spaceUsedOnThisDevice')}
+            icon={<HardDrive className="w-4 h-4 text-[#5843A5] dark:text-[#A78BFA]" aria-hidden="true" />}
+            isDark={darkMode}
+          >
+            <StorageManager
+              isDark={darkMode}
+              categories={storageCategories}
+              onChanged={() => void refreshSaved()}
+              showHeading={false}
+            />
+          </SettingsSection>
 
           {/* On-device privacy */}
           {showPrivacy && (

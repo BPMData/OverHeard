@@ -1072,6 +1072,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'Injini ya tafsiri (inashirikiwa na kila lugha isipokuwa Kiswahili)',
   'bergamotStorage.emptyWithChrome':
     'Hakuna kinachohitajika hapa bado: kwenye kivinjari hiki, vifurushi vya lugha vya Chrome vilivyo juu ndivyo vinavyotafsiri kwenye kifaa. OverHeard huhifadhi modeli hapa kwa lugha ambayo Chrome haiwezi kutafsiri tu, kama Kiurdu au Kiswahili, baada ya wewe kubofya kitufe chake cha kupakua.',
+  'languagePacks.title': 'Vifurushi vya lugha',
+  'languagePacks.description':
+    'Pakua lugha mapema ili tafsiri ya “Kwenye kifaa hiki pekee” iwe tayari darasa linapoanza, hata bila intaneti. Chrome hupakua kifurushi chake kwa lugha nyingi; kwa zilizobaki, na kwenye vivinjari vingine, OverHeard huhifadhi modeli yake (ukubwa unaonyeshwa).',
+  'languagePacks.installed': 'Imesakinishwa',
+  'languagePacks.download': 'Pakua',
+  'languagePacks.downloadLanguage': 'Pakua {language}',
+  'languagePacks.downloading': 'Inapakua…',
+  'languagePacks.downloadingPercent': 'Inapakua {percent}%',
+  'languagePacks.unavailable': 'Haipatikani kwenye kifaa hiki',
+  'languagePacks.failed': 'Haikupakuliwa. Jaribu tena.',
+  'languagePacks.clickAgain': 'Chrome inahitaji kubofya mara moja zaidi',
   'voiceStorage.title': 'Sauti zilizopakuliwa',
   'voiceStorage.description':
     'Sauti za kusoma zilizohifadhiwa kwenye kifaa hiki ili kusoma kwa sauti kuanze haraka na kufanye kazi bila mtandao. Sauti iliyofutwa hupakuliwa tena wakati ujao inaposoma kwa sauti (unahitaji kuwa mtandaoni).',

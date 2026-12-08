@@ -1046,6 +1046,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'अनुवाद इंजन (स्वाहिली को छोड़कर हर भाषा में साझा)',
   'bergamotStorage.emptyWithChrome':
     'यहाँ अभी कुछ नहीं चाहिए: इस ब्राउज़र में ऊपर दिए Chrome भाषा पैक ही डिवाइस पर अनुवाद कर रहे हैं। OverHeard यहाँ मॉडल सिर्फ़ उस भाषा के लिए सेव करता है जिसका अनुवाद Chrome नहीं कर सकता, जैसे उर्दू या स्वाहिली, और वह भी तब जब आप उसका डाउनलोड बटन क्लिक करें।',
+  'languagePacks.title': 'भाषा पैक',
+  'languagePacks.description':
+    'किसी भाषा को पहले से डाउनलोड करें ताकि क्लास शुरू होते ही, बिना इंटरनेट के भी, “सिर्फ़ इस डिवाइस पर” अनुवाद तैयार रहे। ज़्यादातर भाषाओं के लिए Chrome अपना पैक डाउनलोड करता है; बाकी के लिए, और दूसरे ब्राउज़रों में, OverHeard अपना मॉडल सेव करता है (आकार दिखाया जाता है)।',
+  'languagePacks.installed': 'इंस्टॉल है',
+  'languagePacks.download': 'डाउनलोड करें',
+  'languagePacks.downloadLanguage': '{language} डाउनलोड करें',
+  'languagePacks.downloading': 'डाउनलोड हो रहा है…',
+  'languagePacks.downloadingPercent': 'डाउनलोड हो रहा है {percent}%',
+  'languagePacks.unavailable': 'इस डिवाइस पर उपलब्ध नहीं',
+  'languagePacks.failed': 'डाउनलोड नहीं हुआ। फिर से कोशिश करें।',
+  'languagePacks.clickAgain': 'Chrome को एक और क्लिक चाहिए',
   'voiceStorage.title': 'डाउनलोड की गई आवाज़ें',
   'voiceStorage.description':
     'इस डिवाइस पर सेव की गई पढ़ने वाली आवाज़ें, ताकि ज़ोर से पढ़ना जल्दी शुरू हो और बिना इंटरनेट के चले। हटाई गई आवाज़ अगली बार ज़ोर से पढ़ते समय फिर डाउनलोड होती है (आपको ऑनलाइन होना चाहिए)।',

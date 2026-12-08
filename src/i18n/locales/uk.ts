@@ -1070,6 +1070,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'Рушій перекладу (спільний для всіх мов, крім суахілі)',
   'bergamotStorage.emptyWithChrome':
     'Тут поки нічого не потрібно: у цьому браузері переклад на пристрої виконують мовні пакети Chrome вище. OverHeard зберігає тут модель лише для мови, яку Chrome не вміє перекладати, наприклад урду чи суахілі, після того як ви натиснете кнопку її завантаження.',
+  'languagePacks.title': 'Мовні пакети',
+  'languagePacks.description':
+    'Завантажте мову заздалегідь, щоб переклад «Лише на цьому пристрої» був готовий із першої хвилини уроку, навіть без інтернету. Для більшості мов Chrome завантажує власний пакет; для решти, а також в інших браузерах, OverHeard зберігає власну модель (розмір показано).',
+  'languagePacks.installed': 'Встановлено',
+  'languagePacks.download': 'Завантажити',
+  'languagePacks.downloadLanguage': 'Завантажити: {language}',
+  'languagePacks.downloading': 'Завантаження…',
+  'languagePacks.downloadingPercent': 'Завантаження {percent}%',
+  'languagePacks.unavailable': 'Недоступно на цьому пристрої',
+  'languagePacks.failed': 'Не вдалося завантажити. Спробуйте ще раз.',
+  'languagePacks.clickAgain': 'Chrome потребує ще одного кліку',
   'voiceStorage.title': 'Завантажені голоси',
   'voiceStorage.description':
     'Голоси для читання, збережені на цьому пристрої, щоб читання вголос починалося швидко й працювало без інтернету. Видалений голос знову завантажиться під час наступного читання вголос (потрібен інтернет).',

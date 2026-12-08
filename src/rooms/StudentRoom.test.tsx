@@ -432,6 +432,7 @@ describe('student lecture view', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     expect(screen.getByRole('dialog', { name: 'Settings' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Reader Voices' }));
     fireEvent.change(screen.getByLabelText('Default Spanish voice'), {
       target: { value: 'es_MX-ald-medium' },
     });

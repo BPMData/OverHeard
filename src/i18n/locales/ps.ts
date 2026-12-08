@@ -1041,6 +1041,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'د ژباړې انجن (پرته له سواحلي د ټولو ژبو ترمنځ ګډ)',
   'bergamotStorage.emptyWithChrome':
     'دلته لا څه ته اړتیا نشته: په دې براوزر کې پورته د Chrome د ژبې کڅوړې د وسیلې دننه ژباړه کوي. OverHeard دلته یوازې د هغې ژبې لپاره ماډل خوندي کوي چې Chrome یې نشي ژباړلی، لکه اردو یا سواحلي، کله چې تاسو د هغې د ښکته کولو تڼۍ کېکاږئ.',
+  'languagePacks.title': 'د ژبې کڅوړې',
+  'languagePacks.description':
+    'یوه ژبه مخکې ښکته کړئ ترڅو د «یوازې په دې وسیله کې» ژباړه د ټولګي له پیل سره سم، حتی له انټرنېټ پرته، چمتو وي. Chrome د ډېرو ژبو لپاره خپله کڅوړه ښکته کوي؛ د نورو لپاره، او په نورو براوزرونو کې، OverHeard خپل ماډل خوندي کوي (اندازه ښودل کېږي).',
+  'languagePacks.installed': 'نصب شوې',
+  'languagePacks.download': 'ښکته کول',
+  'languagePacks.downloadLanguage': '{language} ښکته کړئ',
+  'languagePacks.downloading': 'ښکته کېږي…',
+  'languagePacks.downloadingPercent': 'ښکته کېږي {percent}%',
+  'languagePacks.unavailable': 'په دې وسیله کې شتون نلري',
+  'languagePacks.failed': 'ښکته نه شوه. بیا هڅه وکړئ.',
+  'languagePacks.clickAgain': 'Chrome یو بل کلیک ته اړتیا لري',
   'voiceStorage.title': 'ښکته شوي غږونه',
   'voiceStorage.description':
     'په دې وسیله کې خوندي شوي د لوستونکي غږونه ترڅو لوړ غږ لوستل ژر پیل شي او بې انټرنیټه کار وکړي. ړنګ شوی غږ بل ځل چې په لوړ غږ ولولي بیا ښکته کېږي (باید آنلاین اوسئ).',

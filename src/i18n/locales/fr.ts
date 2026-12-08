@@ -1092,6 +1092,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'Moteur de traduction (partagé par toutes les langues sauf le swahili)',
   'bergamotStorage.emptyWithChrome':
     'Rien n’est nécessaire ici pour l’instant : dans ce navigateur, les packs de langue de Chrome ci-dessus font la traduction sur l’appareil. OverHeard n’enregistre ici un modèle que pour une langue que Chrome ne sait pas traduire, comme l’ourdou ou le swahili, quand vous cliquez sur son bouton de téléchargement.',
+  'languagePacks.title': 'Packs de langue',
+  'languagePacks.description':
+    'Téléchargez une langue à l’avance pour que la traduction « Sur cet appareil uniquement » soit prête dès le début du cours, même sans internet. Chrome télécharge son propre pack pour la plupart des langues ; pour les autres, et dans les autres navigateurs, OverHeard enregistre son propre modèle (taille indiquée).',
+  'languagePacks.installed': 'Installé',
+  'languagePacks.download': 'Télécharger',
+  'languagePacks.downloadLanguage': 'Télécharger {language}',
+  'languagePacks.downloading': 'Téléchargement…',
+  'languagePacks.downloadingPercent': 'Téléchargement {percent} %',
+  'languagePacks.unavailable': 'Non disponible sur cet appareil',
+  'languagePacks.failed': 'Le téléchargement a échoué. Réessayez.',
+  'languagePacks.clickAgain': 'Chrome demande un clic de plus',
   'voiceStorage.title': 'Voix téléchargées',
   'voiceStorage.description':
     'Des voix de lecture enregistrées sur cet appareil pour que la lecture à voix haute démarre vite et fonctionne hors ligne. Une voix supprimée se retélécharge la prochaine fois qu’elle lit (il faut être en ligne).',

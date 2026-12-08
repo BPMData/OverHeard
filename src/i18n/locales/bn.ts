@@ -1035,6 +1035,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'অনুবাদ ইঞ্জিন (সোয়াহিলি ছাড়া সব ভাষার সঙ্গে ভাগ করা)',
   'bergamotStorage.emptyWithChrome':
     'এখানে এখনও কিছু লাগবে না: এই ব্রাউজারে উপরের Chrome ভাষা প্যাকগুলোই ডিভাইসে অনুবাদ করছে। Chrome যে ভাষা অনুবাদ করতে পারে না, যেমন উর্দু বা সোয়াহিলি, শুধু সেই ভাষার ডাউনলোড বোতামে ক্লিক করলে OverHeard এখানে একটি মডেল সংরক্ষণ করে।',
+  'languagePacks.title': 'ভাষা প্যাক',
+  'languagePacks.description':
+    'আগে থেকেই একটি ভাষা ডাউনলোড করুন, যাতে ক্লাস শুরু হওয়ামাত্র ইন্টারনেট ছাড়াও “শুধু এই ডিভাইসে” অনুবাদ তৈরি থাকে। বেশিরভাগ ভাষার জন্য Chrome নিজের প্যাক ডাউনলোড করে; বাকিগুলোর জন্য, এবং অন্য ব্রাউজারে, OverHeard নিজের মডেল সংরক্ষণ করে (আকার দেখানো হয়)।',
+  'languagePacks.installed': 'ইনস্টল করা',
+  'languagePacks.download': 'ডাউনলোড',
+  'languagePacks.downloadLanguage': '{language} ডাউনলোড করুন',
+  'languagePacks.downloading': 'ডাউনলোড হচ্ছে…',
+  'languagePacks.downloadingPercent': 'ডাউনলোড হচ্ছে {percent}%',
+  'languagePacks.unavailable': 'এই ডিভাইসে পাওয়া যায় না',
+  'languagePacks.failed': 'ডাউনলোড হয়নি। আবার চেষ্টা করুন।',
+  'languagePacks.clickAgain': 'Chrome-এর আরেকটি ক্লিক দরকার',
   'voiceStorage.title': 'ডাউনলোড করা কণ্ঠ',
   'voiceStorage.description':
     'এই ডিভাইসে সংরক্ষিত পড়ার কণ্ঠ, যাতে জোরে পড়া দ্রুত শুরু হয় এবং ইন্টারনেট ছাড়া চলে। মোছা কণ্ঠ পরের বার জোরে পড়ার সময় আবার ডাউনলোড হয় (আপনাকে অনলাইনে থাকতে হবে)।',
