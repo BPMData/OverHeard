@@ -341,8 +341,8 @@ const strings: UiStrings = {
   'lectureControlsSetting.alwaysShowAllLectureControls': 'Onyesha vidhibiti vyote vya mhadhara kila wakati',
   'lectureControlsSetting.lectureModeOpensWithEvery':
     'Hali ya Mhadhara hufunguka vidhibiti vyote vikionekana na huficha kitufe cha vidhibiti rahisi.',
-  'lectureToolbar.saveRoomArchiveToDrive': 'Hifadhi kumbukumbu ya chumba kwenye Drive',
-  'lectureToolbar.openRoomArchiveFromDrive': 'Fungua kumbukumbu ya chumba kutoka Drive',
+  'lectureToolbar.saveRoomArchiveToDrive': 'Hifadhi kumbukumbu kwenye Drive',
+  'lectureToolbar.openRoomArchiveFromDrive': 'Fungua kumbukumbu kutoka Drive',
   'lectureToolbar.additionalLectureControls': 'Vidhibiti zaidi vya mhadhara',
   'lectureToolbar.activeAudioPlayback': 'Sauti inayocheza sasa',
   'lectureTranscript.rtl': 'RTL',

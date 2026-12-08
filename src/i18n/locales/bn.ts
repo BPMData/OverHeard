@@ -672,7 +672,7 @@ const strings: UiStrings = {
   'phoneSheet.closeTitle': '{title} বন্ধ করুন',
   'typeLineForm.typeALine': 'একটি লাইন লিখুন',
   'typeLineForm.sayItInEnglish': 'ইংরেজিতে বলুন',
-  'typeLineForm.add': 'যোগ করুন',
+  'typeLineForm.add': 'যোগ',
   'problemReportModal.copyOrDownloadTheReport': 'রিপোর্টটি কপি বা ডাউনলোড করুন, তারপর <0>{inbox}</0>-এ ইমেইল করুন।',
   'problemReportModal.copyReport': 'রিপোর্ট কপি করুন',
   'problemReportModal.downloadReport': 'রিপোর্ট ডাউনলোড করুন',

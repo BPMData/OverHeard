@@ -673,7 +673,7 @@ const strings: UiStrings = {
   'phoneSheet.closeTitle': '{title} وتړئ',
   'typeLineForm.typeALine': 'یوه کرښه ولیکئ',
   'typeLineForm.sayItInEnglish': 'په انګلیسي یې ووایئ',
-  'typeLineForm.add': 'ورزیات کړئ',
+  'typeLineForm.add': 'زیاتول',
   'problemReportModal.copyOrDownloadTheReport': 'راپور کاپي یا ښکته کړئ، بیا یې <0>{inbox}</0> ته برېښنالیک کړئ.',
   'problemReportModal.copyReport': 'راپور کاپي کړئ',
   'problemReportModal.downloadReport': 'راپور ښکته کړئ',

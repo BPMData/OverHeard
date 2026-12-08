@@ -678,7 +678,7 @@ const strings: UiStrings = {
   'phoneSheet.closeTitle': '{title} بند کریں',
   'typeLineForm.typeALine': 'سطر لکھیں',
   'typeLineForm.sayItInEnglish': 'انگریزی میں کہیں',
-  'typeLineForm.add': 'شامل کریں',
+  'typeLineForm.add': 'جوڑیں',
   'problemReportModal.copyOrDownloadTheReport': 'رپورٹ کاپی یا ڈاؤن لوڈ کریں، پھر اسے <0>{inbox}</0> پر ای میل کریں۔',
   'problemReportModal.copyReport': 'رپورٹ کاپی کریں',
   'problemReportModal.downloadReport': 'رپورٹ ڈاؤن لوڈ کریں',
