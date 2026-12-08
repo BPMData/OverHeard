@@ -110,7 +110,7 @@ export function ColumnsView({
                     </EditableCaption>
                   </p>
                 ) : (
-                  <p className="text-sm text-slate-400 dark:text-slate-600 italic">
+                  <p className="text-sm text-slate-500 dark:text-slate-400 italic">
                     {ui('columnsView.noPrecedingSentenceYet')}
                   </p>
                 )}
@@ -264,7 +264,7 @@ export function ColumnsView({
                       <p
                         dir={uiDirection()}
                         lang={uiLanguage()}
-                        className="text-sm text-slate-400 dark:text-slate-600 italic"
+                        className="text-sm text-slate-500 dark:text-slate-400 italic"
                       >
                         {ui('columnsView.noPrecedingSentenceYet')}
                       </p>
@@ -303,7 +303,7 @@ export function ColumnsView({
                       </p>
                     )
                   ) : (
-                    <p dir={uiDirection()} lang={uiLanguage()} className="text-base text-slate-400 dark:text-slate-600">
+                    <p dir={uiDirection()} lang={uiLanguage()} className="text-base text-slate-500 dark:text-slate-400">
                       {uiRich('columnsView.nameTranslationWillAppearHere', { name: languageName(lang.code) })}
                     </p>
                   )}

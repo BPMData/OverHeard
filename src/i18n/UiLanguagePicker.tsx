@@ -15,7 +15,7 @@ export function UiLanguagePicker({ darkMode }: { darkMode: boolean }) {
       <select
         id="oh-ui-language"
         value={current}
-        className={`w-full max-w-sm rounded-[2px] border px-2.5 py-1.5 text-sm font-medium outline-none cursor-pointer [&>option]:text-[#0F172A] ${
+        className={`w-full max-w-sm rounded-[2px] border px-2.5 py-1.5 text-sm font-medium outline-none cursor-pointer ${
           darkMode ? 'border-[#2B3952] bg-[#111827] text-[#F8FAFC]' : 'border-[#CBD5E1] bg-white text-slate-900'
         }`}
         onChange={(event) => void chooseUiLanguage(event.target.value)}
