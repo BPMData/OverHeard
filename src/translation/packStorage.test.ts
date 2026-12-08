@@ -7,8 +7,8 @@ describe('Chrome language packs storage', () => {
     const category = createChromePackStorageCategory(availability as never, () => true);
     const items = await category.list();
     expect(items).toEqual([
-      { id: 'es', label: 'English ↔ Spanish', bytes: null, removable: false },
-      { id: 'vi', label: 'English ↔ Vietnamese', bytes: null, removable: false },
+      { id: 'es', label: 'Spanish', bytes: null, removable: false },
+      { id: 'vi', label: 'Vietnamese', bytes: null, removable: false },
     ]);
     expect(availability).toHaveBeenCalledWith('es', 'en');
     // Chrome can't delete packs for a website: no fake delete buttons

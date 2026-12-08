@@ -998,7 +998,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': '{languageName} → {languageName2} অনুবাদ',
   'packProgress.languagenameTranslation': '{languageName} অনুবাদ',
   'packStorage.chromeLanguagePacks': 'Chrome ভাষা প্যাক',
-  'packStorage.englishName': 'ইংরেজি ↔ {name}',
   'packStorage.description':
     '“শুধু এই ডিভাইসে” অনুবাদের জন্য Chrome যে অনুবাদ প্যাকগুলো ডাউনলোড করেছে। Chrome এগুলো প্রতিটি ওয়েবসাইটের জন্য রাখে এবং ওয়েবসাইটকে জানায় না এগুলো কত বড়।',
   'packStorage.cannotRemove':
@@ -1034,6 +1033,8 @@ const strings: UiStrings = {
     'এই ডিভাইসে অনুবাদ করার আগে এই ভাষাকে তার মডেল আবার ডাউনলোড করতে হবে। ততক্ষণ এর ক্যাপশন অনলাইন অনুবাদ ব্যবহার করে, বা “শুধু এই ডিভাইসে” দিয়ে অনুবাদ ছাড়াই থাকে।',
   'bergamotStorage.leftovers': 'অসম্পূর্ণ বা পুরোনো অনুবাদ ডাউনলোড',
   'bergamotStorage.engine': 'অনুবাদ ইঞ্জিন (সোয়াহিলি ছাড়া সব ভাষার সঙ্গে ভাগ করা)',
+  'bergamotStorage.emptyWithChrome':
+    'এখানে এখনও কিছু লাগবে না: এই ব্রাউজারে উপরের Chrome ভাষা প্যাকগুলোই ডিভাইসে অনুবাদ করছে। Chrome যে ভাষা অনুবাদ করতে পারে না, যেমন উর্দু বা সোয়াহিলি, শুধু সেই ভাষার ডাউনলোড বোতামে ক্লিক করলে OverHeard এখানে একটি মডেল সংরক্ষণ করে।',
   'voiceStorage.title': 'ডাউনলোড করা কণ্ঠ',
   'voiceStorage.description':
     'এই ডিভাইসে সংরক্ষিত পড়ার কণ্ঠ, যাতে জোরে পড়া দ্রুত শুরু হয় এবং ইন্টারনেট ছাড়া চলে। মোছা কণ্ঠ পরের বার জোরে পড়ার সময় আবার ডাউনলোড হয় (আপনাকে অনলাইনে থাকতে হবে)।',

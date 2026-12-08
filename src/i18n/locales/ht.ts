@@ -1004,7 +1004,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': 'Tradiksyon {languageName} → {languageName2}',
   'packProgress.languagenameTranslation': 'Tradiksyon {languageName}',
   'packStorage.chromeLanguagePacks': 'Pake lang Chrome',
-  'packStorage.englishName': 'Angle ↔ {name}',
   'packStorage.description':
     'Pake tradiksyon Chrome telechaje pou tradiksyon “Sèlman sou aparèy sa a”. Chrome kenbe yo pou tout sit wèb epi li pa di sit wèb yo ki gwosè yo genyen.',
   'packStorage.cannotRemove':
@@ -1041,6 +1040,8 @@ const strings: UiStrings = {
     'Lang sa a ap oblije telechaje modèl li ankò anvan li ka tradui sou aparèy sa a. Jiska lè sa a soutit li yo sèvi ak tradiksyon sou entènèt, oswa yo rete san tradiksyon ak “Sèlman sou aparèy sa a”.',
   'bergamotStorage.leftovers': 'Telechajman tradiksyon ki pa fini oswa ki vye',
   'bergamotStorage.engine': 'Motè tradiksyon (tout lang pataje l eksepte swahili)',
+  'bergamotStorage.emptyWithChrome':
+    'Ou pa bezwen anyen isit la pou kounye a: nan navigatè sa a, pake lang Chrome ki anwo yo fè tradiksyon an sou aparèy la. OverHeard sove yon modèl isit la sèlman pou yon lang Chrome pa ka tradui, tankou ourdou oswa swahili, lè ou klike sou bouton telechajman li.',
   'voiceStorage.title': 'Vwa ki telechaje',
   'voiceStorage.description':
     'Vwa lekti ki sove sou aparèy sa a pou lekti awotvwa kòmanse vit epi mache san entènèt. Yon vwa ki efase ap telechaje ankò pwochen fwa li li awotvwa (ou bezwen konekte).',

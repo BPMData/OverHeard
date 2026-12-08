@@ -1004,7 +1004,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': '{languageName} → {languageName2} ژباړه',
   'packProgress.languagenameTranslation': '{languageName} ژباړه',
   'packStorage.chromeLanguagePacks': 'د Chrome د ژبې کڅوړې',
-  'packStorage.englishName': 'انګلیسي ↔ {name}',
   'packStorage.description':
     'هغه ژباړې کڅوړې چې Chrome د «یوازې په دې وسیله کې» ژباړې لپاره ښکته کړې. Chrome یې د ټولو ویب‌سایټونو لپاره ساتي او ویب‌سایټونو ته نه وایي چې څومره لوې دي.',
   'packStorage.cannotRemove':
@@ -1040,6 +1039,8 @@ const strings: UiStrings = {
     'دا ژبه به مخکې له دې چې په دې وسیله کې وژباړي خپل ماډل بیا ښکته کړي. تر هغه وخته یې سرلیکونه آنلاین ژباړه کاروي، یا د «یوازې په دې وسیله کې» سره بې ژباړې پاتې کېږي.',
   'bergamotStorage.leftovers': 'د ژباړې نابشپړ یا زاړه ښکته کول',
   'bergamotStorage.engine': 'د ژباړې انجن (پرته له سواحلي د ټولو ژبو ترمنځ ګډ)',
+  'bergamotStorage.emptyWithChrome':
+    'دلته لا څه ته اړتیا نشته: په دې براوزر کې پورته د Chrome د ژبې کڅوړې د وسیلې دننه ژباړه کوي. OverHeard دلته یوازې د هغې ژبې لپاره ماډل خوندي کوي چې Chrome یې نشي ژباړلی، لکه اردو یا سواحلي، کله چې تاسو د هغې د ښکته کولو تڼۍ کېکاږئ.',
   'voiceStorage.title': 'ښکته شوي غږونه',
   'voiceStorage.description':
     'په دې وسیله کې خوندي شوي د لوستونکي غږونه ترڅو لوړ غږ لوستل ژر پیل شي او بې انټرنیټه کار وکړي. ړنګ شوی غږ بل ځل چې په لوړ غږ ولولي بیا ښکته کېږي (باید آنلاین اوسئ).',

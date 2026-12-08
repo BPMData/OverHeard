@@ -1007,7 +1007,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': 'ترجمة {languageName} ← {languageName2}',
   'packProgress.languagenameTranslation': 'ترجمة {languageName}',
   'packStorage.chromeLanguagePacks': 'حزم لغات Chrome',
-  'packStorage.englishName': 'الإنجليزية ↔ {name}',
   'packStorage.description':
     'حزم ترجمة نزّلها Chrome لترجمة «على هذا الجهاز فقط». يحتفظ بها Chrome لكل المواقع ولا يخبر المواقع بحجمها.',
   'packStorage.cannotRemove':
@@ -1043,6 +1042,8 @@ const strings: UiStrings = {
     'ستحتاج هذه اللغة إلى تنزيل نموذجها مرة أخرى قبل أن تترجم على هذا الجهاز. حتى ذلك الحين تستخدم ترجمتها النصية الترجمة عبر الإنترنت، أو تبقى دون ترجمة مع «على هذا الجهاز فقط».',
   'bergamotStorage.leftovers': 'تنزيلات ترجمة غير مكتملة أو قديمة',
   'bergamotStorage.engine': 'محرك الترجمة (تشترك فيه كل اللغات ما عدا السواحيلية)',
+  'bergamotStorage.emptyWithChrome':
+    'لا حاجة لشيء هنا بعد: في هذا المتصفح تقوم حزم لغات Chrome أعلاه بالترجمة على الجهاز. لا يحفظ OverHeard نموذجًا هنا إلا للغة لا يستطيع Chrome ترجمتها، مثل الأردية أو السواحيلية، بعد أن تنقر زر تنزيلها.',
   'voiceStorage.title': 'الأصوات المنزّلة',
   'voiceStorage.description':
     'أصوات قراءة محفوظة على هذا الجهاز لتبدأ القراءة بصوت عالٍ بسرعة وتعمل دون إنترنت. الصوت المحذوف يُنزَّل مرة أخرى في المرة القادمة التي يقرأ فيها (يجب أن تكون متصلًا بالإنترنت).',

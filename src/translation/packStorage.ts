@@ -52,7 +52,7 @@ export function createChromePackStorageCategory(
       );
       return SUPPORTED_LANGUAGES.filter((_, index) => statuses[index] === 'available').map((lang) => ({
         id: lang.code,
-        label: ui('packStorage.englishName', { name: languageName(lang.code) }),
+        label: languageName(lang.code),
         bytes: null,
         removable: false,
       }));

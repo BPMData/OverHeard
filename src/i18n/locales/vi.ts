@@ -1007,7 +1007,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': 'Dịch {languageName} → {languageName2}',
   'packProgress.languagenameTranslation': 'Bản dịch {languageName}',
   'packStorage.chromeLanguagePacks': 'Gói ngôn ngữ Chrome',
-  'packStorage.englishName': 'Tiếng Anh ↔ {name}',
   'packStorage.description':
     'Gói dịch mà Chrome tải cho chế độ dịch “Chỉ trên thiết bị này”. Chrome giữ chúng cho mọi trang web và không cho trang web biết dung lượng.',
   'packStorage.cannotRemove':
@@ -1044,6 +1043,8 @@ const strings: UiStrings = {
     'Ngôn ngữ này sẽ cần tải lại mô hình trước khi dịch được trên thiết bị này. Trong lúc đó, phụ đề của nó dùng dịch trực tuyến, hoặc vẫn chưa được dịch với “Chỉ trên thiết bị này”.',
   'bergamotStorage.leftovers': 'Lượt tải dịch chưa xong hoặc cũ',
   'bergamotStorage.engine': 'Bộ máy dịch (dùng chung cho mọi ngôn ngữ trừ Swahili)',
+  'bergamotStorage.emptyWithChrome':
+    'Chưa cần gì ở đây: trên trình duyệt này, các gói ngôn ngữ Chrome ở trên đang dịch ngay trên thiết bị. OverHeard chỉ lưu mô hình ở đây cho ngôn ngữ mà Chrome không dịch được, như Urdu hoặc Swahili, sau khi bạn bấm nút tải xuống của ngôn ngữ đó.',
   'voiceStorage.title': 'Giọng đã tải',
   'voiceStorage.description':
     'Giọng đọc lưu trên thiết bị này để đọc to khởi động nhanh và dùng được ngoại tuyến. Giọng đã xóa sẽ được tải lại vào lần đọc to tiếp theo (cần có mạng).',

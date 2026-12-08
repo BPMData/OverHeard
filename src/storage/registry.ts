@@ -31,6 +31,8 @@ export interface StorageCategory {
   removeAll?: () => Promise<void>;
   /** Shown instead of a delete button when the app can't delete these */
   cannotRemoveNote?: string;
+  /** Shown under the description when nothing is stored, to say why that's fine */
+  emptyNote?: string;
   /** Rest of the "Free up space: …" button, e.g. "delete all downloaded voices" */
   removeAllLabel?: string;
   /** Confirmation text on what happens afterwards, e.g. that they must be downloaded again */

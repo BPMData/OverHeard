@@ -1034,7 +1034,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': 'Tafsiri ya {languageName} → {languageName2}',
   'packProgress.languagenameTranslation': 'Tafsiri ya {languageName}',
   'packStorage.chromeLanguagePacks': 'Vifurushi vya lugha vya Chrome',
-  'packStorage.englishName': 'Kiingereza ↔ {name}',
   'packStorage.description':
     'Vifurushi vya tafsiri ambavyo Chrome ilipakua kwa tafsiri ya “Kwenye kifaa hiki pekee”. Chrome huvihifadhi kwa kila tovuti na haiziambii tovuti ukubwa wake.',
   'packStorage.cannotRemove':
@@ -1071,6 +1070,8 @@ const strings: UiStrings = {
     'Lugha hii italazimika kupakua modeli yake tena kabla ya kutafsiri kwenye kifaa hiki. Hadi wakati huo manukuu yake hutumia tafsiri ya mtandaoni, au hubaki bila kutafsiriwa kwa “Kwenye kifaa hiki pekee”.',
   'bergamotStorage.leftovers': 'Vipakuliwa vya tafsiri visivyokamilika au vya zamani',
   'bergamotStorage.engine': 'Injini ya tafsiri (inashirikiwa na kila lugha isipokuwa Kiswahili)',
+  'bergamotStorage.emptyWithChrome':
+    'Hakuna kinachohitajika hapa bado: kwenye kivinjari hiki, vifurushi vya lugha vya Chrome vilivyo juu ndivyo vinavyotafsiri kwenye kifaa. OverHeard huhifadhi modeli hapa kwa lugha ambayo Chrome haiwezi kutafsiri tu, kama Kiurdu au Kiswahili, baada ya wewe kubofya kitufe chake cha kupakua.',
   'voiceStorage.title': 'Sauti zilizopakuliwa',
   'voiceStorage.description':
     'Sauti za kusoma zilizohifadhiwa kwenye kifaa hiki ili kusoma kwa sauti kuanze haraka na kufanye kazi bila mtandao. Sauti iliyofutwa hupakuliwa tena wakati ujao inaposoma kwa sauti (unahitaji kuwa mtandaoni).',

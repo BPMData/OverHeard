@@ -1028,7 +1028,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': 'Terjemahan {languageName} → {languageName2}',
   'packProgress.languagenameTranslation': 'Terjemahan {languageName}',
   'packStorage.chromeLanguagePacks': 'Paket bahasa Chrome',
-  'packStorage.englishName': 'Inggris ↔ {name}',
   'packStorage.description':
     'Paket terjemahan yang diunduh Chrome untuk terjemahan “Hanya di perangkat ini”. Chrome menyimpannya untuk setiap situs web dan tidak memberi tahu situs web seberapa besar ukurannya.',
   'packStorage.cannotRemove':
@@ -1064,6 +1063,8 @@ const strings: UiStrings = {
     'Bahasa ini harus mengunduh modelnya lagi sebelum dapat menerjemahkan di perangkat ini. Sampai saat itu subtitelnya memakai terjemahan daring, atau tetap tidak diterjemahkan dengan “Hanya di perangkat ini”.',
   'bergamotStorage.leftovers': 'Unduhan terjemahan yang belum selesai atau lama',
   'bergamotStorage.engine': 'Mesin terjemahan (dipakai bersama oleh semua bahasa kecuali Swahili)',
+  'bergamotStorage.emptyWithChrome':
+    'Belum ada yang diperlukan di sini: di browser ini, paket bahasa Chrome di atas yang menerjemahkan di perangkat. OverHeard hanya menyimpan model di sini untuk bahasa yang tidak bisa diterjemahkan Chrome, seperti Urdu atau Swahili, setelah Anda mengeklik tombol unduhnya.',
   'voiceStorage.title': 'Suara yang diunduh',
   'voiceStorage.description':
     'Suara pembaca yang disimpan di perangkat ini agar bacakan cepat dimulai dan berfungsi luring. Suara yang dihapus diunduh lagi saat berikutnya membacakan (Anda perlu daring).',

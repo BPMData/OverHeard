@@ -1053,7 +1053,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': 'Traduction {languageName} → {languageName2}',
   'packProgress.languagenameTranslation': 'Traduction en {languageName}',
   'packStorage.chromeLanguagePacks': 'Packs de langue de Chrome',
-  'packStorage.englishName': 'Anglais ↔ {name}',
   'packStorage.description':
     'Packs de traduction téléchargés par Chrome pour la traduction « Sur cet appareil uniquement ». Chrome les garde pour tous les sites et n’indique pas leur taille aux sites.',
   'packStorage.cannotRemove':
@@ -1091,6 +1090,8 @@ const strings: UiStrings = {
     'Cette langue devra retélécharger son modèle avant de traduire sur cet appareil. D’ici là, ses sous-titres utilisent la traduction en ligne, ou restent non traduits avec « Sur cet appareil uniquement ».',
   'bergamotStorage.leftovers': 'Téléchargements de traduction inachevés ou anciens',
   'bergamotStorage.engine': 'Moteur de traduction (partagé par toutes les langues sauf le swahili)',
+  'bergamotStorage.emptyWithChrome':
+    'Rien n’est nécessaire ici pour l’instant : dans ce navigateur, les packs de langue de Chrome ci-dessus font la traduction sur l’appareil. OverHeard n’enregistre ici un modèle que pour une langue que Chrome ne sait pas traduire, comme l’ourdou ou le swahili, quand vous cliquez sur son bouton de téléchargement.',
   'voiceStorage.title': 'Voix téléchargées',
   'voiceStorage.description':
     'Des voix de lecture enregistrées sur cet appareil pour que la lecture à voix haute démarre vite et fonctionne hors ligne. Une voix supprimée se retélécharge la prochaine fois qu’elle lit (il faut être en ligne).',
