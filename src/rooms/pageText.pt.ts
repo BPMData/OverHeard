@@ -99,7 +99,7 @@ export const PORTUGUESE_TEXT: PageStrings = {
   tourPhoneSettingsBody: 'Seu idioma, o som, o tamanho do texto e este tour estão aqui.',
   tourOpenBody:
     'Abra o arquivo salvo de uma aula passada do seu professor para ler ou ouvir de novo, ou peça ajuda à IA com perguntas de prática sobre a aula.',
-  tourOpenTitle: 'Abrir arquivo / Abrir do Drive',
+  tourOpenTitle: 'Abrir uma aula anterior',
   tourPageLanguageBody:
     'Escolha o idioma dos controles desta página. O OverHeard tenta lembrar suas escolhas para a próxima vez.',
   tourPageLanguageTitle: 'Idioma da página',

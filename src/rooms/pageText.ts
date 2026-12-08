@@ -111,7 +111,7 @@ export const ENGLISH_TEXT = {
   tourPhoneSettingsBody: 'Your language, sound, text size and this tour are all in here.',
   tourOpenBody:
     'Load the save file of one of your teacher’s past lectures to read or listen to it again, or ask the AI for help with practice questions based on the lecture.',
-  tourOpenTitle: 'Import JSON/Open from Drive',
+  tourOpenTitle: 'Open a past lecture',
   tourPageLanguageBody:
     'Choose the language for the user interface settings on this web page. OverHeard tries to remember your choices for next time.',
   tourPageLanguageTitle: 'Page Interface Language',
