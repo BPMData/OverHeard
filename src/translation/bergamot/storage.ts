@@ -64,7 +64,7 @@ export function createBergamotStorageCategory(
   const remove = deps.remove ?? deleteBergamotModel;
   const removeAllModels = deps.removeAll ?? deleteAllBergamotModels;
   const cacheStorage = deps.cacheStorage ?? getCaches;
-  const chromeTranslates = deps.chromeTranslates ?? hasChromeTranslator;
+  const chromeTranslates = deps.chromeTranslates ?? (() => hasChromeTranslator());
   const modelSizes = ON_DEVICE_MODELS.map(modelBytes);
   const typical = `${formatBytes(Math.min(...modelSizes)).replace(' MB', '')}–${formatBytes(Math.max(...modelSizes))}`;
   return {
