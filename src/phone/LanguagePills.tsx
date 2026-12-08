@@ -5,6 +5,7 @@ import type { LanguageCode } from '../types';
 import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
 import { PhoneSheet } from './PhoneSheet';
 import { ui } from '../i18n/ui';
+import { languageName } from '../i18n/uiLanguage';
 
 interface LanguagePillsProps {
   target: LanguageCode;
@@ -50,7 +51,7 @@ export function LanguagePills({ target, recent, onChange, source = ui('languageP
         <button
           type="button"
           className="oh-pill is-target"
-          aria-label={ui('languagePills.translatingIntoNameChangeLanguage', { name: lang.name })}
+          aria-label={ui('languagePills.translatingIntoNameChangeLanguage', { name: languageName(lang.code) })}
           onClick={() => setPicking(true)}
         >
           <span lang={lang.code} dir={lang.dir}>
@@ -115,7 +116,7 @@ export function LanguageList({
           <span lang={lang.code} dir={lang.dir}>
             {lang.nativeName}
           </span>
-          <small>{lang.name}</small>
+          <small>{languageName(lang.code, { label: true })}</small>
         </button>
       ))}
     </div>

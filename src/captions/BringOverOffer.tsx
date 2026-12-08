@@ -24,7 +24,7 @@ export function BringOverOffer({ count, onBringOver, onDismiss, phone }: BringOv
       <button
         type="button"
         onClick={onBringOver}
-        className="oh-btn-primary ml-auto sm:ml-0 shrink-0 inline-flex items-center gap-1.5 rounded-[2px] border border-[#443180] bg-[#5843A5] dark:bg-[#6D56C6] text-white px-2.5 py-1.5 text-xs font-semibold"
+        className="oh-btn-primary ms-auto sm:ms-0 shrink-0 inline-flex items-center gap-1.5 rounded-[2px] border border-[#443180] bg-[#5843A5] dark:bg-[#6D56C6] text-white px-2.5 py-1.5 text-xs font-semibold"
       >
         <ArrowDownToLine className="w-3.5 h-3.5" aria-hidden="true" />
         {ui('bringOverOffer.bringOverWhatISaid')}

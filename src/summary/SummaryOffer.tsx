@@ -59,7 +59,7 @@ export function SummaryOffer({
       <button
         type="button"
         onClick={onAccept}
-        className="ml-auto sm:ml-0 shrink-0 inline-flex items-center gap-1.5 rounded-[2px] border border-[#047857] bg-[#059669] text-white px-2.5 py-1.5 text-xs font-semibold hover:bg-[#047857]"
+        className="ms-auto sm:ms-0 shrink-0 inline-flex items-center gap-1.5 rounded-[2px] border border-[#047857] bg-[#059669] text-white px-2.5 py-1.5 text-xs font-semibold hover:bg-[#047857]"
       >
         <Icon className="w-3.5 h-3.5" aria-hidden="true" />
         {buttonText(wantsSummary, wantsSave, changed)}

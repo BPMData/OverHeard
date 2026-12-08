@@ -5,6 +5,7 @@ import { getOnDeviceAvailability, hasOnDeviceWorked, onOnDeviceWorkedChange } fr
 import type { ConversationLanguage, LanguageCode } from '../types';
 import { hasBergamotModel } from './bergamot/engine';
 import { ui, uiPlural } from '../i18n/ui';
+import { languageName } from '../i18n/uiLanguage';
 
 export interface LanguagePair {
   source: ConversationLanguage;
@@ -72,7 +73,7 @@ export function needOnlineText(
   langs: readonly LanguageCode[],
   { rooms = false }: { rooms?: boolean } = {}
 ): { names: string; label: string; title: string } {
-  const names = langs.map((lang) => LANGUAGE_MAP[lang].name).join(', ');
+  const names = langs.map((lang) => languageName(lang)).join(', ');
   const title = uiPlural('needOnline.cantTranslateHere', langs.length, { names });
   return {
     names,

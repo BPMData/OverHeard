@@ -1,6 +1,5 @@
-import { LANGUAGE_MAP } from './constants';
-import type { LanguageCode } from './types';
 import { ui } from './i18n/ui';
+import { languageName as nameOf } from './i18n/uiLanguage';
 
 /**
  * Progress keys used by the on-device download panel:
@@ -9,8 +8,7 @@ import { ui } from './i18n/ui';
  * - `speech` is the English speech pack used by the caption modes
  * - `speech:<code>` is the speech pack for one language, used by Conversation mode
  */
-const languageName = (code: string): string =>
-  code === 'en' ? ui('packProgress.english') : (LANGUAGE_MAP[code as LanguageCode]?.name ?? code);
+const languageName = (code: string): string => (code === 'en' ? ui('packProgress.english') : nameOf(code));
 
 export function packLabel(key: string): string {
   if (key === 'speech') return ui('packProgress.englishSpeech');

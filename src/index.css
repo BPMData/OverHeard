@@ -209,3 +209,14 @@ html:not(.dark) .room-join button:disabled {
 [lang|='ja'] .caption-text-ltr {
   font-family: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif;
 }
+
+/* Right-to-left page languages: caption text keeps its own direction, and English stays left to right */
+.caption-text-ltr {
+  direction: ltr;
+}
+.caption-text-rtl {
+  direction: rtl;
+}
+:root[dir='rtl'] [lang|='en'] {
+  direction: ltr;
+}

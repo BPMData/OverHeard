@@ -26,7 +26,7 @@ import {
   type Diagnostics,
   type ProblemReport,
 } from './protocol';
-import { ui, uiRich } from '../i18n/ui';
+import { ui, uiRich, useUiLanguage } from '../i18n/ui';
 
 const OPEN_EVENT = 'overheard:open-problem-report';
 
@@ -41,6 +41,8 @@ export function openProblemReport(options: { afterModalClose?: boolean } = {}) {
 
 /** Mount once per page. Opens the form when anything calls openProblemReport(). */
 export function ProblemReportHost() {
+  // Re-render when the page's language changes
+  useUiLanguage();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     let cancelWait: (() => void) | null = null;

@@ -258,7 +258,7 @@ button.oh-paste-strong.oh-paste-strong.oh-paste-strong:hover:not(:disabled) {
   gap: 8px;
 }
 .paste-toolbar .student-reading-bar {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .paste-sentences {
   list-style: none;

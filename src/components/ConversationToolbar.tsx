@@ -14,6 +14,7 @@ import type { VoicePreferences } from '../tts/voices';
 import type { ConversationLanguage, LanguageCode } from '../types';
 import { ui, uiRich } from '../i18n/ui';
 import { driveSavedMessage } from '../lib/googleDrive';
+import { languageName } from '../i18n/uiLanguage';
 
 type Common = {
   settings: ConversationSettings;
@@ -88,7 +89,7 @@ export function ConversationToolbar({
 }: Props) {
   const langNames =
     targetLangs.length > 0
-      ? targetLangs.map((code) => LANGUAGE_MAP[code].name).join(', ')
+      ? targetLangs.map((code) => languageName(code)).join(', ')
       : ui('conversationToolbar.englishOnly');
   const voiceSettingsButton = (
     <button

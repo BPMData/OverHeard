@@ -18,6 +18,7 @@ import {
   type PiperLanguage,
 } from '../tts/voices';
 import { ui, uiRich } from '../i18n/ui';
+import { UiLanguagePicker } from '../i18n/UiLanguagePicker';
 
 interface VoiceSettingsModalProps {
   isOpen: boolean;
@@ -228,6 +229,8 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
         </div>
 
         <div className="p-6 space-y-6 overflow-y-auto flex-1">
+          <UiLanguagePicker darkMode={darkMode} />
+
           {children && (
             <section
               aria-label={ui('voiceSettingsModal.controls')}

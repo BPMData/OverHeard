@@ -52,8 +52,11 @@ import { useTour } from './tour/useTour';
 import { phoneTeacherTourSteps, teacherTourSteps, type TeacherTourView } from './tour/teacherSteps';
 import { TourReplayButton } from './tour/TourReplayButton';
 import { driveSavedMessage } from './lib/googleDrive';
+import { useUiLanguage } from './i18n/ui';
 
 export default function App() {
+  // Re-render when the page's language changes
+  useUiLanguage();
   const phone = usePhoneLayout();
   // Only the mode is read here; the defaults that depend on a language are not
   const [{ mode: conversationMode }] = useConversationSettings();
