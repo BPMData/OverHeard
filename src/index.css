@@ -14,6 +14,44 @@
     font-family: var(--font-sans);
   }
 
+  /* The browser's own parts (dropdown lists, scrollbars, checkboxes) follow the theme */
+  :root {
+    color-scheme: light;
+  }
+  .dark,
+  .conversation-dark {
+    color-scheme: dark;
+  }
+
+  /* Dropdown choices: one rule for the whole app. Chrome on Windows and Linux draws an open
+     dropdown's list on the dropdown's own background, so a choice's text color set anywhere else
+     (on one dropdown, or a page-wide rule) can end up black on black or white on white. Set
+     option colors here, never on a single dropdown; e2e/contrast.spec.ts checks every one. */
+  option,
+  optgroup {
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+  option:disabled {
+    color: #64748b;
+  }
+  :is(.dark, .conversation-dark) :is(option, optgroup) {
+    background-color: #111827;
+    color: #f8fafc;
+  }
+  :is(.dark, .conversation-dark) option:disabled {
+    color: #94a3b8;
+  }
+
+  /* Hint text in empty boxes: lighter than typed text, still readable in both themes */
+  input::placeholder,
+  textarea::placeholder {
+    color: #64748b;
+  }
+  :is(.dark, .conversation-dark) :is(input, textarea)::placeholder {
+    color: #94a3b8;
+  }
+
   code,
   pre,
   .font-mono {

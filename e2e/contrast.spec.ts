@@ -32,6 +32,11 @@ const extraDesktop: Views = {
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
     await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
   },
+  'student-paste-text': async (page) => {
+    await openStudentRoom(page);
+    await page.getByRole('button', { name: 'Paste text', exact: true }).first().click();
+    await expect(page.getByText('Paste text to translate').first()).toBeVisible();
+  },
   'teacher-tour': async (page) => {
     await desktopViews.columns(page);
     await replayTour(page, 'teacher');
