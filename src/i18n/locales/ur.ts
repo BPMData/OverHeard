@@ -54,19 +54,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': 'ترجمہ دستیاب نہیں',
   'columnsView.translating': 'ترجمہ ہو رہا ہے…',
   'columnsView.nameTranslationWillAppearHere': 'ہر بار جملہ مکمل ہونے پر {name} ترجمہ یہاں دکھائی دے گا۔',
-  'subtitleBar.subtitleBarModeActive': 'سب ٹائٹل پٹی موڈ فعال ہے',
-  'subtitleBar.theCompactTwoLineCaption':
-    'دو سطروں والی چھوٹی کیپشن پٹی اسکرین کے نیچے لگی ہے، تاکہ آپ اپنی سلائیڈ اس کے اوپر رکھ سکیں یا اسے تیرتی ونڈو میں الگ کر سکیں۔',
-  'subtitleBar.closeFloatingWindow': 'تیرتی ونڈو بند کریں',
-  'subtitleBar.popOutCaptionsOverSlides': 'کیپشن کو سلائیڈ کے اوپر الگ کریں',
-  'subtitleBar.tipResizeOrTileThis': 'مشورہ: اس ونڈو کا سائز بدلیں یا اسے اپنی پریزنٹیشن سلائیڈ کے نیچے رکھیں۔',
-  'subtitleBar.recentTranscriptLengthPhrases': 'حالیہ ٹرانسکرپٹ ({length} فقرے)',
-  'subtitleBar.bottomSubtitleBar': 'نیچے کی سب ٹائٹل پٹی',
-  'subtitleBar.listeningForTeacherSpeech': 'استاد کی آواز کا انتظار…',
-  'subtitleBar.pressStartListeningOrSpacebar': 'لائیو کیپشن دکھانے کے لیے سننا شروع کریں (یا Space) دبائیں۔',
-  'subtitleBar.translating': 'ترجمہ ہو رہا ہے…',
-  'subtitleBar.translationUnavailable': 'ترجمہ دستیاب نہیں',
-  'subtitleBar.nameSubtitleLine': '{name} سب ٹائٹل سطر',
   'testInputBar.typeAnEnglishClassroomSentence': 'بولے بغیر ترجمہ جانچنے کے لیے کلاس کا کوئی انگریزی جملہ لکھیں…',
   'testInputBar.translate': 'ترجمہ کریں',
   'testInputBar.samples': 'نمونے:',
@@ -94,8 +81,7 @@ const strings: UiStrings = {
     'OverHeard کو <0>Google Chrome</0> یا <1>Microsoft Edge</1> میں کھولیں اور 3 تک زبانیں چننے کے لیے <2>زبانیں</2> پر کلک کریں۔ صرف انگریزی کیپشن کے لیے سب کے نشان ہٹا دیں۔',
   'aboutModal.clickStartListeningOrPress':
     '<0>سننا شروع کریں</0> پر کلک کریں (یا <1>Space</1> دبائیں) اور پوچھے جانے پر مائیکروفون کی اجازت دیں۔ آپ کی بات انگریزی میں اور آپ کی چنی ہر زبان میں دکھائی دیتی ہے۔',
-  'aboutModal.pickAViewOnThe':
-    'اوپر کی پٹی سے ویو چنیں: <0>کالم</0>، <1>سب ٹائٹل</1>، <2>لیکچر</2> یا <3>گفتگو</3> (نیچے دیکھیں)۔',
+  'aboutModal.pickAViewOnThe': 'اوپر کی پٹی سے ویو چنیں: <0>کالم</0>، <1>لیکچر</1> یا <2>گفتگو</2> (نیچے دیکھیں)۔',
   'aboutModal.wantStudentsToFollowAlong':
     'چاہتے ہیں کہ طلبہ اپنی Chromebook یا فون پر ساتھ چلیں؟ <0>لیکچر</0> پر جائیں اور <1>طلبہ کا کمرہ بنائیں</1> پر کلک کریں۔',
   'aboutModal.needQuietTestingClickTest':
@@ -104,8 +90,7 @@ const strings: UiStrings = {
     'مختلف پیریڈز کے لیے زبان کی سیٹنگز محفوظ کرنے کے لیے صفحے کا URL (جیسے <0>?langs=es,pt</0>) بُک مارک کریں۔',
   'aboutModal.whichViewShouldIUse': 'مجھے کون سا ویو استعمال کرنا چاہیے؟',
   'aboutModal.bestForProjectingToThe':
-    'پوری کلاس کو پروجیکٹر پر دکھانے کے لیے بہترین۔ <0>کالم</0> ہر زبان کو ساتھ ساتھ رکھتا ہے (یا صرف انگریزی)؛ <1>سب ٹائٹل</1> ایک کیپشن پٹی ہے۔ اسے اپنی سلائیڈ کے اوپر تیرانے کے لیے <2>کیپشن الگ کریں</2> شامل کریں۔',
-  'aboutModal.columnsSubtitle': 'کالم / سب ٹائٹل',
+    'پوری کلاس کو پروجیکٹر پر دکھانے کے لیے بہترین۔ <0>کالم</0> ہر زبان کو ساتھ ساتھ رکھتا ہے (یا صرف انگریزی)۔ اسے اپنی سلائیڈ کے اوپر تیرانے کے لیے <1>کیپشن الگ کریں</1> شامل کریں۔',
   'aboutModal.keepsARunningTranscriptOf':
     'سبق کا مسلسل ٹرانسکرپٹ رکھتا ہے۔ <0>طلبہ کا کمرہ</0> کھولیں اور طلبہ اسے اپنی ڈیوائس پر، اپنی زبان میں، لائیو پڑھتے ہیں۔ نئے اساتذہ یہیں سے شروع کرتے ہیں۔ <1>تمام کنٹرول دکھائیں</1> باقی لیکچر ٹولز دکھاتا ہے۔',
   'aboutModal.lectureStudentRooms': 'لیکچر (+ طلبہ کا کمرہ)',
@@ -138,8 +123,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>لیکچر الگ کریں</0> دوسری ونڈو میں کام کرتے وقت کیپشن اوپر رکھتا ہے، اور <1>JSON برآمد کریں</1> یا <2>Drive میں محفوظ کریں</2> سبق کو بعد میں دوبارہ پڑھنے کے لیے رکھتا ہے۔',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'شارٹ کٹ، متن پیسٹ کرنا اور ہمیشہ اوپر تیرتے کیپشن',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>Space شارٹ کٹ (کالم اور سب ٹائٹل ویو):</0> <1>کالم</1> یا <2>سب ٹائٹل</2> میں، شروع اور روکنے کے درمیان بدلنے کے لیے کسی بھی وقت <3>Space</3> دبائیں (جب آپ کسی ٹیکسٹ باکس یا مینو میں نہ لکھ رہے ہوں)۔',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>Space شارٹ کٹ (کالم ویو):</0> <1>کالم</1> میں، شروع اور روکنے کے درمیان بدلنے کے لیے کسی بھی وقت <2>Space</2> دبائیں (جب آپ کسی ٹیکسٹ باکس یا مینو میں نہ لکھ رہے ہوں)۔',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>گفتگو / لیکچر موڈ میں Space:</0> <1>گفتگو</1> میں <2>بدلنے کے لیے ٹیپ کریں (یا Space)</2> والی باری کے ساتھ، <3>Space</3> شروع/روکنے کے بجائے اگلے بولنے والے پر جاتا ہے (اور <4>بایاں Shift</4> / <5>دایاں Shift</5> سیدھے بولنے والے A یا B پر جاتے ہیں)۔ <6>لیکچر</6> موڈ میں شروع/روکنے کا بٹن استعمال کریں۔',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -147,14 +132,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>متن پیسٹ کریں:</0> سنہری <1>متن پیسٹ کریں</1> بٹن پورا صفحہ کھولتا ہے: ایک طرف ورک شیٹ یا ای میل پیسٹ کریں اور دوسری طرف ترجمہ پڑھیں، دونوں کے ساتھ کاپی بٹن۔ واپس جانے کے لیے <2>Esc</2> یا واپس دبائیں۔',
   'aboutModal.fixAMisheardLineClick':
-    '<0>غلط سنی گئی سطر درست کریں:</0> مکمل ہو چکی انگریزی سطر پر کلک کریں (کالم، سب ٹائٹل، لیکچر یا تیرتی ونڈو میں) تاکہ اسے درست کر سکیں۔ لکھتے وقت مائیکروفون رک جاتا ہے۔ محفوظ کرنے کے لیے <1>Enter</1> دبائیں یا کہیں اور کلک کریں، یا منسوخ کرنے کے لیے <2>Esc</2>۔ سطر کا ایک بار پھر ترجمہ ہوتا ہے، وہ <3>ترمیم شدہ</3> نشان کے ساتھ نارنجی ہو جاتی ہے، اور طلبہ کے کمرے میں طلبہ بھی درستی دیکھتے ہیں۔ ترجموں میں براہ راست ترمیم نہیں ہوتی؛ انگریزی درست کریں۔',
+    '<0>غلط سنی گئی سطر درست کریں:</0> مکمل ہو چکی انگریزی سطر پر کلک کریں (کالم، لیکچر یا تیرتی ونڈو میں) تاکہ اسے درست کر سکیں۔ لکھتے وقت مائیکروفون رک جاتا ہے۔ محفوظ کرنے کے لیے <1>Enter</1> دبائیں یا کہیں اور کلک کریں، یا منسوخ کرنے کے لیے <2>Esc</2>۔ سطر کا ایک بار پھر ترجمہ ہوتا ہے، وہ <3>ترمیم شدہ</3> نشان کے ساتھ نارنجی ہو جاتی ہے، اور طلبہ کے کمرے میں طلبہ بھی درستی دیکھتے ہیں۔ ترجموں میں براہ راست ترمیم نہیں ہوتی؛ انگریزی درست کریں۔',
   'aboutModal.voicesJsonFilesGoogleDrive': 'آوازیں، JSON فائلیں اور Google Drive میں محفوظ کرنا',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>سیٹنگز (آوازیں اور رازداری) اور پڑھنے کے لیے کلک:</0> <2>انگریزی</2>، <3>ہسپانوی</3> اور <4>پرتگالی</4> کے لیے ڈیفالٹ Piper نیورل آوازیں لائیو آڈیو پریویو کے ساتھ چننے کے لیے <1>سیٹنگز</1> کھولیں (مرکزی پٹی، گفتگو اور لیکچر، اور طلبہ کے کمرے کے صفحے پر گیئر آئیکن)۔ گفتگو یا لیکچر میں، سیٹنگز میں <5>لیکچر کے تمام کنٹرول ہمیشہ دکھائیں</5> بھی ہے اگر آپ کو سادہ لیکچر ٹول بار کبھی نہیں چاہیے۔ وہاں سے بلند آواز سے پڑھنے کے لیے کسی بھی سطر پر چلائیں بٹن پر کلک کریں، یا <6>بلند آواز سے پڑھیں</6> آن کریں۔ سیٹنگز میں <7>ٹور دوبارہ دیکھیں</7> پہلی بار والا ٹور پھر دکھاتا ہے۔',
   'aboutModal.localJsonExportImportBoth':
-    '<0>مقامی JSON برآمد اور درآمد:</0> استاد اور طلبہ دونوں موڈ، کمرے اور تاریخ کے نام والے قابلِ منتقلی <1>.json</1> ٹرانسکرپٹ برآمد کر سکتے ہیں (جیسے <2>overheard_lecture_cs-1_2026-12-03.json</2>)۔ اسے کسی بھی وقت کالم، سب ٹائٹل، لیکچر یا گفتگو میں <3>JSON درآمد کریں</3> سے دوبارہ کھولیں — Google اکاؤنٹ کی ضرورت نہیں۔',
+    '<0>مقامی JSON برآمد اور درآمد:</0> استاد اور طلبہ دونوں موڈ، کمرے اور تاریخ کے نام والے قابلِ منتقلی <1>.json</1> ٹرانسکرپٹ برآمد کر سکتے ہیں (جیسے <2>overheard_lecture_cs-1_2026-12-03.json</2>)۔ اسے کسی بھی وقت کالم، لیکچر یا گفتگو میں <3>JSON درآمد کریں</3> سے دوبارہ کھولیں — Google اکاؤنٹ کی ضرورت نہیں۔',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>Google Drive میں محفوظ کرنا:</0> جہاں بھی JSON برآمد کریں دکھائی دے (کالم، سب ٹائٹل، لیکچر، گفتگو اور طلبہ کے صفحات)، <1>Drive میں محفوظ کریں</1> آپ کی Drive میں خود بخود <2>OverHeard Saves</2> فولڈر بناتا یا دوبارہ استعمال کرتا ہے (یا آپ کو دوسرا فولڈر چننے/بنانے، موجودہ فائل اپ ڈیٹ کرنے یا نئی کاپی محفوظ کرنے دیتا ہے)۔ ہر JSON درآمد کریں کے ساتھ <3>Drive سے کھولیں</3> ہے۔ محفوظ فائلوں میں کبھی استاد کا کمرے کا PIN یا لاگ ان کی معلومات نہیں ہوتیں۔',
+    '<0>Google Drive میں محفوظ کرنا:</0> جہاں بھی JSON برآمد کریں دکھائی دے (کالم، لیکچر، گفتگو اور طلبہ کے صفحات)، <1>Drive میں محفوظ کریں</1> آپ کی Drive میں خود بخود <2>OverHeard Saves</2> فولڈر بناتا یا دوبارہ استعمال کرتا ہے (یا آپ کو دوسرا فولڈر چننے/بنانے، موجودہ فائل اپ ڈیٹ کرنے یا نئی کاپی محفوظ کرنے دیتا ہے)۔ ہر JSON درآمد کریں کے ساتھ <3>Drive سے کھولیں</3> ہے۔ محفوظ فائلوں میں کبھی استاد کا کمرے کا PIN یا لاگ ان کی معلومات نہیں ہوتیں۔',
   'aboutModal.frequentlyAskedQuestions': 'اکثر پوچھے جانے والے سوالات',
   'aboutModal.whyIsnTStartListening': 'سننا شروع کریں کام کیوں نہیں کر رہا یا مجھے براؤزر کی وارننگ کیوں دکھ رہی ہے؟',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -181,7 +166,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'لیکچر',
   'conversationMode.conversation': 'گفتگو',
   'conversationMode.fullScreenIsUnavailableIn': 'اس براؤزر میں پوری اسکرین دستیاب نہیں۔',
-  'conversationMode.subtitle': 'سب ٹائٹل',
   'conversationMode.columns': 'کالم',
   'conversationMode.onDeviceTranslationFailedOnly':
     'ڈیوائس پر ترجمہ ناکام ہوا۔ ”صرف اس ڈیوائس پر“ کبھی آن لائن مترجم استعمال نہیں کرتا، اس لیے یہ سطر ترجمے کے بغیر رہتی ہے۔',
@@ -560,7 +544,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'جی ہاں',
   'clearTranscriptButton.no': 'نہیں',
   'displayModeSwitch.columns': 'کالم',
-  'displayModeSwitch.subtitle': 'سب ٹائٹل',
   'displayModeSwitch.lectureConversation': 'لیکچر/گفتگو',
   'fileMenu.importExportOrClearThe': 'لیکچر ٹرانسکرپٹ درآمد، برآمد یا صاف کریں',
   'fileMenu.file': 'فائل',
@@ -918,7 +901,6 @@ const strings: UiStrings = {
     'OverHeard آپ کی بات کو لائیو کیپشن میں بدلتا ہے، آپ کے طلبہ کے لیے ترجمہ کر کے۔',
   'teacherSteps.thisShortTourPointsOut': 'یہ مختصر ٹور اہم بٹن دکھاتا ہے۔ اس کے چلتے وقت کچھ نہیں بدلتا۔',
   'teacherSteps.columnsEachLanguageSideBy': '<0>کالم:</0> ہر زبان ساتھ ساتھ، پروجیکٹر کے لیے۔',
-  'teacherSteps.subtitleOneLanguageInA': '<0>سب ٹائٹل:</0> نیچے ایک پٹی میں ایک زبان۔',
   'teacherSteps.lectureConversationARunningTranscript':
     '<0>لیکچر/گفتگو:</0> مسلسل ٹرانسکرپٹ اور طلبہ کے کمرے، یا آمنے سامنے کی بات۔',
   'teacherSteps.openARoomAndStudents':
@@ -970,11 +952,11 @@ const strings: UiStrings = {
     'یہاں آن ڈیوائس آواز دستیاب نہیں — Google کی آواز کی سروس استعمال ہو رہی ہے۔',
   'useCaptionSpeech.offlineNoOnDeviceSpeech': 'آف لائن، اور اس ڈیوائس پر آن ڈیوائس آواز انسٹال نہیں۔',
   'usePipWindow.floatingPictureInPictureRequires':
-    'تیرتی تصویر میں تصویر کے لیے ڈیسک ٹاپ Chrome یا Edge درکار ہے۔ سب ٹائٹل موڈ استعمال کریں یا ونڈوز کو ساتھ ساتھ رکھیں۔',
+    'تیرتی تصویر میں تصویر کے لیے ڈیسک ٹاپ Chrome یا Edge درکار ہے۔ اس کے بجائے ونڈوز کو ساتھ ساتھ رکھیں۔',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — لائیو کیپشن',
   'usePipWindow.popOutWindowsAreBlocked':
     'ایمبیڈ کیے گئے پریویو فریم کے اندر الگ ونڈوز بلاک ہیں۔ سلائیڈز کے اوپر کیپشن الگ کرنے کے لیے اوپر کے بینر میں "پورے ٹیب میں کھولیں" پر کلک کریں۔',
-  'usePipWindow.couldNotOpenFloatingWindow': 'تیرتی ونڈو نہیں کھل سکی۔ اسکرین کے نیچے سب ٹائٹل موڈ آزمائیں۔',
+  'usePipWindow.couldNotOpenFloatingWindow': 'تیرتی ونڈو نہیں کھل سکی۔ دوبارہ کوشش کریں، یا ونڈوز کو ساتھ ساتھ رکھیں۔',
   'useLectureSpeech.speechRecognitionIsUnavailableIn':
     'اس براؤزر میں آواز کی شناخت دستیاب نہیں۔ آپ نیچے سطر لکھ سکتے ہیں۔',
   'useLectureSpeech.microphonePermissionIsRequiredYou': 'مائیکروفون کی اجازت درکار ہے۔ آپ نیچے سطر لکھ سکتے ہیں۔',

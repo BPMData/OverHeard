@@ -44,7 +44,6 @@ export const teacherTourSteps = (): TourStep<TeacherTourView>[] => [
     body: (
       <ul>
         <li>{uiRich('teacherSteps.columnsEachLanguageSideBy', {}, [<strong>{null}</strong>])}</li>
-        <li>{uiRich('teacherSteps.subtitleOneLanguageInA', {}, [<strong>{null}</strong>])}</li>
         <li>{uiRich('teacherSteps.lectureConversationARunningTranscript', {}, [<strong>{null}</strong>])}</li>
       </ul>
     ),

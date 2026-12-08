@@ -72,8 +72,6 @@ export interface ConversationModeProps {
   /** Lecture imported from the base web-page */
   /** `summary` undefined keeps the lecture's current summary; null removes it */
   importedLecture?: { seq: number; entries: LectureEntry[]; summary?: LectureSummary | null } | null;
-  /** The view that `onExit` returns to, named on the exit button */
-  returnView?: 'columns' | 'subtitle';
 }
 export function ConversationMode({
   active,
@@ -97,7 +95,6 @@ export function ConversationMode({
   onPackProgress,
   packPanel,
   importedLecture,
-  returnView = 'columns',
 }: ConversationModeProps) {
   const [settings, setSettings] = useConversationSettings(initialLanguage);
   const showAllControls = settings.alwaysShowAllLectureControls || settings.showAllLectureControls;
@@ -266,7 +263,7 @@ export function ConversationMode({
         ?.requestFullscreen?.()
         .catch(() => setUiError(ui('conversationMode.fullScreenIsUnavailableIn')));
   };
-  const returnViewName = returnView === 'subtitle' ? ui('conversationMode.subtitle') : ui('conversationMode.columns');
+  const returnViewName = ui('conversationMode.columns');
   const conversationToolbar = (
     <ConversationToolbar
       {...lectureWorkspace}

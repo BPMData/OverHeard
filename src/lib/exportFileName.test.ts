@@ -7,7 +7,6 @@ it('names each export by mode, room, and a year-month-day date that sorts', () =
   expect(exportFileName('lecture', 'cs-1', day)).toBe('overheard_lecture_cs-1_2026-12-03.json');
   expect(exportFileName('lecture', null, day)).toBe('overheard_lecture_2026-12-03.json');
   expect(exportFileName('columns', undefined, day)).toBe('overheard_columns_2026-12-03.json');
-  expect(exportFileName('subtitle', undefined, day)).toBe('overheard_subtitle_2026-12-03.json');
   expect(exportFileName('conversation', undefined, day)).toBe('overheard_conversation_2026-12-03.json');
 });
 

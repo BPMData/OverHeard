@@ -54,21 +54,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': '翻訳できません',
   'columnsView.translating': '翻訳中…',
   'columnsView.nameTranslationWillAppearHere': '文が終わるたびに、ここに{name}訳が表示されます。',
-  'subtitleBar.subtitleBarModeActive': '字幕バーモード',
-  'subtitleBar.theCompactTwoLineCaption':
-    'コンパクトな 2 行の字幕バーが画面下部に固定されています。スライドをその上に配置するか、フローティングウィンドウにポップアウトできます。',
-  'subtitleBar.closeFloatingWindow': 'フローティングウィンドウを閉じる',
-  'subtitleBar.popOutCaptionsOverSlides': '字幕をスライドの上にポップアウト',
-  'subtitleBar.tipResizeOrTileThis':
-    'ヒント: このウィンドウの大きさを変えるか、プレゼンのスライドの下に並べてください。',
-  'subtitleBar.recentTranscriptLengthPhrases': '最近の文字起こし（{length} 件）',
-  'subtitleBar.bottomSubtitleBar': '下部字幕バー',
-  'subtitleBar.listeningForTeacherSpeech': '教師の声を待っています…',
-  'subtitleBar.pressStartListeningOrSpacebar':
-    '「聞き取り開始」（またはスペースキー）を押すとライブ字幕が表示されます。',
-  'subtitleBar.translating': '翻訳中…',
-  'subtitleBar.translationUnavailable': '翻訳できません',
-  'subtitleBar.nameSubtitleLine': '{name}の字幕行',
   'testInputBar.typeAnEnglishClassroomSentence': '授業で使う英文を入力して、音を出さずに翻訳を試せます…',
   'testInputBar.translate': '翻訳',
   'testInputBar.samples': '例:',
@@ -96,8 +81,7 @@ const strings: UiStrings = {
     'OverHeard を <0>Google Chrome</0> または <1>Microsoft Edge</1> で開き、<2>言語</2>をクリックして最大 3 言語を選びます。すべて外すと英語のみの字幕になります。',
   'aboutModal.clickStartListeningOrPress':
     '<0>聞き取り開始</0>をクリック（または <1>Space</1> を押す）し、求められたらマイクを許可します。話した言葉が英語と選んだすべての言語で表示されます。',
-  'aboutModal.pickAViewOnThe':
-    '上部バーで表示モードを選びます: <0>列</0>、<1>字幕</1>、<2>講義</2>、<3>会話</3>（下記参照）。',
+  'aboutModal.pickAViewOnThe': '上部バーで表示モードを選びます: <0>列</0>、<1>講義</1>、<2>会話</2>（下記参照）。',
   'aboutModal.wantStudentsToFollowAlong':
     '生徒に自分の Chromebook やスマートフォンで見てもらいたいですか？<0>講義</0>を開き、<1>生徒用ルームを作成</1>をクリックします。',
   'aboutModal.needQuietTestingClickTest':
@@ -106,8 +90,7 @@ const strings: UiStrings = {
     'ページの URL（例: <0>?langs=es,pt</0>）をブックマークすると、授業ごとの言語設定を保存できます。',
   'aboutModal.whichViewShouldIUse': 'どの表示モードを使えばよいですか？',
   'aboutModal.bestForProjectingToThe':
-    'クラス全体に投影するのに最適です。<0>列</0>は各言語を横に並べて表示し（英語のみも可）、<1>字幕</1>は 1 本の字幕帯です。<2>字幕をポップアウト</2>を使えばスライドの上に浮かべられます。',
-  'aboutModal.columnsSubtitle': '列 / 字幕',
+    'クラス全体に投影するのに最適です。<0>列</0>は各言語を横に並べて表示し（英語のみも可）。<1>字幕をポップアウト</1>を使えばスライドの上に浮かべられます。',
   'aboutModal.keepsARunningTranscriptOf':
     '授業の文字起こしを記録し続けます。<0>生徒用ルーム</0>を開くと、生徒はそれぞれの端末で、それぞれの言語でリアルタイムに読めます。初めての先生はここから始めてください。<1>すべての操作を表示</1>で講義の他のツールが現れます。',
   'aboutModal.lectureStudentRooms': '講義（+ 生徒用ルーム）',
@@ -140,8 +123,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>講義をポップアウト</0>で他のウィンドウで作業中も字幕を最前面に保てます。<1>JSON を書き出す</1>や<2>ドライブに保存</2>で授業を残して後で読み返せます。',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'ショートカット、テキスト貼り付け、常に最前面のフローティング字幕',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>スペースキー（列・字幕モード）:</0> <1>列</1>または<2>字幕</2>では、テキスト欄やメニューに入力中でなければいつでも <3>Space</3> で開始と一時停止を切り替えられます。',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>スペースキー（列モード）:</0> <1>列</1>では、テキスト欄やメニューに入力中でなければいつでも <2>Space</2> で開始と一時停止を切り替えられます。',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>会話・講義モードでのスペースキー:</0> <1>会話</1>で<2>タップで交代（または Space）</2>を選んでいる場合、<3>Space</3> は開始/一時停止ではなく次の話し手への交代になります（<4>左 Shift</4> / <5>右 Shift</5> で話し手 A または B に直接切り替え）。<6>講義</6>モードでは開始/一時停止ボタンを使います。',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -149,14 +132,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>テキストを貼り付け:</0> 金色の<1>テキストを貼り付け</1>ボタンで全画面のページが開きます。左にプリントやメールを貼り付け、右で訳を読めます。どちらにもコピーボタンがあります。<2>Esc</2> または「戻る」で元に戻ります。',
   'aboutModal.fixAMisheardLineClick':
-    '<0>聞き間違いの修正:</0> 確定した英語の行（列、字幕、講義、フローティングウィンドウ）をクリックすると修正できます。入力中はマイクが一時停止します。<1>Enter</1> を押すか他の場所をクリックすると保存、<2>Esc</2> で取り消しです。行は 1 回だけ再翻訳され、オレンジ色になって<3>編集済み</3>の印が付き、生徒用ルームでは生徒にも修正が届きます。訳は直接編集できないので、英語の方を直してください。',
+    '<0>聞き間違いの修正:</0> 確定した英語の行（列、講義、フローティングウィンドウ）をクリックすると修正できます。入力中はマイクが一時停止します。<1>Enter</1> を押すか他の場所をクリックすると保存、<2>Esc</2> で取り消しです。行は 1 回だけ再翻訳され、オレンジ色になって<3>編集済み</3>の印が付き、生徒用ルームでは生徒にも修正が届きます。訳は直接編集できないので、英語の方を直してください。',
   'aboutModal.voicesJsonFilesGoogleDrive': '音声、JSON ファイル、Google ドライブへの保存',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>設定（音声とプライバシー）とクリックで読み上げ:</0> <1>設定</1>（メインバー、会話と講義、生徒用ルームのページにある歯車アイコン）を開くと、<2>英語</2>、<3>スペイン語</3>、<4>ポルトガル語</4>の既定の Piper ニューラル音声を選び、すぐに試聴できます。会話や講義では、シンプルな講義ツールバーが不要なら設定の<5>講義の操作を常にすべて表示</5>も使えます。各行の再生ボタンをクリックするとそこから読み上げます。<6>読み上げ</6>をオンにすることもできます。設定の<7>ツアーをもう一度</7>で初回のツアーを再表示します。',
   'aboutModal.localJsonExportImportBoth':
-    '<0>JSON の書き出しと読み込み:</0> 教師も生徒も、モード・ルーム・日付で名付けられた <1>.json</1> の文字起こしを書き出せます（例: <2>overheard_lecture_cs-1_2026-12-03.json</2>）。列、字幕、講義、会話の <3>JSON を読み込む</3> からいつでも開き直せます。Google アカウントは不要です。',
+    '<0>JSON の書き出しと読み込み:</0> 教師も生徒も、モード・ルーム・日付で名付けられた <1>.json</1> の文字起こしを書き出せます（例: <2>overheard_lecture_cs-1_2026-12-03.json</2>）。列、講義、会話の <3>JSON を読み込む</3> からいつでも開き直せます。Google アカウントは不要です。',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>Google ドライブへの保存:</0> JSON の書き出しがある場所（列、字幕、講義、会話、生徒のページ）ではどこでも、<1>ドライブに保存</1>がドライブに <2>OverHeard Saves</2> フォルダを自動で作成または再利用します（別のフォルダを選んだり作ったり、既存のファイルを上書きしたり、新しいコピーとして保存したりもできます）。<3>ドライブから開く</3>は各「JSON を読み込む」の隣にあります。保存したファイルに教師のルーム PIN や認証情報が含まれることはありません。',
+    '<0>Google ドライブへの保存:</0> JSON の書き出しがある場所（列、講義、会話、生徒のページ）ではどこでも、<1>ドライブに保存</1>がドライブに <2>OverHeard Saves</2> フォルダを自動で作成または再利用します（別のフォルダを選んだり作ったり、既存のファイルを上書きしたり、新しいコピーとして保存したりもできます）。<3>ドライブから開く</3>は各「JSON を読み込む」の隣にあります。保存したファイルに教師のルーム PIN や認証情報が含まれることはありません。',
   'aboutModal.frequentlyAskedQuestions': 'よくある質問',
   'aboutModal.whyIsnTStartListening': '「聞き取り開始」が動かない、またはブラウザの警告が出るのはなぜですか？',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -182,7 +165,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': '講義',
   'conversationMode.conversation': '会話',
   'conversationMode.fullScreenIsUnavailableIn': 'このブラウザでは全画面表示を使えません。',
-  'conversationMode.subtitle': '字幕',
   'conversationMode.columns': '列',
   'conversationMode.onDeviceTranslationFailedOnly':
     '端末内の翻訳に失敗しました。「この端末のみ」はオンライン翻訳を使わないため、これらの行は翻訳されないままです。',
@@ -558,7 +540,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'はい',
   'clearTranscriptButton.no': 'いいえ',
   'displayModeSwitch.columns': '列',
-  'displayModeSwitch.subtitle': '字幕',
   'displayModeSwitch.lectureConversation': '講義/会話',
   'fileMenu.importExportOrClearThe': '講義の文字起こしを読み込み、書き出し、クリア',
   'fileMenu.file': 'ファイル',
@@ -915,7 +896,6 @@ const strings: UiStrings = {
   'teacherSteps.thisShortTourPointsOut':
     'この短いツアーでは主なボタンを示します。ツアー中に何かが変わることはありません。',
   'teacherSteps.columnsEachLanguageSideBy': '<0>列:</0> 各言語を横に並べて表示。プロジェクター向け。',
-  'teacherSteps.subtitleOneLanguageInA': '<0>字幕:</0> 下部の帯に 1 言語を表示。',
   'teacherSteps.lectureConversationARunningTranscript':
     '<0>講義/会話:</0> 連続した文字起こしと生徒用ルーム、または 1 対 1 の話し合い。',
   'teacherSteps.openARoomAndStudents':
@@ -967,12 +947,12 @@ const strings: UiStrings = {
   'useCaptionSpeech.offlineNoOnDeviceSpeech':
     'オフラインで、この端末には端末内の音声認識がインストールされていません。',
   'usePipWindow.floatingPictureInPictureRequires':
-    'フローティングのピクチャー・イン・ピクチャーにはパソコン版の Chrome または Edge が必要です。字幕モードを使うか、ウィンドウを横に並べてください。',
+    'フローティングのピクチャー・イン・ピクチャーにはパソコン版の Chrome または Edge が必要です。代わりにウィンドウを横に並べてください。',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — ライブ字幕',
   'usePipWindow.popOutWindowsAreBlocked':
     '埋め込みのプレビュー画面ではポップアウトウィンドウがブロックされます。上部のバナーの「タブで開く」をクリックすると、スライドの上に字幕をポップアウトできます。',
   'usePipWindow.couldNotOpenFloatingWindow':
-    'フローティングウィンドウを開けませんでした。画面下部の字幕モードをお試しください。',
+    'フローティングウィンドウを開けませんでした。もう一度試すか、ウィンドウを横に並べてください。',
   'useLectureSpeech.speechRecognitionIsUnavailableIn': 'このブラウザでは音声認識を使えません。下に行を入力できます。',
   'useLectureSpeech.microphonePermissionIsRequiredYou': 'マイクの許可が必要です。下に行を入力できます。',
   'useLectureSpeech.reconnectingSpeechService': '音声サービスに再接続中…',

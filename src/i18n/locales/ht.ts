@@ -54,19 +54,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': 'tradiksyon pa disponib',
   'columnsView.translating': 'Ap tradui…',
   'columnsView.nameTranslationWillAppearHere': 'Tradiksyon an {name} ap parèt isit la chak fwa yon fraz fini.',
-  'subtitleBar.subtitleBarModeActive': 'Mòd ba soutit aktive',
-  'subtitleBar.theCompactTwoLineCaption':
-    'Yon ba soutit piti ak de liy ki kole anba ekran an, konsa ou ka mete diapozitif ou yo anwo l oswa detache l nan yon fenèt k ap flote.',
-  'subtitleBar.closeFloatingWindow': 'Fèmen fenèt k ap flote a',
-  'subtitleBar.popOutCaptionsOverSlides': 'Detache soutit yo sou diapozitif yo',
-  'subtitleBar.tipResizeOrTileThis': 'Konsèy: Chanje gwosè fenèt sa a oswa mete l anba diapozitif prezantasyon ou.',
-  'subtitleBar.recentTranscriptLengthPhrases': 'Transkripsyon resan ({length} fraz)',
-  'subtitleBar.bottomSubtitleBar': 'Ba soutit anba',
-  'subtitleBar.listeningForTeacherSpeech': 'M ap tann vwa pwofesè a…',
-  'subtitleBar.pressStartListeningOrSpacebar': 'Peze Kòmanse koute (oswa Espas) pou montre soutit an dirèk.',
-  'subtitleBar.translating': 'Ap tradui…',
-  'subtitleBar.translationUnavailable': 'tradiksyon pa disponib',
-  'subtitleBar.nameSubtitleLine': 'Liy soutit an {name}',
   'testInputBar.typeAnEnglishClassroomSentence': 'Tape yon fraz klas an angle pou teste tradiksyon san vwa…',
   'testInputBar.translate': 'Tradui',
   'testInputBar.samples': 'Egzanp:',
@@ -95,7 +82,7 @@ const strings: UiStrings = {
   'aboutModal.clickStartListeningOrPress':
     'Klike sou <0>Kòmanse koute</0> (oswa peze <1>Espas</1>) epi pèmèt aksè mikwo a si yo mande l. Sa ou di parèt an angle ak nan chak lang ou chwazi.',
   'aboutModal.pickAViewOnThe':
-    'Chwazi yon afichaj nan ba anwo a: <0>Kolòn</0>, <1>Soutit</1>, <2>Kou</2> oswa <3>Konvèsasyon</3> (gade anba a).',
+    'Chwazi yon afichaj nan ba anwo a: <0>Kolòn</0>, <1>Kou</1> oswa <2>Konvèsasyon</2> (gade anba a).',
   'aboutModal.wantStudentsToFollowAlong':
     'Ou vle elèv yo swiv sou pwòp Chromebook oswa telefòn yo? Ale nan <0>Kou</0> epi klike sou <1>Kreye yon sal elèv</1>.',
   'aboutModal.needQuietTestingClickTest':
@@ -104,8 +91,7 @@ const strings: UiStrings = {
     'Mete URL paj la nan favori (tankou <0>?langs=es,pt</0>) pou kenbe paramèt lang pou diferan peryòd klas.',
   'aboutModal.whichViewShouldIUse': 'Ki afichaj pou m sèvi?',
   'aboutModal.bestForProjectingToThe':
-    'Pi bon pou pwojte devan tout klas la. <0>Kolòn</0> mete chak lang bò kote youn lòt (oswa angle sèlman); <1>Soutit</1> se yon sèl bann soutit. Ajoute <2>Detache soutit yo</2> pou fè l flote sou diapozitif ou yo.',
-  'aboutModal.columnsSubtitle': 'Kolòn / Soutit',
+    'Pi bon pou pwojte devan tout klas la. <0>Kolòn</0> mete chak lang bò kote youn lòt (oswa angle sèlman). Ajoute <1>Detache soutit yo</1> pou fè l flote sou diapozitif ou yo.',
   'aboutModal.keepsARunningTranscriptOf':
     'Kenbe yon transkripsyon leson an k ap kontinye. Louvri yon <0>sal elèv</0> epi elèv yo li l an dirèk sou pwòp aparèy yo, nan pwòp lang yo. Nouvo pwofesè kòmanse isit la. <1>Montre tout kontwòl yo</1> fè rès zouti kou yo parèt.',
   'aboutModal.lectureStudentRooms': 'Kou (+ sal elèv)',
@@ -138,8 +124,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>Detache kou a</0> kenbe soutit yo anwo pandan y ap travay nan lòt fenèt, epi <1>Ekspòte JSON</1> oswa <2>Sove nan Drive</2> kenbe leson an pou li l ankò pita.',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'Rakousi, kole tèks & soutit k ap flote toujou anwo',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>Rakousi Espas (afichaj Kolòn & Soutit):</0> Nan <1>Kolòn</1> oswa <2>Soutit</2>, peze <3>Espas</3> nenpòt ki lè (lè ou pa p tape nan yon bwat tèks oswa yon meni) pou chanje ant Kòmanse ak Poz.',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>Rakousi Espas (afichaj Kolòn):</0> Nan <1>Kolòn</1>, peze <2>Espas</2> nenpòt ki lè (lè ou pa p tape nan yon bwat tèks oswa yon meni) pou chanje ant Kòmanse ak Poz.',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>Espas nan mòd Konvèsasyon / Kou:</0> Nan <1>Konvèsasyon</1> ak tou <2>Peze pou chanje (oswa Espas)</2>, <3>Espas</3> pase bay pwochen moun k ap pale a olye de Kòmanse/Poz (epi <4>Shift goch</4> / <5>Shift dwat</5> ale dirèkteman nan moun A oswa B). Nan mòd <6>Kou</6>, sèvi ak bouton Kòmanse/Poz la.',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -147,14 +133,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>Kole tèks:</0> Bouton jòn <1>Kole tèks</1> louvri yon paj konplè: kole yon fèy travay oswa yon imèl agoch epi li tradiksyon an adwat, chak ak yon bouton Kopye. Peze <2>Esc</2> oswa Retounen pou retounen.',
   'aboutModal.fixAMisheardLineClick':
-    '<0>Korije yon liy ki mal tande:</0> Klike sou yon liy angle ki fini (nan Kolòn, Soutit, Kou oswa fenèt k ap flote a) pou korije l. Mikwo a fè poz pandan w ap tape. Peze <1>Enter</1> oswa klike yon lòt kote pou sove, oswa <2>Esc</2> pou anile. Liy lan tradui ankò yon sèl fwa, li vin zoranj ak yon mak <3>modifye</3>, epi nan yon sal elèv, elèv yo wè korije a tou. Ou pa ka modifye tradiksyon yo dirèkteman; korije angle a.',
+    '<0>Korije yon liy ki mal tande:</0> Klike sou yon liy angle ki fini (nan Kolòn, Kou oswa fenèt k ap flote a) pou korije l. Mikwo a fè poz pandan w ap tape. Peze <1>Enter</1> oswa klike yon lòt kote pou sove, oswa <2>Esc</2> pou anile. Liy lan tradui ankò yon sèl fwa, li vin zoranj ak yon mak <3>modifye</3>, epi nan yon sal elèv, elèv yo wè korije a tou. Ou pa ka modifye tradiksyon yo dirèkteman; korije angle a.',
   'aboutModal.voicesJsonFilesGoogleDrive': 'Vwa, fichye JSON & sovgad Google Drive',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>Paramèt (Vwa & Vi prive) & klike pou li:</0> Louvri <1>Paramèt</1> (ikòn wou dante a nan ba prensipal la, nan Konvèsasyon ak Kou, ak sou paj sal elèv la) pou chwazi vwa newonal Piper pa defo pou <2>Angle</2>, <3>Panyòl</3> ak <4>Pòtigè</4> ak aperi odyo an dirèk. Nan Konvèsasyon oswa Kou, Paramèt gen tou <5>Toujou montre tout kontwòl kou yo</5> si ou pa janm vle ba zouti kou senp la. Klike sou bouton jwe a sou nenpòt liy pou li awotvwa depi la, oswa aktive <6>Li awotvwa</6>. <7>Refè vizit la</7> nan Paramèt montre vizit premye fwa a ankò.',
   'aboutModal.localJsonExportImportBoth':
-    '<0>Ekspòte & enpòte JSON lokal:</0> Pwofesè kou elèv ka ekspòte yon transkripsyon <1>.json</1> pòtab ki gen non mòd la, sal la ak dat la (pa egzanp <2>overheard_lecture_cs-1_2026-12-03.json</2>). Louvri l ankò nenpòt ki lè ak <3>Enpòte JSON</3> nan Kolòn, Soutit, Kou oswa Konvèsasyon — pa bezwen kont Google.',
+    '<0>Ekspòte & enpòte JSON lokal:</0> Pwofesè kou elèv ka ekspòte yon transkripsyon <1>.json</1> pòtab ki gen non mòd la, sal la ak dat la (pa egzanp <2>overheard_lecture_cs-1_2026-12-03.json</2>). Louvri l ankò nenpòt ki lè ak <3>Enpòte JSON</3> nan Kolòn, Kou oswa Konvèsasyon — pa bezwen kont Google.',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>Sovgad Google Drive:</0> Toupatou kote Ekspòte JSON parèt (Kolòn, Soutit, Kou, Konvèsasyon ak paj elèv), <1>Sove nan Drive</1> kreye oswa reyitilize otomatikman yon dosye <2>OverHeard Saves</2> nan Drive ou (oswa pèmèt ou chwazi/kreye yon lòt dosye, mete yon fichye ki egziste ajou, oswa sove yon nouvo kopi). <3>Louvri nan Drive</3> bò kote chak Enpòte JSON. Fichye ki sove yo pa janm gen PIN sal pwofesè a oswa okenn idantifyan.',
+    '<0>Sovgad Google Drive:</0> Toupatou kote Ekspòte JSON parèt (Kolòn, Kou, Konvèsasyon ak paj elèv), <1>Sove nan Drive</1> kreye oswa reyitilize otomatikman yon dosye <2>OverHeard Saves</2> nan Drive ou (oswa pèmèt ou chwazi/kreye yon lòt dosye, mete yon fichye ki egziste ajou, oswa sove yon nouvo kopi). <3>Louvri nan Drive</3> bò kote chak Enpòte JSON. Fichye ki sove yo pa janm gen PIN sal pwofesè a oswa okenn idantifyan.',
   'aboutModal.frequentlyAskedQuestions': 'Kesyon yo poze souvan',
   'aboutModal.whyIsnTStartListening': 'Poukisa Kòmanse koute pa mache oswa poukisa m wè yon avètisman navigatè?',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -180,7 +166,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'Kou',
   'conversationMode.conversation': 'Konvèsasyon',
   'conversationMode.fullScreenIsUnavailableIn': 'Ekran plen pa disponib nan navigatè sa a.',
-  'conversationMode.subtitle': 'Soutit',
   'conversationMode.columns': 'Kolòn',
   'conversationMode.onDeviceTranslationFailedOnly':
     'Tradiksyon sou aparèy la echwe. “Sèlman sou aparèy sa a” pa janm sèvi ak yon tradiktè sou entènèt, kidonk liy sa a rete san tradiksyon.',
@@ -555,7 +540,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'Wi',
   'clearTranscriptButton.no': 'Non',
   'displayModeSwitch.columns': 'Kolòn',
-  'displayModeSwitch.subtitle': 'Soutit',
   'displayModeSwitch.lectureConversation': 'Kou/Konvèsasyon',
   'fileMenu.importExportOrClearThe': 'Enpòte, ekspòte oswa efase transkripsyon kou a',
   'fileMenu.file': 'Fichye',
@@ -916,7 +900,6 @@ const strings: UiStrings = {
   'teacherSteps.overheardTurnsWhatYouSay': 'OverHeard fè sa ou di tounen soutit an dirèk, tradui pou elèv ou yo.',
   'teacherSteps.thisShortTourPointsOut': 'Ti vizit sa a montre bouton prensipal yo. Anyen pa chanje pandan l ap fèt.',
   'teacherSteps.columnsEachLanguageSideBy': '<0>Kolòn:</0> chak lang bò kote youn lòt, pou pwojektè a.',
-  'teacherSteps.subtitleOneLanguageInA': '<0>Soutit:</0> yon sèl lang nan yon bann anba.',
   'teacherSteps.lectureConversationARunningTranscript':
     '<0>Kou/Konvèsasyon:</0> yon transkripsyon k ap kontinye ak sal elèv, oswa yon pale youn ak youn.',
   'teacherSteps.openARoomAndStudents':
@@ -964,11 +947,12 @@ const strings: UiStrings = {
   'useCaptionSpeech.onDeviceSpeechNotAvailable': 'Vwa sou aparèy pa disponib isit la — n ap sèvi ak sèvis vwa Google.',
   'useCaptionSpeech.offlineNoOnDeviceSpeech': 'Ou pa konekte, epi vwa sou aparèy pa enstale sou aparèy sa a.',
   'usePipWindow.floatingPictureInPictureRequires':
-    'Foto-nan-foto k ap flote bezwen Chrome oswa Edge sou òdinatè. Sèvi ak Mòd Soutit oswa mete fenèt yo bò kote youn lòt.',
+    'Foto-nan-foto k ap flote bezwen Chrome oswa Edge sou òdinatè. Mete fenèt yo bò kote youn lòt pito.',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — Soutit an dirèk',
   'usePipWindow.popOutWindowsAreBlocked':
     'Fenèt k ap flote yo bloke andedan kad aperi entegre yo. Klike sou "Louvri nan yon tab konplè" nan banyè anwo a pou detache soutit yo sou diapozitif yo.',
-  'usePipWindow.couldNotOpenFloatingWindow': 'Pa t kapab louvri fenèt k ap flote a. Eseye Mòd Soutit anba ekran an.',
+  'usePipWindow.couldNotOpenFloatingWindow':
+    'Pa t kapab louvri fenèt k ap flote a. Eseye ankò, oswa mete fenèt yo bò kote youn lòt.',
   'useLectureSpeech.speechRecognitionIsUnavailableIn':
     'Rekonesans vwa pa disponib nan navigatè sa a. Ou ka tape yon liy anba a.',
   'useLectureSpeech.microphonePermissionIsRequiredYou': 'Pèmisyon mikwo a nesesè. Ou ka tape yon liy anba a.',

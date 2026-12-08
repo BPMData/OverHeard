@@ -16,7 +16,7 @@ export function captionTimeToEpochMs(hhmmss: string, now = Date.now()): number {
 }
 
 /**
- * Turns the lines said in Columns or Subtitle view into lecture lines. Finished translations come
+ * Turns the lines said in Columns view into lecture lines. Finished translations come
  * along; a language that failed or hadn't come back yet is left out, so the lecture translates it.
  */
 export function segmentsToLectureEntries(

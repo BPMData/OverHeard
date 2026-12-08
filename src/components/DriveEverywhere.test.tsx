@@ -56,7 +56,7 @@ const lecture = {
   entries: [{ id: 'seg-1', timestamp: 0, english: 'Hello class', translations: { es: 'Hola clase' }, failedLangs: {} }],
 };
 
-function fileMenu(kind: 'columns' | 'subtitle', exportState = lecture) {
+function fileMenu(exportState = lecture) {
   const onDriveSaved = vi.fn();
   render(
     <FileMenu
@@ -64,7 +64,6 @@ function fileMenu(kind: 'columns' | 'subtitle', exportState = lecture) {
       canClear
       applyImportedLecture={vi.fn()}
       setImportError={vi.fn()}
-      exportKind={kind}
       exportState={exportState}
       handleExportJson={vi.fn()}
       onDriveSaved={onDriveSaved}
@@ -75,20 +74,20 @@ function fileMenu(kind: 'columns' | 'subtitle', exportState = lecture) {
   return { onDriveSaved };
 }
 
-it.each(['columns', 'subtitle'] as const)('saves the %s captions to Drive from the File menu', async (kind) => {
-  const { onDriveSaved } = fileMenu(kind);
+it('saves the Columns captions to Drive from the File menu', async () => {
+  const { onDriveSaved } = fileMenu();
   expect(screen.getByRole('button', { name: 'Open from Drive' })).toBeTruthy();
   const { fileName, options } = await saveThroughDialog(screen.getByRole('button', { name: 'Save to Drive' }));
-  expect(fileName).toMatch(new RegExp(`^overheard_${kind}${DATED.source}`));
+  expect(fileName).toMatch(new RegExp(`^overheard_columns${DATED.source}`));
   const { exportedAt: _saved, ...saved } = JSON.parse(options.jsonContent);
   const { exportedAt: _expected, ...expected } = JSON.parse(roomJson(lecture));
   expect(saved).toEqual(expected);
-  expect(options.saveKey).toBe(kind);
+  expect(options.saveKey).toBe('columns');
   expect(onDriveSaved).toHaveBeenCalledWith(expect.objectContaining({ file: expect.objectContaining({ id: 'f1' }) }));
 });
 
 it('keeps the File menu Save to Drive off until there are captions', () => {
-  fileMenu('columns', { selectedLangs: ['es'], entries: [] });
+  fileMenu({ selectedLangs: ['es'], entries: [] });
   expect((screen.getByRole('button', { name: 'Save to Drive' }) as HTMLButtonElement).disabled).toBe(true);
 });
 

@@ -55,21 +55,6 @@ const strings: UiStrings = {
   'columnsView.translating': 'Waa la turjumayaa…',
   'columnsView.nameTranslationWillAppearHere':
     'Turjumaadda {name} halkan ayay ka muuqan doontaa mar kasta oo jumlad dhammaato.',
-  'subtitleBar.subtitleBarModeActive': 'Habka xariijinta qoraal hoosaadka waa daaran yahay',
-  'subtitleBar.theCompactTwoLineCaption':
-    'Xariijin qoraal hoosaad oo yar oo laba sadar ah ayaa ku dheggan hoosta shaashadda, si aad sawir-bandhigyadaada dusha ugu dhigto ama aad u kala saarto daaqad sabeynaysa.',
-  'subtitleBar.closeFloatingWindow': 'Xir daaqadda sabeynaysa',
-  'subtitleBar.popOutCaptionsOverSlides': 'Qoraal hoosaadka ku kala saar sawir-bandhigyada dushooda',
-  'subtitleBar.tipResizeOrTileThis':
-    'Talo: Beddel cabbirka daaqaddan ama dhig hoosta sawir-bandhigyada soo-bandhigaaga.',
-  'subtitleBar.recentTranscriptLengthPhrases': 'Qoraalkii ugu dambeeyay ({length} weedhood)',
-  'subtitleBar.bottomSubtitleBar': 'Xariijinta qoraal hoosaadka ee hoose',
-  'subtitleBar.listeningForTeacherSpeech': 'Waxaa la sugayaa codka macallinka…',
-  'subtitleBar.pressStartListeningOrSpacebar':
-    'Riix Bilow dhegeysiga (ama Space) si aad u muujiso qoraal hoosaad toos ah.',
-  'subtitleBar.translating': 'Waa la turjumayaa…',
-  'subtitleBar.translationUnavailable': 'turjumaad lama heli karo',
-  'subtitleBar.nameSubtitleLine': 'Sadarka qoraal hoosaadka {name}',
   'testInputBar.typeAnEnglishClassroomSentence':
     "Ku qor jumlad fasal oo Ingiriisi ah si aad turjumaadda u tijaabiso cod la'aan…",
   'testInputBar.translate': 'Turjun',
@@ -99,7 +84,7 @@ const strings: UiStrings = {
   'aboutModal.clickStartListeningOrPress':
     'Guji <0>Bilow dhegeysiga</0> (ama riix <1>Space</1>) oo oggolow makarafoonka haddii lagu weydiiyo. Hadalkaagu wuxuu ka muuqdaa Ingiriisi iyo luqad kasta oo aad dooratay.',
   'aboutModal.pickAViewOnThe':
-    'Ka dooro muuqaal xariijinta sare: <0>Tiirar</0>, <1>Qoraal hoosaad</1>, <2>Muxaadaro</2>, ama <3>Wadahadal</3> (eeg hoose).',
+    'Ka dooro muuqaal xariijinta sare: <0>Tiirar</0>, <1>Muxaadaro</1>, ama <2>Wadahadal</2> (eeg hoose).',
   'aboutModal.wantStudentsToFollowAlong':
     'Ma rabtaa in ardaydu ku raacaan Chromebook-yadooda ama telefoonadooda? Tag <0>Muxaadaro</0> oo guji <1>Samee qol arday</1>.',
   'aboutModal.needQuietTestingClickTest':
@@ -108,8 +93,7 @@ const strings: UiStrings = {
     'Calaamadee URL-ka bogga (sida <0>?langs=es,pt</0>) si aad u kaydiso dejinta luqadaha ee xiisadaha kala duwan.',
   'aboutModal.whichViewShouldIUse': 'Muuqaalkee baan isticmaalaa?',
   'aboutModal.bestForProjectingToThe':
-    'Ugu fiican in loo soo bandhigo fasalka oo dhan. <0>Tiirar</0> luqad kasta dhinac ayay isu dhigaan (ama Ingiriisi kaliya); <1>Qoraal hoosaad</1> waa hal xariijin oo qoraal hoosaad ah. Ku dar <2>Kala saar qoraal hoosaadka</2> si uu ugu sabeeyo sawir-bandhigyadaada dushooda.',
-  'aboutModal.columnsSubtitle': 'Tiirar / Qoraal hoosaad',
+    'Ugu fiican in loo soo bandhigo fasalka oo dhan. <0>Tiirar</0> luqad kasta dhinac ayay isu dhigaan (ama Ingiriisi kaliya). Ku dar <1>Kala saar qoraal hoosaadka</1> si uu ugu sabeeyo sawir-bandhigyadaada dushooda.',
   'aboutModal.keepsARunningTranscriptOf':
     'Wuxuu hayaa qoraal socda oo casharka ah. Fur <0>qol arday</0> ardayduna si toos ah ayay ugu akhriyaan qalabkooda, luqaddooda. Macallimiinta cusub halkan ayay ka bilaabaan. <1>Muuji dhammaan kontaroolada</1> wuxuu soo bandhigaa qalabka kale ee muxaadarada.',
   'aboutModal.lectureStudentRooms': 'Muxaadaro (+ qolalka ardayda)',
@@ -143,8 +127,8 @@ const strings: UiStrings = {
     '<0>Kala saar muxaadarada</0> wuxuu qoraal hoosaadka ku hayaa dusha inta ay daaqado kale ka shaqaynayaan, <1>Dhoofi JSON</1> ama <2>Ku kaydi Drive</2> ayaa casharka u haya si mar dambe loo akhriyo.',
   'aboutModal.shortcutsPasteTextAlwaysOn':
     'Gaaban-yaal, dhaji qoraal & qoraal hoosaad sabeynaya oo had iyo jeer sare ah',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>Gaabka Space (muuqaalka Tiirarka & Qoraal hoosaadka):</0> <1>Tiirar</1> ama <2>Qoraal hoosaad</2>, riix <3>Space</3> wakhti kasta (adigoon wax ku qorin sanduuq qoraal ama liis) si aad ugu kala beddesho Bilow iyo Hakad.',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>Gaabka Space (muuqaalka Tiirarka):</0> <1>Tiirar</1>, riix <2>Space</2> wakhti kasta (adigoon wax ku qorin sanduuq qoraal ama liis) si aad ugu kala beddesho Bilow iyo Hakad.',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>Space ee habka Wadahadalka / Muxaadarada:</0> <1>Wadahadalka</1> oo leh kala-wareejin <2>Taabo si aad u beddesho (ama Space)</2>, <3>Space</3> wuxuu u gudbaa qofka xiga ee hadlaya halkii Bilow/Hakad (<4>Shift bidix</4> / <5>Shift midig</5> si toos ah ayay ugu boodaan qofka A ama B). Habka <6>Muxaadarada</6>, isticmaal badhanka Bilow/Hakad.',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -152,14 +136,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>Dhaji qoraal:</0> Badhanka dahabiga ah ee <1>Dhaji qoraal</1> wuxuu furaa bog buuxa: bidix ku dhaji warqad shaqo ama iimayl, midigna ka akhri turjumaadda, mid walbana wuxuu leeyahay badhan Koobiyee. Riix <2>Esc</2> ama Dib u noqo si aad dib ugu laabato.',
   'aboutModal.fixAMisheardLineClick':
-    '<0>Sax sadar si khalad ah loo maqlay:</0> Guji sadar Ingiriisi ah oo dhammaaday (Tiirar, Qoraal hoosaad, Muxaadaro, ama daaqadda sabeynaysa) si aad u saxdo. Makarafoonku wuu hakadaa inta aad wax qorayso. Riix <1>Enter</1> ama guji meel kale si aad u kaydiso, ama <2>Esc</2> si aad u joojiso. Sadarku mar kale ayuu turjumaa, wuxuu noqdaa oranji oo leh calaamad <3>la beddelay</3>, qolka ardaydana ardaydu waxay arkaan saxitaanka. Turjumaadaha si toos ah looma beddeli karo; sax Ingiriisiga.',
+    '<0>Sax sadar si khalad ah loo maqlay:</0> Guji sadar Ingiriisi ah oo dhammaaday (Tiirar, Muxaadaro, ama daaqadda sabeynaysa) si aad u saxdo. Makarafoonku wuu hakadaa inta aad wax qorayso. Riix <1>Enter</1> ama guji meel kale si aad u kaydiso, ama <2>Esc</2> si aad u joojiso. Sadarku mar kale ayuu turjumaa, wuxuu noqdaa oranji oo leh calaamad <3>la beddelay</3>, qolka ardaydana ardaydu waxay arkaan saxitaanka. Turjumaadaha si toos ah looma beddeli karo; sax Ingiriisiga.',
   'aboutModal.voicesJsonFilesGoogleDrive': 'Codad, faylal JSON & kaydinta Google Drive',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>Dejinta (Codad & Sirta) & guji si aad u akhrido:</0> Fur <1>Dejinta</1> (astaanta giirka ee xariijinta weyn, Wadahadalka iyo Muxaadarada, iyo bogga qolka ardayda) si aad u doorato codadka neerfaha Piper ee caadiga ah ee <2>Ingiriisi</2>, <3>Isbaanish</3> iyo <4>Boortaqiis</4> oo leh horudhac cod toos ah. Wadahadalka ama Muxaadarada, Dejintu waxay sidoo kale leedahay <5>Had iyo jeer muuji dhammaan kontaroolada muxaadarada</5> haddii aadan weligaa rabin qalabka fudud ee muxaadarada. Guji badhanka daarista ee sadar kasta si aad halkaas uga akhrido, ama daar <6>Akhri cod dheer</6>. <7>Dib u qaado socdaalka</7> ee Dejinta wuxuu mar kale muujiyaa socdaalka booqashada ugu horreysa.',
   'aboutModal.localJsonExportImportBoth':
-    '<0>Dhoofinta & soo gelinta JSON ee maxalliga ah:</0> Macallimiinta iyo ardayduba waxay dhoofin karaan qoraal <1>.json</1> la qaadi karo oo loogu magac daray habka, qolka iyo taariikhda (tusaale <2>overheard_lecture_cs-1_2026-12-03.json</2>). Mar kasta dib ugu fur <3>Soo geli JSON</3> ee Tiirarka, Qoraal hoosaadka, Muxaadarada ama Wadahadalka — looma baahna akoon Google.',
+    '<0>Dhoofinta & soo gelinta JSON ee maxalliga ah:</0> Macallimiinta iyo ardayduba waxay dhoofin karaan qoraal <1>.json</1> la qaadi karo oo loogu magac daray habka, qolka iyo taariikhda (tusaale <2>overheard_lecture_cs-1_2026-12-03.json</2>). Mar kasta dib ugu fur <3>Soo geli JSON</3> ee Tiirarka, Muxaadarada ama Wadahadalka — looma baahna akoon Google.',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>Kaydinta Google Drive:</0> Meel kasta oo Dhoofi JSON ka muuqdo (Tiirar, Qoraal hoosaad, Muxaadaro, Wadahadal iyo boggaga ardayda), <1>Ku kaydi Drive</1> si toos ah ayuu u sameeyaa ama dib ugu isticmaalaa gal <2>OverHeard Saves</2> ah oo ku jira Drive-kaaga (ama wuxuu kuu oggolaadaa inaad doorato/samayso gal kale, cusboonaysiiso fayl jira, ama kaydiso nuqul cusub). <3>Ka fur Drive</3> wuxuu ku xiga Soo geli JSON kasta. Faylasha la kaydiyay weligood kuma jiraan PIN-ka qolka macallinka ama aqoonsiyo.',
+    '<0>Kaydinta Google Drive:</0> Meel kasta oo Dhoofi JSON ka muuqdo (Tiirar, Muxaadaro, Wadahadal iyo boggaga ardayda), <1>Ku kaydi Drive</1> si toos ah ayuu u sameeyaa ama dib ugu isticmaalaa gal <2>OverHeard Saves</2> ah oo ku jira Drive-kaaga (ama wuxuu kuu oggolaadaa inaad doorato/samayso gal kale, cusboonaysiiso fayl jira, ama kaydiso nuqul cusub). <3>Ka fur Drive</3> wuxuu ku xiga Soo geli JSON kasta. Faylasha la kaydiyay weligood kuma jiraan PIN-ka qolka macallinka ama aqoonsiyo.',
   'aboutModal.frequentlyAskedQuestions': "Su'aalaha inta badan la is weydiiyo",
   'aboutModal.whyIsnTStartListening': 'Maxaa Bilow dhegeysiga u shaqayn waayay ama maxaan u arkaa digniin biraawsar?',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -186,7 +170,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'Muxaadaro',
   'conversationMode.conversation': 'Wadahadal',
   'conversationMode.fullScreenIsUnavailableIn': 'Shaashad buuxda lagama heli karo biraawsarkan.',
-  'conversationMode.subtitle': 'Qoraal hoosaad',
   'conversationMode.columns': 'Tiirar',
   'conversationMode.onDeviceTranslationFailedOnly':
     'Turjumaadda qalabka way guuldarraysatay. “Kaliya qalabkan” weligeed ma isticmaasho turjume onlayn ah, markaa sadarkani wuu ahaanayaa isagoo aan la turjumin.',
@@ -567,7 +550,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'Haa',
   'clearTranscriptButton.no': 'Maya',
   'displayModeSwitch.columns': 'Tiirar',
-  'displayModeSwitch.subtitle': 'Qoraal hoosaad',
   'displayModeSwitch.lectureConversation': 'Muxaadaro/Wadahadal',
   'fileMenu.importExportOrClearThe': 'Soo geli, dhoofi ama tirtir qoraalka muxaadarada',
   'fileMenu.file': 'Fayl',
@@ -943,7 +925,6 @@ const strings: UiStrings = {
   'teacherSteps.thisShortTourPointsOut':
     'Socdaalkan gaaban wuxuu tilmaamayaa badhamada muhiimka ah. Waxba isma beddelaan inta uu socdo.',
   'teacherSteps.columnsEachLanguageSideBy': '<0>Tiirar:</0> luqad kasta dhinac ka dhinac, mashiinka soo-bandhigga.',
-  'teacherSteps.subtitleOneLanguageInA': '<0>Qoraal hoosaad:</0> hal luqad oo xariijin hoose ku jirta.',
   'teacherSteps.lectureConversationARunningTranscript':
     '<0>Muxaadaro/Wadahadal:</0> qoraal socda iyo qolalka ardayda, ama hadal laba qof ah.',
   'teacherSteps.openARoomAndStudents':
@@ -999,12 +980,12 @@ const strings: UiStrings = {
     'Hadalka qalabka halkan lagama heli karo — waxaa la isticmaalayaa adeegga hadalka Google.',
   'useCaptionSpeech.offlineNoOnDeviceSpeech': 'Internet kuma xirnid, hadalka qalabkana laguma rakibin qalabkan.',
   'usePipWindow.floatingPictureInPictureRequires':
-    'Sawir-gudaha-sawir sabeynaya wuxuu u baahan yahay Chrome ama Edge ee kombiyuutarka. Isticmaal Habka Qoraal hoosaadka ama daaqadaha dhinac ka dhinac u dhig.',
+    'Sawir-gudaha-sawir sabeynaya wuxuu u baahan yahay Chrome ama Edge ee kombiyuutarka. Taa beddelkeeda, daaqadaha dhinac ka dhinac u dhig.',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — Qoraal hoosaad toos ah',
   'usePipWindow.popOutWindowsAreBlocked':
     'Daaqadaha sabeynaya waa laga xiray qaababka horudhaca ah ee bog kale ku dhex jira. Guji "Ku fur tab buuxda" ee calanka sare si aad qoraal hoosaadka ugu kala saarto sawir-bandhigyada dushooda.',
   'usePipWindow.couldNotOpenFloatingWindow':
-    'Daaqadda sabeynaysa lama furi karin. Isku day Habka Qoraal hoosaadka ee hoosta shaashadda.',
+    'Daaqadda sabeynaysa lama furi karin. Isku day mar kale, ama daaqadaha dhinac ka dhinac u dhig.',
   'useLectureSpeech.speechRecognitionIsUnavailableIn':
     'Aqoonsiga hadalka lagama heli karo biraawsarkan. Sadar ayaad hoos ku qori kartaa.',
   'useLectureSpeech.microphonePermissionIsRequiredYou':
