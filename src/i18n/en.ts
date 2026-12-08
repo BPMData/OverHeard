@@ -1125,7 +1125,6 @@ export const ENGLISH_UI = {
 
   // translation/packStorage.ts
   'packStorage.chromeLanguagePacks': 'Chrome language packs',
-  'packStorage.englishName': 'English ↔ {name}',
   'packStorage.description':
     'Translation packs Chrome downloaded for “Only on this device” translation. Chrome keeps them for every website and doesn’t tell websites how big they are.',
   'packStorage.cannotRemove':
@@ -1167,6 +1166,8 @@ export const ENGLISH_UI = {
     'This language will need to download its model again before it can translate on this device. Until then its captions use online translation, or stay untranslated with “Only on this device”.',
   'bergamotStorage.leftovers': 'Unfinished or old translation downloads',
   'bergamotStorage.engine': 'Translation engine (shared by every language except Swahili)',
+  'bergamotStorage.emptyWithChrome':
+    'Nothing needed here yet: in this browser, Chrome’s language packs above do the on-device translating. OverHeard saves a model here only for a language Chrome can’t translate, such as Urdu or Swahili, after you click its download button.',
 
   // tts/voiceStorage.ts
   'voiceStorage.title': 'Downloaded voices',

@@ -43,6 +43,16 @@ describe('On-device translation models storage category', () => {
     ]);
   });
 
+  it('explains an empty list when Chrome’s own packs do the translating', async () => {
+    const inChrome = createBergamotStorageCategory({ sizes: async () => [], chromeTranslates: () => true });
+    expect(await inChrome.list()).toEqual([]);
+    expect(inChrome.emptyNote).toMatch(/Chrome’s language packs above do the on-device translating/);
+    expect(inChrome.emptyNote).toMatch(/Urdu or Swahili/);
+    // Safari, Firefox: these models are the on-device translator, so no such note
+    const elsewhere = createBergamotStorageCategory({ sizes: async () => [], chromeTranslates: () => false });
+    expect(elsewhere.emptyNote).toBeUndefined();
+  });
+
   it('deletes one language, leftovers, the engine, or everything', async () => {
     const cacheStorage = new FakeCacheStorage();
     const runtime = await cacheStorage.open(RUNTIME_CACHE_NAME);

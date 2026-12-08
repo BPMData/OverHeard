@@ -1007,7 +1007,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': '{languageName} → {languageName2} の翻訳',
   'packProgress.languagenameTranslation': '{languageName}の翻訳',
   'packStorage.chromeLanguagePacks': 'Chrome の言語パック',
-  'packStorage.englishName': '英語 ↔ {name}',
   'packStorage.description':
     '「この端末のみ」の翻訳のために Chrome がダウンロードした翻訳パックです。Chrome はすべてのサイト用にこれを保持し、サイズをサイトに伝えません。',
   'packStorage.cannotRemove':
@@ -1043,6 +1042,8 @@ const strings: UiStrings = {
     'この言語は、この端末で翻訳できるようになる前にモデルを再度ダウンロードする必要があります。それまで字幕はオンライン翻訳を使うか、「この端末のみ」では翻訳されないままです。',
   'bergamotStorage.leftovers': '未完了または古い翻訳のダウンロード',
   'bergamotStorage.engine': '翻訳エンジン（スワヒリ語以外のすべての言語で共用）',
+  'bergamotStorage.emptyWithChrome':
+    'ここにはまだ何も必要ありません。このブラウザーでは、上の Chrome の言語パックが端末内で翻訳しています。OverHeard がここにモデルを保存するのは、ウルドゥー語やスワヒリ語など Chrome が翻訳できない言語のダウンロードボタンをクリックしたときだけです。',
   'voiceStorage.title': 'ダウンロード済みの声',
   'voiceStorage.description':
     '読み上げをすばやく始め、オフラインでも使えるよう、この端末に保存された読み上げ音声です。削除した声は次に読み上げるときに再度ダウンロードされます（オンラインが必要）。',

@@ -1030,7 +1030,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': 'Перевод {languageName} → {languageName2}',
   'packProgress.languagenameTranslation': 'Перевод: {languageName}',
   'packStorage.chromeLanguagePacks': 'Языковые пакеты Chrome',
-  'packStorage.englishName': 'Английский ↔ {name}',
   'packStorage.description':
     'Пакеты перевода, которые Chrome скачал для режима «Только на этом устройстве». Chrome хранит их для всех сайтов и не сообщает сайтам их размер.',
   'packStorage.cannotRemove':
@@ -1068,6 +1067,8 @@ const strings: UiStrings = {
     'Этому языку придётся заново скачать модель, прежде чем он сможет переводиться на этом устройстве. До этого его субтитры переводятся онлайн или остаются без перевода в режиме «Только на этом устройстве».',
   'bergamotStorage.leftovers': 'Незавершённые или старые загрузки перевода',
   'bergamotStorage.engine': 'Движок перевода (общий для всех языков, кроме суахили)',
+  'bergamotStorage.emptyWithChrome':
+    'Здесь пока ничего не нужно: в этом браузере перевод на устройстве делают языковые пакеты Chrome выше. OverHeard сохраняет здесь модель только для языка, который Chrome не умеет переводить, например урду или суахили, после того как вы нажмёте кнопку его загрузки.',
   'voiceStorage.title': 'Скачанные голоса',
   'voiceStorage.description':
     'Голоса для чтения, сохранённые на этом устройстве, чтобы чтение вслух начиналось быстро и работало без интернета. Удалённый голос снова скачается при следующем чтении вслух (нужен интернет).',

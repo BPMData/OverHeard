@@ -1043,7 +1043,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': 'Turjumaadda {languageName} → {languageName2}',
   'packProgress.languagenameTranslation': 'Turjumaadda {languageName}',
   'packStorage.chromeLanguagePacks': 'Xirmooyinka luqadda Chrome',
-  'packStorage.englishName': 'Ingiriisi ↔ {name}',
   'packStorage.description':
     "Xirmooyinka turjumaadda ee Chrome u soo dejiyay turjumaadda “Kaliya qalabkan”. Chrome wuxuu u hayaa bog kasta mana u sheego bogagga inta ay le'eg yihiin.",
   'packStorage.cannotRemove':
@@ -1079,6 +1078,8 @@ const strings: UiStrings = {
     'Luqaddan waa inay mar kale soo dejisaa moodalkeeda ka hor intaanay ku turjumin qalabkan. Ilaa markaas qoraal hoosaadkeedu wuxuu isticmaalaa turjumaad onlayn ah, ama wuu ahaanayaa isagoo aan la turjumin “Kaliya qalabkan”.',
   'bergamotStorage.leftovers': 'Soo dejinno turjumaad oo aan dhammaan ama duug ah',
   'bergamotStorage.engine': 'Matoorka turjumaadda (luqad kasta way wadaagtaa marka laga reebo Sawaaxili)',
+  'bergamotStorage.emptyWithChrome':
+    'Halkan wax looma baahna weli: biraawsarkan, xirmooyinka luqadda Chrome ee kore ayaa turjumaadda ku sameeya qalabka. OverHeard wuxuu halkan ku kaydiyaa moodal kaliya luqad Chrome aanu turjumi karin, sida Urdu ama Sawaaxili, marka aad gujiso badhanka soo dejinteeda.',
   'voiceStorage.title': 'Codadka la soo dejiyay',
   'voiceStorage.description':
     "Codadka akhriska ee lagu kaydiyay qalabkan si akhriska cod dheer u bilaabmo si degdeg ah oo internet la'aan u shaqeeyo. Cod la tirtiray mar kale ayuu soo degayaa marka xigta ee uu cod dheer wax ku akhriyo (waa inaad onlayn ahaataa).",

@@ -1010,7 +1010,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': '{languageName} → {languageName2} ترجمہ',
   'packProgress.languagenameTranslation': '{languageName} ترجمہ',
   'packStorage.chromeLanguagePacks': 'Chrome کے زبان کے پیکس',
-  'packStorage.englishName': 'انگریزی ↔ {name}',
   'packStorage.description':
     '”صرف اس ڈیوائس پر“ ترجمے کے لیے Chrome نے جو ترجمہ پیکس ڈاؤن لوڈ کیے۔ Chrome انہیں ہر ویب سائٹ کے لیے رکھتا ہے اور ویب سائٹس کو نہیں بتاتا کہ یہ کتنے بڑے ہیں۔',
   'packStorage.cannotRemove':
@@ -1046,6 +1045,8 @@ const strings: UiStrings = {
     'اس ڈیوائس پر ترجمہ کرنے سے پہلے اس زبان کو اپنا ماڈل دوبارہ ڈاؤن لوڈ کرنا ہوگا۔ تب تک اس کے کیپشن آن لائن ترجمہ استعمال کرتے ہیں، یا ”صرف اس ڈیوائس پر“ کے ساتھ ترجمے کے بغیر رہتے ہیں۔',
   'bergamotStorage.leftovers': 'نامکمل یا پرانے ترجمہ ڈاؤن لوڈ',
   'bergamotStorage.engine': 'ترجمہ انجن (سواحلی کے سوا ہر زبان کے ساتھ مشترک)',
+  'bergamotStorage.emptyWithChrome':
+    'یہاں ابھی کچھ درکار نہیں: اس براؤزر میں اوپر والے Chrome کے زبان کے پیکس ہی ڈیوائس پر ترجمہ کر رہے ہیں۔ OverHeard یہاں ماڈل صرف اس زبان کے لیے محفوظ کرتا ہے جس کا ترجمہ Chrome نہیں کر سکتا، جیسے اردو یا سواحلی، اور وہ بھی تب جب آپ اس کا ڈاؤن لوڈ بٹن کلک کریں۔',
   'voiceStorage.title': 'ڈاؤن لوڈ کی گئی آوازیں',
   'voiceStorage.description':
     'اس ڈیوائس پر محفوظ پڑھنے کی آوازیں، تاکہ بلند آواز سے پڑھنا جلدی شروع ہو اور انٹرنیٹ کے بغیر چلے۔ حذف کی گئی آواز اگلی بار بلند آواز سے پڑھتے وقت دوبارہ ڈاؤن لوڈ ہوتی ہے (آپ کو آن لائن ہونا چاہیے)۔',

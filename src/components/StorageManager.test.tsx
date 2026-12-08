@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { StorageManager } from './StorageManager';
 import { notifyStorageChanged, type StorageCategory, type StoredItem } from '../storage/registry';
@@ -33,7 +33,7 @@ const packs: StorageCategory = {
   title: 'Chrome language packs',
   description: 'Packs Chrome keeps.',
   cannotRemoveNote: 'Chrome doesn’t let websites delete these packs. Open chrome://on-device-translation-internals.',
-  list: async () => [{ id: 'es', label: 'English ↔ Spanish', bytes: null, removable: false }],
+  list: async () => [{ id: 'es', label: 'Spanish', bytes: null, removable: false }],
 };
 
 const spanish = { id: 'es_MX-claude-high', label: 'Spanish · Claude', bytes: 60 * MB, removable: true };
@@ -51,6 +51,20 @@ describe('StorageManager', () => {
     expect(screen.getByText(/take up/).textContent).toContain('Chrome language packs (size not reported)');
     expect(screen.getByTestId('storage-total-packs').textContent).toBe('1 installed');
     expect(screen.getByText('size not reported')).toBeTruthy();
+  });
+
+  it('shows a category’s empty note only while it has nothing saved', async () => {
+    const { category, add } = voices([]);
+    const withNote: StorageCategory = { ...category, emptyNote: 'Chrome’s packs above cover this.' };
+    render(<StorageManager isDark categories={[packs, withNote]} />);
+    expect((await screen.findByTestId('storage-empty-voices')).textContent).toBe('Chrome’s packs above cover this.');
+    expect(screen.getByTestId('storage-total-voices').textContent).toBe('None');
+    // Categories without a note, or with items, show none
+    expect(screen.queryByTestId('storage-empty-packs')).toBeNull();
+    add(spanish);
+    await act(async () => notifyStorageChanged());
+    await waitFor(() => expect(screen.getByTestId('storage-total-voices').textContent).toBe('60 MB'));
+    expect(screen.queryByTestId('storage-empty-voices')).toBeNull();
   });
 
   it('asks before deleting all voices, saying how much is freed and that they must download again', async () => {

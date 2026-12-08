@@ -1006,7 +1006,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': 'ترجمهٔ {languageName} → {languageName2}',
   'packProgress.languagenameTranslation': 'ترجمهٔ {languageName}',
   'packStorage.chromeLanguagePacks': 'بسته‌های زبان Chrome',
-  'packStorage.englishName': 'انگلیسی ↔ {name}',
   'packStorage.description':
     'بسته‌های ترجمه‌ای که Chrome برای ترجمهٔ «فقط در این دستگاه» دانلود کرده است. Chrome آن‌ها را برای همهٔ ویب‌سایت‌ها نگه می‌دارد و به ویب‌سایت‌ها نمی‌گوید چقدر بزرگ هستند.',
   'packStorage.cannotRemove':
@@ -1042,6 +1041,8 @@ const strings: UiStrings = {
     'این زبان پیش از این‌که بتواند در این دستگاه ترجمه کند باید مدل خود را دوباره دانلود کند. تا آن وقت زیرنویس آن از ترجمهٔ آنلاین استفاده می‌کند، یا با «فقط در این دستگاه» بدون ترجمه می‌ماند.',
   'bergamotStorage.leftovers': 'دانلودهای ترجمهٔ ناتمام یا کهنه',
   'bergamotStorage.engine': 'موتور ترجمه (مشترک برای همهٔ زبان‌ها به جز سواحلی)',
+  'bergamotStorage.emptyWithChrome':
+    'فعلاً اینجا چیزی لازم نیست: در این مرورگر، بسته‌های زبان Chrome که در بالا هستند ترجمه را داخل دستگاه انجام می‌دهند. OverHeard فقط برای زبانی که Chrome نمی‌تواند ترجمه کند، مثل اردو یا سواحلی، وقتی دکمهٔ دانلود آن را بزنید مدلی را اینجا ذخیره می‌کند.',
   'voiceStorage.title': 'صداهای دانلودشده',
   'voiceStorage.description':
     'صداهای خواننده که در این دستگاه ذخیره شده‌اند تا بلند خواندن زود شروع شود و آفلاین کار کند. صدای پاک‌شده دفعهٔ بعد که بلند بخواند دوباره دانلود می‌شود (باید آنلاین باشید).',

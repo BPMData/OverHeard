@@ -1017,7 +1017,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': '{languageName} → {languageName2} çeviri',
   'packProgress.languagenameTranslation': '{languageName} çeviri',
   'packStorage.chromeLanguagePacks': 'Chrome dil paketleri',
-  'packStorage.englishName': 'İngilizce ↔ {name}',
   'packStorage.description':
     "Chrome'un “Yalnızca bu cihazda” çevirisi için indirdiği çeviri paketleri. Chrome bunları her web sitesi için saklar ve sitelere ne kadar büyük olduklarını söylemez.",
   'packStorage.cannotRemove':
@@ -1053,6 +1052,8 @@ const strings: UiStrings = {
     'Bu dilin bu cihazda çeviri yapabilmesi için modelini yeniden indirmesi gerekecek. O zamana kadar altyazıları çevrimiçi çeviri kullanır veya “Yalnızca bu cihazda” ile çevrilmeden kalır.',
   'bergamotStorage.leftovers': 'Bitmemiş veya eski çeviri indirmeleri',
   'bergamotStorage.engine': 'Çeviri motoru (Svahili dışındaki tüm dillerin ortak kullandığı)',
+  'bergamotStorage.emptyWithChrome':
+    "Burada henüz bir şeye gerek yok: bu tarayıcıda cihaz içi çeviriyi yukarıdaki Chrome dil paketleri yapıyor. OverHeard buraya yalnızca Chrome'un çeviremediği bir dil için, örneğin Urduca veya Svahili, o dilin indirme düğmesine tıkladığınızda model kaydeder.",
   'voiceStorage.title': 'İndirilen sesler',
   'voiceStorage.description':
     'Sesli okuma hızlı başlasın ve çevrimdışı çalışsın diye bu cihaza kaydedilen okuma sesleri. Silinen bir ses, bir sonraki sesli okumada yeniden iner (çevrimiçi olmanız gerekir).',

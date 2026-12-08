@@ -949,7 +949,6 @@ const strings: UiStrings = {
   'packProgress.languagenameLanguagename2Translation': '{languageName} → {languageName2} 翻译',
   'packProgress.languagenameTranslation': '{languageName}翻译',
   'packStorage.chromeLanguagePacks': 'Chrome 语言包',
-  'packStorage.englishName': '英语 ↔ {name}',
   'packStorage.description':
     'Chrome 为“仅限此设备”翻译下载的翻译包。Chrome 为所有网站保留这些包，不会告诉网站它们有多大。',
   'packStorage.cannotRemove':
@@ -983,6 +982,8 @@ const strings: UiStrings = {
     '这种语言需要重新下载模型才能在这台设备上翻译。在此之前，它的字幕使用在线翻译，或在“仅限此设备”下保持未翻译。',
   'bergamotStorage.leftovers': '未完成或旧的翻译下载',
   'bergamotStorage.engine': '翻译引擎（除斯瓦希里语外所有语言共用）',
+  'bergamotStorage.emptyWithChrome':
+    '这里暂时不需要任何东西：在这个浏览器中，上面的 Chrome 语言包会在本机完成翻译。只有当你为 Chrome 无法翻译的语言（如乌尔都语或斯瓦希里语）点击下载按钮时，OverHeard 才会在这里保存模型。',
   'voiceStorage.title': '已下载的语音',
   'voiceStorage.description':
     '保存在这台设备上的朗读语音，让朗读启动更快并可离线使用。删除的语音会在下次朗读时重新下载（需要联网）。',

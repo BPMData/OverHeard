@@ -227,6 +227,11 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
               </span>
             </div>
             <p className={`text-xs ${muted}`}>{category.description}</p>
+            {listing && !listing.error && items.length === 0 && category.emptyNote && (
+              <p className="text-xs" data-testid={`storage-empty-${category.id}`}>
+                {category.emptyNote}
+              </p>
+            )}
             {listing?.error && <p className="text-xs text-amber-500">{listing.error}</p>}
 
             {items.length > 0 && (

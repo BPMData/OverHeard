@@ -6,6 +6,7 @@ import { deleteAllBergamotModels, deleteBergamotModel } from './engine';
 import { BERGAMOT_APPROXIMATE, BERGAMOT_ATTRIBUTION, modelBytes, ON_DEVICE_MODELS, OPUS_ATTRIBUTION } from './models';
 import { BERGAMOT_LEFTOVERS_ID, savedModelSizes } from './store';
 import { ui } from '../../i18n/ui';
+import { hasChromeTranslator } from '../../onDevice';
 import { languageName as nameOf } from '../../i18n/uiLanguage';
 
 export const BERGAMOT_ENGINE_ITEM_ID = 'engine';
@@ -55,12 +56,15 @@ export function createBergamotStorageCategory(
     remove?: (lang: string) => Promise<void>;
     removeAll?: () => Promise<void>;
     cacheStorage?: () => CacheLike | null;
+    /** True when Chrome's own translator (its language packs) runs in this browser */
+    chromeTranslates?: () => boolean;
   } = {}
 ): StorageCategory {
   const sizes = deps.sizes ?? (() => savedModelSizes());
   const remove = deps.remove ?? deleteBergamotModel;
   const removeAllModels = deps.removeAll ?? deleteAllBergamotModels;
   const cacheStorage = deps.cacheStorage ?? getCaches;
+  const chromeTranslates = deps.chromeTranslates ?? (() => hasChromeTranslator());
   const modelSizes = ON_DEVICE_MODELS.map(modelBytes);
   const typical = `${formatBytes(Math.min(...modelSizes)).replace(' MB', '')}–${formatBytes(Math.max(...modelSizes))}`;
   return {
@@ -80,6 +84,11 @@ export function createBergamotStorageCategory(
     },
     get afterRemoveItemNote() {
       return ui('bergamotStorage.afterRemoveItem');
+    },
+    // In Chrome these models are only for languages Chrome can't translate, so an empty list is
+    // normal there; say so rather than leave a bare "None" under Chrome's own packs.
+    get emptyNote() {
+      return chromeTranslates() ? ui('bergamotStorage.emptyWithChrome') : undefined;
     },
     list: async () => {
       const saved = await sizes().catch(() => []);
