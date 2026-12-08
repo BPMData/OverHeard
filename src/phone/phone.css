@@ -337,18 +337,22 @@
 }
 .oh-phone button.oh-radial-option {
   position: absolute;
-  left: -36px;
-  top: -36px;
-  width: 72px;
+  left: 0;
+  top: 0;
+  /* Centred on its spot on the arc; a circle in English, a wider pill when the word is longer */
+  translate: -50% -50%;
+  width: max-content;
+  min-width: 72px;
   height: 72px;
   min-height: 72px;
-  padding: 0;
+  padding: 0 10px;
+  white-space: nowrap;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  border-radius: 50%;
+  border-radius: 36px;
   border: 2px solid var(--oh-phone-line);
   background: var(--oh-phone-panel);
   color: var(--oh-phone-fg);
@@ -576,6 +580,7 @@
   background: none;
   color: var(--oh-phone-muted);
   text-decoration: underline;
+  text-wrap: balance;
 }
 .oh-phone-sheet .oh-sheet-wide {
   width: 100%;
@@ -670,11 +675,12 @@
 
 /* Two-way on a phone: the face-to-face halves, with a slim strip between them */
 .oh-phone.is-face-to-face .f2f-divider {
-  flex-wrap: nowrap;
+  /* One row in English; longer words move the buttons to a second row instead of off the screen */
+  flex-wrap: wrap;
   gap: 6px;
 }
 .oh-phone.is-face-to-face .f2f-divider [role='status'] {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -794,9 +800,15 @@
   justify-content: center;
   gap: 4px;
   min-height: 64px;
+  min-width: 0;
+  padding: 6px 4px;
   border-radius: 12px;
   font-size: 14px;
   font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  /* Long translated mode names break onto a second line instead of spilling out */
+  overflow-wrap: anywhere;
 }
 .oh-phone-sheet .oh-mode-buttons button.is-on {
   border-color: var(--oh-phone-accent);

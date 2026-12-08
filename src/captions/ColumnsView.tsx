@@ -68,8 +68,8 @@ export function ColumnsView({
           aria-label={ui('columnsView.englishCaptions')}
           className="flex flex-col rounded-[3px] border border-[#CBD5E1] dark:border-[#243044] bg-white dark:bg-[#111827] overflow-hidden"
         >
-          <div className="oh-panel-header flex items-center justify-between px-5 py-3 border-b border-[#CBD5E1] dark:border-[#243044] bg-[#F1F5F9] dark:bg-[#162033]">
-            <div className="flex items-center gap-2.5">
+          <div className="oh-panel-header flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-5 py-3 border-b border-[#CBD5E1] dark:border-[#243044] bg-[#F1F5F9] dark:bg-[#162033]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
               <span className="text-base font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
                 {ui('columnsView.english')}
               </span>
@@ -78,7 +78,7 @@ export function ColumnsView({
               </span>
             </div>
             {currentSegment && (
-              <span className="flex items-center gap-2 text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
+              <span className="flex items-center gap-2 ml-auto text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
                 {currentSegment.edited && <EditedBadge />}#{currentSegment.id} · {currentSegment.timestamp}
               </span>
             )}
@@ -183,8 +183,8 @@ export function ColumnsView({
               aria-label={ui('columnsView.nameTranslation', { name: lang.name })}
               className="flex flex-col rounded-[3px] border border-[#CBD5E1] dark:border-[#243044] bg-white dark:bg-[#111827] overflow-hidden"
             >
-              <div className="oh-panel-header flex items-center justify-between px-5 py-3 border-b border-[#CBD5E1] dark:border-[#243044] bg-[#F1F5F9] dark:bg-[#162033]">
-                <div className="flex items-center gap-2.5">
+              <div className="oh-panel-header flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-5 py-3 border-b border-[#CBD5E1] dark:border-[#243044] bg-[#F1F5F9] dark:bg-[#162033]">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
                   <CaptionSwatch color={captionColor} />
                   <span className="text-base font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
                     {lang.name}
@@ -194,7 +194,7 @@ export function ColumnsView({
                     {isRtl ? ` · ${ui('columnsView.rtl')}` : ''}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 ml-auto shrink-0">
                   <button
                     type="button"
                     disabled={!canPlay && !isThisColActive}
@@ -214,7 +214,7 @@ export function ColumnsView({
                           ? ui('columnsView.readNameTranslationAloud', { name: lang.name })
                           : ui('columnsView.translationAppearsHereAfterA')
                     }
-                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-[2px] text-xs font-semibold border transition-colors ${
+                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-[2px] text-xs font-semibold whitespace-nowrap border transition-colors ${
                       isThisColActive
                         ? 'oh-btn-primary border-[#443180] bg-[#5843A5] text-white dark:border-[#A78BFA] dark:bg-[#5843A5]'
                         : 'oh-btn border-[#CBD5E1] dark:border-[#2B3952] bg-white dark:bg-[#111827] text-[#334155] dark:text-[#CBD5E1] hover:bg-[#EDF2F7] dark:hover:bg-[#1E293B] disabled:opacity-40 disabled:cursor-not-allowed'

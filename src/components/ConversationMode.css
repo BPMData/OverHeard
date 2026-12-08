@@ -1574,6 +1574,8 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
   flex: 1;
   min-height: 0;
   display: grid;
+  /* One column no wider than the screen, however long the controls' words are */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 8px;
 }
@@ -1653,6 +1655,8 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 .conversation-mode button.f2f-talk {
   flex-shrink: 0;
   min-height: 64px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
   font-size: 22px;
   font-weight: 700;
   border-radius: 6px;

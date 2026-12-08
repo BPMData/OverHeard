@@ -251,7 +251,12 @@ export function StudentPhoneView({
           <a href="/" className="oh-leave">
             <LogOut size={16} aria-hidden="true" /> {t('leaveRoom')}
           </a>
-          <button type="button" className="oh-link-btn" onClick={() => savePhoneLayoutChoice('full')}>
+          <button
+            type="button"
+            className="oh-link-btn"
+            data-layout-wrap-ok
+            onClick={() => savePhoneLayoutChoice('full')}
+          >
             {t('useFullLayout')}
           </button>
         </SheetSection>

@@ -52,7 +52,7 @@ export function modeOptions(current: PhoneMode, choose: (mode: PhoneMode) => voi
 
 export function ModeButtons({ current, choose }: { current: PhoneMode; choose: (mode: PhoneMode) => void }) {
   return (
-    <div className="oh-mode-buttons" role="group" aria-label={ui('phoneCaptions.mode')}>
+    <div className="oh-mode-buttons" data-layout-wrap-ok role="group" aria-label={ui('phoneCaptions.mode')}>
       {modeOptions(current, choose).map((option) => (
         <button
           key={option.id}
@@ -287,7 +287,12 @@ export function PhoneCaptions({
           <button type="button" className="inline-flex items-center gap-1.5" onClick={() => openProblemReport()}>
             <MessageSquareWarning size={16} aria-hidden="true" /> {ui('phoneCaptions.reportAProblem')}
           </button>
-          <button type="button" className="oh-link-btn" onClick={() => savePhoneLayoutChoice('full')}>
+          <button
+            type="button"
+            className="oh-link-btn"
+            data-layout-wrap-ok
+            onClick={() => savePhoneLayoutChoice('full')}
+          >
             {ui('phoneCaptions.useTheFullLayoutOn')}
           </button>
         </SheetSection>

@@ -204,6 +204,8 @@ export function FaceToFaceView({
         <button
           type="button"
           className={`f2f-talk ${isTurn ? 'is-turn' : ''}`}
+          // A big button: two lines of a longer language's words are fine here
+          data-layout-wrap-ok
           aria-pressed={isTurn}
           disabled={!speech.supported}
           onClick={() => handleTalkClick(reader)}
