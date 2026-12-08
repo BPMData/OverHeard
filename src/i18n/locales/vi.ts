@@ -54,19 +54,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': 'không có bản dịch',
   'columnsView.translating': 'Đang dịch…',
   'columnsView.nameTranslationWillAppearHere': 'Bản dịch {name} sẽ hiện ở đây khi mỗi câu hoàn tất.',
-  'subtitleBar.subtitleBarModeActive': 'Đang bật chế độ dải phụ đề',
-  'subtitleBar.theCompactTwoLineCaption':
-    'Dải phụ đề gọn hai dòng được ghim ở cuối màn hình để bạn đặt trang chiếu phía trên hoặc tách nó ra thành cửa sổ nổi.',
-  'subtitleBar.closeFloatingWindow': 'Đóng cửa sổ nổi',
-  'subtitleBar.popOutCaptionsOverSlides': 'Phụ đề nổi trên trang chiếu',
-  'subtitleBar.tipResizeOrTileThis': 'Mẹo: đổi kích thước hoặc xếp cửa sổ này bên dưới trang chiếu của bạn.',
-  'subtitleBar.recentTranscriptLengthPhrases': 'Bản ghi gần đây ({length} cụm từ)',
-  'subtitleBar.bottomSubtitleBar': 'Dải phụ đề phía dưới',
-  'subtitleBar.listeningForTeacherSpeech': 'Đang nghe giáo viên nói…',
-  'subtitleBar.pressStartListeningOrSpacebar': 'Nhấn Bắt đầu nghe (hoặc phím cách) để hiện phụ đề trực tiếp.',
-  'subtitleBar.translating': 'Đang dịch…',
-  'subtitleBar.translationUnavailable': 'không có bản dịch',
-  'subtitleBar.nameSubtitleLine': 'Dòng phụ đề {name}',
   'testInputBar.typeAnEnglishClassroomSentence': 'Gõ một câu tiếng Anh trong lớp để thử dịch im lặng…',
   'testInputBar.translate': 'Dịch',
   'testInputBar.samples': 'Mẫu:',
@@ -95,7 +82,7 @@ const strings: UiStrings = {
   'aboutModal.clickStartListeningOrPress':
     'Nhấp <0>Bắt đầu nghe</0> (hoặc nhấn <1>Phím cách</1>) và cho phép micrô nếu được hỏi. Lời bạn nói hiện bằng tiếng Anh và mọi ngôn ngữ bạn đã chọn.',
   'aboutModal.pickAViewOnThe':
-    'Chọn chế độ xem trên thanh trên cùng: <0>Cột</0>, <1>Dải phụ đề</1>, <2>Bài giảng</2> hoặc <3>Hội thoại</3> (xem bên dưới).',
+    'Chọn chế độ xem trên thanh trên cùng: <0>Cột</0>, <1>Bài giảng</1> hoặc <2>Hội thoại</2> (xem bên dưới).',
   'aboutModal.wantStudentsToFollowAlong':
     'Muốn học sinh theo dõi trên Chromebook hoặc điện thoại của mình? Mở <0>Bài giảng</0> và nhấp <1>Tạo phòng học sinh</1>.',
   'aboutModal.needQuietTestingClickTest':
@@ -104,8 +91,7 @@ const strings: UiStrings = {
     'Đánh dấu địa chỉ trang (như <0>?langs=es,pt</0>) để lưu thiết lập ngôn ngữ cho từng tiết học.',
   'aboutModal.whichViewShouldIUse': 'Nên dùng chế độ xem nào?',
   'aboutModal.bestForProjectingToThe':
-    'Tốt nhất để chiếu cho cả lớp. <0>Cột</0> đặt từng ngôn ngữ cạnh nhau (hoặc chỉ tiếng Anh); <1>Dải phụ đề</1> là một dải phụ đề duy nhất. Thêm <2>Phụ đề nổi</2> để phụ đề nổi trên trang chiếu.',
-  'aboutModal.columnsSubtitle': 'Cột / Dải phụ đề',
+    'Tốt nhất để chiếu cho cả lớp. <0>Cột</0> đặt từng ngôn ngữ cạnh nhau (hoặc chỉ tiếng Anh). Thêm <1>Phụ đề nổi</1> để phụ đề nổi trên trang chiếu.',
   'aboutModal.keepsARunningTranscriptOf':
     'Giữ bản ghi liên tục của bài học. Mở một <0>phòng học sinh</0> để học sinh đọc trực tiếp trên thiết bị của mình, mỗi em bằng ngôn ngữ của mình. Giáo viên mới bắt đầu từ đây. <1>Hiện mọi nút điều khiển</1> sẽ hiện các công cụ bài giảng còn lại.',
   'aboutModal.lectureStudentRooms': 'Bài giảng (+ phòng học sinh)',
@@ -138,8 +124,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>Bài giảng nổi</0> giữ phụ đề ở trên cùng khi các em làm việc ở cửa sổ khác, còn <1>Xuất JSON</1> hoặc <2>Lưu vào Drive</2> giữ bài học để đọc lại sau.',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'Phím tắt, Dán văn bản & phụ đề nổi luôn ở trên cùng',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>Phím tắt phím cách (chế độ Cột & Dải phụ đề):</0> trong <1>Cột</1> hoặc <2>Dải phụ đề</2>, nhấn <3>Phím cách</3> bất cứ lúc nào (khi không gõ trong ô văn bản hay menu) để chuyển giữa Bắt đầu và Tạm dừng.',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>Phím tắt phím cách (chế độ Cột):</0> trong <1>Cột</1>, nhấn <2>Phím cách</2> bất cứ lúc nào (khi không gõ trong ô văn bản hay menu) để chuyển giữa Bắt đầu và Tạm dừng.',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>Phím cách trong chế độ Hội thoại / Bài giảng:</0> trong <1>Hội thoại</1> với lượt nói <2>Chạm để đổi (hoặc Phím cách)</2>, <3>Phím cách</3> chuyển sang người nói tiếp theo thay vì Bắt đầu/Tạm dừng (và <4>Shift trái</4> / <5>Shift phải</5> chuyển đến người nói A hoặc B). Trong chế độ <6>Bài giảng</6>, hãy dùng nút Bắt đầu/Tạm dừng.',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -147,14 +133,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>Dán văn bản:</0> nút <1>Dán văn bản</1> màu vàng mở một trang đầy đủ: dán tài liệu hoặc email ở một bên và đọc bản dịch ở bên kia, mỗi bên có nút Sao chép. Nhấn <2>Esc</2> hoặc Quay lại để trở về.',
   'aboutModal.fixAMisheardLineClick':
-    '<0>Sửa dòng nghe nhầm:</0> nhấp vào bất kỳ dòng tiếng Anh đã xong nào (trong Cột, Dải phụ đề, Bài giảng hoặc cửa sổ nổi) để sửa. Micrô tạm dừng trong lúc bạn gõ. Nhấn <1>Enter</1> hoặc nhấp ra ngoài để lưu, hoặc <2>Esc</2> để hủy. Dòng được dịch lại một lần, chuyển sang màu cam với nhãn <3>đã sửa</3>, và trong phòng học sinh, học sinh cũng thấy bản sửa. Không sửa trực tiếp được bản dịch; hãy sửa tiếng Anh.',
+    '<0>Sửa dòng nghe nhầm:</0> nhấp vào bất kỳ dòng tiếng Anh đã xong nào (trong Cột, Bài giảng hoặc cửa sổ nổi) để sửa. Micrô tạm dừng trong lúc bạn gõ. Nhấn <1>Enter</1> hoặc nhấp ra ngoài để lưu, hoặc <2>Esc</2> để hủy. Dòng được dịch lại một lần, chuyển sang màu cam với nhãn <3>đã sửa</3>, và trong phòng học sinh, học sinh cũng thấy bản sửa. Không sửa trực tiếp được bản dịch; hãy sửa tiếng Anh.',
   'aboutModal.voicesJsonFilesGoogleDrive': 'Giọng đọc, tệp JSON & lưu vào Google Drive',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>Cài đặt (Giọng đọc & Quyền riêng tư) & nhấp để đọc:</0> mở <1>Cài đặt</1> (biểu tượng bánh răng trên thanh chính, trong Hội thoại và Bài giảng, và trên trang Phòng học sinh) để chọn giọng thần kinh Piper mặc định cho <2>tiếng Anh</2>, <3>tiếng Tây Ban Nha</3> và <4>tiếng Bồ Đào Nha</4> với nghe thử ngay. Trong Hội thoại hoặc Bài giảng, Cài đặt còn có <5>Luôn hiện mọi nút điều khiển bài giảng</5> nếu bạn không bao giờ muốn thanh công cụ đơn giản. Nhấp nút phát của bất kỳ dòng nào để đọc to từ đó, hoặc bật <6>Đọc to</6>. <7>Xem lại giới thiệu</7> trong Cài đặt hiện lại phần giới thiệu lần đầu.',
   'aboutModal.localJsonExportImportBoth':
-    '<0>Xuất & nhập JSON cục bộ:</0> cả giáo viên và học sinh đều có thể xuất bản ghi <1>.json</1> di động, đặt tên theo chế độ, phòng và ngày (ví dụ <2>overheard_lecture_cs-1_2026-12-03.json</2>). Mở lại bất cứ lúc nào qua <3>Nhập JSON</3> trong Cột, Dải phụ đề, Bài giảng hoặc Hội thoại, không cần tài khoản Google.',
+    '<0>Xuất & nhập JSON cục bộ:</0> cả giáo viên và học sinh đều có thể xuất bản ghi <1>.json</1> di động, đặt tên theo chế độ, phòng và ngày (ví dụ <2>overheard_lecture_cs-1_2026-12-03.json</2>). Mở lại bất cứ lúc nào qua <3>Nhập JSON</3> trong Cột, Bài giảng hoặc Hội thoại, không cần tài khoản Google.',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>Lưu vào Google Drive:</0> ở mọi nơi có Xuất JSON (Cột, Dải phụ đề, Bài giảng, Hội thoại và trang học sinh), <1>Lưu vào Drive</1> tự động tạo hoặc dùng lại thư mục <2>OverHeard Saves</2> trong Drive của bạn (hoặc cho bạn chọn/tạo thư mục khác, cập nhật tệp có sẵn, hay lưu bản sao mới). <3>Mở từ Drive</3> nằm cạnh mọi nút Nhập JSON. Tệp đã lưu không bao giờ chứa mã PIN phòng hay thông tin đăng nhập của giáo viên.',
+    '<0>Lưu vào Google Drive:</0> ở mọi nơi có Xuất JSON (Cột, Bài giảng, Hội thoại và trang học sinh), <1>Lưu vào Drive</1> tự động tạo hoặc dùng lại thư mục <2>OverHeard Saves</2> trong Drive của bạn (hoặc cho bạn chọn/tạo thư mục khác, cập nhật tệp có sẵn, hay lưu bản sao mới). <3>Mở từ Drive</3> nằm cạnh mọi nút Nhập JSON. Tệp đã lưu không bao giờ chứa mã PIN phòng hay thông tin đăng nhập của giáo viên.',
   'aboutModal.frequentlyAskedQuestions': 'Câu hỏi thường gặp',
   'aboutModal.whyIsnTStartListening': 'Vì sao Bắt đầu nghe không hoạt động hoặc vì sao tôi thấy cảnh báo trình duyệt?',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -181,7 +167,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'Bài giảng',
   'conversationMode.conversation': 'Hội thoại',
   'conversationMode.fullScreenIsUnavailableIn': 'Trình duyệt này không hỗ trợ toàn màn hình.',
-  'conversationMode.subtitle': 'Dải phụ đề',
   'conversationMode.columns': 'Cột',
   'conversationMode.onDeviceTranslationFailedOnly':
     'Dịch trên thiết bị thất bại. “Chỉ trên thiết bị này” không bao giờ dùng trình dịch trực tuyến, nên các dòng này vẫn chưa được dịch.',
@@ -552,7 +537,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'Có',
   'clearTranscriptButton.no': 'Không',
   'displayModeSwitch.columns': 'Cột',
-  'displayModeSwitch.subtitle': 'Dải phụ đề',
   'displayModeSwitch.lectureConversation': 'Bài giảng/Hội thoại',
   'fileMenu.importExportOrClearThe': 'Nhập, xuất hoặc xóa bản ghi bài giảng',
   'fileMenu.file': 'Tệp',
@@ -966,11 +950,11 @@ const strings: UiStrings = {
     'Không có giọng nói trên thiết bị ở đây — đang dùng dịch vụ giọng nói của Google.',
   'useCaptionSpeech.offlineNoOnDeviceSpeech': 'Đang ngoại tuyến và thiết bị này chưa cài giọng nói trên thiết bị.',
   'usePipWindow.floatingPictureInPictureRequires':
-    'Cửa sổ hình trong hình cần Chrome hoặc Edge trên máy tính. Hãy dùng chế độ Dải phụ đề hoặc xếp các cửa sổ cạnh nhau.',
+    'Cửa sổ hình trong hình cần Chrome hoặc Edge trên máy tính. Thay vào đó, hãy xếp các cửa sổ cạnh nhau.',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — Phụ đề trực tiếp',
   'usePipWindow.popOutWindowsAreBlocked':
     'Cửa sổ nổi bị chặn trong khung xem trước nhúng. Nhấp "Mở trong thẻ đầy đủ" ở dải thông báo phía trên để đưa phụ đề nổi lên trang chiếu.',
-  'usePipWindow.couldNotOpenFloatingWindow': 'Không mở được cửa sổ nổi. Hãy thử chế độ Dải phụ đề ở cuối màn hình.',
+  'usePipWindow.couldNotOpenFloatingWindow': 'Không mở được cửa sổ nổi. Hãy thử lại, hoặc xếp các cửa sổ cạnh nhau.',
   'useLectureSpeech.speechRecognitionIsUnavailableIn':
     'Trình duyệt này không hỗ trợ nhận dạng giọng nói. Bạn có thể gõ một dòng bên dưới.',
   'useLectureSpeech.microphonePermissionIsRequiredYou': 'Cần quyền micrô. Bạn có thể gõ một dòng bên dưới.',

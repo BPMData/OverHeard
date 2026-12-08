@@ -52,19 +52,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': '翻译不可用',
   'columnsView.translating': '翻译中…',
   'columnsView.nameTranslationWillAppearHere': '每句话结束后，{name}翻译会显示在这里。',
-  'subtitleBar.subtitleBarModeActive': '字幕条模式已开启',
-  'subtitleBar.theCompactTwoLineCaption':
-    '紧凑的两行字幕条固定在屏幕底部，你可以把幻灯片放在它上方，或把它弹出为浮动窗口。',
-  'subtitleBar.closeFloatingWindow': '关闭浮动窗口',
-  'subtitleBar.popOutCaptionsOverSlides': '在幻灯片上方弹出字幕',
-  'subtitleBar.tipResizeOrTileThis': '提示：调整此窗口大小，或将其平铺在演示幻灯片下方。',
-  'subtitleBar.recentTranscriptLengthPhrases': '最近记录（{length} 个短语）',
-  'subtitleBar.bottomSubtitleBar': '底部字幕条',
-  'subtitleBar.listeningForTeacherSpeech': '正在聆听教师讲话…',
-  'subtitleBar.pressStartListeningOrSpacebar': '按“开始聆听”（或空格键）显示实时字幕。',
-  'subtitleBar.translating': '翻译中…',
-  'subtitleBar.translationUnavailable': '翻译不可用',
-  'subtitleBar.nameSubtitleLine': '{name}字幕行',
   'testInputBar.typeAnEnglishClassroomSentence': '输入一句英文课堂用语，静音测试翻译…',
   'testInputBar.translate': '翻译',
   'testInputBar.samples': '示例：',
@@ -90,15 +77,14 @@ const strings: UiStrings = {
     '在 <0>Google Chrome</0> 或 <1>Microsoft Edge</1> 中打开 OverHeard，点击<2>语言</2>，最多选 3 种语言。全部取消勾选则只显示英文字幕。',
   'aboutModal.clickStartListeningOrPress':
     '点击<0>开始聆听</0>（或按<1>空格</1>），如有提示请允许使用麦克风。你的话会以英语和你选的每种语言显示。',
-  'aboutModal.pickAViewOnThe': '在顶部栏选择视图：<0>分栏</0>、<1>字幕条</1>、<2>讲课</2>或<3>对话</3>（见下文）。',
+  'aboutModal.pickAViewOnThe': '在顶部栏选择视图：<0>分栏</0>、<1>讲课</1>或<2>对话</2>（见下文）。',
   'aboutModal.wantStudentsToFollowAlong':
     '想让学生在自己的 Chromebook 或手机上跟读？打开<0>讲课</0>并点击<1>创建学生房间</1>。',
   'aboutModal.needQuietTestingClickTest': '需要安静地测试？点击<0>测试输入</0>，无需出声即可输入或发送示例课堂句子。',
   'aboutModal.bookmarkThePageUrlLike': '把页面网址（如 <0>?langs=es,pt</0>）加入书签，为不同课时保存语言设置。',
   'aboutModal.whichViewShouldIUse': '我该用哪种视图？',
   'aboutModal.bestForProjectingToThe':
-    '最适合投影给全班看。<0>分栏</0>把每种语言并排显示（或只显示英语）；<1>字幕条</1>是一条字幕。加上<2>浮动字幕</2>可以让字幕浮在幻灯片上方。',
-  'aboutModal.columnsSubtitle': '分栏 / 字幕条',
+    '最适合投影给全班看。<0>分栏</0>把每种语言并排显示（或只显示英语）。加上<1>浮动字幕</1>可以让字幕浮在幻灯片上方。',
   'aboutModal.keepsARunningTranscriptOf':
     '保留整节课的连续记录。打开<0>学生房间</0>，学生就能在自己的设备上用各自的语言实时阅读。新老师从这里开始。<1>显示全部控件</1>会显示其余的讲课工具。',
   'aboutModal.lectureStudentRooms': '讲课（+ 学生房间）',
@@ -130,8 +116,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>弹出讲课</0>让字幕在他们使用其他窗口时保持在最上层；<1>导出 JSON</1> 或<2>保存到 Drive</2> 可以保存这节课，以后再读。',
   'aboutModal.shortcutsPasteTextAlwaysOn': '快捷键、粘贴文本和始终置顶的浮动字幕',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>空格键快捷键（分栏和字幕条视图）：</0>在<1>分栏</1>或<2>字幕条</2>中，随时按<3>空格</3>（不在文本框或菜单中输入时）即可在开始和暂停之间切换。',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>空格键快捷键（分栏视图）：</0>在<1>分栏</1>中，随时按<2>空格</2>（不在文本框或菜单中输入时）即可在开始和暂停之间切换。',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>对话 / 讲课模式中的空格键：</0>在<1>对话</1>中使用<2>点按切换（或空格）</2>轮流方式时，<3>空格</3>会切换到下一位说话人，而不是开始/暂停（<4>左 Shift</4> / <5>右 Shift</5> 直接跳到说话人 A 或 B）。在<6>讲课</6>模式中，请使用开始/暂停按钮。',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -139,14 +125,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>粘贴文本：</0>金色的<1>粘贴文本</1>按钮会打开整页：在一边粘贴讲义或邮件，在另一边阅读翻译，两边都有复制按钮。按 <2>Esc</2> 或返回即可回去。',
   'aboutModal.fixAMisheardLineClick':
-    '<0>修正听错的行：</0>点击任意已完成的英文行（在分栏、字幕条、讲课或浮动窗口中）即可更正。输入时麦克风会暂停。按 <1>Enter</1> 或点击别处保存，按 <2>Esc</2> 取消。该行会重新翻译一次，变成橙色并带有<3>已编辑</3>标签，学生房间里的学生也会看到更正。翻译不能直接编辑，请改英文。',
+    '<0>修正听错的行：</0>点击任意已完成的英文行（在分栏、讲课或浮动窗口中）即可更正。输入时麦克风会暂停。按 <1>Enter</1> 或点击别处保存，按 <2>Esc</2> 取消。该行会重新翻译一次，变成橙色并带有<3>已编辑</3>标签，学生房间里的学生也会看到更正。翻译不能直接编辑，请改英文。',
   'aboutModal.voicesJsonFilesGoogleDrive': '语音、JSON 文件与 Google Drive 保存',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>设置（语音与隐私）及点击朗读：</0>打开<1>设置</1>（主栏、对话和讲课中，以及学生房间页面上的齿轮图标），为<2>英语</2>、<3>西班牙语</3>和<4>葡萄牙语</4>选择默认的 Piper 神经语音，并可即时试听。在对话或讲课中，设置里还有<5>始终显示全部讲课控件</5>，适合不想用简化讲课工具栏的人。点击任一行的播放按钮即可从那里开始朗读，或打开<6>朗读</6>。设置中的<7>重新导览</7>会再次显示首次访问导览。',
   'aboutModal.localJsonExportImportBoth':
-    '<0>本地 JSON 导出与导入：</0>老师和学生都可以导出可移植的 <1>.json</1> 记录，按模式、房间和日期命名（例如 <2>overheard_lecture_cs-1_2026-12-03.json</2>）。随时可在分栏、字幕条、讲课或对话中通过<3>导入 JSON</3> 重新打开，不需要 Google 账号。',
+    '<0>本地 JSON 导出与导入：</0>老师和学生都可以导出可移植的 <1>.json</1> 记录，按模式、房间和日期命名（例如 <2>overheard_lecture_cs-1_2026-12-03.json</2>）。随时可在分栏、讲课或对话中通过<3>导入 JSON</3> 重新打开，不需要 Google 账号。',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>Google Drive 保存：</0>凡是有“导出 JSON”的地方（分栏、字幕条、讲课、对话和学生页面），<1>保存到 Drive</1> 都会自动在你的 Drive 中创建或重用 <2>OverHeard Saves</2> 文件夹（也可以选择或新建其他文件夹、原地更新已有文件，或另存新副本）。每个“导入 JSON”旁边都有<3>从 Drive 打开</3>。保存的文件中从不包含教师房间 PIN 或凭据。',
+    '<0>Google Drive 保存：</0>凡是有“导出 JSON”的地方（分栏、讲课、对话和学生页面），<1>保存到 Drive</1> 都会自动在你的 Drive 中创建或重用 <2>OverHeard Saves</2> 文件夹（也可以选择或新建其他文件夹、原地更新已有文件，或另存新副本）。每个“导入 JSON”旁边都有<3>从 Drive 打开</3>。保存的文件中从不包含教师房间 PIN 或凭据。',
   'aboutModal.frequentlyAskedQuestions': '常见问题',
   'aboutModal.whyIsnTStartListening': '为什么“开始聆听”不起作用，或者为什么我看到浏览器警告？',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -171,7 +157,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': '讲课',
   'conversationMode.conversation': '对话',
   'conversationMode.fullScreenIsUnavailableIn': '此浏览器不支持全屏。',
-  'conversationMode.subtitle': '字幕条',
   'conversationMode.columns': '分栏',
   'conversationMode.onDeviceTranslationFailedOnly':
     '设备端翻译失败。“仅限此设备”从不使用在线翻译器，所以这些行保持未翻译。',
@@ -535,7 +520,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': '是',
   'clearTranscriptButton.no': '否',
   'displayModeSwitch.columns': '分栏',
-  'displayModeSwitch.subtitle': '字幕条',
   'displayModeSwitch.lectureConversation': '讲课/对话',
   'fileMenu.importExportOrClearThe': '导入、导出或清空讲课记录',
   'fileMenu.file': '文件',
@@ -923,12 +907,11 @@ const strings: UiStrings = {
   'useCaptionSpeech.speechServiceUnavailableRetrying': '语音服务不可用，正在重试…',
   'useCaptionSpeech.onDeviceSpeechNotAvailable': '此处不支持设备端语音，正在使用 Google 语音服务。',
   'useCaptionSpeech.offlineNoOnDeviceSpeech': '处于离线状态，且这台设备未安装设备端语音。',
-  'usePipWindow.floatingPictureInPictureRequires':
-    '浮动画中画需要桌面版 Chrome 或 Edge。请使用字幕条模式，或将窗口并排平铺。',
+  'usePipWindow.floatingPictureInPictureRequires': '浮动画中画需要桌面版 Chrome 或 Edge。请改为将窗口并排平铺。',
   'usePipWindow.overheardLiveCaptions': 'OverHeard——实时字幕',
   'usePipWindow.popOutWindowsAreBlocked':
     '嵌入式预览框架中无法弹出窗口。点击顶部横幅中的“在完整标签页中打开”，即可在幻灯片上方弹出字幕。',
-  'usePipWindow.couldNotOpenFloatingWindow': '无法打开浮动窗口。请试试屏幕底部的字幕条模式。',
+  'usePipWindow.couldNotOpenFloatingWindow': '无法打开浮动窗口。请重试，或将窗口并排平铺。',
   'useLectureSpeech.speechRecognitionIsUnavailableIn': '此浏览器不支持语音识别。你可以在下方输入一行。',
   'useLectureSpeech.microphonePermissionIsRequiredYou': '需要麦克风权限。你可以在下方输入一行。',
   'useLectureSpeech.reconnectingSpeechService': '正在重新连接语音服务…',

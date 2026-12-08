@@ -54,20 +54,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': 'traducción no disponible',
   'columnsView.translating': 'Traduciendo…',
   'columnsView.nameTranslationWillAppearHere': 'La traducción al {name} aparecerá aquí al terminar cada frase.',
-  'subtitleBar.subtitleBarModeActive': 'Modo barra de subtítulos activo',
-  'subtitleBar.theCompactTwoLineCaption':
-    'La barra compacta de subtítulos de dos líneas está fijada abajo en la pantalla para que pongas las diapositivas encima o la saques a una ventana flotante.',
-  'subtitleBar.closeFloatingWindow': 'Cerrar ventana flotante',
-  'subtitleBar.popOutCaptionsOverSlides': 'Subtítulos flotantes sobre las diapositivas',
-  'subtitleBar.tipResizeOrTileThis': 'Consejo: cambia el tamaño de esta ventana o colócala debajo de tus diapositivas.',
-  'subtitleBar.recentTranscriptLengthPhrases': 'Transcripción reciente ({length} frases)',
-  'subtitleBar.bottomSubtitleBar': 'Barra de subtítulos inferior',
-  'subtitleBar.listeningForTeacherSpeech': 'Escuchando la voz del docente…',
-  'subtitleBar.pressStartListeningOrSpacebar':
-    'Pulsa Empezar a escuchar (o la barra espaciadora) para mostrar los subtítulos en vivo.',
-  'subtitleBar.translating': 'Traduciendo…',
-  'subtitleBar.translationUnavailable': 'traducción no disponible',
-  'subtitleBar.nameSubtitleLine': 'Línea de subtítulos en {name}',
   'testInputBar.typeAnEnglishClassroomSentence':
     'Escribe una frase de clase en inglés para probar la traducción en silencio…',
   'testInputBar.translate': 'Traducir',
@@ -97,7 +83,7 @@ const strings: UiStrings = {
   'aboutModal.clickStartListeningOrPress':
     'Haz clic en <0>Empezar a escuchar</0> (o pulsa <1>Espacio</1>) y permite el micrófono si te lo pide. Tus palabras aparecen en inglés y en cada idioma que elegiste.',
   'aboutModal.pickAViewOnThe':
-    'Elige una vista en la barra superior: <0>Columnas</0>, <1>Subtítulos</1>, <2>Clase</2> o <3>Conversación</3> (ver abajo).',
+    'Elige una vista en la barra superior: <0>Columnas</0>, <1>Clase</1> o <2>Conversación</2> (ver abajo).',
   'aboutModal.wantStudentsToFollowAlong':
     '¿Quieres que los estudiantes sigan la clase en sus propios Chromebooks o teléfonos? Abre <0>Clase</0> y haz clic en <1>Crear sala de estudiantes</1>.',
   'aboutModal.needQuietTestingClickTest':
@@ -106,8 +92,7 @@ const strings: UiStrings = {
     'Guarda en marcadores la dirección de la página (como <0>?langs=es,pt</0>) para conservar la configuración de idiomas de cada grupo.',
   'aboutModal.whichViewShouldIUse': '¿Qué vista debo usar?',
   'aboutModal.bestForProjectingToThe':
-    'La mejor para proyectar a toda la clase. <0>Columnas</0> pone cada idioma lado a lado (o el inglés solo); <1>Subtítulos</1> es una sola franja de subtítulos. Añade <2>Subtítulos flotantes</2> para ponerlos sobre tus diapositivas.',
-  'aboutModal.columnsSubtitle': 'Columnas / Subtítulos',
+    'La mejor para proyectar a toda la clase. <0>Columnas</0> pone cada idioma lado a lado (o el inglés solo). Añade <1>Subtítulos flotantes</1> para ponerlos sobre tus diapositivas.',
   'aboutModal.keepsARunningTranscriptOf':
     'Guarda una transcripción continua de la clase. Abre una <0>sala de estudiantes</0> y los estudiantes la leen en vivo en sus propios dispositivos, cada uno en su idioma. Un docente nuevo empieza aquí. <1>Mostrar todos los controles</1> muestra el resto de las herramientas de la clase.',
   'aboutModal.lectureStudentRooms': 'Clase (+ salas de estudiantes)',
@@ -140,8 +125,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>Ventana flotante de la clase</0> mantiene los subtítulos encima mientras trabajan en otras ventanas, y <1>Exportar JSON</1> o <2>Guardar en Drive</2> guarda la clase para leerla de nuevo después.',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'Atajos, Pegar texto y subtítulos flotantes siempre visibles',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>Atajo de la barra espaciadora (vistas Columnas y Subtítulos):</0> En <1>Columnas</1> o <2>Subtítulos</2>, pulsa <3>Espacio</3> en cualquier momento (cuando no estés escribiendo en un cuadro de texto o un menú) para alternar entre Empezar y Pausa.',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>Atajo de la barra espaciadora (vista Columnas):</0> En <1>Columnas</1>, pulsa <2>Espacio</2> en cualquier momento (cuando no estés escribiendo en un cuadro de texto o un menú) para alternar entre Empezar y Pausa.',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>Barra espaciadora en los modos Conversación / Clase:</0> En <1>Conversación</1> con turnos de <2>Tocar para cambiar (o Espacio)</2>, <3>Espacio</3> pasa al siguiente hablante en lugar de alternar Empezar/Pausa (y <4>Mayús izquierda</4> / <5>Mayús derecha</5> saltan al hablante A o B). En el modo <6>Clase</6>, usa el botón Empezar/Pausa.',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -149,14 +134,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>Pegar texto:</0> El botón dorado <1>Pegar texto</1> abre una página completa: pega un folleto o un correo a la izquierda y lee la traducción a la derecha, cada uno con un botón Copiar. Pulsa <2>Esc</2> o Atrás para volver.',
   'aboutModal.fixAMisheardLineClick':
-    '<0>Corregir una línea mal oída:</0> Haz clic en cualquier línea en inglés ya terminada (en Columnas, Subtítulos, Clase o la ventana flotante) para corregirla. El micrófono se pausa mientras escribes. Pulsa <1>Intro</1> o haz clic fuera para guardar, o <2>Esc</2> para cancelar. La línea se traduce de nuevo una vez, se vuelve naranja con la etiqueta <3>editada</3> y, en una sala de estudiantes, los estudiantes también ven la corrección. Las traducciones no se pueden editar directamente; corrige el inglés.',
+    '<0>Corregir una línea mal oída:</0> Haz clic en cualquier línea en inglés ya terminada (en Columnas, Clase o la ventana flotante) para corregirla. El micrófono se pausa mientras escribes. Pulsa <1>Intro</1> o haz clic fuera para guardar, o <2>Esc</2> para cancelar. La línea se traduce de nuevo una vez, se vuelve naranja con la etiqueta <3>editada</3> y, en una sala de estudiantes, los estudiantes también ven la corrección. Las traducciones no se pueden editar directamente; corrige el inglés.',
   'aboutModal.voicesJsonFilesGoogleDrive': 'Voces, archivos JSON y guardado en Google Drive',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>Ajustes (voces y privacidad) y lectura con un clic:</0> Abre <1>Ajustes</1> (el icono de engranaje en la barra principal, en Conversación y Clase, y en las páginas de sala de estudiantes) para elegir las voces neuronales Piper predeterminadas para <2>inglés</2>, <3>español</3> y <4>portugués</4> con vista previa de audio al instante. En Conversación o Clase, Ajustes también tiene <5>Mostrar siempre todos los controles de la clase</5> si nunca quieres la barra de clase sencilla. Haz clic en el botón de reproducir de cualquier línea para leer en voz alta desde ahí, o activa <6>Leer en voz alta</6>. <7>Repetir el recorrido</7> en Ajustes muestra otra vez el recorrido de la primera visita.',
   'aboutModal.localJsonExportImportBoth':
-    '<0>Exportar e importar JSON en local:</0> Tanto docentes como estudiantes pueden exportar transcripciones <1>.json</1> portátiles, con nombre según el modo, la sala y la fecha (por ejemplo <2>overheard_lecture_cs-1_2026-12-03.json</2>). Vuelve a abrirlas cuando quieras con <3>Importar JSON</3> en Columnas, Subtítulos, Clase o Conversación; no hace falta una cuenta de Google.',
+    '<0>Exportar e importar JSON en local:</0> Tanto docentes como estudiantes pueden exportar transcripciones <1>.json</1> portátiles, con nombre según el modo, la sala y la fecha (por ejemplo <2>overheard_lecture_cs-1_2026-12-03.json</2>). Vuelve a abrirlas cuando quieras con <3>Importar JSON</3> en Columnas, Clase o Conversación; no hace falta una cuenta de Google.',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>Guardar en Google Drive:</0> En todos los lugares donde está Exportar JSON (Columnas, Subtítulos, Clase, Conversación y la página de estudiantes), <1>Guardar en Drive</1> crea o reutiliza automáticamente una carpeta <2>OverHeard Saves</2> en tu Drive (o te deja elegir o crear otra carpeta, actualizar un archivo existente o guardar una copia nueva). <3>Abrir desde Drive</3> está junto a cada Importar JSON. Los archivos guardados nunca contienen los PIN de las salas ni credenciales.',
+    '<0>Guardar en Google Drive:</0> En todos los lugares donde está Exportar JSON (Columnas, Clase, Conversación y la página de estudiantes), <1>Guardar en Drive</1> crea o reutiliza automáticamente una carpeta <2>OverHeard Saves</2> en tu Drive (o te deja elegir o crear otra carpeta, actualizar un archivo existente o guardar una copia nueva). <3>Abrir desde Drive</3> está junto a cada Importar JSON. Los archivos guardados nunca contienen los PIN de las salas ni credenciales.',
   'aboutModal.frequentlyAskedQuestions': 'Preguntas frecuentes',
   'aboutModal.whyIsnTStartListening': '¿Por qué no funciona Empezar a escuchar o por qué veo un aviso del navegador?',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -183,7 +168,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'Clase',
   'conversationMode.conversation': 'Conversación',
   'conversationMode.fullScreenIsUnavailableIn': 'La pantalla completa no está disponible en este navegador.',
-  'conversationMode.subtitle': 'Subtítulos',
   'conversationMode.columns': 'Columnas',
   'conversationMode.onDeviceTranslationFailedOnly':
     'Falló la traducción en el dispositivo. «Solo en este dispositivo» nunca usa traductores en línea, así que estas líneas quedan sin traducir.',
@@ -569,7 +553,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'Sí',
   'clearTranscriptButton.no': 'No',
   'displayModeSwitch.columns': 'Columnas',
-  'displayModeSwitch.subtitle': 'Subtítulos',
   'displayModeSwitch.lectureConversation': 'Clase/Conversación',
   'fileMenu.importExportOrClearThe': 'Importar, exportar o borrar la transcripción de la clase',
   'fileMenu.file': 'Archivo',
@@ -993,12 +976,12 @@ const strings: UiStrings = {
     'La voz en el dispositivo no está disponible aquí; se usa el servicio de voz de Google.',
   'useCaptionSpeech.offlineNoOnDeviceSpeech': 'Sin conexión, y la voz en el dispositivo no está instalada aquí.',
   'usePipWindow.floatingPictureInPictureRequires':
-    'Los subtítulos flotantes de imagen en imagen necesitan Chrome o Edge de escritorio. Usa el modo Subtítulos o pon las ventanas lado a lado.',
+    'Los subtítulos flotantes de imagen en imagen necesitan Chrome o Edge de escritorio. Pon las ventanas lado a lado.',
   'usePipWindow.overheardLiveCaptions': 'OverHeard: subtítulos en vivo',
   'usePipWindow.popOutWindowsAreBlocked':
     'Las ventanas emergentes están bloqueadas dentro de marcos de vista previa incrustados. Haz clic en "Abrir en pestaña completa" en el aviso de arriba para poner subtítulos flotantes sobre las diapositivas.',
   'usePipWindow.couldNotOpenFloatingWindow':
-    'No se pudo abrir la ventana flotante. Prueba el modo Subtítulos en la parte de abajo de la pantalla.',
+    'No se pudo abrir la ventana flotante. Vuelve a intentarlo o pon las ventanas lado a lado.',
   'useLectureSpeech.speechRecognitionIsUnavailableIn':
     'El reconocimiento de voz no está disponible en este navegador. Puedes escribir una línea abajo.',
   'useLectureSpeech.microphonePermissionIsRequiredYou':

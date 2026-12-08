@@ -241,7 +241,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
                       </CaptionText>
                     </EditableCaption>
                   ) : (
-                    <span className="text-slate-400 dark:text-slate-600 text-base">
+                    <span className="text-slate-500 dark:text-slate-400 text-base">
                       {isListening
                         ? t('listeningForTeacher')
                         : onToggleListening
@@ -269,7 +269,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
               {translationCount > 1 && (
                 <span
                   dir="ltr"
-                  className="shrink-0 pb-1 text-[11px] font-mono font-semibold uppercase text-slate-400 dark:text-slate-500"
+                  className="shrink-0 pb-1 text-[11px] font-mono font-semibold uppercase text-slate-500 dark:text-slate-400"
                 >
                   {line}
                 </span>
@@ -299,7 +299,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
                       {text === 'Translating…' ? t('translating') : t('translationUnavailable')}
                     </span>
                   ) : (
-                    <span lang={page.lang} className="text-slate-400 dark:text-slate-600 text-sm font-normal">
+                    <span lang={page.lang} className="text-slate-500 dark:text-slate-400 text-sm font-normal">
                       {t('translationAppearsHere', { language: page.languageName(line) })}
                     </span>
                   )}

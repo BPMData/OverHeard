@@ -53,19 +53,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': 'অনুবাদ পাওয়া যায়নি',
   'columnsView.translating': 'অনুবাদ হচ্ছে…',
   'columnsView.nameTranslationWillAppearHere': 'প্রতিটি বাক্য শেষ হলে {name} অনুবাদ এখানে দেখা যাবে।',
-  'subtitleBar.subtitleBarModeActive': 'সাবটাইটেল বার মোড চালু',
-  'subtitleBar.theCompactTwoLineCaption':
-    'দুই লাইনের ছোট ক্যাপশন বার স্ক্রিনের নিচে আটকানো থাকে, যাতে আপনি এর উপরে স্লাইড রাখতে পারেন বা এটিকে ভাসমান উইন্ডোতে আলাদা করতে পারেন।',
-  'subtitleBar.closeFloatingWindow': 'ভাসমান উইন্ডো বন্ধ করুন',
-  'subtitleBar.popOutCaptionsOverSlides': 'স্লাইডের উপরে ক্যাপশন আলাদা করুন',
-  'subtitleBar.tipResizeOrTileThis': 'পরামর্শ: এই উইন্ডোর আকার বদলান বা এটিকে আপনার প্রেজেন্টেশন স্লাইডের নিচে রাখুন।',
-  'subtitleBar.recentTranscriptLengthPhrases': 'সাম্প্রতিক ট্রান্সক্রিপ্ট ({length}টি বাক্যাংশ)',
-  'subtitleBar.bottomSubtitleBar': 'নিচের সাবটাইটেল বার',
-  'subtitleBar.listeningForTeacherSpeech': 'শিক্ষকের কথার অপেক্ষা…',
-  'subtitleBar.pressStartListeningOrSpacebar': 'লাইভ ক্যাপশন দেখাতে শোনা শুরু করুন (বা Space) চাপুন।',
-  'subtitleBar.translating': 'অনুবাদ হচ্ছে…',
-  'subtitleBar.translationUnavailable': 'অনুবাদ পাওয়া যায়নি',
-  'subtitleBar.nameSubtitleLine': '{name} সাবটাইটেল লাইন',
   'testInputBar.typeAnEnglishClassroomSentence': 'কথা না বলে অনুবাদ পরীক্ষা করতে ক্লাসের একটি ইংরেজি বাক্য লিখুন…',
   'testInputBar.translate': 'অনুবাদ করুন',
   'testInputBar.samples': 'নমুনা:',
@@ -93,8 +80,7 @@ const strings: UiStrings = {
     'OverHeard <0>Google Chrome</0> বা <1>Microsoft Edge</1>-এ খুলুন এবং ৩টি পর্যন্ত ভাষা বাছতে <2>ভাষা</2>-য় ক্লিক করুন। শুধু ইংরেজি ক্যাপশনের জন্য সবগুলোর টিক তুলে দিন।',
   'aboutModal.clickStartListeningOrPress':
     '<0>শোনা শুরু করুন</0>-এ ক্লিক করুন (বা <1>Space</1> চাপুন) এবং জিজ্ঞেস করলে মাইক্রোফোনের অনুমতি দিন। আপনার কথা ইংরেজিতে এবং আপনার বাছাই করা প্রতিটি ভাষায় দেখা যায়।',
-  'aboutModal.pickAViewOnThe':
-    'উপরের বার থেকে ভিউ বাছুন: <0>কলাম</0>, <1>সাবটাইটেল</1>, <2>লেকচার</2> বা <3>কথোপকথন</3> (নিচে দেখুন)।',
+  'aboutModal.pickAViewOnThe': 'উপরের বার থেকে ভিউ বাছুন: <0>কলাম</0>, <1>লেকচার</1> বা <2>কথোপকথন</2> (নিচে দেখুন)।',
   'aboutModal.wantStudentsToFollowAlong':
     'চান ছাত্ররা তাদের Chromebook বা ফোনে সঙ্গে সঙ্গে দেখুক? <0>লেকচার</0>-এ যান এবং <1>ছাত্র রুম তৈরি করুন</1>-এ ক্লিক করুন।',
   'aboutModal.needQuietTestingClickTest':
@@ -103,8 +89,7 @@ const strings: UiStrings = {
     'বিভিন্ন পিরিয়ডের ভাষা সেটিংস সংরক্ষণ করতে পেজের URL (যেমন <0>?langs=es,pt</0>) বুকমার্ক করুন।',
   'aboutModal.whichViewShouldIUse': 'কোন ভিউ ব্যবহার করব?',
   'aboutModal.bestForProjectingToThe':
-    'পুরো ক্লাসকে প্রজেক্টরে দেখানোর জন্য সবচেয়ে ভালো। <0>কলাম</0> প্রতিটি ভাষা পাশাপাশি রাখে (বা শুধু ইংরেজি); <1>সাবটাইটেল</1> একটি ক্যাপশন বার। আপনার স্লাইডের উপরে ভাসাতে <2>ক্যাপশন আলাদা করুন</2> যোগ করুন।',
-  'aboutModal.columnsSubtitle': 'কলাম / সাবটাইটেল',
+    'পুরো ক্লাসকে প্রজেক্টরে দেখানোর জন্য সবচেয়ে ভালো। <0>কলাম</0> প্রতিটি ভাষা পাশাপাশি রাখে (বা শুধু ইংরেজি)। আপনার স্লাইডের উপরে ভাসাতে <1>ক্যাপশন আলাদা করুন</1> যোগ করুন।',
   'aboutModal.keepsARunningTranscriptOf':
     'পাঠের চলমান ট্রান্সক্রিপ্ট রাখে। <0>ছাত্র রুম</0> খুলুন আর ছাত্ররা নিজেদের ডিভাইসে, নিজেদের ভাষায়, লাইভ পড়ে। নতুন শিক্ষকরা এখান থেকেই শুরু করেন। <1>সব নিয়ন্ত্রণ দেখান</1> বাকি লেকচার টুলগুলো দেখায়।',
   'aboutModal.lectureStudentRooms': 'লেকচার (+ ছাত্র রুম)',
@@ -137,8 +122,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>লেকচার আলাদা করুন</0> অন্য উইন্ডোতে কাজ করার সময় ক্যাপশন উপরে রাখে, আর <1>JSON রপ্তানি করুন</1> বা <2>Drive-এ সংরক্ষণ করুন</2> পাঠটি পরে আবার পড়ার জন্য রাখে।',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'শর্টকাট, লেখা পেস্ট এবং সবসময় উপরে ভাসমান ক্যাপশন',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>Space শর্টকাট (কলাম ও সাবটাইটেল ভিউ):</0> <1>কলাম</1> বা <2>সাবটাইটেল</2>-এ, শুরু ও থামানোর মধ্যে বদলাতে যেকোনো সময় <3>Space</3> চাপুন (যখন আপনি কোনো লেখার বাক্স বা মেনুতে লিখছেন না)।',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>Space শর্টকাট (কলাম ভিউ):</0> <1>কলাম</1>-এ, শুরু ও থামানোর মধ্যে বদলাতে যেকোনো সময় <2>Space</2> চাপুন (যখন আপনি কোনো লেখার বাক্স বা মেনুতে লিখছেন না)।',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>কথোপকথন / লেকচার মোডে Space:</0> <1>কথোপকথন</1>-এ <2>বদলাতে ট্যাপ করুন (বা Space)</2> পালায়, <3>Space</3> শুরু/থামানোর বদলে পরের বক্তার কাছে যায় (আর <4>বাম Shift</4> / <5>ডান Shift</5> সরাসরি বক্তা A বা B-তে যায়)। <6>লেকচার</6> মোডে শুরু/থামানোর বোতাম ব্যবহার করুন।',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -146,14 +131,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>লেখা পেস্ট করুন:</0> সোনালি <1>লেখা পেস্ট করুন</1> বোতাম পুরো পেজ খোলে: বাঁ দিকে ওয়ার্কশিট বা ইমেইল পেস্ট করুন আর ডান দিকে অনুবাদ পড়ুন, দুটোতেই কপি বোতাম। ফিরে যেতে <2>Esc</2> বা পেছনে চাপুন।',
   'aboutModal.fixAMisheardLineClick':
-    '<0>ভুল শোনা লাইন ঠিক করুন:</0> শেষ হওয়া ইংরেজি লাইনে ক্লিক করুন (কলাম, সাবটাইটেল, লেকচার বা ভাসমান উইন্ডোতে) সেটি ঠিক করতে। লেখার সময় মাইক্রোফোন থামে। সংরক্ষণ করতে <1>Enter</1> চাপুন বা অন্য কোথাও ক্লিক করুন, বা বাতিল করতে <2>Esc</2>। লাইনটি আরেকবার অনুবাদ হয়, <3>সম্পাদিত</3> চিহ্নসহ কমলা হয়ে যায়, আর ছাত্র রুমে ছাত্ররাও সংশোধন দেখে। অনুবাদ সরাসরি সম্পাদনা করা যায় না; ইংরেজিটি ঠিক করুন।',
+    '<0>ভুল শোনা লাইন ঠিক করুন:</0> শেষ হওয়া ইংরেজি লাইনে ক্লিক করুন (কলাম, লেকচার বা ভাসমান উইন্ডোতে) সেটি ঠিক করতে। লেখার সময় মাইক্রোফোন থামে। সংরক্ষণ করতে <1>Enter</1> চাপুন বা অন্য কোথাও ক্লিক করুন, বা বাতিল করতে <2>Esc</2>। লাইনটি আরেকবার অনুবাদ হয়, <3>সম্পাদিত</3> চিহ্নসহ কমলা হয়ে যায়, আর ছাত্র রুমে ছাত্ররাও সংশোধন দেখে। অনুবাদ সরাসরি সম্পাদনা করা যায় না; ইংরেজিটি ঠিক করুন।',
   'aboutModal.voicesJsonFilesGoogleDrive': 'কণ্ঠ, JSON ফাইল ও Google Drive সংরক্ষণ',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>সেটিংস (কণ্ঠ ও গোপনীয়তা) এবং পড়তে ক্লিক:</0> <2>ইংরেজি</2>, <3>স্প্যানিশ</3> ও <4>পর্তুগিজ</4>-এর জন্য ডিফল্ট Piper নিউরাল কণ্ঠ লাইভ অডিও প্রিভিউসহ বাছতে <1>সেটিংস</1> খুলুন (মূল বার, কথোপকথন ও লেকচার, এবং ছাত্র রুম পেজে গিয়ার আইকন)। কথোপকথন বা লেকচারে, সেটিংসে <5>লেকচারের সব নিয়ন্ত্রণ সবসময় দেখান</5>-ও আছে যদি আপনি কখনো সহজ লেকচার টুলবার না চান। সেখান থেকে জোরে পড়তে যেকোনো লাইনের চালান বোতামে ক্লিক করুন, বা <6>জোরে পড়ুন</6> চালু করুন। সেটিংসে <7>ট্যুর আবার দেখুন</7> প্রথমবারের ট্যুর আবার দেখায়।',
   'aboutModal.localJsonExportImportBoth':
-    '<0>লোকাল JSON রপ্তানি ও আমদানি:</0> শিক্ষক ও ছাত্র দুজনেই মোড, রুম ও তারিখের নামসহ বহনযোগ্য <1>.json</1> ট্রান্সক্রিপ্ট রপ্তানি করতে পারেন (যেমন <2>overheard_lecture_cs-1_2026-12-03.json</2>)। যেকোনো সময় কলাম, সাবটাইটেল, লেকচার বা কথোপকথনে <3>JSON আমদানি করুন</3> দিয়ে আবার খুলুন — Google অ্যাকাউন্ট লাগে না।',
+    '<0>লোকাল JSON রপ্তানি ও আমদানি:</0> শিক্ষক ও ছাত্র দুজনেই মোড, রুম ও তারিখের নামসহ বহনযোগ্য <1>.json</1> ট্রান্সক্রিপ্ট রপ্তানি করতে পারেন (যেমন <2>overheard_lecture_cs-1_2026-12-03.json</2>)। যেকোনো সময় কলাম, লেকচার বা কথোপকথনে <3>JSON আমদানি করুন</3> দিয়ে আবার খুলুন — Google অ্যাকাউন্ট লাগে না।',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>Google Drive সংরক্ষণ:</0> যেখানেই JSON রপ্তানি করুন দেখা যায় (কলাম, সাবটাইটেল, লেকচার, কথোপকথন ও ছাত্র পেজ), <1>Drive-এ সংরক্ষণ করুন</1> আপনার Drive-এ নিজে থেকে <2>OverHeard Saves</2> ফোল্ডার তৈরি করে বা আবার ব্যবহার করে (বা আপনাকে অন্য ফোল্ডার বাছতে/তৈরি করতে, বিদ্যমান ফাইল আপডেট করতে বা নতুন কপি সংরক্ষণ করতে দেয়)। প্রতিটি JSON আমদানি করুন-এর পাশে <3>Drive থেকে খুলুন</3> আছে। সংরক্ষিত ফাইলে কখনো শিক্ষকের রুম PIN বা লগইন তথ্য থাকে না।',
+    '<0>Google Drive সংরক্ষণ:</0> যেখানেই JSON রপ্তানি করুন দেখা যায় (কলাম, লেকচার, কথোপকথন ও ছাত্র পেজ), <1>Drive-এ সংরক্ষণ করুন</1> আপনার Drive-এ নিজে থেকে <2>OverHeard Saves</2> ফোল্ডার তৈরি করে বা আবার ব্যবহার করে (বা আপনাকে অন্য ফোল্ডার বাছতে/তৈরি করতে, বিদ্যমান ফাইল আপডেট করতে বা নতুন কপি সংরক্ষণ করতে দেয়)। প্রতিটি JSON আমদানি করুন-এর পাশে <3>Drive থেকে খুলুন</3> আছে। সংরক্ষিত ফাইলে কখনো শিক্ষকের রুম PIN বা লগইন তথ্য থাকে না।',
   'aboutModal.frequentlyAskedQuestions': 'প্রায়ই জিজ্ঞাসিত প্রশ্ন',
   'aboutModal.whyIsnTStartListening': 'শোনা শুরু করুন কাজ করছে না কেন বা ব্রাউজার সতর্কতা দেখছি কেন?',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -180,7 +165,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'লেকচার',
   'conversationMode.conversation': 'কথোপকথন',
   'conversationMode.fullScreenIsUnavailableIn': 'এই ব্রাউজারে পূর্ণ স্ক্রিন নেই।',
-  'conversationMode.subtitle': 'সাবটাইটেল',
   'conversationMode.columns': 'কলাম',
   'conversationMode.onDeviceTranslationFailedOnly':
     'ডিভাইসে অনুবাদ ব্যর্থ হয়েছে। “শুধু এই ডিভাইসে” কখনো অনলাইন অনুবাদক ব্যবহার করে না, তাই এই লাইনটি অনুবাদ ছাড়াই থাকে।',
@@ -553,7 +537,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'হ্যাঁ',
   'clearTranscriptButton.no': 'না',
   'displayModeSwitch.columns': 'কলাম',
-  'displayModeSwitch.subtitle': 'সাবটাইটেল',
   'displayModeSwitch.lectureConversation': 'লেকচার/কথোপকথন',
   'fileMenu.importExportOrClearThe': 'লেকচার ট্রান্সক্রিপ্ট আমদানি, রপ্তানি বা মুছুন',
   'fileMenu.file': 'ফাইল',
@@ -962,11 +945,12 @@ const strings: UiStrings = {
   'useCaptionSpeech.onDeviceSpeechNotAvailable': 'এখানে অন-ডিভাইস কথা নেই — Google-এর কথা সেবা ব্যবহার হচ্ছে।',
   'useCaptionSpeech.offlineNoOnDeviceSpeech': 'অফলাইন, আর এই ডিভাইসে অন-ডিভাইস কথা ইনস্টল করা নেই।',
   'usePipWindow.floatingPictureInPictureRequires':
-    'ভাসমান পিকচার-ইন-পিকচারের জন্য ডেস্কটপ Chrome বা Edge লাগে। সাবটাইটেল মোড ব্যবহার করুন বা উইন্ডোগুলো পাশাপাশি রাখুন।',
+    'ভাসমান পিকচার-ইন-পিকচারের জন্য ডেস্কটপ Chrome বা Edge লাগে। এর বদলে উইন্ডোগুলো পাশাপাশি রাখুন।',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — লাইভ ক্যাপশন',
   'usePipWindow.popOutWindowsAreBlocked':
     'এমবেড করা প্রিভিউ ফ্রেমের ভেতরে আলাদা উইন্ডো ব্লক থাকে। স্লাইডের উপরে ক্যাপশন আলাদা করতে উপরের ব্যানারে "পুরো ট্যাবে খুলুন"-এ ক্লিক করুন।',
-  'usePipWindow.couldNotOpenFloatingWindow': 'ভাসমান উইন্ডো খোলা যায়নি। স্ক্রিনের নিচে সাবটাইটেল মোড চেষ্টা করুন।',
+  'usePipWindow.couldNotOpenFloatingWindow':
+    'ভাসমান উইন্ডো খোলা যায়নি। আবার চেষ্টা করুন, বা উইন্ডোগুলো পাশাপাশি রাখুন।',
   'useLectureSpeech.speechRecognitionIsUnavailableIn': 'এই ব্রাউজারে কথা শনাক্তকরণ নেই। আপনি নিচে লাইন লিখতে পারেন।',
   'useLectureSpeech.microphonePermissionIsRequiredYou': 'মাইক্রোফোনের অনুমতি লাগবে। আপনি নিচে লাইন লিখতে পারেন।',
   'useLectureSpeech.reconnectingSpeechService': 'কথা সেবায় আবার যুক্ত হচ্ছে…',

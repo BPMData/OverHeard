@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import React from 'react';
 import { createSpeechHarness } from './speech/__fixtures__/speechHarness';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import App from './App';
 
@@ -69,14 +69,15 @@ it('lets Columns view drop every language and show English across the screen', a
   expect(mt).not.toHaveBeenCalled();
 });
 
-it('brings the last language back when leaving Columns view with none chosen', async () => {
+it('brings the last language back when Conversation opens with none chosen', async () => {
   await untickSpanish();
-  fireEvent.click(screen.getByRole('button', { name: 'Subtitle' }));
-  expect(new URL(window.location.href).searchParams.get('langs')).toBe('es');
-  // Subtitle view keeps its one-language minimum
-  fireEvent.click(screen.getByRole('button', { name: /^Languages \(es\)/ }));
-  const spanish = within(screen.getByRole('dialog')).getByRole('checkbox', { name: /Spanish/ }) as HTMLInputElement;
-  expect(spanish.disabled).toBe(true);
+  fireEvent.click(screen.getByRole('button', { name: 'Lecture/Conversation' }));
+  // Lecture can show English only too
+  await screen.findByRole('button', { name: 'Conversation' });
+  expect(new URL(window.location.href).searchParams.get('langs')).toBe('none');
+  // Conversation keeps its one-language minimum
+  fireEvent.click(screen.getByRole('button', { name: 'Conversation' }));
+  await waitFor(() => expect(new URL(window.location.href).searchParams.get('langs')).toBe('es'));
 });
 
 it('opens English only from a bookmarked ?langs=none link', async () => {

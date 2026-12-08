@@ -138,7 +138,7 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
                       <span className="font-semibold text-sm text-slate-900 dark:text-[#F8FAFC] truncate">
                         {languageName(lang.code, { label: true })}
                       </span>
-                      <span className="text-xs font-mono text-slate-400 dark:text-slate-500">{lang.code}</span>
+                      <span className="text-xs font-mono text-slate-500 dark:text-slate-400">{lang.code}</span>
                     </div>
                     <div
                       dir={lang.dir}

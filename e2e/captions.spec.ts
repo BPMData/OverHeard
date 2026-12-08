@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('typed captions survive the switch from columns to subtitles', async ({ page }) => {
+test('typed captions survive a trip to Lecture and back to Columns', async ({ page }) => {
   await page.route('**/api/mt', async (route) => {
     const { text, lang } = route.request().postDataJSON();
     await route.fulfill({ json: { translation: `${lang}: ${text}`, provider: 'gtx', ms: 1 } });
@@ -14,8 +14,11 @@ test('typed captions survive the switch from columns to subtitles', async ({ pag
   await page.getByRole('button', { name: 'Translate', exact: true }).click();
   await expect(page.getByText('es: A classroom example')).toBeVisible();
   await expect(page.getByText('pt: A classroom example')).toBeVisible();
-  await page.getByRole('button', { name: 'Subtitle', exact: true }).click();
-  await expect(page.getByLabel('Bottom Subtitle Bar')).toContainText('es: A classroom example');
+  await page.getByRole('button', { name: 'Lecture/Conversation' }).click();
+  await page.getByRole('button', { name: 'Lecture', exact: true }).click();
+  await page.getByRole('button', { name: 'Back to Columns view' }).click();
+  await expect(page.getByText('es: A classroom example')).toBeVisible();
+  await expect(page.getByText('pt: A classroom example')).toBeVisible();
 });
 
 test('Space activates a focused Settings button without requesting the microphone', async ({ page }) => {

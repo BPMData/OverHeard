@@ -58,19 +58,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': 'الترجمة غير متاحة',
   'columnsView.translating': 'جارٍ الترجمة…',
   'columnsView.nameTranslationWillAppearHere': 'ستظهر ترجمة {name} هنا عند اكتمال كل جملة.',
-  'subtitleBar.subtitleBarModeActive': 'وضع شريط الترجمة مفعّل',
-  'subtitleBar.theCompactTwoLineCaption':
-    'شريط الترجمة المدمج ذو السطرين مثبّت أسفل الشاشة، لتضع الشرائح فوقه أو تفتحه في نافذة عائمة.',
-  'subtitleBar.closeFloatingWindow': 'إغلاق النافذة العائمة',
-  'subtitleBar.popOutCaptionsOverSlides': 'ترجمة عائمة فوق الشرائح',
-  'subtitleBar.tipResizeOrTileThis': 'نصيحة: غيّر حجم هذه النافذة أو ضعها أسفل شرائح العرض.',
-  'subtitleBar.recentTranscriptLengthPhrases': 'النص الأخير ({length} عبارة)',
-  'subtitleBar.bottomSubtitleBar': 'شريط الترجمة السفلي',
-  'subtitleBar.listeningForTeacherSpeech': 'جارٍ الاستماع إلى كلام المعلّم…',
-  'subtitleBar.pressStartListeningOrSpacebar': 'اضغط ابدأ الاستماع (أو مفتاح المسافة) لعرض الترجمة المباشرة.',
-  'subtitleBar.translating': 'جارٍ الترجمة…',
-  'subtitleBar.translationUnavailable': 'الترجمة غير متاحة',
-  'subtitleBar.nameSubtitleLine': 'سطر ترجمة {name}',
   'testInputBar.typeAnEnglishClassroomSentence': 'اكتب جملة صفّية بالإنجليزية لاختبار الترجمة بصمت…',
   'testInputBar.translate': 'ترجمة',
   'testInputBar.samples': 'أمثلة:',
@@ -99,7 +86,7 @@ const strings: UiStrings = {
   'aboutModal.clickStartListeningOrPress':
     'انقر <0>ابدأ الاستماع</0> (أو اضغط <1>المسافة</1>) واسمح بالميكروفون إذا طُلب منك. تظهر كلماتك بالإنجليزية وبكل لغة اخترتها.',
   'aboutModal.pickAViewOnThe':
-    'اختر طريقة عرض من الشريط العلوي: <0>الأعمدة</0> أو <1>الشريط</1> أو <2>المحاضرة</2> أو <3>المحادثة</3> (انظر أدناه).',
+    'اختر طريقة عرض من الشريط العلوي: <0>الأعمدة</0> أو <1>المحاضرة</1> أو <2>المحادثة</2> (انظر أدناه).',
   'aboutModal.wantStudentsToFollowAlong':
     'تريد أن يتابع الطلاب على أجهزة Chromebook أو هواتفهم؟ افتح <0>المحاضرة</0> وانقر <1>إنشاء غرفة طلاب</1>.',
   'aboutModal.needQuietTestingClickTest':
@@ -108,8 +95,7 @@ const strings: UiStrings = {
     'احفظ عنوان الصفحة في المفضلة (مثل <0>?langs=es,pt</0>) لتحفظ إعدادات اللغات لكل حصة.',
   'aboutModal.whichViewShouldIUse': 'أي طريقة عرض أستخدم؟',
   'aboutModal.bestForProjectingToThe':
-    'الأفضل للعرض أمام الفصل كله. <0>الأعمدة</0> تضع كل لغة جنبًا إلى جنب (أو الإنجليزية وحدها)؛ و<1>الشريط</1> شريط ترجمة واحد. أضف <2>الترجمة العائمة</2> لتطفو فوق شرائحك.',
-  'aboutModal.columnsSubtitle': 'الأعمدة / الشريط',
+    'الأفضل للعرض أمام الفصل كله. <0>الأعمدة</0> تضع كل لغة جنبًا إلى جنب (أو الإنجليزية وحدها). أضف <1>الترجمة العائمة</1> لتطفو فوق شرائحك.',
   'aboutModal.keepsARunningTranscriptOf':
     'تحفظ نصًا متواصلًا للدرس. افتح <0>غرفة طلاب</0> ليقرأه الطلاب مباشرة على أجهزتهم، كلٌّ بلغته. المعلّم الجديد يبدأ من هنا. <1>إظهار كل الأدوات</1> يكشف بقية أدوات المحاضرة.',
   'aboutModal.lectureStudentRooms': 'المحاضرة (+ غرف الطلاب)',
@@ -142,8 +128,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>المحاضرة العائمة</0> تبقي الترجمة في الأعلى أثناء عملهم في نوافذ أخرى، و<1>تصدير JSON</1> أو <2>حفظ في Drive</2> يحفظ الدرس لقراءته لاحقًا.',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'الاختصارات ولصق النص والترجمة العائمة فوق كل شيء',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>اختصار مفتاح المسافة (عرض الأعمدة والشريط):</0> في <1>الأعمدة</1> أو <2>الشريط</2>، اضغط <3>المسافة</3> في أي وقت (عندما لا تكتب في مربع نص أو قائمة) للتبديل بين البدء والإيقاف المؤقت.',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>اختصار مفتاح المسافة (عرض الأعمدة):</0> في <1>الأعمدة</1>، اضغط <2>المسافة</2> في أي وقت (عندما لا تكتب في مربع نص أو قائمة) للتبديل بين البدء والإيقاف المؤقت.',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>مفتاح المسافة في وضع المحادثة أو المحاضرة:</0> في <1>المحادثة</1> مع تبادل الأدوار <2>انقر للتبديل (أو المسافة)</2>، ينقل <3>المسافة</3> الدور إلى المتحدث التالي بدلًا من البدء والإيقاف (و<4>Shift الأيسر</4> / <5>Shift الأيمن</5> ينتقل إلى المتحدث A أو B). في وضع <6>المحاضرة</6>، استخدم زر البدء والإيقاف المؤقت.',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -151,14 +137,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>لصق نص:</0> يفتح الزر الذهبي <1>لصق نص</1> صفحة كاملة: الصق ورقة عمل أو بريدًا في جهة واقرأ الترجمة في الجهة الأخرى، ولكلٍّ منهما زر نسخ. اضغط <2>Esc</2> أو رجوع للعودة.',
   'aboutModal.fixAMisheardLineClick':
-    '<0>إصلاح سطر أُسيء سماعه:</0> انقر أي سطر إنجليزي مكتمل (في الأعمدة أو الشريط أو المحاضرة أو النافذة العائمة) لتصحيحه. يتوقف الميكروفون مؤقتًا أثناء كتابتك. اضغط <1>Enter</1> أو انقر خارجه للحفظ، أو <2>Esc</2> للإلغاء. يُترجم السطر مرة أخرى، ويصبح برتقاليًا مع وسم <3>معدّل</3>، ويرى الطلاب في غرفة الطلاب التصحيح أيضًا. لا يمكن تعديل الترجمات مباشرة؛ صحّح الإنجليزية بدلًا من ذلك.',
+    '<0>إصلاح سطر أُسيء سماعه:</0> انقر أي سطر إنجليزي مكتمل (في الأعمدة أو المحاضرة أو النافذة العائمة) لتصحيحه. يتوقف الميكروفون مؤقتًا أثناء كتابتك. اضغط <1>Enter</1> أو انقر خارجه للحفظ، أو <2>Esc</2> للإلغاء. يُترجم السطر مرة أخرى، ويصبح برتقاليًا مع وسم <3>معدّل</3>، ويرى الطلاب في غرفة الطلاب التصحيح أيضًا. لا يمكن تعديل الترجمات مباشرة؛ صحّح الإنجليزية بدلًا من ذلك.',
   'aboutModal.voicesJsonFilesGoogleDrive': 'الأصوات وملفات JSON والحفظ في Google Drive',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>الإعدادات (الأصوات والخصوصية) والقراءة بالنقر:</0> افتح <1>الإعدادات</1> (رمز الترس في الشريط الرئيسي، وفي المحادثة والمحاضرة، وفي صفحات غرف الطلاب) لاختيار أصوات Piper العصبية الافتراضية لـ<2>الإنجليزية</2> و<3>الإسبانية</3> و<4>البرتغالية</4> مع معاينة صوتية فورية. في المحادثة أو المحاضرة، تحتوي الإعدادات أيضًا على <5>إظهار كل أدوات المحاضرة دائمًا</5> إذا لم ترد شريط المحاضرة المبسّط أبدًا. انقر زر التشغيل في أي سطر للقراءة بصوت عالٍ من هناك، أو فعّل <6>القراءة بصوت عالٍ</6>. <7>إعادة الجولة</7> في الإعدادات تعرض جولة الزيارة الأولى مرة أخرى.',
   'aboutModal.localJsonExportImportBoth':
-    '<0>التصدير والاستيراد المحلي لـ JSON:</0> يمكن للمعلّمين والطلاب تصدير نصوص <1>.json</1> قابلة للنقل، مسمّاة حسب الوضع والغرفة والتاريخ (مثل <2>overheard_lecture_cs-1_2026-12-03.json</2>). أعد فتحها في أي وقت عبر <3>استيراد JSON</3> في الأعمدة أو الشريط أو المحاضرة أو المحادثة، دون حاجة إلى حساب Google.',
+    '<0>التصدير والاستيراد المحلي لـ JSON:</0> يمكن للمعلّمين والطلاب تصدير نصوص <1>.json</1> قابلة للنقل، مسمّاة حسب الوضع والغرفة والتاريخ (مثل <2>overheard_lecture_cs-1_2026-12-03.json</2>). أعد فتحها في أي وقت عبر <3>استيراد JSON</3> في الأعمدة أو المحاضرة أو المحادثة، دون حاجة إلى حساب Google.',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>الحفظ في Google Drive:</0> في كل مكان يوجد فيه تصدير JSON (الأعمدة، والشريط، والمحاضرة، والمحادثة، وصفحة الطالب)، ينشئ <1>حفظ في Drive</1> تلقائيًا مجلد <2>OverHeard Saves</2> في Drive أو يعيد استخدامه (أو يتيح لك اختيار مجلد آخر أو إنشاءه، أو تحديث ملف موجود في مكانه، أو حفظ نسخة جديدة). يوجد <3>فتح من Drive</3> بجانب كل استيراد JSON. لا تحتوي الملفات المحفوظة أبدًا على رموز PIN لغرف المعلّم أو بيانات الدخول.',
+    '<0>الحفظ في Google Drive:</0> في كل مكان يوجد فيه تصدير JSON (الأعمدة، والمحاضرة، والمحادثة، وصفحة الطالب)، ينشئ <1>حفظ في Drive</1> تلقائيًا مجلد <2>OverHeard Saves</2> في Drive أو يعيد استخدامه (أو يتيح لك اختيار مجلد آخر أو إنشاءه، أو تحديث ملف موجود في مكانه، أو حفظ نسخة جديدة). يوجد <3>فتح من Drive</3> بجانب كل استيراد JSON. لا تحتوي الملفات المحفوظة أبدًا على رموز PIN لغرف المعلّم أو بيانات الدخول.',
   'aboutModal.frequentlyAskedQuestions': 'الأسئلة الشائعة',
   'aboutModal.whyIsnTStartListening': 'لماذا لا يعمل ابدأ الاستماع أو لماذا أرى تحذيرًا من المتصفح؟',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -184,7 +170,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'المحاضرة',
   'conversationMode.conversation': 'المحادثة',
   'conversationMode.fullScreenIsUnavailableIn': 'ملء الشاشة غير متاح في هذا المتصفح.',
-  'conversationMode.subtitle': 'الشريط',
   'conversationMode.columns': 'الأعمدة',
   'conversationMode.onDeviceTranslationFailedOnly':
     'فشلت الترجمة على الجهاز. «على هذا الجهاز فقط» لا يستخدم المترجمات عبر الإنترنت أبدًا، لذا تبقى هذه الأسطر دون ترجمة.',
@@ -560,7 +545,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'نعم',
   'clearTranscriptButton.no': 'لا',
   'displayModeSwitch.columns': 'الأعمدة',
-  'displayModeSwitch.subtitle': 'الشريط',
   'displayModeSwitch.lectureConversation': 'المحاضرة/المحادثة',
   'fileMenu.importExportOrClearThe': 'استيراد نص المحاضرة أو تصديره أو مسحه',
   'fileMenu.file': 'ملف',
@@ -973,11 +957,11 @@ const strings: UiStrings = {
   'useCaptionSpeech.onDeviceSpeechNotAvailable': 'الكلام على الجهاز غير متاح هنا، يُستخدم خدمة الكلام من Google.',
   'useCaptionSpeech.offlineNoOnDeviceSpeech': 'أنت غير متصل بالإنترنت، والكلام على الجهاز غير مثبّت على هذا الجهاز.',
   'usePipWindow.floatingPictureInPictureRequires':
-    'تتطلب النافذة العائمة (صورة داخل صورة) متصفح Chrome أو Edge على الكمبيوتر. استخدم وضع الشريط أو ضع النوافذ جنبًا إلى جنب.',
+    'تتطلب النافذة العائمة (صورة داخل صورة) متصفح Chrome أو Edge على الكمبيوتر. ضع النوافذ جنبًا إلى جنب بدلًا من ذلك.',
   'usePipWindow.overheardLiveCaptions': 'OverHeard: ترجمة نصية مباشرة',
   'usePipWindow.popOutWindowsAreBlocked':
     'النوافذ العائمة محظورة داخل إطارات المعاينة المضمّنة. انقر "فتح في علامة تبويب كاملة" في الشريط العلوي لتعويم الترجمة النصية فوق الشرائح.',
-  'usePipWindow.couldNotOpenFloatingWindow': 'تعذّر فتح النافذة العائمة. جرّب وضع الشريط أسفل الشاشة.',
+  'usePipWindow.couldNotOpenFloatingWindow': 'تعذّر فتح النافذة العائمة. حاول مرة أخرى، أو ضع النوافذ جنبًا إلى جنب.',
   'useLectureSpeech.speechRecognitionIsUnavailableIn':
     'التعرّف على الكلام غير متاح في هذا المتصفح. يمكنك كتابة سطر بالأسفل.',
   'useLectureSpeech.microphonePermissionIsRequiredYou': 'يجب السماح بالميكروفون. يمكنك كتابة سطر بالأسفل.',

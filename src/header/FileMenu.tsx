@@ -12,11 +12,9 @@ interface FileMenuProps {
   canClear: boolean;
   applyImportedLecture: (imported: ReturnType<typeof parseRoomJson>) => void;
   setImportError: (text: string) => void;
-  /** Which view is exporting: it names the file (overheard_columns_<date>.json) */
-  exportKind: 'columns' | 'subtitle';
   /** The captions as a lecture file, for Save to Drive */
   exportState: Pick<LectureState, 'entries' | 'selectedLangs'>;
-  handleExportJson: (kind: 'columns' | 'subtitle') => void;
+  handleExportJson: () => void;
   /** Tells the teacher where the Drive copy went */
   onDriveSaved: (result: SaveLectureToDriveResult) => void;
   /** Opens the inline "Clear all?" confirmation in the toolbar */
@@ -33,7 +31,6 @@ export function FileMenu({
   canClear,
   applyImportedLecture,
   setImportError,
-  exportKind,
   exportState,
   handleExportJson,
   onDriveSaved,
@@ -111,7 +108,7 @@ export function FileMenu({
           onClick={() => {
             setOpen(false);
             try {
-              handleExportJson(exportKind);
+              handleExportJson();
               setImportError('');
             } catch (err) {
               setImportError(err instanceof Error ? err.message : ui('fileMenu.couldNotExport'));
@@ -127,8 +124,8 @@ export function FileMenu({
           title={ui('fileMenu.saveTheCaptionsAsAn')}
           getJson={() => roomJson(exportState)}
           canSave={canExport && exportState.entries.length > 0}
-          fileName={() => exportFileName(exportKind)}
-          saveKey={exportKind}
+          fileName={() => exportFileName('columns')}
+          saveKey="columns"
           onSaved={(result) => {
             setOpen(false);
             setImportError('');

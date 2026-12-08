@@ -377,10 +377,7 @@
 .conversation-dark input {
   background: #090d16;
 }
-.conversation-mode select option {
-  background: #fff;
-  color: #172033;
-}
+/* Dropdown choices take their colors from index.css, in both themes */
 .conversation-mode button {
   cursor: pointer;
 }
@@ -875,18 +872,25 @@
   line-height: 1.4;
   white-space: nowrap;
 }
+/* Quieter than the line until it is pointed at, but still easy to read (3:1 or better) */
+.conversation-mode button.ask-ai-btn {
+  color: #334155;
+}
+.conversation-dark button.ask-ai-btn {
+  color: #cbd5e1;
+}
 .lecture-cell .ask-ai-btn {
-  opacity: 0.6;
+  opacity: 0.8;
 }
 .lecture-cell:hover .ask-ai-btn,
 .lecture-cell:focus-within .ask-ai-btn {
   opacity: 1;
 }
-.ask-ai-btn:hover {
+.conversation-mode button.ask-ai-btn:hover {
   border-color: #5843a5;
   color: #5843a5;
 }
-.conversation-dark .ask-ai-btn:hover {
+.conversation-dark button.ask-ai-btn:hover {
   border-color: #a78bfa;
   color: #c4b5fd;
 }
@@ -1202,19 +1206,27 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+/* The standard button look. :where() keeps it as weak as a plain `.conversation-mode button`
+   rule, so any button with a style of its own (the purple Face to face talk buttons, the phone's
+   mic, the gold Paste text button) keeps its colors instead of turning into this one, which
+   once gave white text on a white button. e2e/contrast.spec.ts checks the results. */
 .conversation-mode
-  button:not(.conversation-start):not(.conversation-new):not(.conversation-brand):not(.room-pin-toggle):not(
-    .conversation-submode button
-  ):not(.oh-menu-item):not(.oh-info-btn):not(.oh-paste-strong),
+  button:where(
+    :not(.conversation-start):not(.conversation-new):not(.conversation-brand):not(.room-pin-toggle):not(
+        .conversation-submode button
+      ):not(.oh-menu-item):not(.oh-info-btn):not(.oh-paste-strong)
+  ),
 .room-join button {
   background: linear-gradient(180deg, #ffffff 0%, #f3f6fb 49%, #e6ecf5 50%, #eef3f9 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   border-color: #b6c2d2;
 }
 .conversation-dark
-  button:not(.conversation-start):not(.conversation-new):not(.conversation-brand):not(.room-pin-toggle):not(
-    .conversation-submode button
-  ):not(.oh-menu-item):not(.oh-info-btn):not(.oh-paste-strong),
+  button:where(
+    :not(.conversation-start):not(.conversation-new):not(.conversation-brand):not(.room-pin-toggle):not(
+        .conversation-submode button
+      ):not(.oh-menu-item):not(.oh-info-btn):not(.oh-paste-strong)
+  ),
 .dark .room-join button,
 .conversation-dark .room-join button {
   background: linear-gradient(180deg, #243149 0%, #1b2538 49%, #141c2c 50%, #1a2436 100%);

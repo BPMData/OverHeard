@@ -160,14 +160,14 @@ export function useCaptionTranscript({
     return { selectedLangs, entries };
   }, [segments, selectedLangs]);
 
-  const handleExportJson = (kind: 'columns' | 'subtitle') => {
+  const handleExportJson = () => {
     if (exportState.entries.length === 0) return;
     const jsonContent = roomJson(exportState);
     const blob = new Blob([jsonContent], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = exportFileName(kind);
+    link.download = exportFileName('columns');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

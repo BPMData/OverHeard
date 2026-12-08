@@ -54,20 +54,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': 'terjemahan tidak tersedia',
   'columnsView.translating': 'Menerjemahkan…',
   'columnsView.nameTranslationWillAppearHere': 'Terjemahan {name} akan muncul di sini setiap kali kalimat selesai.',
-  'subtitleBar.subtitleBarModeActive': 'Mode bilah subtitel aktif',
-  'subtitleBar.theCompactTwoLineCaption':
-    'Bilah subtitel dua baris yang ringkas disematkan di bagian bawah layar, jadi Anda dapat menaruh slide di atasnya atau memisahkannya ke jendela mengambang.',
-  'subtitleBar.closeFloatingWindow': 'Tutup jendela mengambang',
-  'subtitleBar.popOutCaptionsOverSlides': 'Pisahkan subtitel di atas slide',
-  'subtitleBar.tipResizeOrTileThis': 'Tips: Ubah ukuran jendela ini atau letakkan di bawah slide presentasi Anda.',
-  'subtitleBar.recentTranscriptLengthPhrases': 'Transkrip terbaru ({length} frasa)',
-  'subtitleBar.bottomSubtitleBar': 'Bilah subtitel bawah',
-  'subtitleBar.listeningForTeacherSpeech': 'Menunggu suara guru…',
-  'subtitleBar.pressStartListeningOrSpacebar':
-    'Tekan Mulai mendengarkan (atau Spasi) untuk menampilkan subtitel langsung.',
-  'subtitleBar.translating': 'Menerjemahkan…',
-  'subtitleBar.translationUnavailable': 'terjemahan tidak tersedia',
-  'subtitleBar.nameSubtitleLine': 'Baris subtitel {name}',
   'testInputBar.typeAnEnglishClassroomSentence':
     'Ketik kalimat kelas dalam bahasa Inggris untuk menguji terjemahan tanpa suara…',
   'testInputBar.translate': 'Terjemahkan',
@@ -97,7 +83,7 @@ const strings: UiStrings = {
   'aboutModal.clickStartListeningOrPress':
     'Klik <0>Mulai mendengarkan</0> (atau tekan <1>Spasi</1>) dan izinkan akses mikrofon jika diminta. Ucapan Anda muncul dalam bahasa Inggris dan setiap bahasa yang Anda pilih.',
   'aboutModal.pickAViewOnThe':
-    'Pilih tampilan di bilah atas: <0>Kolom</0>, <1>Subtitel</1>, <2>Ceramah</2>, atau <3>Percakapan</3> (lihat di bawah).',
+    'Pilih tampilan di bilah atas: <0>Kolom</0>, <1>Ceramah</1>, atau <2>Percakapan</2> (lihat di bawah).',
   'aboutModal.wantStudentsToFollowAlong':
     'Ingin siswa mengikuti di Chromebook atau ponsel mereka sendiri? Buka <0>Ceramah</0> dan klik <1>Buat ruang siswa</1>.',
   'aboutModal.needQuietTestingClickTest':
@@ -106,8 +92,7 @@ const strings: UiStrings = {
     'Tandai URL halaman (seperti <0>?langs=es,pt</0>) untuk menyimpan pengaturan bahasa bagi jam pelajaran yang berbeda.',
   'aboutModal.whichViewShouldIUse': 'Tampilan mana yang sebaiknya saya pakai?',
   'aboutModal.bestForProjectingToThe':
-    'Paling cocok untuk diproyeksikan ke seluruh kelas. <0>Kolom</0> menaruh setiap bahasa berdampingan (atau bahasa Inggris saja); <1>Subtitel</1> adalah satu jalur subtitel. Tambahkan <2>Pisahkan subtitel</2> agar mengambang di atas slide Anda.',
-  'aboutModal.columnsSubtitle': 'Kolom / Subtitel',
+    'Paling cocok untuk diproyeksikan ke seluruh kelas. <0>Kolom</0> menaruh setiap bahasa berdampingan (atau bahasa Inggris saja). Tambahkan <1>Pisahkan subtitel</1> agar mengambang di atas slide Anda.',
   'aboutModal.keepsARunningTranscriptOf':
     'Menyimpan transkrip pelajaran yang terus berjalan. Buka <0>ruang siswa</0> dan siswa membacanya langsung di perangkat masing-masing, dalam bahasa masing-masing. Guru baru mulai dari sini. <1>Tampilkan semua kontrol</1> memunculkan alat ceramah lainnya.',
   'aboutModal.lectureStudentRooms': 'Ceramah (+ ruang siswa)',
@@ -140,8 +125,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>Pisahkan ceramah</0> menjaga subtitel tetap di atas saat mereka bekerja di jendela lain, dan <1>Ekspor JSON</1> atau <2>Simpan ke Drive</2> menyimpan pelajaran untuk dibaca lagi nanti.',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'Pintasan, tempel teks & subtitel mengambang yang selalu di atas',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>Pintasan Spasi (tampilan Kolom & Subtitel):</0> Di <1>Kolom</1> atau <2>Subtitel</2>, tekan <3>Spasi</3> kapan saja (saat tidak mengetik di kotak teks atau menu) untuk beralih antara Mulai dan Jeda.',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>Pintasan Spasi (tampilan Kolom):</0> Di <1>Kolom</1>, tekan <2>Spasi</2> kapan saja (saat tidak mengetik di kotak teks atau menu) untuk beralih antara Mulai dan Jeda.',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>Spasi di mode Percakapan / Ceramah:</0> Di <1>Percakapan</1> dengan giliran <2>Ketuk untuk ganti (atau Spasi)</2>, <3>Spasi</3> beralih ke pembicara berikutnya, bukan Mulai/Jeda (dan <4>Shift kiri</4> / <5>Shift kanan</5> langsung ke pembicara A atau B). Di mode <6>Ceramah</6>, gunakan tombol Mulai/Jeda.',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -149,14 +134,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>Tempel teks:</0> Tombol emas <1>Tempel teks</1> membuka halaman penuh: tempel lembar kerja atau email di kiri dan baca terjemahannya di kanan, masing-masing dengan tombol Salin. Tekan <2>Esc</2> atau Kembali untuk kembali.',
   'aboutModal.fixAMisheardLineClick':
-    '<0>Perbaiki baris yang salah dengar:</0> Klik baris bahasa Inggris yang sudah selesai (di Kolom, Subtitel, Ceramah, atau jendela mengambang) untuk memperbaikinya. Mikrofon berhenti sejenak selama Anda mengetik. Tekan <1>Enter</1> atau klik di tempat lain untuk menyimpan, atau <2>Esc</2> untuk membatalkan. Baris itu diterjemahkan ulang sekali, menjadi oranye dengan tanda <3>diedit</3>, dan di ruang siswa para siswa juga melihat koreksinya. Terjemahan tidak bisa diedit langsung; perbaiki bahasa Inggrisnya.',
+    '<0>Perbaiki baris yang salah dengar:</0> Klik baris bahasa Inggris yang sudah selesai (di Kolom, Ceramah, atau jendela mengambang) untuk memperbaikinya. Mikrofon berhenti sejenak selama Anda mengetik. Tekan <1>Enter</1> atau klik di tempat lain untuk menyimpan, atau <2>Esc</2> untuk membatalkan. Baris itu diterjemahkan ulang sekali, menjadi oranye dengan tanda <3>diedit</3>, dan di ruang siswa para siswa juga melihat koreksinya. Terjemahan tidak bisa diedit langsung; perbaiki bahasa Inggrisnya.',
   'aboutModal.voicesJsonFilesGoogleDrive': 'Suara, berkas JSON & penyimpanan Google Drive',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>Pengaturan (Suara & Privasi) & klik untuk membaca:</0> Buka <1>Pengaturan</1> (ikon roda gigi di bilah utama, di Percakapan dan Ceramah, dan di halaman ruang siswa) untuk memilih suara neural Piper bawaan untuk <2>Inggris</2>, <3>Spanyol</3>, dan <4>Portugis</4> dengan pratinjau audio langsung. Di Percakapan atau Ceramah, Pengaturan juga punya <5>Selalu tampilkan semua kontrol ceramah</5> jika Anda tidak pernah ingin bilah alat ceramah sederhana. Klik tombol putar di baris mana pun untuk membacakan dari sana, atau aktifkan <6>Bacakan</6>. <7>Ulangi tur</7> di Pengaturan menampilkan lagi tur kunjungan pertama.',
   'aboutModal.localJsonExportImportBoth':
-    '<0>Ekspor & impor JSON lokal:</0> Guru maupun siswa dapat mengekspor transkrip <1>.json</1> portabel yang dinamai menurut mode, ruang, dan tanggal (misalnya <2>overheard_lecture_cs-1_2026-12-03.json</2>). Buka lagi kapan saja melalui <3>Impor JSON</3> di Kolom, Subtitel, Ceramah, atau Percakapan — tidak perlu akun Google.',
+    '<0>Ekspor & impor JSON lokal:</0> Guru maupun siswa dapat mengekspor transkrip <1>.json</1> portabel yang dinamai menurut mode, ruang, dan tanggal (misalnya <2>overheard_lecture_cs-1_2026-12-03.json</2>). Buka lagi kapan saja melalui <3>Impor JSON</3> di Kolom, Ceramah, atau Percakapan — tidak perlu akun Google.',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>Penyimpanan Google Drive:</0> Di mana pun ada Ekspor JSON (Kolom, Subtitel, Ceramah, Percakapan, dan halaman siswa), <1>Simpan ke Drive</1> otomatis membuat atau memakai ulang folder <2>OverHeard Saves</2> di Drive Anda (atau memungkinkan Anda memilih/membuat folder lain, memperbarui berkas yang ada, atau menyimpan salinan baru). <3>Buka dari Drive</3> ada di samping setiap Impor JSON. Berkas yang disimpan tidak pernah berisi PIN ruang guru atau kredensial.',
+    '<0>Penyimpanan Google Drive:</0> Di mana pun ada Ekspor JSON (Kolom, Ceramah, Percakapan, dan halaman siswa), <1>Simpan ke Drive</1> otomatis membuat atau memakai ulang folder <2>OverHeard Saves</2> di Drive Anda (atau memungkinkan Anda memilih/membuat folder lain, memperbarui berkas yang ada, atau menyimpan salinan baru). <3>Buka dari Drive</3> ada di samping setiap Impor JSON. Berkas yang disimpan tidak pernah berisi PIN ruang guru atau kredensial.',
   'aboutModal.frequentlyAskedQuestions': 'Pertanyaan yang sering diajukan',
   'aboutModal.whyIsnTStartListening':
     'Mengapa Mulai mendengarkan tidak berfungsi atau mengapa saya melihat peringatan browser?',
@@ -184,7 +169,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'Ceramah',
   'conversationMode.conversation': 'Percakapan',
   'conversationMode.fullScreenIsUnavailableIn': 'Layar penuh tidak tersedia di browser ini.',
-  'conversationMode.subtitle': 'Subtitel',
   'conversationMode.columns': 'Kolom',
   'conversationMode.onDeviceTranslationFailedOnly':
     'Terjemahan di perangkat gagal. “Hanya di perangkat ini” tidak pernah memakai penerjemah daring, jadi baris ini tetap tidak diterjemahkan.',
@@ -566,7 +550,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'Ya',
   'clearTranscriptButton.no': 'Tidak',
   'displayModeSwitch.columns': 'Kolom',
-  'displayModeSwitch.subtitle': 'Subtitel',
   'displayModeSwitch.lectureConversation': 'Ceramah/Percakapan',
   'fileMenu.importExportOrClearThe': 'Impor, ekspor, atau hapus transkrip ceramah',
   'fileMenu.file': 'Berkas',
@@ -984,12 +967,12 @@ const strings: UiStrings = {
     'Ucapan di perangkat tidak tersedia di sini — memakai layanan ucapan Google.',
   'useCaptionSpeech.offlineNoOnDeviceSpeech': 'Luring, dan ucapan di perangkat belum terpasang di perangkat ini.',
   'usePipWindow.floatingPictureInPictureRequires':
-    'Gambar-dalam-Gambar mengambang memerlukan Chrome atau Edge desktop. Gunakan Mode Subtitel atau atur jendela berdampingan.',
+    'Gambar-dalam-Gambar mengambang memerlukan Chrome atau Edge desktop. Sebagai gantinya, atur jendela berdampingan.',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — Subtitel Langsung',
   'usePipWindow.popOutWindowsAreBlocked':
     'Jendela mengambang diblokir di dalam bingkai pratinjau tersemat. Klik "Buka di tab penuh" di spanduk atas untuk memisahkan subtitel di atas slide.',
   'usePipWindow.couldNotOpenFloatingWindow':
-    'Tidak dapat membuka jendela mengambang. Coba Mode Subtitel di bagian bawah layar.',
+    'Tidak dapat membuka jendela mengambang. Coba lagi, atau atur jendela berdampingan.',
   'useLectureSpeech.speechRecognitionIsUnavailableIn':
     'Pengenalan ucapan tidak tersedia di browser ini. Anda dapat mengetik baris di bawah.',
   'useLectureSpeech.microphonePermissionIsRequiredYou': 'Izin mikrofon diperlukan. Anda dapat mengetik baris di bawah.',

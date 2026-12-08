@@ -146,9 +146,7 @@ export function AppHeader({
                 aria-label={pipWindow ? ui('appHeader.closePopOut') : ui('appHeader.popOutCaptions')}
               >
                 <PictureInPicture2 className="w-3.5 h-3.5" />
-                <span className="hidden xl:inline">
-                  {pipWindow ? ui('appHeader.closePopOut') : ui('appHeader.popOutCaptions')}
-                </span>
+                <span>{pipWindow ? ui('appHeader.closePopOut') : ui('appHeader.popOutCaptions')}</span>
               </button>
             )}
           </div>

@@ -566,7 +566,7 @@ Every translator currently assumes English is the source language. Generalize it
 - [ ] Light mode shows the black caption highlight; dark mode doesn't.
 - [ ] With "On this device" selected on the school MacBook, `en↔es` translates without
       network calls to `/api/mt`.
-- [ ] Switching back to Columns or Subtitle mode works, and normal captioning starts with
+- [ ] Switching back to Columns works, and normal captioning starts with
       Start Listening.
 
 </details>

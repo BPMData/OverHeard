@@ -40,7 +40,7 @@ export interface CaptionSegment {
   edited?: boolean;
 }
 
-export type DisplayMode = 'columns' | 'subtitle' | 'conversation';
+export type DisplayMode = 'columns' | 'conversation';
 
 /** A line shown in the pop-out caption window: English or one of the selected languages. */
 export type PipLine = 'en' | LanguageCode;

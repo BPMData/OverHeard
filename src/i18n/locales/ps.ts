@@ -54,19 +54,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': 'ژباړه نشته',
   'columnsView.translating': 'ژباړل کېږي…',
   'columnsView.nameTranslationWillAppearHere': 'د {name} ژباړه به دلته د هرې جملې په بشپړېدو ښکاره شي.',
-  'subtitleBar.subtitleBarModeActive': 'د سرلیک پټې حالت فعال دی',
-  'subtitleBar.theCompactTwoLineCaption':
-    'د دوو کرښو کوچنۍ سرلیک پټه د پردې په لاندې برخه کې نښتې ده ترڅو سلایډونه یې پر سر کېږدئ یا یې په یوه لامبو وهونکې کړکۍ کې جلا کړئ.',
-  'subtitleBar.closeFloatingWindow': 'لامبو وهونکې کړکۍ وتړئ',
-  'subtitleBar.popOutCaptionsOverSlides': 'سرلیکونه د سلایډونو پر سر جلا کړئ',
-  'subtitleBar.tipResizeOrTileThis': 'لارښوونه: دا کړکۍ د خپلو ښودنې سلایډونو لاندې کوچنۍ یا تنظیم کړئ.',
-  'subtitleBar.recentTranscriptLengthPhrases': 'وروستی لیکنه ({length} جملې)',
-  'subtitleBar.bottomSubtitleBar': 'د لاندې سرلیک پټه',
-  'subtitleBar.listeningForTeacherSpeech': 'د ښوونکي خبرو ته غوږ نیول کېږي…',
-  'subtitleBar.pressStartListeningOrSpacebar': 'د ژوندیو سرلیکونو د ښودلو لپاره اورېدل پیل کړئ (یا Spacebar) ووهئ.',
-  'subtitleBar.translating': 'ژباړل کېږي…',
-  'subtitleBar.translationUnavailable': 'ژباړه نشته',
-  'subtitleBar.nameSubtitleLine': 'د {name} سرلیک کرښه',
   'testInputBar.typeAnEnglishClassroomSentence': 'د ژباړې د چوپ ازموینې لپاره د ټولګي یوه انګلیسي جمله ولیکئ…',
   'testInputBar.translate': 'ژباړه',
   'testInputBar.samples': 'بېلګې:',
@@ -94,7 +81,7 @@ const strings: UiStrings = {
   'aboutModal.clickStartListeningOrPress':
     '<0>اورېدل پیل کړئ</0> کلیک کړئ (یا <1>Space</1> ووهئ) او که وپوښتل شي مایکروفون ته اجازه ورکړئ. ستاسو خبرې په انګلیسي او هره ټاکل شوې ژبه کې ښکاري.',
   'aboutModal.pickAViewOnThe':
-    'په پورتنۍ پټه کې یوه ښودنه وټاکئ: <0>ستنې</0>، <1>سرلیک</1>، <2>لکچر</2> یا <3>خبرې اترې</3> (لاندې وګورئ).',
+    'په پورتنۍ پټه کې یوه ښودنه وټاکئ: <0>ستنې</0>، <1>لکچر</1> یا <2>خبرې اترې</2> (لاندې وګورئ).',
   'aboutModal.wantStudentsToFollowAlong':
     'غواړئ زده کوونکي په خپلو Chromebook یا ټیلیفونونو کې ملګري شي؟ <0>لکچر</0> پرانیزئ او <1>د زده کوونکو کوټه جوړه کړئ</1> کلیک کړئ.',
   'aboutModal.needQuietTestingClickTest':
@@ -103,8 +90,7 @@ const strings: UiStrings = {
     'د پاڼې پته (لکه <0>?langs=es,pt</0>) نښه کړئ ترڅو د بېلابېلو ټولګیو لپاره د ژبو تنظیمات خوندي کړئ.',
   'aboutModal.whichViewShouldIUse': 'کومه ښودنه وکاروم؟',
   'aboutModal.bestForProjectingToThe':
-    'ټول ټولګي ته د ښودلو لپاره غوره ده. <0>ستنې</0> هره ژبه څنګ پر څنګ ښیي (یا یوازې انګلیسي)؛ <1>سرلیک</1> یوه سرلیک پټه ده. <2>سرلیکونه جلا کړئ</2> ورزیات کړئ ترڅو د سلایډونو پر سر ولامبي.',
-  'aboutModal.columnsSubtitle': 'ستنې / سرلیک',
+    'ټول ټولګي ته د ښودلو لپاره غوره ده. <0>ستنې</0> هره ژبه څنګ پر څنګ ښیي (یا یوازې انګلیسي). <1>سرلیکونه جلا کړئ</1> ورزیات کړئ ترڅو د سلایډونو پر سر ولامبي.',
   'aboutModal.keepsARunningTranscriptOf':
     'د درس روانه لیکنه ساتي. یوه <0>د زده کوونکو کوټه</0> پرانیزئ او زده کوونکي یې په خپلو وسیلو کې، هر یو په خپله ژبه، ژوندۍ لولي. نوی ښوونکی له دې ځایه پیل کوي. <1>ټول کنټرولونه وښایاست</1> د لکچر نورې وسیلې ښکاره کوي.',
   'aboutModal.lectureStudentRooms': 'لکچر (+ د زده کوونکو کوټې)',
@@ -137,8 +123,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>لکچر جلا کړئ</0> سرلیکونه پر سر ساتي کله چې په نورو کړکیو کې کار کوي، او <1>JSON صادر کړئ</1> یا <2>په Drive کې خوندي کړئ</2> درس د وروسته بیا لوستلو لپاره ساتي.',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'لنډلارې، متن نښلول او تل پر سر لامبو وهونکي سرلیکونه',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>د Spacebar لنډلار (د ستنو او سرلیک ښودنې):</0> په <1>ستنو</1> یا <2>سرلیک</2> کې، هر وخت (کله چې په متن بکس یا مینو کې نه لیکئ) <3>Space</3> ووهئ ترڅو پیل او درېدل بدل کړئ.',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>د Spacebar لنډلار (د ستنو ښودنه):</0> په <1>ستنو</1> کې، هر وخت (کله چې په متن بکس یا مینو کې نه لیکئ) <2>Space</2> ووهئ ترڅو پیل او درېدل بدل کړئ.',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>Spacebar د خبرو اترو / لکچر په حالت کې:</0> په <1>خبرو اترو</1> کې د <2>د بدلولو لپاره ووهئ (یا Space)</2> نوبت سره، <3>Space</3> د پیل/درېدو پر ځای بل ویونکي ته ځي (او <4>Left Shift</4> / <5>Right Shift</5> ویونکي A یا B ته ټوپ وهي). په <6>لکچر</6> حالت کې د پیل/درېدو تڼۍ وکاروئ.',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -146,14 +132,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>متن نښلول:</0> طلايي <1>متن ونښلوئ</1> تڼۍ بشپړه پاڼه پرانیزي: کیڼ لوري ته یوه پاڼه یا برېښنالیک ونښلوئ او ښي لوري ته ژباړه ولولئ، هر یو د کاپي تڼۍ سره. د بېرته تګ لپاره <2>Esc</2> یا شاته ووهئ.',
   'aboutModal.fixAMisheardLineClick':
-    '<0>غلط اورېدل شوې کرښه سمول:</0> هره بشپړه انګلیسي کرښه (په ستنو، سرلیک، لکچر یا لامبو وهونکې کړکۍ کې) کلیک کړئ ترڅو یې سمه کړئ. مایکروفون د لیکلو پر مهال درېږي. د خوندي کولو لپاره <1>Enter</1> ووهئ یا بهر کلیک کړئ، یا د لغوه کولو لپاره <2>Esc</2>. کرښه یو ځل بیا ژباړل کېږي، نارنجي کېږي او د <3>سم شوی</3> نښه اخلي، او د زده کوونکو په کوټه کې زده کوونکي هم سمون ګوري. ژباړې مستقیم نشي سمېدلی؛ پر ځای یې انګلیسي سمه کړئ.',
+    '<0>غلط اورېدل شوې کرښه سمول:</0> هره بشپړه انګلیسي کرښه (په ستنو، لکچر یا لامبو وهونکې کړکۍ کې) کلیک کړئ ترڅو یې سمه کړئ. مایکروفون د لیکلو پر مهال درېږي. د خوندي کولو لپاره <1>Enter</1> ووهئ یا بهر کلیک کړئ، یا د لغوه کولو لپاره <2>Esc</2>. کرښه یو ځل بیا ژباړل کېږي، نارنجي کېږي او د <3>سم شوی</3> نښه اخلي، او د زده کوونکو په کوټه کې زده کوونکي هم سمون ګوري. ژباړې مستقیم نشي سمېدلی؛ پر ځای یې انګلیسي سمه کړئ.',
   'aboutModal.voicesJsonFilesGoogleDrive': 'غږونه، JSON فایلونه او په Google Drive کې خوندي کول',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>تنظیمات (غږونه او محرمیت) او د لوستلو لپاره کلیک:</0> <1>تنظیمات</1> پرانیزئ (په اصلي پټه، په خبرو اترو او لکچر کې، او د زده کوونکو د کوټې په پاڼو کې د ګیر نښه) ترڅو د <2>انګلیسي</2>، <3>هسپانوي</3> او <4>پرتګالي</4> لپاره د Piper عصبي غږونه د سمدستي اورېدلو سره وټاکئ. په خبرو اترو یا لکچر کې، تنظیمات <5>د لکچر ټول کنټرولونه تل وښایاست</5> هم لري که هېڅکله ساده پټه نه غواړئ. د هرې کرښې د غږولو تڼۍ کلیک کړئ ترڅو له هغه ځایه په لوړ غږ ولولي، یا <6>په لوړ غږ لوستل</6> بدل کړئ. په تنظیماتو کې <7>سفر بیا وګورئ</7> د لومړۍ لیدنې سفر بیا ښیي.',
   'aboutModal.localJsonExportImportBoth':
-    '<0>محلي JSON صادرول او واردول:</0> ښوونکي او زده کوونکي دواړه کولی شي د <1>.json</1> لیکنې صادرې کړي، چې د حالت، کوټې او نېټې له مخې نومول شوې (د بېلګې په توګه <2>overheard_lecture_cs-1_2026-12-03.json</2>). هر وخت یې د ستنو، سرلیک، لکچر یا خبرو اترو له <3>JSON وارد کړئ</3> سره بیا پرانیزئ — Google حساب ته اړتیا نشته.',
+    '<0>محلي JSON صادرول او واردول:</0> ښوونکي او زده کوونکي دواړه کولی شي د <1>.json</1> لیکنې صادرې کړي، چې د حالت، کوټې او نېټې له مخې نومول شوې (د بېلګې په توګه <2>overheard_lecture_cs-1_2026-12-03.json</2>). هر وخت یې د ستنو، لکچر یا خبرو اترو له <3>JSON وارد کړئ</3> سره بیا پرانیزئ — Google حساب ته اړتیا نشته.',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>په Google Drive کې خوندي کول:</0> هر چېرې چې JSON صادرول وي (ستنې، سرلیک، لکچر، خبرې اترې او د زده کوونکي پاڼه)، <1>په Drive کې خوندي کړئ</1> په خپله ستاسو په Drive کې یو <2>OverHeard Saves</2> فولډر جوړوي یا بیا کاروي (یا اجازه درکوي بل فولډر وټاکئ/جوړ کړئ، یو موجود فایل په ځای تازه کړئ، یا نوې کاپي خوندي کړئ). <3>له Drive څخه پرانیزئ</3> د هر JSON واردولو تر څنګ دی. خوندي شوي فایلونه هېڅکله د ښوونکي د کوټې PIN یا د ننوتو معلومات نلري.',
+    '<0>په Google Drive کې خوندي کول:</0> هر چېرې چې JSON صادرول وي (ستنې، لکچر، خبرې اترې او د زده کوونکي پاڼه)، <1>په Drive کې خوندي کړئ</1> په خپله ستاسو په Drive کې یو <2>OverHeard Saves</2> فولډر جوړوي یا بیا کاروي (یا اجازه درکوي بل فولډر وټاکئ/جوړ کړئ، یو موجود فایل په ځای تازه کړئ، یا نوې کاپي خوندي کړئ). <3>له Drive څخه پرانیزئ</3> د هر JSON واردولو تر څنګ دی. خوندي شوي فایلونه هېڅکله د ښوونکي د کوټې PIN یا د ننوتو معلومات نلري.',
   'aboutModal.frequentlyAskedQuestions': 'ډېرې پوښتل کېدونکې پوښتنې',
   'aboutModal.whyIsnTStartListening': 'ولې اورېدل پیل کړئ کار نه کوي یا ولې د براوزر خبرتیا ګورم؟',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -180,7 +166,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'لکچر',
   'conversationMode.conversation': 'خبرې اترې',
   'conversationMode.fullScreenIsUnavailableIn': 'بشپړه پرده په دې براوزر کې شتون نلري.',
-  'conversationMode.subtitle': 'سرلیک',
   'conversationMode.columns': 'ستنې',
   'conversationMode.onDeviceTranslationFailedOnly':
     'په وسیله کې ژباړه ناکامه شوه. «یوازې په دې وسیله کې» هېڅکله آنلاین ژباړونکي نه کاروي، نو دا کرښې بې ژباړې پاتې کېږي.',
@@ -555,7 +540,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'هو',
   'clearTranscriptButton.no': 'نه',
   'displayModeSwitch.columns': 'ستنې',
-  'displayModeSwitch.subtitle': 'سرلیک',
   'displayModeSwitch.lectureConversation': 'لکچر/خبرې اترې',
   'fileMenu.importExportOrClearThe': 'د لکچر لیکنه وارده، صادره یا پاکه کړئ',
   'fileMenu.file': 'فایل',
@@ -963,12 +947,11 @@ const strings: UiStrings = {
   'useCaptionSpeech.onDeviceSpeechNotAvailable': 'د وسیلې دننه خبرې دلته شتون نلري — د Google د خبرو خدمت کارول کېږي.',
   'useCaptionSpeech.offlineNoOnDeviceSpeech': 'آفلاین یاست، او د وسیلې دننه خبرې په دې وسیله کې نه دي نصب شوې.',
   'usePipWindow.floatingPictureInPictureRequires':
-    'لامبو وهونکی Picture-in-Picture د کمپیوټر Chrome یا Edge ته اړتیا لري. د سرلیک حالت وکاروئ یا کړکۍ څنګ پر څنګ کېږدئ.',
+    'لامبو وهونکی Picture-in-Picture د کمپیوټر Chrome یا Edge ته اړتیا لري. پر ځای یې کړکۍ څنګ پر څنګ کېږدئ.',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — ژوندي سرلیکونه',
   'usePipWindow.popOutWindowsAreBlocked':
     'جلا کړکۍ د ځای پر ځای شوو مخکتنو په چوکاټونو کې بندې دي. د سلایډونو پر سر د سرلیکونو د جلا کولو لپاره، په پورتنۍ پټه کې «بشپړ ټب پرانیزئ» کلیک کړئ.',
-  'usePipWindow.couldNotOpenFloatingWindow':
-    'لامبو وهونکې کړکۍ پرانیستل نشوه. د پردې په لاندې برخه کې د سرلیک حالت وازمویئ.',
+  'usePipWindow.couldNotOpenFloatingWindow': 'لامبو وهونکې کړکۍ پرانیستل نشوه. بیا هڅه وکړئ، یا کړکۍ څنګ پر څنګ کېږدئ.',
   'useLectureSpeech.speechRecognitionIsUnavailableIn':
     'د خبرو پېژندنه په دې براوزر کې شتون نلري. تاسو کولی شئ لاندې یوه کرښه ولیکئ.',
   'useLectureSpeech.microphonePermissionIsRequiredYou':

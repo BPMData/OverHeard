@@ -66,21 +66,6 @@ export const ENGLISH_UI = {
   'columnsView.translating': 'Translating…',
   'columnsView.nameTranslationWillAppearHere': '{name} translation will appear here as each sentence completes.',
 
-  // captions/SubtitleBar.tsx
-  'subtitleBar.subtitleBarModeActive': 'Subtitle Bar Mode Active',
-  'subtitleBar.theCompactTwoLineCaption':
-    'The compact two-line caption bar is pinned to the bottom of the screen so you can position slides above it or pop it out into a floating window.',
-  'subtitleBar.closeFloatingWindow': 'Close Floating Window',
-  'subtitleBar.popOutCaptionsOverSlides': 'Pop out captions over slides',
-  'subtitleBar.tipResizeOrTileThis': 'Tip: Resize or tile this window beneath your presentation slides.',
-  'subtitleBar.recentTranscriptLengthPhrases': 'Recent Transcript ({length} phrases)',
-  'subtitleBar.bottomSubtitleBar': 'Bottom Subtitle Bar',
-  'subtitleBar.listeningForTeacherSpeech': 'Listening for teacher speech…',
-  'subtitleBar.pressStartListeningOrSpacebar': 'Press Start Listening (or Spacebar) to show live subtitles.',
-  'subtitleBar.translating': 'Translating…',
-  'subtitleBar.translationUnavailable': 'translation unavailable',
-  'subtitleBar.nameSubtitleLine': '{name} subtitle line',
-
   // captions/TestInputBar.tsx
   'testInputBar.typeAnEnglishClassroomSentence': 'Type an English classroom sentence to test translation silently…',
   'testInputBar.translate': 'Translate',
@@ -112,7 +97,7 @@ export const ENGLISH_UI = {
   'aboutModal.clickStartListeningOrPress':
     'Click <0>Start Listening</0> (or press <1>Space</1>) and allow microphone access if prompted. Your words show up in English and every language you picked.',
   'aboutModal.pickAViewOnThe':
-    'Pick a view on the top bar: <0>Columns</0>, <1>Subtitle</1>, <2>Lecture</2>, or <3>Conversation</3> (see below).',
+    'Pick a view on the top bar: <0>Columns</0>, <1>Lecture</1>, or <2>Conversation</2> (see below).',
   'aboutModal.wantStudentsToFollowAlong':
     'Want students to follow along on their own Chromebooks or phones? Open <0>Lecture</0> and click <1>Create student room</1>.',
   'aboutModal.needQuietTestingClickTest':
@@ -121,8 +106,7 @@ export const ENGLISH_UI = {
     'Bookmark the page URL (like <0>?langs=es,pt</0>) to save language setups for different class periods.',
   'aboutModal.whichViewShouldIUse': 'Which View Should I Use?',
   'aboutModal.bestForProjectingToThe':
-    'Best for projecting to the whole class. <0>Columns</0> puts each language side by side (or English alone); <1>Subtitle</1> is a single caption strip. Add <2>Pop out captions</2> to float them over your slides.',
-  'aboutModal.columnsSubtitle': 'Columns / Subtitle',
+    'Best for projecting to the whole class. <0>Columns</0> puts each language side by side (or English alone). Add <1>Pop out captions</1> to float them over your slides.',
   'aboutModal.keepsARunningTranscriptOf':
     'Keeps a running transcript of the lesson. Open a <0>student room</0> and students read it live on their own devices, each in their own language. A new teacher starts here. <1>Show all controls</1> reveals the rest of the lecture tools.',
   'aboutModal.lectureStudentRooms': 'Lecture (+ student rooms)',
@@ -155,8 +139,8 @@ export const ENGLISH_UI = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>Pop out lecture</0> keeps the captions on top while they work in other windows, and <1>Export JSON</1> or <2>Save to Drive</2> keeps the lesson to read again later.',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'Shortcuts, Paste Text & Always-On-Top Floating Captions',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>Spacebar Shortcut (Columns & Subtitle views):</0> In <1>Columns</1> or <2>Subtitle</2>, press <3>Space</3> anytime (when not typing in a text box or menu) to toggle Start and Pause.',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>Spacebar Shortcut (Columns view):</0> In <1>Columns</1>, press <2>Space</2> anytime (when not typing in a text box or menu) to toggle Start and Pause.',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>Spacebar in Conversation / Lecture Mode:</0> In <1>Conversation</1> with <2>Tap to switch (or Space)</2> turn-taking, <3>Space</3> switches to the next speaker instead of toggling Start/Pause (and <4>Left Shift</4> / <5>Right Shift</5> jumps to Speaker A or B). In <6>Lecture</6> mode, use the Start/Pause button.',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -164,14 +148,14 @@ export const ENGLISH_UI = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>Paste Text:</0> The gold <1>Paste text</1> button opens a full page: paste a handout or an email on the left and read the translation on the right, each with a Copy button. Press <2>Esc</2> or Back to return.',
   'aboutModal.fixAMisheardLineClick':
-    "<0>Fix a Misheard Line:</0> Click any finished English line (in Columns, Subtitle, Lecture, or the floating window) to correct it. The microphone pauses while you type. Press <1>Enter</1> or click away to save, or <2>Esc</2> to cancel. The line is translated again once, turns orange with an <3>edited</3> tag, and in a student room the students see the correction too. Translations can't be edited directly; fix the English instead.",
+    "<0>Fix a Misheard Line:</0> Click any finished English line (in Columns, Lecture, or the floating window) to correct it. The microphone pauses while you type. Press <1>Enter</1> or click away to save, or <2>Esc</2> to cancel. The line is translated again once, turns orange with an <3>edited</3> tag, and in a student room the students see the correction too. Translations can't be edited directly; fix the English instead.",
   'aboutModal.voicesJsonFilesGoogleDrive': 'Voices, JSON Files & Google Drive Saves',
   'aboutModal.settingsVoicesPrivacyClickTo':
     "<0>Settings (Voices & Privacy) & Click-to-Read:</0> Open <1>Settings</1> (gear icon on the main bar, in Conversation and Lecture, and on Student room pages) to pick default Piper neural voices for <2>English</2>, <3>Spanish</3>, and <4>Portuguese</4> with instant audio previews. In Conversation or Lecture, Settings also has <5>Always show all lecture controls</5> if you never want the simple lecture toolbar. Click any line's play button to read aloud from there, or toggle <6>Read aloud</6>. <7>Replay tour</7> in Settings shows the first-visit tour again.",
   'aboutModal.localJsonExportImportBoth':
-    '<0>Local JSON Export & Import:</0> Both teachers and students can export portable <1>.json</1> transcripts, named by mode, room and date (for example <2>overheard_lecture_cs-1_2026-12-03.json</2>). Re-open them anytime via <3>Import JSON</3> in Columns, Subtitle, Lecture, or Conversation — no Google account required.',
+    '<0>Local JSON Export & Import:</0> Both teachers and students can export portable <1>.json</1> transcripts, named by mode, room and date (for example <2>overheard_lecture_cs-1_2026-12-03.json</2>). Re-open them anytime via <3>Import JSON</3> in Columns, Lecture, or Conversation — no Google account required.',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>Google Drive Saves:</0> Everywhere Export JSON is (Columns, Subtitle, Lecture, Conversation, and the student page), <1>Save to Drive</1> automatically creates or reuses an <2>OverHeard Saves</2> folder in your Drive (or lets you pick/create another folder, update an existing file in place, or save a new copy). <3>Open from Drive</3> sits beside every Import JSON. Saved files never contain teacher room PINs or credentials.',
+    '<0>Google Drive Saves:</0> Everywhere Export JSON is (Columns, Lecture, Conversation, and the student page), <1>Save to Drive</1> automatically creates or reuses an <2>OverHeard Saves</2> folder in your Drive (or lets you pick/create another folder, update an existing file in place, or save a new copy). <3>Open from Drive</3> sits beside every Import JSON. Saved files never contain teacher room PINs or credentials.',
   'aboutModal.frequentlyAskedQuestions': 'Frequently Asked Questions',
   'aboutModal.whyIsnTStartListening': "Why isn't Start Listening working or why do I see a browser warning?",
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -200,7 +184,6 @@ export const ENGLISH_UI = {
   'conversationMode.lecture': 'Lecture',
   'conversationMode.conversation': 'Conversation',
   'conversationMode.fullScreenIsUnavailableIn': 'Full screen is unavailable in this browser.',
-  'conversationMode.subtitle': 'Subtitle',
   'conversationMode.columns': 'Columns',
   'conversationMode.onDeviceTranslationFailedOnly':
     'On-device translation failed. “Only on this device” never uses online translators, so these lines stay untranslated.',
@@ -610,7 +593,6 @@ export const ENGLISH_UI = {
 
   // header/DisplayModeSwitch.tsx
   'displayModeSwitch.columns': 'Columns',
-  'displayModeSwitch.subtitle': 'Subtitle',
   'displayModeSwitch.lectureConversation': 'Lecture/Conversation',
 
   // header/FileMenu.tsx
@@ -1071,12 +1053,11 @@ export const ENGLISH_UI = {
 
   // pip/usePipWindow.ts
   'usePipWindow.floatingPictureInPictureRequires':
-    'Floating Picture-in-Picture requires desktop Chrome or Edge. Use Subtitle Mode or tile windows side-by-side.',
+    'Floating Picture-in-Picture requires desktop Chrome or Edge. Try tiling windows side-by-side instead.',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — Live Captions',
   'usePipWindow.popOutWindowsAreBlocked':
     'Pop-out windows are blocked inside embedded preview frames. Click "Open Full Tab" in the top banner to pop out captions over slides.',
-  'usePipWindow.couldNotOpenFloatingWindow':
-    'Could not open floating window. Try Subtitle Mode at the bottom of the screen.',
+  'usePipWindow.couldNotOpenFloatingWindow': 'Could not open floating window. Try again, or tile windows side-by-side.',
 
   // conversation/useLectureSpeech.ts
   'useLectureSpeech.speechRecognitionIsUnavailableIn':

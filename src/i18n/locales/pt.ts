@@ -54,20 +54,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': 'tradução indisponível',
   'columnsView.translating': 'Traduzindo…',
   'columnsView.nameTranslationWillAppearHere': 'A tradução em {name} vai aparecer aqui ao fim de cada frase.',
-  'subtitleBar.subtitleBarModeActive': 'Modo barra de legendas ativo',
-  'subtitleBar.theCompactTwoLineCaption':
-    'A barra compacta de legendas em duas linhas fica fixa na parte de baixo da tela, para você colocar os slides acima dela ou destacá-la em uma janela flutuante.',
-  'subtitleBar.closeFloatingWindow': 'Fechar janela flutuante',
-  'subtitleBar.popOutCaptionsOverSlides': 'Legendas flutuantes sobre os slides',
-  'subtitleBar.tipResizeOrTileThis': 'Dica: redimensione esta janela ou coloque-a abaixo dos seus slides.',
-  'subtitleBar.recentTranscriptLengthPhrases': 'Transcrição recente ({length} frases)',
-  'subtitleBar.bottomSubtitleBar': 'Barra de legendas inferior',
-  'subtitleBar.listeningForTeacherSpeech': 'Ouvindo a fala do professor…',
-  'subtitleBar.pressStartListeningOrSpacebar':
-    'Pressione Começar a ouvir (ou a barra de espaço) para mostrar as legendas ao vivo.',
-  'subtitleBar.translating': 'Traduzindo…',
-  'subtitleBar.translationUnavailable': 'tradução indisponível',
-  'subtitleBar.nameSubtitleLine': 'Linha de legenda em {name}',
   'testInputBar.typeAnEnglishClassroomSentence':
     'Digite uma frase de aula em inglês para testar a tradução em silêncio…',
   'testInputBar.translate': 'Traduzir',
@@ -97,7 +83,7 @@ const strings: UiStrings = {
   'aboutModal.clickStartListeningOrPress':
     'Clique em <0>Começar a ouvir</0> (ou pressione <1>Espaço</1>) e permita o microfone se for pedido. Suas palavras aparecem em inglês e em cada idioma escolhido.',
   'aboutModal.pickAViewOnThe':
-    'Escolha uma visualização na barra superior: <0>Colunas</0>, <1>Legendas</1>, <2>Aula</2> ou <3>Conversa</3> (veja abaixo).',
+    'Escolha uma visualização na barra superior: <0>Colunas</0>, <1>Aula</1> ou <2>Conversa</2> (veja abaixo).',
   'aboutModal.wantStudentsToFollowAlong':
     'Quer que os alunos acompanhem nos próprios Chromebooks ou celulares? Abra <0>Aula</0> e clique em <1>Criar sala de alunos</1>.',
   'aboutModal.needQuietTestingClickTest':
@@ -106,8 +92,7 @@ const strings: UiStrings = {
     'Salve o endereço da página nos favoritos (como <0>?langs=es,pt</0>) para guardar a configuração de idiomas de cada turma.',
   'aboutModal.whichViewShouldIUse': 'Qual visualização devo usar?',
   'aboutModal.bestForProjectingToThe':
-    'A melhor para projetar para a turma toda. <0>Colunas</0> põe cada idioma lado a lado (ou só o inglês); <1>Legendas</1> é uma única faixa de legendas. Use <2>Legendas flutuantes</2> para colocá-las sobre os slides.',
-  'aboutModal.columnsSubtitle': 'Colunas / Legendas',
+    'A melhor para projetar para a turma toda. <0>Colunas</0> põe cada idioma lado a lado (ou só o inglês). Use <1>Legendas flutuantes</1> para colocá-las sobre os slides.',
   'aboutModal.keepsARunningTranscriptOf':
     'Mantém uma transcrição contínua da aula. Abra uma <0>sala de alunos</0> e os alunos a leem ao vivo nos próprios dispositivos, cada um no seu idioma. Um professor novo começa aqui. <1>Mostrar todos os controles</1> mostra o resto das ferramentas da aula.',
   'aboutModal.lectureStudentRooms': 'Aula (+ salas de alunos)',
@@ -140,8 +125,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>Janela flutuante da aula</0> mantém as legendas por cima enquanto eles trabalham em outras janelas, e <1>Exportar JSON</1> ou <2>Salvar no Drive</2> guarda a aula para ler de novo depois.',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'Atalhos, Colar texto e legendas flutuantes sempre visíveis',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>Atalho da barra de espaço (visualizações Colunas e Legendas):</0> Em <1>Colunas</1> ou <2>Legendas</2>, pressione <3>Espaço</3> a qualquer momento (quando não estiver digitando em uma caixa de texto ou menu) para alternar entre Começar e Pausar.',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>Atalho da barra de espaço (visualização Colunas):</0> Em <1>Colunas</1>, pressione <2>Espaço</2> a qualquer momento (quando não estiver digitando em uma caixa de texto ou menu) para alternar entre Começar e Pausar.',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>Barra de espaço nos modos Conversa / Aula:</0> Em <1>Conversa</1> com turnos de <2>Tocar para trocar (ou Espaço)</2>, <3>Espaço</3> passa para o próximo falante em vez de alternar Começar/Pausar (e <4>Shift esquerdo</4> / <5>Shift direito</5> pula para o falante A ou B). No modo <6>Aula</6>, use o botão Começar/Pausar.',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -149,14 +134,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>Colar texto:</0> O botão dourado <1>Colar texto</1> abre uma página inteira: cole um material ou um e-mail à esquerda e leia a tradução à direita, cada um com um botão Copiar. Pressione <2>Esc</2> ou Voltar para retornar.',
   'aboutModal.fixAMisheardLineClick':
-    '<0>Corrigir uma linha mal ouvida:</0> Clique em qualquer linha em inglês já terminada (em Colunas, Legendas, Aula ou na janela flutuante) para corrigi-la. O microfone pausa enquanto você digita. Pressione <1>Enter</1> ou clique fora para salvar, ou <2>Esc</2> para cancelar. A linha é traduzida de novo uma vez, fica laranja com a etiqueta <3>editada</3> e, em uma sala de alunos, os alunos também veem a correção. As traduções não podem ser editadas diretamente; corrija o inglês.',
+    '<0>Corrigir uma linha mal ouvida:</0> Clique em qualquer linha em inglês já terminada (em Colunas, Aula ou na janela flutuante) para corrigi-la. O microfone pausa enquanto você digita. Pressione <1>Enter</1> ou clique fora para salvar, ou <2>Esc</2> para cancelar. A linha é traduzida de novo uma vez, fica laranja com a etiqueta <3>editada</3> e, em uma sala de alunos, os alunos também veem a correção. As traduções não podem ser editadas diretamente; corrija o inglês.',
   'aboutModal.voicesJsonFilesGoogleDrive': 'Vozes, arquivos JSON e salvamento no Google Drive',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>Configurações (vozes e privacidade) e leitura com um clique:</0> Abra <1>Configurações</1> (o ícone de engrenagem na barra principal, em Conversa e Aula, e nas páginas de sala de alunos) para escolher as vozes neurais Piper padrão para <2>inglês</2>, <3>espanhol</3> e <4>português</4> com prévia de áudio na hora. Em Conversa ou Aula, Configurações também tem <5>Sempre mostrar todos os controles da aula</5> se você nunca quiser a barra simples da aula. Clique no botão de reproduzir de qualquer linha para ler em voz alta a partir dali, ou ative <6>Ler em voz alta</6>. <7>Repetir o tour</7> em Configurações mostra de novo o tour da primeira visita.',
   'aboutModal.localJsonExportImportBoth':
-    '<0>Exportar e importar JSON localmente:</0> Professores e alunos podem exportar transcrições <1>.json</1> portáteis, com nome pelo modo, sala e data (por exemplo <2>overheard_lecture_cs-1_2026-12-03.json</2>). Reabra quando quiser com <3>Importar JSON</3> em Colunas, Legendas, Aula ou Conversa; não precisa de conta do Google.',
+    '<0>Exportar e importar JSON localmente:</0> Professores e alunos podem exportar transcrições <1>.json</1> portáteis, com nome pelo modo, sala e data (por exemplo <2>overheard_lecture_cs-1_2026-12-03.json</2>). Reabra quando quiser com <3>Importar JSON</3> em Colunas, Aula ou Conversa; não precisa de conta do Google.',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>Salvar no Google Drive:</0> Em todo lugar onde há Exportar JSON (Colunas, Legendas, Aula, Conversa e a página do aluno), <1>Salvar no Drive</1> cria ou reutiliza automaticamente uma pasta <2>OverHeard Saves</2> no seu Drive (ou deixa você escolher ou criar outra pasta, atualizar um arquivo existente ou salvar uma nova cópia). <3>Abrir do Drive</3> fica ao lado de cada Importar JSON. Os arquivos salvos nunca contêm PINs de sala nem credenciais.',
+    '<0>Salvar no Google Drive:</0> Em todo lugar onde há Exportar JSON (Colunas, Aula, Conversa e a página do aluno), <1>Salvar no Drive</1> cria ou reutiliza automaticamente uma pasta <2>OverHeard Saves</2> no seu Drive (ou deixa você escolher ou criar outra pasta, atualizar um arquivo existente ou salvar uma nova cópia). <3>Abrir do Drive</3> fica ao lado de cada Importar JSON. Os arquivos salvos nunca contêm PINs de sala nem credenciais.',
   'aboutModal.frequentlyAskedQuestions': 'Perguntas frequentes',
   'aboutModal.whyIsnTStartListening': 'Por que Começar a ouvir não funciona ou por que vejo um aviso do navegador?',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -183,7 +168,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'Aula',
   'conversationMode.conversation': 'Conversa',
   'conversationMode.fullScreenIsUnavailableIn': 'A tela cheia não está disponível neste navegador.',
-  'conversationMode.subtitle': 'Legendas',
   'conversationMode.columns': 'Colunas',
   'conversationMode.onDeviceTranslationFailedOnly':
     'A tradução no dispositivo falhou. "Só neste dispositivo" nunca usa tradutores online, então estas linhas ficam sem tradução.',
@@ -564,7 +548,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'Sim',
   'clearTranscriptButton.no': 'Não',
   'displayModeSwitch.columns': 'Colunas',
-  'displayModeSwitch.subtitle': 'Legendas',
   'displayModeSwitch.lectureConversation': 'Aula/Conversa',
   'fileMenu.importExportOrClearThe': 'Importar, exportar ou limpar a transcrição da aula',
   'fileMenu.file': 'Arquivo',
@@ -983,12 +966,12 @@ const strings: UiStrings = {
   'useCaptionSpeech.offlineNoOnDeviceSpeech':
     'Sem internet, e a fala no dispositivo não está instalada neste dispositivo.',
   'usePipWindow.floatingPictureInPictureRequires':
-    'A janela flutuante (Picture-in-Picture) precisa do Chrome ou Edge no computador. Use o modo Legendas ou coloque as janelas lado a lado.',
+    'A janela flutuante (Picture-in-Picture) precisa do Chrome ou Edge no computador. Coloque as janelas lado a lado.',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — Legendas ao vivo',
   'usePipWindow.popOutWindowsAreBlocked':
     'As janelas flutuantes são bloqueadas dentro de quadros de pré-visualização incorporados. Clique em "Abrir em aba inteira" no aviso de cima para pôr as legendas por cima dos slides.',
   'usePipWindow.couldNotOpenFloatingWindow':
-    'Não foi possível abrir a janela flutuante. Experimente o modo Legendas, na parte de baixo da tela.',
+    'Não foi possível abrir a janela flutuante. Tente de novo ou coloque as janelas lado a lado.',
   'useLectureSpeech.speechRecognitionIsUnavailableIn':
     'O reconhecimento de fala não está disponível neste navegador. Você pode digitar uma linha abaixo.',
   'useLectureSpeech.microphonePermissionIsRequiredYou':

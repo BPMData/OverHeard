@@ -13,7 +13,7 @@ interface Options {
 }
 
 /**
- * Offers, once, to copy the lines said in Columns or Subtitle view into Lecture. Nothing comes
+ * Offers, once, to copy the lines said in Columns view into Lecture. Nothing comes
  * over on its own, so an unrelated earlier session never lands in front of students. Bringing the
  * lines over, dismissing the offer, or starting the lecture all settle those lines; only lines said
  * after that are offered next time.

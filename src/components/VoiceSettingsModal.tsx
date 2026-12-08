@@ -304,7 +304,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                           ariaLabel={ui('voiceSettingsModal.defaultLanguageVoice', { language: name })}
                           value={selectedVoiceId}
                           savedModelIds={savedModels}
-                          className={`rounded-[2px] border px-2.5 py-1.5 text-xs font-medium outline-none cursor-pointer [&>option]:text-[#0F172A] ${
+                          className={`rounded-[2px] border px-2.5 py-1.5 text-xs font-medium outline-none cursor-pointer ${
                             darkMode
                               ? 'border-[#2B3952] bg-[#111827] text-[#F8FAFC]'
                               : 'border-[#CBD5E1] bg-white text-slate-900'

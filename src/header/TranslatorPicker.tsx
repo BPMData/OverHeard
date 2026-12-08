@@ -113,7 +113,7 @@ export function TranslatorPicker({
             prepareOnDeviceTranslators(selectedLangs, reportPack);
           }
         }}
-        className="oh-fit-select bg-transparent font-semibold rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-[#5843A5] dark:focus-visible:ring-[#A78BFA] cursor-pointer text-[#0F172A] dark:text-[#F8FAFC] [&>option]:text-[#0F172A]"
+        className="oh-fit-select bg-transparent font-semibold rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-[#5843A5] dark:focus-visible:ring-[#A78BFA] cursor-pointer text-[#0F172A] dark:text-[#F8FAFC]"
       >
         <option value="auto" title={tip('auto')}>
           {onDeviceSupported
