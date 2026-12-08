@@ -103,7 +103,7 @@ export function SubtitleBar({
                 <span className="font-mono text-[#64748B] dark:text-[#94A3B8] shrink-0">[{seg.timestamp}]</span>
                 <span
                   lang="en"
-                  className={`flex-1 min-w-0 font-medium ${
+                  className={`flex-1 min-w-0 [overflow-wrap:anywhere] font-medium ${
                     seg.edited ? 'text-amber-700 dark:text-orange-300' : 'text-[#0F172A] dark:text-[#F8FAFC]'
                   }`}
                 >
@@ -115,7 +115,9 @@ export function SubtitleBar({
                 <span
                   dir={LANGUAGE_MAP[activeSubtitleLang].dir}
                   lang={activeSubtitleLang}
-                  className="text-[#5843A5] dark:text-[#C4B5FD]"
+                  // Shares the row with the English. Without flex-1, a long translation took its full
+                  // width and squeezed the English down to one word per line.
+                  className="flex-1 min-w-0 [overflow-wrap:anywhere] text-[#5843A5] dark:text-[#C4B5FD]"
                 >
                   →{' '}
                   <ReadOnlyCaption active={Boolean(onEditSegment)}>
