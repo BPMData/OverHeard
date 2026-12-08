@@ -908,6 +908,13 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'Cần gì cứ hỏi Trợ giúp',
   'teacherSteps.thisButtonAvailableFromAll':
     'Nút này có ở mọi chế độ xem và mở hướng dẫn đầy đủ về các tính năng của OverHeard. Bạn có thể xem lại phần hướng dẫn này bất cứ lúc nào từ hướng dẫn hoặc từ Cài đặt!',
+  'teacherSteps.pickALanguageForTranslation': 'Chọn một ngôn ngữ để dịch',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Chọn một ngôn ngữ để dịch trực tiếp. Chạm vào để chọn ngôn ngữ khác.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Chạm vào nút này và bắt đầu nói! Lời bạn nói sẽ được chép lại bằng tiếng Anh trong khi bản dịch tự động hiện ra. Nhấn giữ để chuyển sang Bài giảng hoặc Hội thoại.',
+  'teacherSteps.replayThisTourAnytime':
+    'Xem lại chuyến tham quan này bất cứ lúc nào từ hướng dẫn hoặc từ trang Cài đặt!',
   'teacherSteps.listenTitle': 'Bắt đầu nghe',
   'teacherSteps.viewsTitle': 'Ba cách hiện phụ đề',
   'teacherSteps.popOutTitle': 'Phụ đề nổi',
@@ -915,17 +922,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'Bài giảng',
   'teacherSteps.lectureFileTitle': 'Sau giờ học',
   'teacherSteps.conversationTitle': 'Hội thoại',
-  'teacherSteps.phoneWelcomeTitle': 'Chào mừng đến với OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard biến lời bạn nói thành phụ đề trực tiếp bằng ngôn ngữ khác. Đây là 4 điều cần biết.',
-  'teacherSteps.phoneLanguageTitle': 'Chọn một ngôn ngữ',
-  'teacherSteps.phoneLanguageBody': 'Lời bạn được dịch sang ngôn ngữ này. Chạm vào để chọn ngôn ngữ khác.',
-  'teacherSteps.phoneMicTitle': 'Chạm để nói',
-  'teacherSteps.phoneMicBody': 'Chạm nút lớn để bắt đầu hoặc dừng. Nhấn giữ để chuyển sang Bài giảng hoặc Hội thoại.',
-  'teacherSteps.phonePasteTitle': 'Dán văn bản',
-  'teacherSteps.phonePasteBody': 'Dán bất kỳ văn bản nào để dịch và nghe đọc to.',
-  'teacherSteps.phoneSettingsTitle': 'Cài đặt và thêm',
-  'teacherSteps.phoneSettingsBody': 'Cỡ chữ, chế độ tối, lưu, trợ giúp và Xem lại giới thiệu đều ở đây.',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> âm thanh và bản dịch văn bản đầy đủ',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> âm thanh tiếng Anh kèm bản dịch văn bản',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> chỉ tiếng Anh',

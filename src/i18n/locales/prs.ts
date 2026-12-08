@@ -909,6 +909,13 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'کمک، همهٔ چیزی است که لازم دارید',
   'teacherSteps.thisButtonAvailableFromAll':
     'این دکمه که در همهٔ نماها هست، راهنمای کامل ویژگی‌های OverHeard را باز می‌کند. این معرفی را هر وقت خواستید از راهنما یا از تنظیمات دوباره ببینید!',
+  'teacherSteps.pickALanguageForTranslation': 'یک زبان را برای ترجمه انتخاب کنید',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'یک زبان را برای ترجمهٔ زنده انتخاب کنید. برای انتخاب زبان دیگر روی آن بزنید.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'این دکمه را بزنید و شروع به صحبت کنید! سخنان شما به انگلیسی نوشته می‌شود و ترجمه‌ها خودکار نمایش داده می‌شوند. برای رفتن به درس یا گفتگو آن را نگه دارید.',
+  'teacherSteps.replayThisTourAnytime':
+    'این راهنمای گام‌به‌گام را هر وقت خواستید از رهنما یا از صفحهٔ تنظیمات دوباره ببینید!',
   'teacherSteps.listenTitle': 'شروع شنیدن',
   'teacherSteps.viewsTitle': 'سه راه نشان دادن زیرنویس',
   'teacherSteps.popOutTitle': 'جدا کردن زیرنویس',
@@ -916,17 +923,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'لکچر',
   'teacherSteps.lectureFileTitle': 'بعد از صنف',
   'teacherSteps.conversationTitle': 'گفتگو',
-  'teacherSteps.phoneWelcomeTitle': 'به OverHeard خوش آمدید',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard گفته‌های شما را به زیرنویس زنده به زبان دیگر تبدیل می‌کند. این ۴ چیز را بدانید.',
-  'teacherSteps.phoneLanguageTitle': 'انتخاب زبان',
-  'teacherSteps.phoneLanguageBody': 'گفته‌های شما به این زبان ترجمه می‌شود. برای انتخاب زبان دیگر روی آن بزنید.',
-  'teacherSteps.phoneMicTitle': 'بزنید و صحبت کنید',
-  'teacherSteps.phoneMicBody': 'برای شروع یا توقف دکمهٔ بزرگ را بزنید. برای رفتن به لکچر یا گفتگو آن را نگه دارید.',
-  'teacherSteps.phonePasteTitle': 'چسپاندن متن',
-  'teacherSteps.phonePasteBody': 'هر متنی را بچسپانید تا ترجمه و بلند خوانده شود.',
-  'teacherSteps.phoneSettingsTitle': 'تنظیمات و بیشتر',
-  'teacherSteps.phoneSettingsBody': 'اندازهٔ متن، حالت تاریک، ذخیره، کمک و دیدن دوبارهٔ گشت همه این‌جا هستند.',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> ترجمهٔ کامل صوتی و متنی',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> صدای انگلیسی با ترجمهٔ متنی',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> فقط انگلیسی',

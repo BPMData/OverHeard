@@ -940,6 +940,13 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'L’aide, c’est tout ce qu’il vous faut',
   'teacherSteps.thisButtonAvailableFromAll':
     'Ce bouton, présent dans toutes les vues, ouvre le guide complet des fonctions d’OverHeard. Relancez cette visite quand vous voulez depuis le guide ou depuis les Paramètres !',
+  'teacherSteps.pickALanguageForTranslation': 'Choisissez une langue de traduction',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Choisissez une langue pour la traduction en direct. Touchez-la pour en choisir une autre.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Touchez ce bouton et commencez à parler ! Vos paroles seront transcrites en anglais pendant que les traductions s’affichent automatiquement. Maintenez-le appuyé pour passer en mode Cours ou Conversation.',
+  'teacherSteps.replayThisTourAnytime':
+    'Relancez cette visite à tout moment depuis le guide ou depuis la page Paramètres !',
   'teacherSteps.listenTitle': 'Commencer l’écoute',
   'teacherSteps.viewsTitle': 'Trois façons d’afficher les sous-titres',
   'teacherSteps.popOutTitle': 'Sous-titres flottants',
@@ -947,20 +954,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'Cours',
   'teacherSteps.lectureFileTitle': 'Après le cours',
   'teacherSteps.conversationTitle': 'Conversation',
-  'teacherSteps.phoneWelcomeTitle': 'Bienvenue dans OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard transforme ce que vous dites en sous-titres en direct dans une autre langue. Voici les 4 choses à savoir.',
-  'teacherSteps.phoneLanguageTitle': 'Choisir une langue',
-  'teacherSteps.phoneLanguageBody':
-    'Vos paroles sont traduites dans cette langue. Touchez-la pour en choisir une autre.',
-  'teacherSteps.phoneMicTitle': 'Touchez pour parler',
-  'teacherSteps.phoneMicBody':
-    'Touchez le gros bouton pour commencer ou arrêter. Maintenez-le pour passer à Cours ou Conv.',
-  'teacherSteps.phonePasteTitle': 'Coller du texte',
-  'teacherSteps.phonePasteBody': 'Collez n’importe quel texte pour le traduire et l’écouter à voix haute.',
-  'teacherSteps.phoneSettingsTitle': 'Paramètres et plus',
-  'teacherSteps.phoneSettingsBody':
-    'Taille du texte, mode sombre, enregistrement, aide et Revoir la visite se trouvent ici.',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1 :</0> audio et traduction écrite complets',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2 :</0> audio en anglais avec traduction écrite',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3 :</0> anglais uniquement',

@@ -911,6 +911,12 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'مدد ہی کافی ہے',
   'teacherSteps.thisButtonAvailableFromAll':
     'یہ بٹن، جو ہر منظر میں موجود ہے، OverHeard کی خصوصیات کی مکمل گائیڈ کھولتا ہے۔ یہ ٹور کبھی بھی گائیڈ یا سیٹنگز سے دوبارہ چلائیں!',
+  'teacherSteps.pickALanguageForTranslation': 'ترجمے کے لیے ایک زبان چنیں',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'براہِ راست ترجمے کے لیے ایک زبان چنیں۔ دوسری زبان چننے کے لیے اس پر ٹیپ کریں۔',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'یہ بٹن ٹیپ کریں اور بولنا شروع کریں! آپ کے الفاظ انگریزی میں لکھے جائیں گے اور ترجمے خود بخود نظر آئیں گے۔ لیکچر یا گفتگو پر جانے کے لیے اسے دبا کر رکھیں۔',
+  'teacherSteps.replayThisTourAnytime': 'یہ ٹور کسی بھی وقت گائیڈ سے یا سیٹنگز کے صفحے سے دوبارہ دیکھیں!',
   'teacherSteps.listenTitle': 'سننا شروع کریں',
   'teacherSteps.viewsTitle': 'کیپشن دکھانے کے تین طریقے',
   'teacherSteps.popOutTitle': 'کیپشن الگ کریں',
@@ -918,18 +924,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'لیکچر',
   'teacherSteps.lectureFileTitle': 'کلاس کے بعد',
   'teacherSteps.conversationTitle': 'گفتگو',
-  'teacherSteps.phoneWelcomeTitle': 'OverHeard میں خوش آمدید',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard آپ کی بات کو دوسری زبان میں لائیو کیپشن میں بدلتا ہے۔ یہ 4 باتیں جاننے کے قابل ہیں۔',
-  'teacherSteps.phoneLanguageTitle': 'زبان چنیں',
-  'teacherSteps.phoneLanguageBody': 'آپ کے الفاظ کا اس زبان میں ترجمہ ہوتا ہے۔ دوسری چننے کے لیے اس پر ٹیپ کریں۔',
-  'teacherSteps.phoneMicTitle': 'بولنے کے لیے ٹیپ کریں',
-  'teacherSteps.phoneMicBody':
-    'شروع کرنے یا روکنے کے لیے بڑا بٹن ٹیپ کریں۔ لیکچر یا بات پر جانے کے لیے اسے دبا کر رکھیں۔',
-  'teacherSteps.phonePasteTitle': 'متن پیسٹ کریں',
-  'teacherSteps.phonePasteBody': 'کوئی بھی متن پیسٹ کریں تاکہ اس کا ترجمہ ہو اور وہ بلند آواز سے پڑھا جائے۔',
-  'teacherSteps.phoneSettingsTitle': 'سیٹنگز اور مزید',
-  'teacherSteps.phoneSettingsBody': 'متن کا سائز، ڈارک موڈ، محفوظ کرنا، مدد، اور ٹور دوبارہ دیکھیں، سب یہاں ہیں۔',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> مکمل آڈیو اور تحریری ترجمے',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> تحریری ترجموں کے ساتھ انگریزی آڈیو',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> صرف انگریزی',

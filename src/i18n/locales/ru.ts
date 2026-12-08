@@ -927,6 +927,13 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'Помощь — всё, что нужно',
   'teacherSteps.thisButtonAvailableFromAll':
     'Эта кнопка есть во всех видах и открывает полное руководство по функциям OverHeard. Повторить эту экскурсию можно в любой момент из руководства или из настроек!',
+  'teacherSteps.pickALanguageForTranslation': 'Выберите язык перевода',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Выберите язык для перевода в реальном времени. Нажмите на него, чтобы выбрать другой.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Нажмите эту кнопку и начните говорить! Ваша речь будет записываться на английском, а переводы появятся автоматически. Нажмите и удерживайте, чтобы перейти в режим лекции или беседы.',
+  'teacherSteps.replayThisTourAnytime':
+    'Пройдите этот тур заново в любое время из руководства или со страницы настроек!',
   'teacherSteps.listenTitle': 'Начать слушать',
   'teacherSteps.viewsTitle': 'Три способа показать субтитры',
   'teacherSteps.popOutTitle': 'Вынести субтитры',
@@ -934,19 +941,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'Лекция',
   'teacherSteps.lectureFileTitle': 'После урока',
   'teacherSteps.conversationTitle': 'Разговор',
-  'teacherSteps.phoneWelcomeTitle': 'Добро пожаловать в OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard превращает вашу речь в живые субтитры на другом языке. Вот 4 вещи, которые стоит знать.',
-  'teacherSteps.phoneLanguageTitle': 'Выберите язык',
-  'teacherSteps.phoneLanguageBody': 'Ваши слова переводятся на этот язык. Нажмите, чтобы выбрать другой.',
-  'teacherSteps.phoneMicTitle': 'Нажмите и говорите',
-  'teacherSteps.phoneMicBody':
-    'Нажмите большую кнопку, чтобы начать или остановить. Удерживайте её, чтобы перейти в «Лекцию» или «Разговор».',
-  'teacherSteps.phonePasteTitle': 'Вставить текст',
-  'teacherSteps.phonePasteBody': 'Вставьте любой текст, чтобы перевести его и прослушать.',
-  'teacherSteps.phoneSettingsTitle': 'Настройки и другое',
-  'teacherSteps.phoneSettingsBody':
-    'Размер текста, тёмная тема, сохранение, справка и «Показать обзор снова» — всё здесь.',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> полный звук и текстовые переводы',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> английский звук с текстовыми переводами',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> только английский',

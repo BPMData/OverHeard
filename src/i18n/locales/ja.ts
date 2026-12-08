@@ -909,6 +909,11 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': '困ったらヘルプ',
   'teacherSteps.thisButtonAvailableFromAll':
     'このボタンはどのビューにもあり、OverHeard の機能の詳しいガイドを開きます。このツアーはガイドや設定からいつでももう一度見られます！',
+  'teacherSteps.pickALanguageForTranslation': '翻訳する言語を選ぶ',
+  'teacherSteps.chooseALanguageForLiveTranslation': 'ライブ翻訳の言語を選びます。タップすると別の言語を選べます。',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'このボタンをタップして話し始めましょう！話した言葉は英語で文字起こしされ、翻訳が自動で表示されます。長押しすると講義または会話に切り替えられます。',
+  'teacherSteps.replayThisTourAnytime': 'このツアーはガイドや設定ページからいつでも見直せます！',
   'teacherSteps.listenTitle': '聞き取り開始',
   'teacherSteps.viewsTitle': '字幕を表示する 3 つの方法',
   'teacherSteps.popOutTitle': '字幕をポップアウト',
@@ -916,18 +921,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': '講義',
   'teacherSteps.lectureFileTitle': '授業の後',
   'teacherSteps.conversationTitle': '会話',
-  'teacherSteps.phoneWelcomeTitle': 'OverHeard へようこそ',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard は話した言葉を別の言語のライブ字幕にします。知っておきたいことは次の 4 つです。',
-  'teacherSteps.phoneLanguageTitle': '言語を選ぶ',
-  'teacherSteps.phoneLanguageBody': '話した言葉はこの言語に翻訳されます。タップすると別の言語を選べます。',
-  'teacherSteps.phoneMicTitle': 'タップして話す',
-  'teacherSteps.phoneMicBody': '大きなボタンをタップして開始・停止します。長押しすると講義や会話に切り替えられます。',
-  'teacherSteps.phonePasteTitle': 'テキストを貼り付け',
-  'teacherSteps.phonePasteBody': 'どんなテキストでも貼り付けて翻訳し、読み上げられます。',
-  'teacherSteps.phoneSettingsTitle': '設定など',
-  'teacherSteps.phoneSettingsBody':
-    '文字の大きさ、ダークモード、保存、ヘルプ、「ツアーをもう一度」はすべてここにあります。',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> 音声とテキスト訳をすべて',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> 英語の音声とテキスト訳',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> 英語のみ',

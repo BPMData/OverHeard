@@ -916,6 +916,13 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'Tek ihtiyacınız yardım',
   'teacherSteps.thisButtonAvailableFromAll':
     "Her görünümde bulunan bu düğme, OverHeard'ün özelliklerine dair tam rehberi açar. Bu turu istediğiniz zaman rehberden ya da Ayarlar'dan yeniden başlatın!",
+  'teacherSteps.pickALanguageForTranslation': 'Çeviri için bir dil seçin',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Canlı çeviri için bir dil seçin. Başka bir dil seçmek için ona dokunun.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Bu düğmeye dokunun ve konuşmaya başlayın! Sözleriniz İngilizce yazıya dökülürken çeviriler otomatik olarak görünür. Ders veya Sohbet moduna geçmek için basılı tutun.',
+  'teacherSteps.replayThisTourAnytime':
+    'Bu turu istediğiniz zaman kılavuzdan veya Ayarlar sayfasından yeniden izleyin!',
   'teacherSteps.listenTitle': 'Dinlemeye başla',
   'teacherSteps.viewsTitle': 'Altyazıları göstermenin üç yolu',
   'teacherSteps.popOutTitle': 'Altyazıyı ayır',
@@ -923,18 +930,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'Ders',
   'teacherSteps.lectureFileTitle': 'Dersten sonra',
   'teacherSteps.conversationTitle': 'Konuşma',
-  'teacherSteps.phoneWelcomeTitle': "OverHeard'e hoş geldiniz",
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard söylediklerinizi başka bir dilde canlı altyazıya dönüştürür. Bilmeniz gereken 4 şey şunlar.',
-  'teacherSteps.phoneLanguageTitle': 'Bir dil seçin',
-  'teacherSteps.phoneLanguageBody': 'Sözleriniz bu dile çevrilir. Başka bir dil seçmek için dokunun.',
-  'teacherSteps.phoneMicTitle': 'Konuşmak için dokunun',
-  'teacherSteps.phoneMicBody':
-    "Başlatmak veya durdurmak için büyük düğmeye dokunun. Ders veya Konuşma'ya geçmek için basılı tutun.",
-  'teacherSteps.phonePasteTitle': 'Metin yapıştır',
-  'teacherSteps.phonePasteBody': 'Çevirmek ve sesli dinlemek için herhangi bir metni yapıştırın.',
-  'teacherSteps.phoneSettingsTitle': 'Ayarlar ve daha fazlası',
-  'teacherSteps.phoneSettingsBody': 'Yazı boyutu, koyu mod, kaydetme, yardım ve Turu tekrar göster hepsi burada.',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> tam ses ve metin çevirileri',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> metin çevirileriyle İngilizce ses',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> yalnızca İngilizce',

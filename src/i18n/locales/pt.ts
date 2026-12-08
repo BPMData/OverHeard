@@ -923,6 +923,12 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'Ajuda é tudo o que você precisa',
   'teacherSteps.thisButtonAvailableFromAll':
     'Este botão, disponível em todas as visões, abre o guia completo dos recursos do OverHeard. Repita este tour quando quiser pelo guia ou pelas Configurações!',
+  'teacherSteps.pickALanguageForTranslation': 'Escolha um idioma para tradução',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Escolha um idioma para a tradução ao vivo. Toque nele para escolher outro.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Toque neste botão e comece a falar! Suas palavras serão transcritas em inglês enquanto as traduções aparecem automaticamente. Mantenha-o pressionado para mudar para Aula ou Conversa.',
+  'teacherSteps.replayThisTourAnytime': 'Repita este tour quando quiser pelo guia ou pela página de Configurações!',
   'teacherSteps.listenTitle': 'Começar a ouvir',
   'teacherSteps.viewsTitle': 'Três jeitos de mostrar legendas',
   'teacherSteps.popOutTitle': 'Legendas flutuantes',
@@ -930,17 +936,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'Aula',
   'teacherSteps.lectureFileTitle': 'Depois da aula',
   'teacherSteps.conversationTitle': 'Conversa',
-  'teacherSteps.phoneWelcomeTitle': 'Bem-vindo ao OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'O OverHeard transforma o que você diz em legendas ao vivo em outro idioma. Aqui estão as 4 coisas para saber.',
-  'teacherSteps.phoneLanguageTitle': 'Escolha um idioma',
-  'teacherSteps.phoneLanguageBody': 'Suas palavras são traduzidas para este idioma. Toque nele para escolher outro.',
-  'teacherSteps.phoneMicTitle': 'Toque para falar',
-  'teacherSteps.phoneMicBody': 'Toque no botão grande para começar ou parar. Segure para mudar para Aula ou Conv.',
-  'teacherSteps.phonePasteTitle': 'Colar texto',
-  'teacherSteps.phonePasteBody': 'Cole qualquer texto para traduzir e ouvir em voz alta.',
-  'teacherSteps.phoneSettingsTitle': 'Configurações e mais',
-  'teacherSteps.phoneSettingsBody': 'Tamanho do texto, modo escuro, salvar, ajuda e Repetir o tour ficam aqui.',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> áudio e tradução de texto completos',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> áudio em inglês com tradução do texto',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> só inglês',

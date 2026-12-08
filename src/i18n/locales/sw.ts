@@ -924,6 +924,13 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'Msaada ndio unachohitaji',
   'teacherSteps.thisButtonAvailableFromAll':
     'Kitufe hiki, kinachopatikana kwenye kila mwonekano, hufungua mwongozo kamili wa vipengele vya OverHeard. Rudia ziara hii wakati wowote kutoka kwenye mwongozo, au kutoka kwenye Mipangilio!',
+  'teacherSteps.pickALanguageForTranslation': 'Chagua lugha ya tafsiri',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Chagua lugha kwa tafsiri ya moja kwa moja. Igusa ili kuchagua nyingine.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Gusa kitufe hiki na uanze kuzungumza! Maneno yako yataandikwa kwa Kiingereza huku tafsiri zikitokea zenyewe. Kibonyeze na ukishikilie ili kubadili kwenda Hotuba au Mazungumzo.',
+  'teacherSteps.replayThisTourAnytime':
+    'Rudia ziara hii wakati wowote kutoka kwenye mwongozo, au kutoka ukurasa wa Mipangilio!',
   'teacherSteps.listenTitle': 'Anza kusikiliza',
   'teacherSteps.viewsTitle': 'Njia tatu za kuonyesha manukuu',
   'teacherSteps.popOutTitle': 'Toa manukuu',
@@ -931,19 +938,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'Mhadhara',
   'teacherSteps.lectureFileTitle': 'Baada ya darasa',
   'teacherSteps.conversationTitle': 'Mazungumzo',
-  'teacherSteps.phoneWelcomeTitle': 'Karibu OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard hugeuza unachosema kuwa manukuu ya moja kwa moja katika lugha nyingine. Haya ni mambo 4 ya kujua.',
-  'teacherSteps.phoneLanguageTitle': 'Chagua lugha',
-  'teacherSteps.phoneLanguageBody': 'Maneno yako yanatafsiriwa kwa lugha hii. Igusa ili kuchagua nyingine.',
-  'teacherSteps.phoneMicTitle': 'Gusa ili kuzungumza',
-  'teacherSteps.phoneMicBody':
-    'Gusa kitufe kikubwa ili kuanza au kusimamisha. Bonyeza na ukishikilie ili kubadili kwenda Mhadhara au Maz.',
-  'teacherSteps.phonePasteTitle': 'Bandika maandishi',
-  'teacherSteps.phonePasteBody': 'Bandika maandishi yoyote ili kuyatafsiri na kuyasoma kwa sauti.',
-  'teacherSteps.phoneSettingsTitle': 'Mipangilio na zaidi',
-  'teacherSteps.phoneSettingsBody':
-    'Ukubwa wa maandishi, hali ya giza, kuhifadhi, msaada na Rudia ziara viko hapa vyote.',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> sauti na tafsiri kamili za maandishi',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> sauti ya Kiingereza pamoja na tafsiri za maandishi',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> Kiingereza pekee',

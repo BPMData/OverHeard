@@ -134,40 +134,53 @@ export const teacherTourSteps = (): TourStep<TeacherTourView>[] => [
   },
 ];
 
-/** The phone layout has one big button and a settings sheet, so its tour is short. */
+/**
+ * The phone layout has one big button and a settings sheet, so its tour is short. It reuses Bryan's
+ * desktop wording, trimmed where a phone works differently (one language, a tap, no Space bar).
+ */
 export const phoneTeacherTourSteps = (): TourStep<TeacherTourView>[] => [
   {
     view: 'columns',
     id: 'welcome',
-    title: ui('teacherSteps.phoneWelcomeTitle'),
-    body: where(ui('teacherSteps.phoneWelcomeBody')),
+    title: ui('teacherSteps.welcomeToOverheard'),
+    body: (
+      <>
+        <p>{ui('teacherSteps.welcomeBody')}</p>
+        <p>{ui('teacherSteps.welcomeTourNote')}</p>
+      </>
+    ),
   },
   {
     view: 'columns',
     id: 'phone-language',
     target: 'phone-languages',
-    title: ui('teacherSteps.phoneLanguageTitle'),
-    body: where(ui('teacherSteps.phoneLanguageBody')),
+    title: ui('teacherSteps.pickALanguageForTranslation'),
+    body: where(ui('teacherSteps.chooseALanguageForLiveTranslation')),
   },
   {
     view: 'columns',
     id: 'phone-mic',
     target: 'phone-mic',
-    title: ui('teacherSteps.phoneMicTitle'),
-    body: where(ui('teacherSteps.phoneMicBody')),
+    title: ui('teacherSteps.listenTitle'),
+    body: where(ui('teacherSteps.tapThisButtonAndStartTalking')),
   },
   {
     view: 'columns',
     id: 'phone-paste',
     target: 'paste',
-    title: ui('teacherSteps.phonePasteTitle'),
-    body: where(ui('teacherSteps.phonePasteBody')),
+    title: ui('teacherSteps.pasteTitle'),
+    body: where(ui('teacherSteps.pasteTextFromOtherSources')),
   },
   {
     view: 'columns',
     id: 'phone-settings',
     target: 'phone-settings',
-    title: ui('teacherSteps.phoneSettingsTitle'),
-    body: where(ui('teacherSteps.phoneSettingsBody')),
+    title: ui('teacherSteps.settingsTitle'),
+    body: (
+      <>
+        <p>{ui('teacherSteps.settingsBody')}</p>
+        <p>{ui('teacherSteps.replayThisTourAnytime')}</p>
+      </>
+    ),
   },
 ];

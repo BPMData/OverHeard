@@ -910,6 +910,12 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'Èd se tout sa w bezwen',
   'teacherSteps.thisButtonAvailableFromAll':
     'Bouton sa a, ki disponib nan tout vi yo, louvri gid konplè sou fonksyon OverHeard yo. Rejwe vizit sa a nenpòt ki lè depi nan gid la, oswa depi nan Paramèt!',
+  'teacherSteps.pickALanguageForTranslation': 'Chwazi yon lang pou tradiksyon',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Chwazi yon lang pou tradiksyon an dirèk. Tape sou li pou chwazi yon lòt.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Tape bouton sa a epi kòmanse pale! Pawòl ou yo ap ekri an anglè pandan tradiksyon yo parèt otomatikman. Kenbe l peze pou chanje pou Kou oswa Konvèsasyon.',
+  'teacherSteps.replayThisTourAnytime': 'Rejwe vizit sa a nenpòt lè nan gid la, oswa nan paj Paramèt yo!',
   'teacherSteps.listenTitle': 'Kòmanse koute',
   'teacherSteps.viewsTitle': 'Twa fason pou montre soutit',
   'teacherSteps.popOutTitle': 'Detache soutit yo',
@@ -917,18 +923,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'Kou',
   'teacherSteps.lectureFileTitle': 'Apre klas la',
   'teacherSteps.conversationTitle': 'Konvèsasyon',
-  'teacherSteps.phoneWelcomeTitle': 'Byenveni nan OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard fè sa ou di tounen soutit an dirèk nan yon lòt lang. Men 4 bagay pou konnen.',
-  'teacherSteps.phoneLanguageTitle': 'Chwazi yon lang',
-  'teacherSteps.phoneLanguageBody': 'Pawòl ou tradui nan lang sa a. Peze l pou chwazi yon lòt.',
-  'teacherSteps.phoneMicTitle': 'Peze pou pale',
-  'teacherSteps.phoneMicBody':
-    'Peze gwo bouton an pou kòmanse oswa sispann. Peze epi kenbe l pou pase nan Kou oswa Konvo.',
-  'teacherSteps.phonePasteTitle': 'Kole tèks',
-  'teacherSteps.phonePasteBody': 'Kole nenpòt tèks pou tradui l epi li l awotvwa.',
-  'teacherSteps.phoneSettingsTitle': 'Paramèt ak plis',
-  'teacherSteps.phoneSettingsBody': 'Gwosè tèks, mòd fonse, sovgad, èd ak Refè vizit la tout la a.',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> odyo ak tradiksyon tèks konplè',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> odyo an angle ak tradiksyon tèks',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> angle sèlman',

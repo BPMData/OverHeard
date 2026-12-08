@@ -926,6 +926,12 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'Допомога — все, що треба',
   'teacherSteps.thisButtonAvailableFromAll':
     'Ця кнопка є в усіх виглядах і відкриває повний посібник з функцій OverHeard. Повторити цей огляд можна будь-коли з посібника або з налаштувань!',
+  'teacherSteps.pickALanguageForTranslation': 'Виберіть мову перекладу',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Виберіть мову для перекладу наживо. Торкніться її, щоб вибрати іншу.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Торкніться цієї кнопки й почніть говорити! Ваші слова записуватимуться англійською, а переклади з’являтимуться автоматично. Натисніть і утримуйте, щоб перейти до лекції або розмови.',
+  'teacherSteps.replayThisTourAnytime': 'Пройдіть цей тур знову будь-коли з посібника або зі сторінки налаштувань!',
   'teacherSteps.listenTitle': 'Почати слухати',
   'teacherSteps.viewsTitle': 'Три способи показати субтитри',
   'teacherSteps.popOutTitle': 'Винести субтитри',
@@ -933,19 +939,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'Лекція',
   'teacherSteps.lectureFileTitle': 'Після уроку',
   'teacherSteps.conversationTitle': 'Розмова',
-  'teacherSteps.phoneWelcomeTitle': 'Ласкаво просимо до OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard перетворює ваше мовлення на живі субтитри іншою мовою. Ось 4 речі, які варто знати.',
-  'teacherSteps.phoneLanguageTitle': 'Виберіть мову',
-  'teacherSteps.phoneLanguageBody': 'Ваші слова перекладаються цією мовою. Натисніть, щоб вибрати іншу.',
-  'teacherSteps.phoneMicTitle': 'Натисніть і говоріть',
-  'teacherSteps.phoneMicBody':
-    'Натисніть велику кнопку, щоб почати чи зупинити. Утримуйте її, щоб перейти до «Лекції» чи «Розмови».',
-  'teacherSteps.phonePasteTitle': 'Вставити текст',
-  'teacherSteps.phonePasteBody': 'Вставте будь-який текст, щоб перекласти його й прослухати.',
-  'teacherSteps.phoneSettingsTitle': 'Налаштування та інше',
-  'teacherSteps.phoneSettingsBody':
-    'Розмір тексту, темна тема, збереження, довідка й «Показати огляд знову» — усе тут.',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> повний звук і текстові переклади',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> англійський звук із текстовими перекладами',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> лише англійська',

@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GuidedTour, placeCard, type TourStep } from './GuidedTour';
 import { studentTourSteps } from './studentSteps';
-import { teacherTourSteps } from './teacherSteps';
+import { phoneTeacherTourSteps, teacherTourSteps } from './teacherSteps';
 import { TOUR_STORAGE_KEYS, requestTourReplay } from './tourStorage';
 import { useTour } from './useTour';
 import { ENGLISH_PAGE } from '../rooms/pageText';
@@ -234,5 +234,14 @@ describe('teacherTourSteps', () => {
     const { container } = render(<>{step?.body}</>);
     expect(container.textContent).toContain('clicking “ Student links” makes a link');
     expect(container.querySelector('svg.oh-tour-inline-icon')).toBeTruthy();
+  });
+
+  it('gives the phone tour the same words as the desktop tour where a phone works the same', () => {
+    const desktop = Object.fromEntries(teacherTourSteps().map((step) => [step.id, step.title]));
+    const phone = Object.fromEntries(phoneTeacherTourSteps().map((step) => [step.id, step.title]));
+    expect(phone.welcome).toBe(desktop.welcome);
+    expect(phone['phone-mic']).toBe(desktop.listen);
+    expect(phone['phone-paste']).toBe(desktop.paste);
+    expect(phone['phone-settings']).toBe(desktop.settings);
   });
 });

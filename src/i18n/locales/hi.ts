@@ -911,6 +911,12 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'मदद हमेशा हाज़िर है',
   'teacherSteps.thisButtonAvailableFromAll':
     'यह बटन, जो हर व्यू में मौजूद है, OverHeard की सुविधाओं की पूरी गाइड खोलता है। यह टूर कभी भी गाइड से या सेटिंग्ज़ से दोबारा चलाएँ!',
+  'teacherSteps.pickALanguageForTranslation': 'अनुवाद के लिए एक भाषा चुनें',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'लाइव अनुवाद के लिए एक भाषा चुनें। दूसरी भाषा चुनने के लिए इस पर टैप करें।',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'इस बटन पर टैप करें और बोलना शुरू करें! आपके शब्द अंग्रेज़ी में लिखे जाएंगे और अनुवाद अपने आप दिखेंगे। लेक्चर या बातचीत पर जाने के लिए इसे दबाकर रखें।',
+  'teacherSteps.replayThisTourAnytime': 'यह टूर कभी भी गाइड से या सेटिंग्स पेज से फिर से देखें!',
   'teacherSteps.listenTitle': 'सुनना शुरू करें',
   'teacherSteps.viewsTitle': 'कैप्शन दिखाने के तीन तरीके',
   'teacherSteps.popOutTitle': 'कैप्शन अलग करें',
@@ -918,18 +924,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'लेक्चर',
   'teacherSteps.lectureFileTitle': 'क्लास के बाद',
   'teacherSteps.conversationTitle': 'बातचीत',
-  'teacherSteps.phoneWelcomeTitle': 'OverHeard में आपका स्वागत है',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard आपकी बात को दूसरी भाषा में लाइव कैप्शन में बदलता है। ये 4 बातें जानने लायक हैं।',
-  'teacherSteps.phoneLanguageTitle': 'भाषा चुनें',
-  'teacherSteps.phoneLanguageBody': 'आपके शब्दों का इस भाषा में अनुवाद होता है। दूसरी चुनने के लिए इस पर टैप करें।',
-  'teacherSteps.phoneMicTitle': 'बोलने के लिए टैप करें',
-  'teacherSteps.phoneMicBody':
-    'शुरू करने या रोकने के लिए बड़ा बटन टैप करें। लेक्चर या बात पर जाने के लिए इसे दबाकर रखें।',
-  'teacherSteps.phonePasteTitle': 'टेक्स्ट पेस्ट करें',
-  'teacherSteps.phonePasteBody': 'कोई भी टेक्स्ट पेस्ट करें ताकि उसका अनुवाद हो और वह ज़ोर से पढ़ा जाए।',
-  'teacherSteps.phoneSettingsTitle': 'सेटिंग्ज़ और ज़्यादा',
-  'teacherSteps.phoneSettingsBody': 'टेक्स्ट का आकार, डार्क मोड, सेव करना, मदद, और टूर दोबारा देखें, सब यहीं हैं।',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> पूरा ऑडियो और टेक्स्ट अनुवाद',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> टेक्स्ट अनुवाद के साथ अंग्रेज़ी ऑडियो',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> सिर्फ़ अंग्रेज़ी',

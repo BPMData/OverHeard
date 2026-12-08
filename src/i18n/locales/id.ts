@@ -926,6 +926,12 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'Bantuan selalu ada',
   'teacherSteps.thisButtonAvailableFromAll':
     'Tombol ini, tersedia di semua tampilan, membuka panduan lengkap tentang fitur dan fungsi OverHeard. Putar ulang tur ini kapan saja dari panduan atau dari Pengaturan!',
+  'teacherSteps.pickALanguageForTranslation': 'Pilih bahasa untuk terjemahan',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Pilih bahasa untuk terjemahan langsung. Ketuk untuk memilih bahasa lain.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Ketuk tombol ini dan mulai bicara! Kata-kata Anda akan ditranskripsikan dalam bahasa Inggris sementara terjemahan muncul secara otomatis. Tekan lama untuk beralih ke Kuliah atau Percakapan.',
+  'teacherSteps.replayThisTourAnytime': 'Putar ulang tur ini kapan saja dari panduan, atau dari halaman Pengaturan!',
   'teacherSteps.listenTitle': 'Mulai mendengarkan',
   'teacherSteps.viewsTitle': 'Tiga cara menampilkan subtitel',
   'teacherSteps.popOutTitle': 'Pisahkan subtitel',
@@ -933,19 +939,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'Ceramah',
   'teacherSteps.lectureFileTitle': 'Setelah kelas',
   'teacherSteps.conversationTitle': 'Percakapan',
-  'teacherSteps.phoneWelcomeTitle': 'Selamat datang di OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard mengubah ucapan Anda menjadi subtitel langsung dalam bahasa lain. Ini 4 hal yang perlu Anda ketahui.',
-  'teacherSteps.phoneLanguageTitle': 'Pilih bahasa',
-  'teacherSteps.phoneLanguageBody': 'Kata-kata Anda diterjemahkan ke bahasa ini. Ketuk untuk memilih bahasa lain.',
-  'teacherSteps.phoneMicTitle': 'Ketuk untuk bicara',
-  'teacherSteps.phoneMicBody':
-    'Ketuk tombol besar untuk mulai atau berhenti. Tekan dan tahan untuk beralih ke Ceramah atau Obrolan.',
-  'teacherSteps.phonePasteTitle': 'Tempel teks',
-  'teacherSteps.phonePasteBody': 'Tempel teks apa pun untuk menerjemahkan dan membacakannya.',
-  'teacherSteps.phoneSettingsTitle': 'Pengaturan dan lainnya',
-  'teacherSteps.phoneSettingsBody':
-    'Ukuran teks, mode gelap, penyimpanan, bantuan, dan Ulangi tur semuanya ada di sini.',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> audio dan terjemahan teks lengkap',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> audio bahasa Inggris dengan terjemahan teks',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> bahasa Inggris saja',

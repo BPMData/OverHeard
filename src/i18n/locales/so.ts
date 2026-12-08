@@ -933,6 +933,12 @@ const strings: UiStrings = {
   'teacherSteps.helpIsAllYouNeed': 'Caawimaad ayaa ku filan',
   'teacherSteps.thisButtonAvailableFromAll':
     'Badhankan, oo laga helo muuqaal kasta, waxa uu furaa hagaha buuxa ee astaamaha OverHeard. Dib u daar socdaalkan goor kasta hagaha ama Dejinta!',
+  'teacherSteps.pickALanguageForTranslation': 'Dooro luqad turjumaad',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Dooro luqad loogu talagalay turjumaad toos ah. Taabo si aad u doorato mid kale.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Taabo badhankan oo bilow hadalka! Erayadaada waxaa lagu qori doonaa Ingiriis iyadoo turjumaaduhu si toos ah u soo baxayaan. Hayso si aad ugu beddesho Cashar ama Wadahadal.',
+  'teacherSteps.replayThisTourAnytime': 'Mar kasta dib u daawo socdaalkan hagaha ama bogga Dejinta!',
   'teacherSteps.listenTitle': 'Bilow dhegeysiga',
   'teacherSteps.viewsTitle': 'Saddex hab oo qoraal hoosaadka loo muujiyo',
   'teacherSteps.popOutTitle': 'Kala saar qoraal hoosaadka',
@@ -940,19 +946,6 @@ const strings: UiStrings = {
   'teacherSteps.lectureTitle': 'Muxaadaro',
   'teacherSteps.lectureFileTitle': 'Fasalka kadib',
   'teacherSteps.conversationTitle': 'Wadahadal',
-  'teacherSteps.phoneWelcomeTitle': 'Ku soo dhowow OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard wuxuu waxa aad tiraahdo u beddelaa qoraal hoosaad toos ah oo luqad kale ah. Waa kuwan 4 waxyaabood oo la ogaado.',
-  'teacherSteps.phoneLanguageTitle': 'Dooro luqad',
-  'teacherSteps.phoneLanguageBody': 'Ereyadaada waxaa loo turjumaa luqaddan. Taabo si aad mid kale u doorato.',
-  'teacherSteps.phoneMicTitle': 'Taabo si aad u hadasho',
-  'teacherSteps.phoneMicBody':
-    'Taabo badhanka weyn si aad u bilowdo ama u joojiso. Riix oo qabo si aad ugu beddesho Muxaadaro ama Wada.',
-  'teacherSteps.phonePasteTitle': 'Dhaji qoraal',
-  'teacherSteps.phonePasteBody': 'Dhaji qoraal kasta si aad u turjunto oo cod dheer ugu akhrido.',
-  'teacherSteps.phoneSettingsTitle': 'Dejinta iyo wax kale',
-  'teacherSteps.phoneSettingsBody':
-    'Cabbirka qoraalka, habka madow, kaydinta, caawimada iyo Dib u qaado socdaalka dhammaan halkan ayay ku jiraan.',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> cod iyo turjumaad qoraal oo buuxa',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> cod Ingiriisi ah oo leh turjumaad qoraal',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> Ingiriisi kaliya',

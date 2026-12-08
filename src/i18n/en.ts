@@ -1014,17 +1014,12 @@ export const ENGLISH_UI = {
   'teacherSteps.helpIsAllYouNeed': 'Help is all you need',
   'teacherSteps.thisButtonAvailableFromAll':
     "This button, available from all views, opens the full guide to OverHeard's features and functionality. Replay this very tour anytime from the guide, or from the Settings page!",
-  'teacherSteps.phoneWelcomeTitle': 'Welcome to OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard turns what you say into live captions in another language. Here are the 4 things to know.',
-  'teacherSteps.phoneLanguageTitle': 'Pick a language',
-  'teacherSteps.phoneLanguageBody': 'Your words are translated into this language. Tap it to pick another one.',
-  'teacherSteps.phoneMicTitle': 'Tap to talk',
-  'teacherSteps.phoneMicBody': 'Tap the big button to start or stop. Press and hold it to switch to Lecture or Convo.',
-  'teacherSteps.phonePasteTitle': 'Paste text',
-  'teacherSteps.phonePasteBody': 'Paste any text to translate it and read it aloud.',
-  'teacherSteps.phoneSettingsTitle': 'Settings and more',
-  'teacherSteps.phoneSettingsBody': 'Text size, dark mode, saving, help, and Replay tour are all in here.',
+  'teacherSteps.pickALanguageForTranslation': 'Pick a language for translation',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Choose a language for live translation. Tap it to pick another one.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Tap this button and start talking! Your words will be transcribed in English while translations appear automatically. Press and hold it to switch to Lecture or Conversation.',
+  'teacherSteps.replayThisTourAnytime': 'Replay this very tour anytime from the guide, or from the Settings page!',
 
   // tts/VoiceSelect.tsx
   'voiceSelect.labelSaved': '{label} — saved',
