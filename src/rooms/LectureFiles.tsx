@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { exportFileName } from '../lib/exportFileName';
 import { ENGLISH_PAGE, type PageText } from './pageText';
 import { MAX_ROOM_FILE_BYTES, parseRoomJson, roomJson, type LectureFile } from './protocol';
+import { ui } from '../i18n/ui';
 
 /** Lecture exports (teacher and student): overheard_lecture[_<room>]_<YYYY-MM-DD>.json */
 export function formatLectureFilename(roomCode?: string | null, date: Date = new Date()): string {
@@ -72,32 +73,26 @@ export function LectureFiles({
     <>
       <ExportLectureButton state={state} roomCode={roomCode} className={itemClassName} />
       <button type="button" className={itemClassName} onClick={() => input.current?.click()}>
-        Import JSON
+        {ui('lectureFiles.importJson')}
       </button>
       <input
         ref={input}
         type="file"
         accept=".json,application/json"
-        aria-label="Import lecture JSON"
+        aria-label={ui('lectureFiles.importLectureJson')}
         hidden
         onChange={async (event) => {
           const file = event.target.files?.[0];
           event.target.value = '';
           if (!file) return;
           try {
-            if (file.size > MAX_ROOM_FILE_BYTES) throw new Error('Room file is too large (8 MB maximum).');
+            if (file.size > MAX_ROOM_FILE_BYTES) throw new Error(ui('fileMenu.roomFileTooLarge'));
             const imported = parseRoomJson(await file.text());
-            if (
-              state.entries.length &&
-              !window.confirm(
-                'Replace this lecture with the imported file? Export JSON first to keep the current transcript.'
-              )
-            )
-              return;
+            if (state.entries.length && !window.confirm(ui('lectureFiles.replaceThisLectureWithImported'))) return;
             onImport(imported);
             setError('');
           } catch (error) {
-            setError(error instanceof Error ? error.message : 'Could not read room file.');
+            setError(error instanceof Error ? error.message : ui('fileMenu.couldNotReadRoomFile'));
           }
         }}
       />

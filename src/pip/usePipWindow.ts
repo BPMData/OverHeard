@@ -6,6 +6,7 @@ import { MAX_PIP_LINES, pipHeightFor } from '../components/PipSubtitlePortal';
 import { togglePipLine, visiblePipLines as getVisiblePipLines } from '../pipLines';
 import { LISTENING_PIP_LAYOUT_STORAGE_KEY, parsePipLayout } from '../rooms/studentPrefs';
 import type { LanguageCode, PipLayout, PipLine } from '../types';
+import { ui } from '../i18n/ui';
 
 export function usePipWindow(selectedLangs: LanguageCode[], isEmbeddedIframe: boolean) {
   // Document Picture-in-Picture window state
@@ -80,9 +81,7 @@ export function usePipWindow(selectedLangs: LanguageCode[], isEmbeddedIframe: bo
     }
 
     if (!window.documentPictureInPicture) {
-      setPipNotice(
-        'Floating Picture-in-Picture requires desktop Chrome or Edge. Use Subtitle Mode or tile windows side-by-side.'
-      );
+      setPipNotice(ui('usePipWindow.floatingPictureInPictureRequires'));
       return;
     }
 
@@ -119,7 +118,7 @@ export function usePipWindow(selectedLangs: LanguageCode[], isEmbeddedIframe: bo
       // Copy the page's styles (and Google Fonts) into the pop-out
       copyStylesInto(win.document);
 
-      win.document.title = 'OverHeard — Live Captions';
+      win.document.title = ui('usePipWindow.overheardLiveCaptions');
       win.document.body.style.margin = '0';
       if (isDark) {
         win.document.documentElement.classList.add('dark');
@@ -132,9 +131,7 @@ export function usePipWindow(selectedLangs: LanguageCode[], isEmbeddedIframe: bo
       setPipWindow(win);
     } catch {
       setPipNotice(
-        isEmbeddedIframe
-          ? 'Pop-out windows are blocked inside embedded preview frames. Click "Open Full Tab" in the top banner to pop out captions over slides.'
-          : 'Could not open floating window. Try Subtitle Mode at the bottom of the screen.'
+        isEmbeddedIframe ? ui('usePipWindow.popOutWindowsAreBlocked') : ui('usePipWindow.couldNotOpenFloatingWindow')
       );
     }
   };

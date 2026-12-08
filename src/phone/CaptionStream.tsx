@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CaptionText } from '../captionColors';
 import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
 import { usePinchFontSize } from './usePinchFontSize';
+import { ui } from '../i18n/ui';
 
 export interface StreamText {
   text: string;
@@ -75,7 +76,7 @@ export function CaptionStream({
   isDark,
   empty,
   activeId,
-  label = 'Captions',
+  label = ui('captionStream.captions'),
   page = ENGLISH_PAGE,
   lineActions,
 }: CaptionStreamProps) {

@@ -7,6 +7,7 @@ import type { PipLayout, PipLine } from '../types';
 import { ENGLISH_PAGE, type PageText } from './pageText';
 import type { LectureState } from './protocol';
 import { loadPipPrefs, savePipPrefs } from './studentPrefs';
+import { ui, uiRich } from '../i18n/ui';
 
 export function LecturePip({
   state,
@@ -58,7 +59,7 @@ export function LecturePip({
         translations: Object.fromEntries(
           state.selectedLangs.map((code) => [
             code,
-            last.translations[code] || (last.failedLangs[code] ? 'translation unavailable' : ''),
+            last.translations[code] || (last.failedLangs[code] ? ui('lecturePip.translationUnavailable') : ''),
           ])
         ),
         status: 'translating' as const,
@@ -79,7 +80,7 @@ export function LecturePip({
       const initialHeight = layout === 'columns' && visible.length > 1 ? pipHeightFor(1) : pipHeightFor(visible.length);
       const win = await window.documentPictureInPicture.requestWindow({ width: 820, height: initialHeight });
       copyStylesInto(win.document);
-      win.document.title = 'OverHeard — Lecture captions';
+      win.document.title = ui('lecturePip.overheardLectureCaptions');
       win.document.body.style.margin = '0';
       win.document.documentElement.classList.toggle('dark', isDark);
       win.addEventListener('pagehide', () => {
@@ -109,9 +110,7 @@ export function LecturePip({
           ) : page.lang !== 'en' ? (
             page.t('popOut')
           ) : (
-            <>
-              Pop out<span className="oh-wide-only"> lecture</span>
-            </>
+            <>{uiRich('lecturePip.popOutLecture', {}, [<span className="oh-wide-only">{null}</span>])}</>
           )}
         </span>
       </button>

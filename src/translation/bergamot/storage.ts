@@ -7,6 +7,7 @@ import { RUNTIME_CACHE_NAME } from '../../tts/voiceStorage';
 import { deleteAllBergamotModels, deleteBergamotModel } from './engine';
 import { BERGAMOT_APPROXIMATE, BERGAMOT_ATTRIBUTION, modelBytes, ON_DEVICE_MODELS, OPUS_ATTRIBUTION } from './models';
 import { BERGAMOT_LEFTOVERS_ID, savedModelSizes } from './store';
+import { ui } from '../../i18n/ui';
 
 export const BERGAMOT_ENGINE_ITEM_ID = 'engine';
 const isEnginePath = (pathname: string) => pathname.startsWith('/bergamot/');
@@ -66,31 +67,35 @@ export function createBergamotStorageCategory(
   const typical = `${formatBytes(Math.min(...modelSizes)).replace(' MB', '')}–${formatBytes(Math.max(...modelSizes))}`;
   return {
     id: 'bergamot-models',
-    title: 'On-device translation models',
-    description:
-      'Translation models saved on this device so captions can translate here, without sending ' +
-      'the text online, where Chrome’s built-in translator can’t (Safari, Firefox, some ' +
-      `Chromebooks, and languages like Urdu and Swahili). ${BERGAMOT_ATTRIBUTION.text}; ${OPUS_ATTRIBUTION.text}.`,
-    removeAllLabel: 'delete all on-device translation models',
-    afterRemoveNote:
-      `Each language will need to download its model again (${typical} each) before it can translate on ` +
-      'this device. Until then captions use online translation, or stay untranslated with “Only on this device”.',
-    afterRemoveItemNote:
-      'This language will need to download its model again before it can translate on this device. ' +
-      'Until then its captions use online translation, or stay untranslated with “Only on this device”.',
+    // Getters, so the words follow the page's language
+    get title() {
+      return ui('bergamotStorage.title');
+    },
+    get description() {
+      return `${ui('bergamotStorage.description')} ${BERGAMOT_ATTRIBUTION.text}; ${OPUS_ATTRIBUTION.text}.`;
+    },
+    get removeAllLabel() {
+      return ui('bergamotStorage.removeAll');
+    },
+    get afterRemoveNote() {
+      return ui('bergamotStorage.afterRemove', { size: typical });
+    },
+    get afterRemoveItemNote() {
+      return ui('bergamotStorage.afterRemoveItem');
+    },
     list: async () => {
       const saved = await sizes().catch(() => []);
       const items: StoredItem[] = saved.map(({ lang, bytes }) =>
         lang
           ? { id: lang, label: bergamotItemLabel(lang), bytes, removable: true }
-          : { id: BERGAMOT_LEFTOVERS_ID, label: 'Unfinished or old translation downloads', bytes, removable: true }
+          : { id: BERGAMOT_LEFTOVERS_ID, label: ui('bergamotStorage.leftovers'), bytes, removable: true }
       );
       items.sort((a, b) => a.label.localeCompare(b.label));
       const engineBytes = await measureEngine(cacheStorage()).catch(() => 0);
       if (engineBytes > 0) {
         items.push({
           id: BERGAMOT_ENGINE_ITEM_ID,
-          label: 'Translation engine (shared by every language except Swahili)',
+          label: ui('bergamotStorage.engine'),
           bytes: engineBytes,
           removable: true,
         });

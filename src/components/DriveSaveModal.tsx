@@ -10,6 +10,7 @@ import {
   type DriveFolderRef,
   type SavedDriveFile,
 } from '../lib/googleDrive';
+import { ui, uiRich } from '../i18n/ui';
 
 interface DriveSaveModalProps {
   open: boolean;
@@ -90,10 +91,10 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
             </div>
             <div>
               <h2 id="drive-save-modal-title" className="text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                Save lecture to Google Drive
+                {ui('driveSaveModal.saveLectureToGoogleDrive')}
               </h2>
               <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
-                Portable OverHeard JSON (no room PINs or teacher credentials)
+                {ui('driveSaveModal.portableOverheardJsonNoRoom')}
               </p>
             </div>
           </div>
@@ -101,7 +102,7 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
             type="button"
             onClick={onClose}
             disabled={busy}
-            aria-label="Close Google Drive save modal"
+            aria-label={ui('driveSaveModal.closeGoogleDriveSaveModal')}
             className="oh-btn p-1.5 rounded-[2px] border border-transparent hover:border-[#CBD5E1] dark:hover:border-[#2B3952] text-[#64748B] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-white dark:hover:bg-slate-800 transition-colors disabled:opacity-50"
           >
             <X className="w-4 h-4" />
@@ -112,10 +113,10 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
           <div className="flex items-center justify-between gap-2 rounded-[3px] border border-[#CBD5E1] dark:border-[#243044] bg-[#F8FAFC] dark:bg-[#020617] px-3 py-2">
             <div className="min-w-0">
               <div className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
-                Google Account
+                {ui('driveSaveModal.googleAccount')}
               </div>
               <div className="text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC] truncate">
-                {account?.email || account?.name || 'Signed in with Google'}
+                {account?.email || account?.name || ui('driveSaveModal.signedInWithGoogle')}
               </div>
             </div>
             <button
@@ -125,7 +126,7 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
               className="oh-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] dark:border-[#2B3952] text-xs font-semibold text-[#5843A5] dark:text-[#A78BFA] hover:bg-[#EEF2FF] dark:hover:bg-[#1E1B4B]/60 transition-colors whitespace-nowrap disabled:opacity-50"
             >
               <RefreshCw className="w-3 h-3" />
-              <span>Switch account</span>
+              <span>{ui('driveSaveModal.switchAccount')}</span>
             </button>
           </div>
 
@@ -134,7 +135,7 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
               htmlFor="drive-save-filename"
               className="block text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC] mb-1.5"
             >
-              File name
+              {ui('driveSaveModal.fileName')}
             </label>
             <input
               id="drive-save-filename"
@@ -143,16 +144,19 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
               onChange={(e) => setFileName(e.target.value)}
               disabled={busy}
               className="w-full rounded-[2px] border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#020617] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#5843A5] disabled:opacity-60"
-              placeholder="Lecture.json"
+              placeholder={ui('driveSaveModal.lectureJson')}
             />
             <p className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
-              Will save as <span className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">{normalizedPreview}</span>
+              {ui('driveSaveModal.willSaveAs')}{' '}
+              <span className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">{normalizedPreview}</span>
             </p>
           </div>
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">Drive folder</span>
+              <span className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                {ui('driveSaveModal.driveFolder')}
+              </span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
@@ -161,7 +165,7 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
                   className="oh-btn inline-flex items-center gap-1 px-2 py-1 rounded-[2px] text-[11px] font-semibold border border-[#CBD5E1] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors disabled:opacity-50"
                 >
                   <FolderOpen className="w-3 h-3" />
-                  <span>Change...</span>
+                  <span>{ui('driveSaveModal.change')}</span>
                 </button>
                 <button
                   type="button"
@@ -170,7 +174,7 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
                   className="oh-btn inline-flex items-center gap-1 px-2 py-1 rounded-[2px] text-[11px] font-semibold border border-[#CBD5E1] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors disabled:opacity-50"
                 >
                   <FolderPlus className="w-3 h-3" />
-                  <span>New folder...</span>
+                  <span>{ui('driveSaveModal.newFolder')}</span>
                 </button>
               </div>
             </div>
@@ -179,7 +183,7 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
               <div className="text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC]">{folder.name}</div>
               {isAutoDefaultFolder && (
                 <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
-                  Automatically creates or reuses "{DEFAULT_DRIVE_FOLDER_NAME}" in My Drive when saving.
+                  {uiRich('driveSaveModal.automaticallyCreatesOrReusesDefault', { DEFAULT_DRIVE_FOLDER_NAME })}
                 </div>
               )}
             </div>
@@ -191,7 +195,7 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
                   value={newFolderName}
                   onChange={(e) => setNewFolderName(e.target.value)}
                   disabled={busy}
-                  aria-label="New Drive folder name"
+                  aria-label={ui('driveSaveModal.newDriveFolderName')}
                   placeholder={DEFAULT_DRIVE_FOLDER_NAME}
                   className="flex-1 rounded-[2px] border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#020617] px-2.5 py-1.5 text-xs text-[#0F172A] dark:text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#5843A5]"
                 />
@@ -201,7 +205,7 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
                   disabled={busy || !newFolderName.trim()}
                   className="oh-btn-primary px-3 py-1.5 rounded-[2px] border border-[#443180] text-xs font-semibold bg-[#5843A5] hover:bg-[#49368F] text-white transition-colors disabled:opacity-50"
                 >
-                  Create
+                  {ui('driveSaveModal.create')}
                 </button>
               </div>
             )}
@@ -210,8 +214,10 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
           {canUpdateExisting && lastSave && (
             <div className="rounded-[3px] border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/70 dark:bg-indigo-950/30 px-3 py-2.5 space-y-2">
               <div className="text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC]">
-                A saved copy named <span className="font-semibold">{lastSave.name}</span> already exists in{' '}
-                <span className="font-semibold">{lastSave.folderName}</span>.
+                {uiRich('driveSaveModal.savedCopyExists', { name: lastSave.name, folder: lastSave.folderName }, [
+                  <span className="font-semibold">{null}</span>,
+                  <span className="font-semibold">{null}</span>,
+                ])}
               </div>
               <div className="flex items-center gap-4 text-xs">
                 <label className="inline-flex items-center gap-1.5 cursor-pointer text-[#0F172A] dark:text-[#F8FAFC]">
@@ -222,7 +228,7 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
                     onChange={() => setSaveAsNewCopy(false)}
                     disabled={busy}
                   />
-                  <span>Update existing file</span>
+                  <span>{ui('driveSaveModal.updateExistingFile')}</span>
                 </label>
                 <label className="inline-flex items-center gap-1.5 cursor-pointer text-[#0F172A] dark:text-[#F8FAFC]">
                   <input
@@ -232,7 +238,7 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
                     onChange={() => setSaveAsNewCopy(true)}
                     disabled={busy}
                   />
-                  <span>Save as new copy</span>
+                  <span>{ui('driveSaveModal.saveAsNewCopy')}</span>
                 </label>
               </div>
             </div>
@@ -260,7 +266,7 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
               disabled={busy}
               className="oh-btn px-3.5 py-2 rounded-[2px] text-xs font-semibold border border-[#CBD5E1] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors disabled:opacity-50"
             >
-              Cancel
+              {ui('driveSaveModal.cancel')}
             </button>
             <button
               type="submit"
@@ -268,7 +274,13 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
               className="oh-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] border border-[#443180] text-xs font-semibold bg-[#5843A5] hover:bg-[#49368F] text-white transition-colors disabled:opacity-50"
             >
               <Cloud className="w-3.5 h-3.5" />
-              <span>{busy ? 'Saving...' : effectiveMode === 'update' ? 'Update in Drive' : 'Save to Drive'}</span>
+              <span>
+                {busy
+                  ? ui('driveSaveModal.saving')
+                  : effectiveMode === 'update'
+                    ? ui('driveSaveModal.updateInDrive')
+                    : ui('driveSaveModal.saveToDrive')}
+              </span>
             </button>
           </div>
         </form>

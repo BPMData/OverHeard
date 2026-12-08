@@ -1,4 +1,5 @@
 import React from 'react';
+import { ui } from './i18n/ui';
 
 // High-visibility caption palette, in the spirit of broadcast subtitles.
 // English is always white; translations take colors in the order their languages
@@ -78,7 +79,7 @@ export const CaptionSwatch: React.FC<{ color: string }> = ({ color }) => (
  */
 export const EditedBadge: React.FC<{ label?: string; title?: string }> = ({
   label = 'edited',
-  title = 'Corrected after it was spoken',
+  title = ui('captionColors.correctedAfterItWasSpoken'),
 }) => (
   <span
     title={title}

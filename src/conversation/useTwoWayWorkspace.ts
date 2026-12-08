@@ -19,6 +19,7 @@ import { resolveVoiceId } from '../tts/voices';
 import type { ConversationModeProps } from '../components/ConversationMode';
 import type { ConversationSettings } from '../components/conversationSettings';
 import type { VoicePreferences } from '../tts/voices';
+import { ui } from '../i18n/ui';
 
 type Shared = Pick<
   ConversationModeProps,
@@ -65,7 +66,9 @@ export function useTwoWayWorkspace({
     onPermissionDenied,
     onUnsupportedLanguage: (language) =>
       setUiError(
-        `Speech recognition doesn't support ${SUPPORTED_LANGUAGES.find((l) => l.code === language)?.name ?? 'English'} in this browser. You can type a message below.`
+        ui('useTwoWayWorkspace.speechRecognitionDoesnTSupport', {
+          language: SUPPORTED_LANGUAGES.find((l) => l.code === language)?.name ?? 'English',
+        })
       ),
   });
   const twoWayPlayback = useTwoWayPlayback({
@@ -211,7 +214,7 @@ export function useTwoWayWorkspace({
       const content = typeof file.text === 'function' ? await file.text() : await new Response(file).text();
       applyImport(parseImport(content));
     } catch (err) {
-      setUiError(err instanceof Error ? err.message : 'Could not import JSON.');
+      setUiError(err instanceof Error ? err.message : ui('useTwoWayWorkspace.couldNotImportJson'));
     }
   };
   const stopTwoWayWorkspace = () => {

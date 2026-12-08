@@ -20,6 +20,7 @@ import {
 import { joinSummaryPoints, summaryPoints, type LectureSummary } from '../summary/protocol';
 import { useLectureSpeech } from './useLectureSpeech';
 import { useLiveTranslations } from '../useLiveTranslations';
+import { ui } from '../i18n/ui';
 
 export interface UseLectureModeOptions {
   active: boolean;
@@ -197,7 +198,7 @@ export function useLectureMode({
   );
 
   const clear = useCallback(() => {
-    if (window.confirm('Clear the entire lecture transcript?')) {
+    if (window.confirm(ui('useLectureMode.clearTheEntireLectureTranscript'))) {
       generation.current++;
       inFlightRef.current.clear();
       dispatch({ type: 'clear' });

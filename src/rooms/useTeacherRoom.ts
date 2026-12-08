@@ -15,6 +15,7 @@ import {
 } from './protocol';
 
 import { recordRoomHistory } from './roomHistory';
+import { ui, uiPlural } from '../i18n/ui';
 
 const STORAGE_KEY = 'overheard.teacherRoom';
 const RETRY_DELAYS_MS = [500, 1000] as const;
@@ -67,18 +68,18 @@ function formatRoomError(error: unknown, fallback: string): string {
   const err = error as RoomRequestError | undefined;
   if (typeof err?.status === 'number') {
     if ([502, 503, 504].includes(err.status)) {
-      return 'The OverHeard server is temporarily busy or restarting. Please try again in a moment.';
+      return ui('useTeacherRoom.theOverheardServerIsTemporarily');
     }
     return err.message || fallback;
   }
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    return 'You appear to be offline. Reconnect to the internet and try again.';
+    return ui('useTeacherRoom.youAppearToBeOffline');
   }
   if (error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError')) {
-    return 'The server took too long to respond. Please check your connection and try again.';
+    return ui('useTeacherRoom.theServerTookTooLong');
   }
   if (isTransientRoomError(error)) {
-    return 'Could not reach the OverHeard server. Check your internet connection or refresh the page, then try again.';
+    return ui('useTeacherRoom.couldNotReachTheOverheard');
   }
   return error instanceof Error && error.message ? error.message : fallback;
 }
@@ -196,7 +197,7 @@ export function useTeacherRoom(
       if (!room) return false;
       const clean = normalizeRoomCode(code);
       if (!validRoomCode(clean)) {
-        setAliasStatus('Use 3–40 letters, numbers, or hyphens for the link code.');
+        setAliasStatus(ui('useTeacherRoom.use340LettersNumbersOr'));
         return false;
       }
       setAliasStatus('');
@@ -207,7 +208,7 @@ export function useTeacherRoom(
         if (mountedRef.current) setAliases(data.aliases);
         return true;
       } catch (error) {
-        if (mountedRef.current) setAliasStatus(formatRoomError(error, 'Could not add the student link.'));
+        if (mountedRef.current) setAliasStatus(formatRoomError(error, ui('useTeacherRoom.couldNotAddTheStudent')));
         return false;
       }
     },
@@ -227,7 +228,7 @@ export function useTeacherRoom(
         )) as { aliases: RoomAlias[] };
         if (mountedRef.current) setAliases(data.aliases);
       } catch (error) {
-        if (mountedRef.current) setAliasStatus(formatRoomError(error, 'Could not remove the student link.'));
+        if (mountedRef.current) setAliasStatus(formatRoomError(error, ui('useTeacherRoom.couldNotRemoveTheStudent')));
       }
     },
     [room]
@@ -279,7 +280,7 @@ export function useTeacherRoom(
           if (data.readers) setReaders(data.readers);
           previous = current;
           lastSent = Date.now();
-          setStatus('Sharing live');
+          setStatus(ui('useTeacherRoom.sharingLive'));
           setUnavailable(false);
         }
       } catch (error) {
@@ -288,7 +289,9 @@ export function useTeacherRoom(
           const fatal = [403, 404, 410].includes((error as { status?: number }).status ?? 0);
           setUnavailable(fatal);
           setStatus(
-            fatal ? formatRoomError(error, 'This room is no longer available.') : 'Connection interrupted — retrying…'
+            fatal
+              ? formatRoomError(error, ui('useTeacherRoom.thisRoomIsNoLonger'))
+              : ui('useTeacherRoom.connectionInterruptedRetrying')
           );
           if (fatal) disposed = true;
         }
@@ -338,7 +341,9 @@ export function useTeacherRoom(
         const delayMs = RETRY_DELAYS_MS[attempt];
         attempt += 1;
         if (mountedRef.current) {
-          setStatus(`Connection interrupted — retrying (${attempt}/${RETRY_DELAYS_MS.length})…`);
+          setStatus(
+            ui('useTeacherRoom.connectionInterruptedRetryingAttemptLength', { attempt, length: RETRY_DELAYS_MS.length })
+          );
         }
         await new Promise<void>((resolve) => window.setTimeout(resolve, delayMs));
         if (!mountedRef.current) throw error;
@@ -356,12 +361,12 @@ export function useTeacherRoom(
       const cleanCode = normalizeRoomCode(code);
       clearRetry();
       if (!validRoomCode(cleanCode)) {
-        setStatus('Enter the room code you want to rejoin.');
+        setStatus(ui('useTeacherRoom.enterTheRoomCodeYou'));
         return;
       }
       const cleanPin = normalizePin(pin);
       if (!validPin(cleanPin)) {
-        setStatus('Enter the room PIN (4–20 characters).');
+        setStatus(ui('useTeacherRoom.enterTheRoomPin420'));
         return;
       }
       setBusy(true);
@@ -396,7 +401,7 @@ export function useTeacherRoom(
         }
         setRoom({ code: result.code, token: result.token });
         setUnavailable(false);
-        setStatus('Rejoining…');
+        setStatus(ui('useTeacherRoom.rejoining'));
       } catch (error) {
         if (!mountedRef.current) return;
         if (isTransientRoomError(error)) {
@@ -405,8 +410,8 @@ export function useTeacherRoom(
         }
         setStatus(
           options?.afterConflict && (error as RoomRequestError).status === 403
-            ? 'That room code is already in use with a different PIN. Enter its PIN or choose another code.'
-            : formatRoomError(error, 'Could not rejoin room.')
+            ? ui('useTeacherRoom.thatRoomCodeIsAlready')
+            : formatRoomError(error, ui('useTeacherRoom.couldNotRejoinRoom'))
         );
       } finally {
         if (mountedRef.current) setBusy(false);
@@ -420,7 +425,7 @@ export function useTeacherRoom(
       const cleanPin = normalizePin(pin);
       clearRetry();
       if (!validPin(cleanPin)) {
-        setStatus('Enter a room PIN (4–20 characters) so you can rejoin if disconnected.');
+        setStatus(ui('useTeacherRoom.enterARoomPin420'));
         return;
       }
       awaitingRestoreRef.current = false;
@@ -435,7 +440,7 @@ export function useTeacherRoom(
         if (!mountedRef.current) return;
         setRoom(result);
         setUnavailable(false);
-        setStatus('Connecting…');
+        setStatus(ui('useTeacherRoom.connecting'));
       } catch (error) {
         if (!mountedRef.current) return;
         // A class code reused every day: if the room still exists, reopen it with the same PIN
@@ -448,7 +453,7 @@ export function useTeacherRoom(
           lastFailedActionRef.current = { kind: 'create', code, pin };
           setCanRetry(true);
         }
-        setStatus(formatRoomError(error, 'Could not create room.'));
+        setStatus(formatRoomError(error, ui('useTeacherRoom.couldNotCreateRoom')));
       } finally {
         if (mountedRef.current) setBusy(false);
       }
@@ -481,12 +486,12 @@ export function useTeacherRoom(
       const summary = data?.readers;
       setStatus(
         summary && typeof summary.peak === 'number' && typeof summary.joined === 'number'
-          ? `Room ${room.code} ended. ${summary.joined} ${summary.joined === 1 ? 'student' : 'different students'} joined; most at once: ${summary.peak}.`
+          ? uiPlural('useTeacherRoom.roomEndedJoined', summary.joined, { code: room.code, peak: summary.peak })
           : ''
       );
       setUnavailable(false);
     } catch (error) {
-      if (mountedRef.current) setStatus(formatRoomError(error, 'Could not end room.'));
+      if (mountedRef.current) setStatus(formatRoomError(error, ui('useTeacherRoom.couldNotEndRoom')));
     } finally {
       if (mountedRef.current) setBusy(false);
     }

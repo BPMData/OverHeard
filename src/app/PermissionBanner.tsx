@@ -2,6 +2,7 @@ import type { DisplayMode } from '../types';
 import { AlertTriangle, ExternalLink } from 'lucide-react';
 import { isAppleMobile } from './appleDevice';
 import { AppleSpeechSteps } from './AppleSpeechHelp';
+import { ui, uiRich } from '../i18n/ui';
 
 interface PermissionBannerProps {
   displayMode: DisplayMode;
@@ -10,6 +11,8 @@ interface PermissionBannerProps {
 }
 
 export function PermissionBanner({ displayMode, isEmbeddedIframe, micInsecure }: PermissionBannerProps) {
+  const startLabel =
+    displayMode === 'conversation' ? ui('permissionBanner.startConversation') : ui('permissionBanner.startListening');
   return (
     <div className="bg-red-500/15 border-b border-red-500/30 px-4 py-3 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-4">
       <div className="flex items-start sm:items-center gap-2.5 text-red-800 dark:text-red-200">
@@ -17,32 +20,29 @@ export function PermissionBanner({ displayMode, isEmbeddedIframe, micInsecure }:
         <div>
           {micInsecure ? (
             <>
-              <strong>Microphone unavailable on this address:</strong> browsers only allow the microphone on{' '}
-              <strong>https://</strong> pages (or localhost). Open OverHeard from its https link instead of{' '}
-              {window.location.origin}.
+              {uiRich('permissionBanner.microphoneUnavailableOnThisAddress', { origin: window.location.origin }, [
+                <strong>{null}</strong>,
+                <strong>{null}</strong>,
+              ])}
             </>
           ) : isAppleMobile() ? (
             <>
-              <strong>Speech is blocked on this iPad or iPhone.</strong> <AppleSpeechSteps /> Then press{' '}
-              <strong>{displayMode === 'conversation' ? 'Start conversation' : 'Start Listening'}</strong> again.
+              <strong>{ui('permissionBanner.speechIsBlockedOnThis')}</strong> <AppleSpeechSteps />{' '}
+              {uiRich('permissionBanner.thenPressAgain', { button: startLabel }, [<strong>{null}</strong>])}
             </>
           ) : (
             <>
-              <strong>Microphone Permission Blocked:</strong> the browser didn&apos;t allow the microphone. On a
-              computer, click the tune/lock icon in the address bar and set <strong>Microphone</strong> to{' '}
-              <strong>Allow</strong>. On Android, tap the tune/lock icon → <strong>Permissions</strong> →{' '}
-              <strong>Microphone</strong> → Allow (in the installed app: long-press its icon → App info → Permissions).
-              If Chrome itself lacks mic access, enable it in Android Settings → Apps → Chrome → Permissions. Then press{' '}
-              <strong>{displayMode === 'conversation' ? 'Start conversation' : 'Start Listening'}</strong> again.
+              {uiRich('permissionBanner.microphonePermissionBlockedTheBrowser', {}, [
+                <strong>{null}</strong>,
+                <strong>{null}</strong>,
+                <strong>{null}</strong>,
+                <strong>{null}</strong>,
+                <strong>{null}</strong>,
+              ])}{' '}
+              {uiRich('permissionBanner.thenPressAgain', { button: startLabel }, [<strong>{null}</strong>])}
             </>
           )}
-          {isEmbeddedIframe && (
-            <span>
-              {' '}
-              (Note: Microphones are often blocked inside embedded preview panes — open OverHeard in a full browser
-              tab.)
-            </span>
-          )}
+          {isEmbeddedIframe && <span> {ui('permissionBanner.noteMicrophonesAreOftenBlocked')}</span>}
         </div>
       </div>
       {isEmbeddedIframe && (
@@ -52,7 +52,7 @@ export function PermissionBanner({ displayMode, isEmbeddedIframe, micInsecure }:
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-red-600 text-white font-semibold text-xs hover:bg-red-500 transition-colors whitespace-nowrap shrink-0"
         >
-          <span>Open Full Tab</span>
+          <span>{ui('permissionBanner.openFullTab')}</span>
           <ExternalLink className="w-3.5 h-3.5" />
         </a>
       )}

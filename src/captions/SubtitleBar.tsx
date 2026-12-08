@@ -3,6 +3,7 @@ import { LANGUAGE_MAP } from '../constants';
 import { CaptionSwatch, CaptionText, EditedBadge, englishCaptionColor, languageCaptionColor } from '../captionColors';
 import { EditableCaption, ReadOnlyCaption } from '../components/EditableCaption';
 import { PictureInPicture2 } from 'lucide-react';
+import { ui, uiRich } from '../i18n/ui';
 
 interface SubtitleBarProps {
   selectedLangs: LanguageCode[];
@@ -56,10 +57,11 @@ export function SubtitleBar({
       <div className="max-w-4xl mx-auto w-full rounded-[3px] border border-[#CBD5E1] dark:border-[#243044] bg-white dark:bg-[#111827] p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">Subtitle Bar Mode Active</h2>
+            <h2 className="text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+              {ui('subtitleBar.subtitleBarModeActive')}
+            </h2>
             <p className="text-xs sm:text-sm text-[#64748B] dark:text-[#94A3B8]">
-              The compact two-line caption bar is pinned to the bottom of the screen so you can position slides above it
-              or pop it out into a floating window.
+              {ui('subtitleBar.theCompactTwoLineCaption')}
             </p>
           </div>
           {hasPipApi ? (
@@ -73,19 +75,19 @@ export function SubtitleBar({
               }`}
             >
               <PictureInPicture2 className="w-4 h-4" />
-              <span>{pipWindow ? 'Close Floating Window' : 'Pop out captions over slides'}</span>
+              <span>
+                {pipWindow ? ui('subtitleBar.closeFloatingWindow') : ui('subtitleBar.popOutCaptionsOverSlides')}
+              </span>
             </button>
           ) : (
-            <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
-              Tip: Resize or tile this window beneath your presentation slides.
-            </span>
+            <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{ui('subtitleBar.tipResizeOrTileThis')}</span>
           )}
         </div>
 
         {segments.length > 0 && (
           <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#1E293B] max-h-60 overflow-y-auto space-y-2">
             <div className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
-              Recent Transcript ({segments.length} phrases)
+              {uiRich('subtitleBar.recentTranscriptLengthPhrases', { length: segments.length })}
             </div>
             {segments.slice(-5).map((seg) => (
               <div
@@ -121,7 +123,7 @@ export function SubtitleBar({
 
       {/* Fixed Bottom Subtitle Bar */}
       <section
-        aria-label="Bottom Subtitle Bar"
+        aria-label={ui('subtitleBar.bottomSubtitleBar')}
         className="fixed bottom-0 inset-x-0 z-40 border-t-2 border-[#5843A5] dark:border-[#A78BFA] bg-white dark:bg-[#111827] px-6 py-4"
       >
         <div className="max-w-7xl mx-auto flex flex-col gap-2.5">
@@ -157,8 +159,8 @@ export function SubtitleBar({
                 ) : (
                   <span className="text-[#64748B] dark:text-[#94A3B8]">
                     {isListening
-                      ? 'Listening for teacher speech…'
-                      : 'Press Start Listening (or Spacebar) to show live subtitles.'}
+                      ? ui('subtitleBar.listeningForTeacherSpeech')
+                      : ui('subtitleBar.pressStartListeningOrSpacebar')}
                   </span>
                 )}
               </div>
@@ -213,11 +215,11 @@ export function SubtitleBar({
                   style={{ fontSize: `${fontSize}px` }}
                   className="font-semibold text-[#64748B] dark:text-[#94A3B8] animate-pulse"
                 >
-                  Translating…
+                  {ui('subtitleBar.translating')}
                 </p>
               ) : currentSegment.translations[activeSubtitleLang] === 'translation unavailable' ? (
                 <p dir="ltr" className="text-base font-medium text-amber-600 dark:text-amber-400 italic">
-                  translation unavailable
+                  {ui('subtitleBar.translationUnavailable')}
                 </p>
               ) : (
                 <p
@@ -235,7 +237,7 @@ export function SubtitleBar({
               )
             ) : (
               <p dir="ltr" className="text-sm text-[#64748B] dark:text-[#94A3B8]">
-                {LANGUAGE_MAP[activeSubtitleLang].name} subtitle line
+                {uiRich('subtitleBar.nameSubtitleLine', { name: LANGUAGE_MAP[activeSubtitleLang].name })}
               </p>
             )}
           </div>

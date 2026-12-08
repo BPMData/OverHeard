@@ -1,5 +1,6 @@
 import { LANGUAGE_MAP } from './constants';
 import type { LanguageCode } from './types';
+import { ui } from './i18n/ui';
 
 /**
  * Progress keys used by the on-device download panel:
@@ -9,16 +10,20 @@ import type { LanguageCode } from './types';
  * - `speech:<code>` is the speech pack for one language, used by Conversation mode
  */
 const languageName = (code: string): string =>
-  code === 'en' ? 'English' : (LANGUAGE_MAP[code as LanguageCode]?.name ?? code);
+  code === 'en' ? ui('packProgress.english') : (LANGUAGE_MAP[code as LanguageCode]?.name ?? code);
 
 export function packLabel(key: string): string {
-  if (key === 'speech') return 'English speech';
-  if (key.startsWith('speech:')) return `${languageName(key.slice('speech:'.length))} speech`;
+  if (key === 'speech') return ui('packProgress.englishSpeech');
+  if (key.startsWith('speech:'))
+    return ui('packProgress.languagenameSpeech', { languageName: languageName(key.slice('speech:'.length)) });
   if (key.includes('>')) {
     const [source, target] = key.split('>');
-    return `${languageName(source)} → ${languageName(target)} translation`;
+    return ui('packProgress.languagenameLanguagename2Translation', {
+      languageName: languageName(source),
+      languageName2: languageName(target),
+    });
   }
-  return `${languageName(key)} translation`;
+  return ui('packProgress.languagenameTranslation', { languageName: languageName(key) });
 }
 
 export const formatElapsed = (ms: number): string => {

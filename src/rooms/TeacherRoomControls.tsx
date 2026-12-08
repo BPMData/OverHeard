@@ -11,9 +11,10 @@ import {
 } from './roomHistory';
 import type { LectureState, RoomAlias } from './protocol';
 import { displayRoomUrl, loadShortLinkBase, studentRoomUrl } from './roomLink';
-import { OFFLINE_TITLE, useOnline } from '../app/useOnline';
+import { offlineTitle, useOnline } from '../app/useOnline';
 import { InfoPopover } from '../components/DropdownMenu';
-import { LIMIT_LABELS, StudentLinks } from './StudentLinks';
+import { limitLabel, StudentLinks } from './StudentLinks';
+import { ui, uiRich } from '../i18n/ui';
 
 const STATUS_RANK: Record<RoomLiveStatus, number> = {
   live: 0,
@@ -26,15 +27,15 @@ const STATUS_RANK: Record<RoomLiveStatus, number> = {
 function statusLabel(status: RoomLiveStatus | undefined): string {
   switch (status) {
     case 'live':
-      return 'Live';
+      return ui('teacherRoomControls.live');
     case 'ended':
-      return 'Ended · rejoinable';
+      return ui('teacherRoomControls.endedRejoinable');
     case 'expired':
-      return 'Expired';
+      return ui('teacherRoomControls.expired');
     case 'unknown':
-      return 'Status unknown';
+      return ui('teacherRoomControls.statusUnknown');
     default:
-      return 'Checking…';
+      return ui('teacherRoomControls.checking');
   }
 }
 
@@ -269,11 +270,16 @@ export function TeacherRoomControls({
     <div id={id} className="room-controls" data-tour="room-controls" hidden={!visible || (!room && !showSetup)}>
       {room ? (
         <>
-          <strong>Room: {room.code}</strong>
-          <input aria-label="Student room link" value={link} readOnly onFocus={(event) => event.target.select()} />
+          <strong>{uiRich('teacherRoomControls.roomCode', { code: room.code })}</strong>
+          <input
+            aria-label={ui('teacherRoomControls.studentRoomLink')}
+            value={link}
+            readOnly
+            onFocus={(event) => event.target.select()}
+          />
           <button
             type="button"
-            aria-label={copied ? 'Link copied' : 'Copy student link'}
+            aria-label={copied ? ui('teacherRoomControls.linkCopied') : ui('teacherRoomControls.copyStudentLink')}
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(link);
@@ -284,26 +290,24 @@ export function TeacherRoomControls({
             }}
           >
             {copied ? (
-              'Link copied'
+              ui('teacherRoomControls.linkCopied')
             ) : (
-              <>
-                Copy<span className="oh-wide-only"> student</span> link
-              </>
+              <>{uiRich('teacherRoomControls.copyStudentLink2', {}, [<span className="oh-wide-only">{null}</span>])}</>
             )}
           </button>
           <button
             type="button"
             ref={joinButtonRef}
             className={`room-show-join inline-flex items-center gap-1.5${joinShownFor === room.code ? '' : ' oh-beckon'}`}
-            aria-label="Show join code"
+            aria-label={ui('teacherRoomControls.showJoinCode')}
             onClick={() => {
               setJoinCode(room.code);
               setJoinShownFor(room.code);
             }}
           >
             <Presentation size={14} aria-hidden="true" />
-            <span className="oh-wide-xl">Show join code</span>
-            <span className="oh-narrow-xl">Join code</span>
+            <span className="oh-wide-xl">{ui('teacherRoomControls.showJoinCode')}</span>
+            <span className="oh-narrow-xl">{ui('teacherRoomControls.joinCode')}</span>
           </button>
           <StudentLinks
             roomCode={room.code}
@@ -320,7 +324,7 @@ export function TeacherRoomControls({
               className="room-join-card"
               role="dialog"
               aria-modal="true"
-              aria-label="Join this room"
+              aria-label={ui('teacherRoomControls.joinThisRoom')}
               onClick={() => setJoinCode(null)}
               onKeyDown={(event) => {
                 // Close is the card's only control; Tab must not reach End room hidden behind it
@@ -331,16 +335,16 @@ export function TeacherRoomControls({
                 type="button"
                 ref={joinCloseRef}
                 className="room-join-card-close"
-                aria-label="Close join info"
+                aria-label={ui('teacherRoomControls.closeJoinInfo')}
                 onClick={() => setJoinCode(null)}
               >
                 <X size={28} />
               </button>
               <p className="room-join-card-lead">
                 {joinLimit === 'english-only'
-                  ? 'Follow the live captions in English'
-                  : 'Follow the live captions in your language'}
-                {joinLimit && joinLimit !== 'full' && ` · ${LIMIT_LABELS[joinLimit]}`}
+                  ? ui('teacherRoomControls.followTheLiveCaptionsIn')
+                  : ui('teacherRoomControls.followTheLiveCaptionsIn2')}
+                {joinLimit && joinLimit !== 'full' && ` · ${limitLabel(joinLimit)}`}
               </p>
               <p className="room-join-card-url">
                 {/* Break only after the host, never inside the room code */}
@@ -350,13 +354,16 @@ export function TeacherRoomControls({
               </p>
               {!shortBase && (
                 <p className="room-join-card-alt">
-                  or open <strong>{window.location.host}</strong> and enter code <strong>{joinCode}</strong>
+                  {uiRich('teacherRoomControls.orOpenAndEnterCode', { host: window.location.host, code: joinCode }, [
+                    <strong>{null}</strong>,
+                    <strong>{null}</strong>,
+                  ])}
                 </p>
               )}
             </div>
           )}
           <button type="button" disabled={busy} onClick={() => void end()}>
-            {unavailable ? 'Dismiss unavailable room' : 'End room'}
+            {unavailable ? ui('teacherRoomControls.dismissUnavailableRoom') : ui('teacherRoomControls.endRoom')}
           </button>
         </>
       ) : (
@@ -367,26 +374,30 @@ export function TeacherRoomControls({
               className={`conversation-start oh-beckon${setupMode === 'create' ? ' is-open' : ''}`}
               aria-expanded={setupMode === 'create'}
               disabled={busy || !online}
-              title={online ? 'Enter a room code and PIN to open a room for students' : OFFLINE_TITLE}
+              title={online ? ui('teacherRoomControls.enterARoomCodeAnd') : offlineTitle()}
               onClick={() => openSetup('create')}
             >
-              {busy && setupMode !== 'rejoin' ? 'Connecting…' : 'Create room'}
+              {busy && setupMode !== 'rejoin'
+                ? ui('teacherRoomControls.connecting')
+                : ui('teacherRoomControls.createRoom')}
             </button>
             <button
               type="button"
               className={setupMode === 'rejoin' ? 'is-open' : undefined}
               aria-expanded={setupMode === 'rejoin'}
               disabled={busy || !online}
-              title={online ? 'Reopen a room you created before, with its code and PIN' : OFFLINE_TITLE}
+              title={online ? ui('teacherRoomControls.reopenARoomYouCreated') : offlineTitle()}
               onClick={() => openSetup('rejoin')}
             >
-              Rejoin room
+              {ui('teacherRoomControls.rejoinRoom')}
             </button>
             {setupMode && (
               <form
                 className="room-setup-panel"
                 role="dialog"
-                aria-label={setupMode === 'create' ? 'Create a room' : 'Rejoin a room'}
+                aria-label={
+                  setupMode === 'create' ? ui('teacherRoomControls.createARoom') : ui('teacherRoomControls.rejoinARoom')
+                }
                 autoComplete="off"
                 onSubmit={(event) => {
                   event.preventDefault();
@@ -398,18 +409,26 @@ export function TeacherRoomControls({
                 <button
                   type="button"
                   className="room-setup-close"
-                  aria-label={setupMode === 'create' ? 'Close without creating a room' : 'Close without rejoining'}
-                  title="Close"
+                  aria-label={
+                    setupMode === 'create'
+                      ? ui('teacherRoomControls.closeWithoutCreatingARoom')
+                      : ui('teacherRoomControls.closeWithoutRejoining')
+                  }
+                  title={ui('teacherRoomControls.close')}
                   onClick={() => setSetupMode(null)}
                 >
                   <X size={16} aria-hidden="true" />
                 </button>
                 <label className="room-setup-field">
-                  <span>{setupMode === 'create' ? 'Room code (blank = random)' : 'Room code'}</span>
+                  <span>
+                    {setupMode === 'create'
+                      ? ui('teacherRoomControls.roomCodeBlankRandom')
+                      : ui('teacherRoomControls.roomCode2')}
+                  </span>
                   <input
                     ref={codeInputRef}
-                    aria-label="Room code (blank picks a random one)"
-                    placeholder="e.g. murphy-p3"
+                    aria-label={ui('teacherRoomControls.roomCodeBlankPicksA')}
+                    placeholder={ui('teacherRoomControls.eGMurphyP3')}
                     value={code}
                     autoComplete="off"
                     maxLength={40}
@@ -420,14 +439,14 @@ export function TeacherRoomControls({
                   />
                 </label>
                 <label className="room-setup-field">
-                  <span>PIN (4+ characters)</span>
+                  <span>{ui('teacherRoomControls.pin4Characters')}</span>
                   <span className="room-pin-field">
                     <input
                       ref={pinInputRef}
                       type="text"
                       className={showPin ? undefined : 'room-pin-masked'}
-                      aria-label="Room PIN"
-                      placeholder="PIN"
+                      aria-label={ui('teacherRoomControls.roomPin')}
+                      placeholder={ui('teacherRoomControls.pin')}
                       value={pin}
                       maxLength={20}
                       autoComplete="off"
@@ -444,8 +463,10 @@ export function TeacherRoomControls({
                     <button
                       type="button"
                       className="room-pin-toggle"
-                      aria-label={showPin ? 'Hide room PIN' : 'Show room PIN'}
-                      title={showPin ? 'Hide PIN' : 'Show PIN'}
+                      aria-label={
+                        showPin ? ui('teacherRoomControls.hideRoomPin') : ui('teacherRoomControls.showRoomPin')
+                      }
+                      title={showPin ? ui('teacherRoomControls.hidePin') : ui('teacherRoomControls.showPin')}
                       onClick={() => setShowPin((value) => !value)}
                     >
                       {showPin ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -453,7 +474,11 @@ export function TeacherRoomControls({
                   </span>
                 </label>
                 <button type="submit" className="conversation-start room-setup-submit" disabled={busy || !online}>
-                  {busy ? 'Connecting…' : setupMode === 'create' ? 'Create' : 'Rejoin'}
+                  {busy
+                    ? ui('teacherRoomControls.connecting')
+                    : setupMode === 'create'
+                      ? ui('teacherRoomControls.create')
+                      : ui('teacherRoomControls.rejoin')}
                 </button>
               </form>
             )}
@@ -467,12 +492,12 @@ export function TeacherRoomControls({
               onClick={toggleHistory}
             >
               <History size={14} />
-              <span>History</span>
+              <span>{ui('teacherRoomControls.history')}</span>
             </button>
             {historyOpen && (
-              <div className="room-history-menu" role="region" aria-label="Recent room history">
+              <div className="room-history-menu" role="region" aria-label={ui('teacherRoomControls.recentRoomHistory')}>
                 <div className="room-history-header">
-                  <strong>Recent rooms</strong>
+                  <strong>{ui('teacherRoomControls.recentRooms')}</strong>
                   <div className="room-history-actions">
                     <label className="room-history-filter">
                       <input
@@ -480,15 +505,15 @@ export function TeacherRoomControls({
                         checked={liveOnly}
                         onChange={(event) => setLiveOnly(event.target.checked)}
                       />
-                      <span>Live only</span>
+                      <span>{ui('teacherRoomControls.liveOnly')}</span>
                     </label>
                     {historyEntries.length > 0 && (
                       <>
                         <button
                           type="button"
                           className="room-history-icon-btn"
-                          aria-label="Refresh room status"
-                          title="Refresh status"
+                          aria-label={ui('teacherRoomControls.refreshRoomStatus')}
+                          title={ui('teacherRoomControls.refreshStatus')}
                           onClick={() => refreshStatuses(historyEntries)}
                         >
                           <RefreshCw size={12} />
@@ -502,21 +527,17 @@ export function TeacherRoomControls({
                             setLiveStatuses({});
                           }}
                         >
-                          Clear
+                          {ui('teacherRoomControls.clear')}
                         </button>
                       </>
                     )}
                   </div>
                 </div>
-                <p className="room-history-hint">
-                  Click a room name, enter your PIN, and click Rejoin room. PINs are never saved.
-                </p>
+                <p className="room-history-hint">{ui('teacherRoomControls.clickARoomNameEnter')}</p>
                 {historyEntries.length === 0 ? (
-                  <div className="room-history-empty">No rooms created on this browser yet.</div>
+                  <div className="room-history-empty">{ui('teacherRoomControls.noRoomsCreatedOnThis')}</div>
                 ) : displayedEntries.length === 0 ? (
-                  <div className="room-history-empty">
-                    No live rooms right now. Uncheck Live only to see ended or expired rooms.
-                  </div>
+                  <div className="room-history-empty">{ui('teacherRoomControls.noLiveRoomsRightNow')}</div>
                 ) : (
                   <ul className="room-history-list">
                     {displayedEntries.map((entry) => {
@@ -556,18 +577,15 @@ export function TeacherRoomControls({
           {status === 'Sharing live' ? (
             <span className="room-live">
               <span className="room-live-dot" aria-hidden="true" />
-              <span className="oh-wide-xl">Sharing live</span>
-              <span className="oh-narrow-xl">Live</span>
+              <span className="oh-wide-xl">{ui('teacherRoomControls.sharingLive')}</span>
+              <span className="oh-narrow-xl">{ui('teacherRoomControls.live')}</span>
               {readers && (
-                <span
-                  className="room-readers"
-                  title="Students with this room open now, the most at once, and how many different students have joined. A student counts once however many tabs or reconnects, and an open tab counts even if no one is looking at it. Updated every few seconds."
-                >
-                  · {readers.now} connected
-                  <span className="oh-wide-xl">
-                    {' '}
-                    (most at once: {readers.peak}, {readers.joined} joined in all)
-                  </span>
+                <span className="room-readers" title={ui('teacherRoomControls.studentsWithThisRoomOpen')}>
+                  {uiRich(
+                    'teacherRoomControls.nowConnectedMostAtOnce',
+                    { now: readers.now, peak: readers.peak, joined: readers.joined },
+                    [<span className="oh-wide-xl">{null}</span>]
+                  )}
                 </span>
               )}
             </span>
@@ -576,28 +594,22 @@ export function TeacherRoomControls({
           )}
           {canRetry && !busy && (
             <button type="button" className="room-retry-btn" onClick={() => void retryLast()}>
-              Retry
+              {ui('teacherRoomControls.retry')}
             </button>
           )}
         </span>
       )}
-      {!room && !online && (
-        <small>
-          You’re offline. Rooms need an internet connection; you can still start the lecture on this device.
-        </small>
-      )}
+      {!room && !online && <small>{ui('teacherRoomControls.youreOfflineRoomsNeedAn')}</small>}
       {!room && online && (
-        <InfoPopover label="How rooms work">
+        <InfoPopover label={ui('teacherRoomControls.howRoomsWork')}>
           {guideSetup && (
             <>
-              Create or rejoin a room, then click Start lecture. You can share the join code before you start.
+              {ui('teacherRoomControls.createOrRejoinThenStart')}
               <br />
               <br />
             </>
           )}
-          Use the same room code every day (e.g. murphy-p3) and post its link once; students who open it early wait
-          until you start. Create room reopens a code that is still active when the PIN matches. Export JSON to keep a
-          copy.
+          {ui('teacherRoomControls.useTheSameRoomCode')}
         </InfoPopover>
       )}
     </div>

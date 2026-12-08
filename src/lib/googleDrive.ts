@@ -1,5 +1,6 @@
 import { MAX_ROOM_FILE_BYTES } from '../rooms/protocol';
 import { getGoogleConfig, isGoogleDriveConfigured } from './googleConfig';
+import { ui } from '../i18n/ui';
 
 export const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 export const JSON_MIME = 'application/json';
@@ -53,6 +54,12 @@ export interface SaveLectureToDriveResult {
   file: SavedDriveFile;
   folder: DriveFolderRef;
   updatedExisting: boolean;
+}
+
+/** 'Saved "Biology.json" in Google Drive (OverHeard Saves).' after a save. */
+export function driveSavedMessage(result: SaveLectureToDriveResult): string {
+  const values = { name: result.file.name, folder: result.folder.name };
+  return result.updatedExisting ? ui('googleDrive.updatedInDrive', values) : ui('googleDrive.savedInDrive', values);
 }
 
 interface TokenState {
@@ -347,22 +354,22 @@ async function ensurePickerLoaded(): Promise<NonNullable<GoogleGlobal['picker']>
 }
 
 export function friendlyGoogleError(err: unknown): string {
-  const msg = err instanceof Error ? err.message : String(err || 'Google Drive request failed.');
+  const msg = err instanceof Error ? err.message : String(err || ui('googleDrive.googleDriveRequestFailed'));
   const lower = msg.toLowerCase();
   if (lower.includes('popup_closed') || lower.includes('closed the window')) {
-    return 'Google sign-in was cancelled before finishing.';
+    return ui('googleDrive.googleSignInWasCancelled');
   }
   if (lower.includes('popup_failed_to_open') || lower.includes('popup blocked')) {
-    return 'Your browser blocked the Google sign-in popup. Allow popups for this site and try again.';
+    return ui('googleDrive.yourBrowserBlockedTheGoogle');
   }
   if (lower.includes('access_denied')) {
-    return 'Google Drive access was denied. Approve file access in the Google prompt to continue.';
+    return ui('googleDrive.googleDriveAccessWasDenied');
   }
   if (lower.includes('admin_policy_enforced')) {
-    return 'Your school or organization administrator has not approved this app for Google Drive yet.';
+    return ui('googleDrive.yourSchoolOrOrganizationAdministrator');
   }
   if (lower.includes('origin_mismatch') || lower.includes('redirect_uri_mismatch')) {
-    return 'This site URL is not authorized in the Google Cloud OAuth settings yet.';
+    return ui('googleDrive.thisSiteUrlIsNot');
   }
   return msg;
 }
@@ -471,8 +478,8 @@ export async function fetchDriveAccount(forceRefreshToken = false): Promise<Driv
   if (!user?.emailAddress && !user?.permissionId) return null;
   const account: DriveAccount = {
     id: user.permissionId || user.emailAddress || 'google-user',
-    email: user.emailAddress || user.displayName || 'Google Account',
-    name: user.displayName || user.emailAddress || 'Google Account',
+    email: user.emailAddress || user.displayName || ui('googleDrive.googleAccount'),
+    name: user.displayName || user.emailAddress || ui('googleDrive.googleAccount'),
     picture: user.photoLink,
   };
   setDriveAccount(account);
@@ -609,7 +616,7 @@ export async function pickDriveFolder(): Promise<DriveFolderRef | null> {
 }
 
 export async function pickDriveJsonFile(
-  title = 'Open an OverHeard lecture JSON from Google Drive'
+  title = ui('googleDrive.openAnOverheardLectureJson')
 ): Promise<PickedDriveFile | null> {
   const token = await getAccessToken();
   const pickerApi = await ensurePickerLoaded();

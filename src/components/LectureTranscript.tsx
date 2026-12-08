@@ -19,6 +19,7 @@ import type { LectureSummary } from '../summary/protocol';
 import { SummaryRow } from '../summary/SummaryRow';
 import type { ActivePlayback } from '../tts/useSpeechPlayback';
 import type { ConversationLanguage, LanguageCode } from '../types';
+import { ui } from '../i18n/ui';
 
 interface LectureTranscriptProps {
   entries: LectureEntry[];
@@ -101,7 +102,7 @@ export function LectureTranscript({
     onDeleteLine &&
     ((id: string, rowNum: number, english: string) => {
       const preview = english.length > 80 ? `${english.slice(0, 80)}…` : english;
-      if (window.confirm(`Delete line #${rowNum} and its translations?\n\n“${preview}”`)) onDeleteLine(id);
+      if (window.confirm(ui('lectureTranscript.deleteLine', { rowNum, preview }))) onDeleteLine(id);
     });
 
   const renderCellActions = (entryId: string, rowNum: number, langCode: ConversationLanguage, langName: string) => {
@@ -188,7 +189,7 @@ export function LectureTranscript({
             <span>{lang.name}</span>
             <span dir={lang.dir} lang={lang.code} className="lecture-col-sub">
               {lang.nativeName}
-              {lang.dir === 'rtl' ? ' · RTL' : ''}
+              {lang.dir === 'rtl' ? ` · ${ui('lectureTranscript.rtl')}` : ''}
             </span>
           </>
         ) : (
@@ -255,9 +256,7 @@ export function LectureTranscript({
           {entries.length === 0 && !hasInterim && (
             <div className="lecture-empty-cell">
               <p className="conversation-empty">
-                {onAddLine
-                  ? 'Start lecture or type a line below. Spoken English and live translations stay saved here in side-by-side columns until you clear them.'
-                  : t('noCaptionsYet')}
+                {onAddLine ? ui('lectureTranscript.startLectureOrTypeA') : t('noCaptionsYet')}
               </p>
             </div>
           )}
@@ -286,8 +285,8 @@ export function LectureTranscript({
                         <button
                           type="button"
                           className="lecture-play-btn lecture-delete-btn"
-                          aria-label={`Delete line #${idx + 1}`}
-                          title="Delete this line and its translations"
+                          aria-label={ui('lectureTranscript.deleteLineNumber', { line: idx + 1 })}
+                          title={ui('lectureTranscript.deleteThisLineAndIts')}
                           onClick={() => deleteLine(entry.id, idx + 1, entry.english)}
                         >
                           <Trash2 size={12} aria-hidden="true" />
@@ -422,8 +421,8 @@ export function LectureTranscript({
         >
           {onAddLine
             ? isListening
-              ? 'Listening continuously in English…'
-              : 'Lecture stopped'
+              ? ui('lectureTranscript.listeningContinuouslyInEnglish')
+              : ui('lectureTranscript.lectureStopped')
             : isListening
               ? t('teacherSpeaking')
               : t('waitingToResume')}{' '}
@@ -431,7 +430,7 @@ export function LectureTranscript({
         </div>
         {onAddLine && (
           <details>
-            <summary>Type a line</summary>
+            <summary>{ui('lectureTranscript.typeALine')}</summary>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -441,13 +440,13 @@ export function LectureTranscript({
               }}
             >
               <input
-                aria-label="Lecture line text"
+                aria-label={ui('lectureTranscript.lectureLineText')}
                 value={typedLine}
                 onChange={(e) => setTypedLine(e.target.value)}
-                placeholder="Type an English sentence to add to the lecture transcript"
+                placeholder={ui('lectureTranscript.typeAnEnglishSentenceTo')}
               />
               <button type="submit" disabled={!typedLine.trim()}>
-                Send
+                {ui('lectureTranscript.send')}
               </button>
             </form>
           </details>

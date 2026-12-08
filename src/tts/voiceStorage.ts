@@ -6,6 +6,7 @@ import type { LanguageCode } from '../types';
 import type { StorageCategory, StoredItem } from '../storage/registry';
 import type { SpeechClient } from './piperClient';
 import { PIPER_VOICES, voiceDownloadLabel, type PiperLanguage } from './voices';
+import { ui } from '../i18n/ui';
 
 /** Cache the service worker keeps the voice runtime in (see public/sw.js). */
 export const RUNTIME_CACHE_NAME = 'overheard-runtime-v1';
@@ -22,7 +23,7 @@ function languageName(lang: PiperLanguage): string {
 export function savedVoiceLabel(modelId: string): string {
   const voices = PIPER_VOICES.filter((voice) => voice.modelId === modelId);
   // A voice the app no longer offers (Swahili Lanfrica, for example) can still be on disk.
-  if (voices.length === 0) return `Voice no longer offered (${modelId})`;
+  if (voices.length === 0) return ui('voiceStorage.noLongerOffered', { id: modelId });
   return `${languageName(voices[0].lang)} · ${voices.map((voice) => voice.label).join(', ')}`;
 }
 
@@ -60,17 +61,22 @@ export function createVoiceStorageCategory(
 ): StorageCategory {
   return {
     id: 'piper-voices',
-    title: 'Downloaded voices',
-    description:
-      'Reader voices saved on this device so read-aloud starts fast and works offline. ' +
-      'A deleted voice downloads again the next time it reads aloud (you need to be online).',
-    removeAllLabel: 'delete all downloaded voices',
-    afterRemoveNote:
-      'Read-aloud will need to download each voice again (about 60–120 MB each) before it can speak, ' +
-      'and won’t work offline until you save the voices again.',
-    afterRemoveItemNote:
-      'Read-aloud will need to download it again before this voice can speak, ' +
-      'and it won’t work offline until you save it again.',
+    // Getters, so the words follow the page's language
+    get title() {
+      return ui('voiceStorage.title');
+    },
+    get description() {
+      return ui('voiceStorage.description');
+    },
+    get removeAllLabel() {
+      return ui('voiceStorage.removeAll');
+    },
+    get afterRemoveNote() {
+      return ui('voiceStorage.afterRemove');
+    },
+    get afterRemoveItemNote() {
+      return ui('voiceStorage.afterRemoveItem');
+    },
     list: async () => {
       const items: StoredItem[] = [];
       const sizes = await (client.listSavedSizes?.() ?? Promise.resolve([])).catch(() => []);
@@ -78,7 +84,7 @@ export function createVoiceStorageCategory(
         items.push(
           modelId
             ? { id: modelId, label: savedVoiceLabel(modelId), bytes, removable: true }
-            : { id: LEFTOVERS_ITEM_ID, label: 'Unfinished voice downloads', bytes, removable: true }
+            : { id: LEFTOVERS_ITEM_ID, label: ui('voiceStorage.leftovers'), bytes, removable: true }
         );
       }
       items.sort((a, b) => a.label.localeCompare(b.label));
@@ -86,7 +92,7 @@ export function createVoiceStorageCategory(
       if (runtimeBytes > 0) {
         items.push({
           id: RUNTIME_ITEM_ID,
-          label: 'Voice engine (shared by every voice and on-device Swahili translation)',
+          label: ui('voiceStorage.engine'),
           bytes: runtimeBytes,
           removable: true,
         });
@@ -111,24 +117,27 @@ export function createMmsVoiceStorageCategory(client: SpeechClient): StorageCate
     voiceDownloadLabel(PIPER_VOICES.find((voice) => voice.engine === 'mms')?.id ?? '') || 'about 28 MB';
   return {
     id: 'mms-voices',
-    title: 'Downloaded Meta MMS voices',
-    description:
-      'Meta MMS reader voices (Swahili, Haitian Creole, Somali, Indonesian, Turkish) saved on this ' +
-      'device so read-aloud starts fast and works offline. They use the same voice engine as the voices above. ' +
-      'A deleted voice downloads again the next time it reads aloud (you need to be online).',
-    removeAllLabel: 'delete all downloaded Meta MMS voices',
-    afterRemoveNote:
-      `Read-aloud will need to download each Meta MMS voice again (${typicalSize} each) before it can speak, ` +
-      'and won’t work offline until you save the voices again.',
-    afterRemoveItemNote:
-      `Read-aloud will need to download it again (${typicalSize}) before this voice can speak, ` +
-      'and it won’t work offline until you save it again.',
+    get title() {
+      return ui('voiceStorage.mmsTitle');
+    },
+    get description() {
+      return ui('voiceStorage.mmsDescription');
+    },
+    get removeAllLabel() {
+      return ui('voiceStorage.mmsRemoveAll');
+    },
+    get afterRemoveNote() {
+      return ui('voiceStorage.mmsAfterRemove', { size: typicalSize });
+    },
+    get afterRemoveItemNote() {
+      return ui('voiceStorage.mmsAfterRemoveItem', { size: typicalSize });
+    },
     list: async () => {
       const sizes = await (client.listSavedSizes?.('mms') ?? Promise.resolve([])).catch(() => []);
       const items: StoredItem[] = sizes.map(({ modelId, bytes }) =>
         modelId
           ? { id: modelId, label: savedVoiceLabel(modelId), bytes, removable: true }
-          : { id: MMS_LEFTOVERS_ITEM_ID, label: 'Unfinished Meta MMS voice downloads', bytes, removable: true }
+          : { id: MMS_LEFTOVERS_ITEM_ID, label: ui('voiceStorage.mmsLeftovers'), bytes, removable: true }
       );
       return items.sort((a, b) => a.label.localeCompare(b.label));
     },

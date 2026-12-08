@@ -3,6 +3,7 @@ import type { LectureEntry } from '../conversation/lectureState';
 import { MIN_SUMMARY_LINES, type LectureSummary } from './protocol';
 import { requestSummary, summariesAvailable } from './summaryApi';
 import { isGoogleDriveConfigured } from '../lib/googleConfig';
+import { ui } from '../i18n/ui';
 
 interface Options {
   entries: LectureEntry[];
@@ -83,7 +84,7 @@ export function useLectureSummary({
       if (mounted.current) setSummary({ english, createdAt: Date.now(), lineCount, translations: {} });
       return true;
     } catch (err) {
-      if (mounted.current) setError(err instanceof Error ? err.message : 'Couldn’t make the summary.');
+      if (mounted.current) setError(err instanceof Error ? err.message : ui('useLectureSummary.couldntMakeTheSummary'));
       return false;
     } finally {
       if (mounted.current) setBusy(false);
@@ -91,7 +92,7 @@ export function useLectureSummary({
   }, [busy, entries, setSummary]);
 
   const remove = useCallback(() => {
-    if (window.confirm('Remove the lecture summary? You can make a new one from the File menu.')) {
+    if (window.confirm(ui('useLectureSummary.removeTheLectureSummary'))) {
       setSummary(null);
       setError('');
     }

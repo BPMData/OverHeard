@@ -9,6 +9,7 @@ import { isFailedSession, restartDelay } from '../speechRestart';
 import { speechLocale } from './locales';
 import { isOffline, wantsLocalSpeech, type SpeechLocality } from '../offline';
 import { otherSide, type Side } from './state';
+import { ui } from '../i18n/ui';
 
 /** How long a turn change waits for the ended session's end event before replacing the mic. */
 const BOUNDARY_TIMEOUT_MS = 1500;
@@ -151,7 +152,7 @@ export function useConversationSpeech(options: ConversationSpeechOptions) {
     if (!current.active || current.suspended) return;
     const Constructor = recognitionConstructor();
     if (!Constructor) {
-      updateError('Speech recognition is unavailable in this browser. You can type a message.');
+      updateError(ui('useConversationSpeech.speechRecognitionIsUnavailableIn'));
       stop();
       return;
     }
@@ -225,18 +226,18 @@ export function useConversationSpeech(options: ConversationSpeechOptions) {
       lastError = code;
       logSpeechNote(`error ${code}`);
       if (code === 'not-allowed' || code === 'service-not-allowed') {
-        updateError('Microphone permission is required. You can type a message.');
+        updateError(ui('useConversationSpeech.microphonePermissionIsRequiredYou'));
         stop(true);
         opts.current.onPermissionDenied?.();
       } else if (code === 'language-not-supported') {
-        updateError(`Speech recognition doesn't support ${lang} in this browser.`);
+        updateError(ui('useConversationSpeech.speechRecognitionDoesnTSupport', { lang }));
         stop(true);
         opts.current.onUnsupportedLanguage?.(lang);
       } else if (code === 'audio-capture') {
-        updateError('Microphone is unavailable or in use by another app. You can type a message.');
+        updateError(ui('useConversationSpeech.microphoneIsUnavailableOrIn'));
         stop(true);
       } else if (code === 'network') {
-        updateError('Reconnecting speech service…');
+        updateError(ui('useConversationSpeech.reconnectingSpeechService'));
       }
     };
 

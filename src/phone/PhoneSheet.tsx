@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { ui } from '../i18n/ui';
 
 interface PhoneSheetProps {
   open: boolean;
@@ -17,7 +18,7 @@ export function PhoneSheet({
   open,
   onClose,
   title,
-  closeLabel = `Close ${title.toLowerCase()}`,
+  closeLabel = ui('phoneSheet.closeTitle', { title: title.toLowerCase() }),
   children,
   keepMounted = false,
 }: PhoneSheetProps) {

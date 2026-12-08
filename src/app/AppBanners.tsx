@@ -3,6 +3,7 @@ import type { DisplayMode } from '../types';
 import { AlertTriangle, ExternalLink } from 'lucide-react';
 import { isAppleMobile, isAppleMobileNotSafari } from './appleDevice';
 import { AppleSpeechSteps } from './AppleSpeechHelp';
+import { ui, uiRich } from '../i18n/ui';
 
 /** A Drive save that went through, with a link to the file */
 export interface DriveNotice {
@@ -49,12 +50,9 @@ export function AppBanners({
           <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
           <span>
             {isAppleMobileNotSafari() ? (
-              <>
-                <strong>On iPad or iPhone, open OverHeard in Safari.</strong> Other browsers there (Chrome included)
-                can&apos;t hear speech.{' '}
-              </>
+              <>{uiRich('appBanners.onIpadOrIphoneOpen', {}, [<strong>{null}</strong>])} </>
             ) : (
-              <strong>Speech recognition is off on this device. </strong>
+              <strong>{ui('appBanners.speechRecognitionIsOffOn')} </strong>
             )}
             <AppleSpeechSteps />
           </span>
@@ -67,10 +65,12 @@ export function AppBanners({
           <div className="flex items-center gap-2.5 text-amber-800 dark:text-amber-200">
             <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
             <span>
-              <strong>Browser Compatibility Notice:</strong> OverHeard is designed for <strong>Google Chrome</strong> or{' '}
-              <strong>Microsoft Edge</strong> using the Web Speech API.
-              {!hasSpeechApi &&
-                ' SpeechRecognition is not available in this browser — use the Silent Test Bar below or open in Chrome/Edge.'}
+              {uiRich('appBanners.browserCompatibilityNoticeOverheardIs', {}, [
+                <strong>{null}</strong>,
+                <strong>{null}</strong>,
+                <strong>{null}</strong>,
+              ])}
+              {!hasSpeechApi && ` ${ui('appBanners.speechRecognitionNotAvailable')}`}
             </span>
           </div>
         </div>
@@ -90,12 +90,12 @@ export function AppBanners({
                 rel="noopener noreferrer"
                 className="oh-btn-primary inline-flex items-center gap-1 px-2.5 py-1 rounded-[2px] bg-[#5843A5] dark:bg-[#6D56C6] text-white font-semibold"
               >
-                <span>Open Full Tab</span>
+                <span>{ui('appBanners.openFullTab')}</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             )}
             <button type="button" onClick={() => setPipNotice(null)} className="underline hover:opacity-80">
-              Dismiss
+              {ui('appBanners.dismiss')}
             </button>
           </div>
         </div>
@@ -110,11 +110,11 @@ export function AppBanners({
           <div className="flex items-center gap-3 shrink-0">
             {driveNotice.link && (
               <a href={driveNotice.link} target="_blank" rel="noopener noreferrer" className="underline">
-                Open in Drive
+                {ui('appBanners.openInDrive')}
               </a>
             )}
             <button type="button" onClick={() => setDriveNotice(null)} className="underline hover:opacity-80">
-              Dismiss
+              {ui('appBanners.dismiss')}
             </button>
           </div>
         </div>
@@ -127,7 +127,7 @@ export function AppBanners({
         >
           <span>{importError}</span>
           <button type="button" onClick={() => setImportError('')} className="underline hover:opacity-80">
-            Dismiss
+            {ui('appBanners.dismiss')}
           </button>
         </div>
       )}

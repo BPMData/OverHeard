@@ -4,6 +4,7 @@ import { LANGUAGE_MAP } from '../constants';
 import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
 import type { LanguageCode } from '../types';
 import { summaryPoints, type LectureSummary } from './protocol';
+import { ui } from '../i18n/ui';
 
 interface SummaryRowProps {
   summary: LectureSummary | null;
@@ -60,7 +61,7 @@ export function SummaryRow({
       {summary ? (
         <Points text={summary.english} lang="en" />
       ) : (
-        <p className="conversation-pulse lecture-summary-writing">Writing a summary of the lecture…</p>
+        <p className="conversation-pulse lecture-summary-writing">{ui('summaryRow.writingASummaryOfThe')}</p>
       )}
       {teacherNote}
     </div>

@@ -361,6 +361,7 @@ export function layoutProbe(action: ProbeAction): LayoutFinding[] | null {
       !isBaseline &&
       base &&
       el.matches(PILL) &&
+      !el.closest('[data-layout-wrap-ok]') &&
       base.text.length > 0 &&
       base.text.length <= 40 &&
       lines > base.lines

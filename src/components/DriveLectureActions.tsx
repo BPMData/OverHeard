@@ -22,7 +22,8 @@ import {
   type SaveLectureToDriveResult,
 } from '../lib/googleDrive';
 import { DriveSaveModal } from './DriveSaveModal';
-import { OFFLINE_TITLE, useOnline } from '../app/useOnline';
+import { offlineTitle, useOnline } from '../app/useOnline';
+import { ui } from '../i18n/ui';
 
 type ParsedLecture = ReturnType<typeof parseRoomJson>;
 
@@ -48,14 +49,13 @@ export function OpenJsonFromDriveButton<T>({
   parse,
   onImport,
   hasExistingEntries,
-  confirmReplace = (name) =>
-    `Replace what is on screen with "${name}" from Google Drive? Export or save first to keep it.`,
+  confirmReplace = (name) => ui('driveLectureActions.replaceWhatIsOnScreen', { name }),
   onError,
   className,
   iconClassName,
-  label = 'Open from Drive',
-  busyLabel = 'Opening...',
-  title = 'Open a saved OverHeard JSON file from Google Drive',
+  label = ui('driveLectureActions.openFromDrive'),
+  busyLabel = ui('driveLectureActions.opening'),
+  title = ui('driveLectureActions.openASavedOverheardJson'),
   pickerTitle,
 }: OpenJsonFromDriveButtonProps<T>) {
   const [busy, setBusy] = useState(false);
@@ -89,7 +89,7 @@ export function OpenJsonFromDriveButton<T>({
       onClick={() => void handleClick()}
       disabled={busy || !online}
       className={className}
-      title={online ? title : OFFLINE_TITLE}
+      title={online ? title : offlineTitle()}
     >
       <CloudDownload className={iconClassName ?? 'w-3.5 h-3.5'} aria-hidden="true" />
       <span>{busy ? busyLabel : label}</span>
@@ -111,10 +111,8 @@ export const OpenFromDriveButton: React.FC<OpenFromDriveButtonProps> = (props) =
   <OpenJsonFromDriveButton
     {...props}
     parse={parseRoomJson}
-    title="Open a saved OverHeard lecture JSON file from Google Drive"
-    confirmReplace={(name) =>
-      `Replace the current lecture with "${name}" from Google Drive? Export or save first to keep the current transcript.`
-    }
+    title={ui('driveLectureActions.openASavedOverheardLecture')}
+    confirmReplace={(name) => ui('driveLectureActions.replaceTheCurrentLectureWith', { name })}
   />
 );
 
@@ -271,8 +269,8 @@ interface SaveJsonToDriveControlProps extends DriveSaveDialogOptions {
 
 /** Saves an OverHeard JSON file to Google Drive through the folder and file name dialog. */
 export const SaveJsonToDriveControl: React.FC<SaveJsonToDriveControlProps> = ({
-  label = 'Save to Drive',
-  title = 'Save this JSON to Google Drive',
+  label = ui('driveLectureActions.saveToDrive'),
+  title = ui('driveLectureActions.saveThisJsonToGoogle'),
   canSave,
   className,
   iconClassName,
@@ -291,10 +289,10 @@ export const SaveJsonToDriveControl: React.FC<SaveJsonToDriveControlProps> = ({
         }}
         disabled={openingAuth || !canSave || !online}
         className={className}
-        title={online ? title : OFFLINE_TITLE}
+        title={online ? title : offlineTitle()}
       >
         <Cloud className={iconClassName ?? 'w-3.5 h-3.5'} aria-hidden="true" />
-        <span>{openingAuth ? 'Connecting...' : label}</span>
+        <span>{openingAuth ? ui('driveLectureActions.connecting') : label}</span>
       </button>
       {dialog}
     </>
@@ -319,7 +317,7 @@ export const SaveLectureToDriveControl: React.FC<SaveLectureToDriveControlProps>
   state,
   roomCode,
   saveKey,
-  title = 'Save this lecture JSON to Google Drive',
+  title = ui('driveLectureActions.saveThisLectureJsonTo'),
   ...rest
 }) => (
   <SaveJsonToDriveControl

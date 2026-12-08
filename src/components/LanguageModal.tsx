@@ -2,15 +2,11 @@ import React, { useState } from 'react';
 import { Check, Copy, Globe, X } from 'lucide-react';
 import { SUPPORTED_LANGUAGES, MAX_LANGUAGES } from '../constants';
 import { LanguageCode } from '../types';
-import { CHROME_PACK_SIZE_HINT } from '../translation/packStorage';
+import { chromePackSizeHint } from '../translation/packStorage';
 import { useModalDismiss } from './useModalDismiss';
 import { langsParam } from '../app/settings';
-import {
-  STUDENTS_STILL_TRANSLATE,
-  fromEnglish,
-  needOnlineText,
-  useLanguagesNeedingOnline,
-} from '../translation/useLanguagesNeedingOnline';
+import { fromEnglish, needOnlineText, useLanguagesNeedingOnline } from '../translation/useLanguagesNeedingOnline';
+import { ui, uiPlural, uiRich } from '../i18n/ui';
 
 interface LanguageModalProps {
   isOpen: boolean;
@@ -68,19 +64,21 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
           <div className="flex items-center gap-2.5">
             <Globe className="w-5 h-5 text-[#5843A5] dark:text-[#A78BFA]" />
             <h2 id="lang-modal-title" className="text-lg font-bold tracking-tight">
-              Target Classroom Languages
+              {ui('languageModal.targetClassroomLanguages')}
             </h2>
           </div>
           <div className="flex items-center gap-4">
             <span className="text-xs font-mono text-slate-600 dark:text-[#94A3B8]">
-              {selectedLangs.length === 0 ? 'English only' : `${selectedLangs.length} / ${MAX_LANGUAGES} selected`}
-              {isMaxReached ? ' · Max 3 languages' : ''}
+              {selectedLangs.length === 0
+                ? ui('languageModal.englishOnly')
+                : ui('languageModal.lengthMaxLanguagesSelected', { length: selectedLangs.length, MAX_LANGUAGES })}
+              {isMaxReached ? ` · ${ui('languageModal.maxLanguages', { MAX_LANGUAGES })}` : ''}
             </span>
             <button
               type="button"
               onClick={onClose}
               className="oh-btn p-1.5 rounded-[2px] border border-transparent hover:border-[#CBD5E1] dark:hover:border-[#2B3952] text-slate-500 hover:text-slate-900 dark:text-[#94A3B8] dark:hover:text-white hover:bg-white dark:hover:bg-[#1E293B] transition-colors"
-              aria-label="Close language settings"
+              aria-label={ui('languageModal.closeLanguageSettings')}
             >
               <X className="w-5 h-5" />
             </button>
@@ -89,17 +87,13 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-6 space-y-5">
           <p className="text-sm text-slate-600 dark:text-[#94A3B8]">
-            Select up to {MAX_LANGUAGES} languages to translate simultaneously alongside English. Right-to-left scripts
-            (Arabic, Dari, Pashto, Urdu) render automatically in RTL layout.
-            {allowNone && ' Untick them all to show only English across the whole screen.'}
+            {ui('languageModal.selectUpToMaxLanguages', { MAX_LANGUAGES })}
+            {allowNone && ` ${ui('languageModal.untickThemAllForEnglish')}`}
           </p>
 
           {downloadsPacks && (
             <p className="text-sm font-medium px-3 py-2 rounded-[2px] border border-amber-500/50 bg-amber-500/10 text-amber-900 dark:text-amber-100">
-              Choosing a language starts downloading its on-device translation pack (first time only, usually about a
-              minute). Pick your languages before class so captions translate on this device, for free, from the first
-              sentence. Each pack takes space on this device ({CHROME_PACK_SIZE_HINT}; Chrome doesn't say exactly).
-              Settings lists the packs you have.
+              {uiRich('languageModal.choosingALanguageStartsDownloading', { size: chromePackSizeHint() })}
             </p>
           )}
 
@@ -108,11 +102,9 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
               role="alert"
               className="text-sm font-semibold px-3 py-2 rounded-[2px] border border-red-600/60 bg-red-600/10 text-red-800 dark:text-red-200"
             >
-              ⚠ {needOnlineNotice.names}: “Only on this device” can’t translate{' '}
-              {needOnline.length > 1 ? 'these languages' : 'this language'}, so{' '}
-              {needOnline.length > 1 ? 'they stay' : 'it stays'} untranslated on this screen. Choose{' '}
-              <strong>On-device first</strong> or an online translator in the Translator menu.{' '}
-              {STUDENTS_STILL_TRANSLATE}
+              {uiPlural('needOnline.onlyDeviceCantTranslate', needOnline.length, { names: needOnlineNotice.names })}{' '}
+              {uiRich('needOnline.chooseInTranslatorMenu', {}, [<strong>{null}</strong>])}{' '}
+              {ui('needOnline.studentsStillTranslate')}
             </p>
           )}
 
@@ -153,11 +145,11 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
                       className="text-xs text-slate-600 dark:text-[#94A3B8] mt-0.5 truncate"
                     >
                       {lang.nativeName}
-                      {lang.dir === 'rtl' ? ' · RTL' : ''}
+                      {lang.dir === 'rtl' ? ` · ${ui('languageModal.rtl')}` : ''}
                     </div>
                     {needOnline.includes(lang.code) && (
                       <div className="text-xs font-semibold text-red-700 dark:text-red-300 mt-0.5">
-                        Needs online translation
+                        {ui('languageModal.needsOnlineTranslation')}
                       </div>
                     )}
                   </div>
@@ -171,7 +163,7 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
         <div className="shrink-0 px-6 py-3 border-t border-slate-200 dark:border-[#1E293B] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <div className="text-xs font-medium text-slate-500 dark:text-[#94A3B8]">
-              Bookmarkable Classroom Setup URL
+              {ui('languageModal.bookmarkableClassroomSetupUrl')}
             </div>
             <div className="text-xs font-mono text-slate-700 dark:text-slate-300 truncate mt-0.5">{bookmarkUrl}</div>
           </div>
@@ -184,12 +176,12 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
               {copied ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-emerald-500" />
-                  Copied URL
+                  {ui('languageModal.copiedUrl')}
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5" />
-                  Copy Bookmark Link
+                  {ui('languageModal.copyBookmarkLink')}
                 </>
               )}
             </button>
@@ -198,7 +190,7 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
               onClick={onClose}
               className="oh-btn-primary px-4 py-2 text-xs font-semibold rounded-[2px] border border-[#443180] bg-[#5843A5] hover:bg-[#4B3891] dark:bg-[#6D56C6] dark:hover:bg-[#7D66D6] text-white transition-colors whitespace-nowrap"
             >
-              Done
+              {ui('languageModal.done')}
             </button>
           </div>
         </div>

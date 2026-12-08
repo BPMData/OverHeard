@@ -25,15 +25,26 @@ import { useIdleFade } from './useIdleFade';
 import { savePhoneLayoutChoice } from './usePhoneLayout';
 import { requestTourReplay } from '../tour/tourStorage';
 import './phone.css';
+import { ui, uiRich } from '../i18n/ui';
 
 export type PhoneMode = 'captions' | 'lecture' | 'two-way';
 
 /** The three modes the big button's wheel and the settings sheet both offer */
 export function modeOptions(current: PhoneMode, choose: (mode: PhoneMode) => void, extra: RadialOption[] = []) {
   const options: RadialOption[] = [
-    { id: 'captions', label: 'Captions', icon: <Captions size={22} />, onSelect: () => choose('captions') },
-    { id: 'lecture', label: 'Lecture', icon: <BookOpen size={22} />, onSelect: () => choose('lecture') },
-    { id: 'two-way', label: 'Convo', icon: <Users size={22} />, onSelect: () => choose('two-way') },
+    {
+      id: 'captions',
+      label: ui('phoneCaptions.captions'),
+      icon: <Captions size={22} />,
+      onSelect: () => choose('captions'),
+    },
+    {
+      id: 'lecture',
+      label: ui('phoneCaptions.lecture'),
+      icon: <BookOpen size={22} />,
+      onSelect: () => choose('lecture'),
+    },
+    { id: 'two-way', label: ui('phoneCaptions.convo'), icon: <Users size={22} />, onSelect: () => choose('two-way') },
     ...extra,
   ];
   return options.map((option) => ({ ...option, current: option.id === current }));
@@ -41,7 +52,7 @@ export function modeOptions(current: PhoneMode, choose: (mode: PhoneMode) => voi
 
 export function ModeButtons({ current, choose }: { current: PhoneMode; choose: (mode: PhoneMode) => void }) {
   return (
-    <div className="oh-mode-buttons" role="group" aria-label="Mode">
+    <div className="oh-mode-buttons" data-layout-wrap-ok role="group" aria-label={ui('phoneCaptions.mode')}>
       {modeOptions(current, choose).map((option) => (
         <button
           key={option.id}
@@ -136,7 +147,7 @@ export function PhoneCaptions({
       main: translated ? { text: translated, lang: target, dir: lang.dir, color: MAIN_CAPTION_COLOR } : null,
       pending: translated ? undefined : segment.status === 'error' ? 'error' : 'translating',
       sub: english(segment.english),
-      tapLabel: 'Read aloud',
+      tapLabel: ui('phoneCaptions.readAloud'),
       onTap: translated ? () => speak(target, translated) : undefined,
     };
   });
@@ -152,7 +163,9 @@ export function PhoneCaptions({
   const options = modeOptions(
     'captions',
     onMode,
-    isListening ? [{ id: 'pause', label: 'Pause', icon: <Pause size={22} />, onSelect: toggleListening }] : []
+    isListening
+      ? [{ id: 'pause', label: ui('phoneCaptions.pause'), icon: <Pause size={22} />, onSelect: toggleListening }]
+      : []
   );
 
   return (
@@ -167,7 +180,7 @@ export function PhoneCaptions({
           type="button"
           className="oh-phone-icon-btn oh-gear"
           data-tour="phone-settings"
-          aria-label="Settings and more"
+          aria-label={ui('phoneCaptions.settingsAndMore')}
           aria-expanded={open}
           onClick={() => setOpen(true)}
         >
@@ -186,16 +199,16 @@ export function PhoneCaptions({
         fontSize={fontSize}
         onFontSize={(size) => onAdjustFont(size - fontSize)}
         isDark={isDark}
-        label="Captions"
+        label={ui('phoneCaptions.captions')}
         empty={
           <>
-            <p>Tap the button and talk.</p>
+            <p>{ui('phoneCaptions.tapTheButtonAndTalk')}</p>
             <p>
-              Your words appear here in{' '}
-              <span lang={lang.code} dir={lang.dir}>
-                {lang.nativeName}
-              </span>
-              .
+              {uiRich('phoneCaptions.yourWordsAppearHereIn', { language: lang.nativeName }, [
+                <span lang={lang.code} dir={lang.dir}>
+                  {null}
+                </span>,
+              ])}
             </p>
           </>
         }
@@ -206,13 +219,13 @@ export function PhoneCaptions({
           disabled={!canListen}
           onToggle={toggleListening}
           options={options}
-          startLabel="Start listening"
-          stopLabel="Stop listening"
+          startLabel={ui('phoneCaptions.startListening')}
+          stopLabel={ui('phoneCaptions.stopListening')}
         />
       </div>
 
-      <PhoneSheet open={open} onClose={() => setOpen(false)} title="Settings and more" keepMounted>
-        <SheetSection title="Mode">
+      <PhoneSheet open={open} onClose={() => setOpen(false)} title={ui('phoneCaptions.settingsAndMore')} keepMounted>
+        <SheetSection title={ui('phoneCaptions.mode')}>
           <ModeButtons
             current="captions"
             choose={(mode) => {
@@ -221,45 +234,45 @@ export function PhoneCaptions({
             }}
           />
         </SheetSection>
-        <SheetSection title="Languages">
+        <SheetSection title={ui('phoneCaptions.languages')}>
           <button type="button" onClick={onOpenLanguages}>
-            Choose up to {MAX_LANGUAGES} languages
+            {uiRich('phoneCaptions.chooseUpToMaxLanguages', { MAX_LANGUAGES })}
           </button>
           {translatorPicker}
         </SheetSection>
-        <SheetSection title="Text">
+        <SheetSection title={ui('phoneCaptions.text')}>
           <span className="oh-size">
-            <button type="button" aria-label="Smaller text" onClick={() => onAdjustFont(-4)}>
+            <button type="button" aria-label={ui('phoneCaptions.smallerText')} onClick={() => onAdjustFont(-4)}>
               A−
             </button>
-            <span aria-live="polite">{fontSize}px</span>
-            <button type="button" aria-label="Larger text" onClick={() => onAdjustFont(4)}>
+            <span aria-live="polite">{uiRich('phoneCaptions.fontsizePx', { fontSize })}</span>
+            <button type="button" aria-label={ui('phoneCaptions.largerText')} onClick={() => onAdjustFont(4)}>
               A+
             </button>
           </span>
           <button
             type="button"
             className="inline-flex items-center gap-1.5"
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={isDark ? ui('phoneCaptions.switchToLightMode') : ui('phoneCaptions.switchToDarkMode')}
             onClick={() => setIsDark(!isDark)}
           >
             {isDark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
-            {isDark ? 'Light' : 'Dark'}
+            {isDark ? ui('phoneCaptions.light') : ui('phoneCaptions.dark')}
           </button>
         </SheetSection>
-        <SheetSection title="Captions">
+        <SheetSection title={ui('phoneCaptions.captions')}>
           {fileMenu}
           <div className="oh-sheet-wide">{testInput}</div>
         </SheetSection>
-        <SheetSection title="Join a student room">
+        <SheetSection title={ui('phoneCaptions.joinAStudentRoom')}>
           <JoinRoomForm />
         </SheetSection>
-        <SheetSection title="Help">
+        <SheetSection title={ui('phoneCaptions.help')}>
           <button type="button" className="inline-flex items-center gap-1.5" onClick={onOpenSettings}>
-            <Settings size={16} aria-hidden="true" /> Voices and settings
+            <Settings size={16} aria-hidden="true" /> {ui('phoneCaptions.voicesAndSettings')}
           </button>
           <button type="button" className="inline-flex items-center gap-1.5" onClick={onOpenGuide}>
-            <HelpCircle size={16} aria-hidden="true" /> Guide
+            <HelpCircle size={16} aria-hidden="true" /> {ui('phoneCaptions.guide')}
           </button>
           <button
             type="button"
@@ -269,13 +282,18 @@ export function PhoneCaptions({
               requestTourReplay('teacher', { afterModalClose: true });
             }}
           >
-            <Compass size={16} aria-hidden="true" /> Replay tour
+            <Compass size={16} aria-hidden="true" /> {ui('phoneCaptions.replayTour')}
           </button>
           <button type="button" className="inline-flex items-center gap-1.5" onClick={() => openProblemReport()}>
-            <MessageSquareWarning size={16} aria-hidden="true" /> Report a problem
+            <MessageSquareWarning size={16} aria-hidden="true" /> {ui('phoneCaptions.reportAProblem')}
           </button>
-          <button type="button" className="oh-link-btn" onClick={() => savePhoneLayoutChoice('full')}>
-            Use the full layout on this phone
+          <button
+            type="button"
+            className="oh-link-btn"
+            data-layout-wrap-ok
+            onClick={() => savePhoneLayoutChoice('full')}
+          >
+            {ui('phoneCaptions.useTheFullLayoutOn')}
           </button>
         </SheetSection>
       </PhoneSheet>

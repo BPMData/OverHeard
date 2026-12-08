@@ -3,7 +3,7 @@ import { useModalDismiss } from './useModalDismiss';
 import { CheckCircle2, CloudDownload, Settings, ShieldCheck, Square, Volume2, X } from 'lucide-react';
 import { piperClient, type PlaybackHandle, type SpeechClient } from '../tts/piperClient';
 import { VoiceSelect } from '../tts/VoiceSelect';
-import { OFFLINE_TITLE, useOnline } from '../app/useOnline';
+import { offlineTitle, useOnline } from '../app/useOnline';
 import { StorageManager } from './StorageManager';
 import { openProblemReport } from '../report/ProblemReportModal';
 import { notifyStorageChanged, type StorageCategory } from '../storage/registry';
@@ -17,6 +17,7 @@ import {
   voicePreviewText,
   type PiperLanguage,
 } from '../tts/voices';
+import { ui, uiRich } from '../i18n/ui';
 
 interface VoiceSettingsModalProps {
   isOpen: boolean;
@@ -31,120 +32,26 @@ interface VoiceSettingsModalProps {
   storageCategories?: StorageCategory[];
 }
 
-const VOICE_SETTINGS_LANGUAGES: ReadonlyArray<{
-  code: PiperLanguage;
-  title: string;
-  selectAriaLabel: string;
-  previewAriaLabel: string;
-}> = [
-  {
-    code: 'en',
-    title: 'English',
-    selectAriaLabel: 'Default English voice',
-    previewAriaLabel: 'Preview English voice',
-  },
-  {
-    code: 'es',
-    title: 'Spanish · Español',
-    selectAriaLabel: 'Default Spanish voice',
-    previewAriaLabel: 'Preview Spanish voice',
-  },
-  {
-    code: 'pt',
-    title: 'Portuguese · Português',
-    selectAriaLabel: 'Default Portuguese voice',
-    previewAriaLabel: 'Preview Portuguese voice',
-  },
-  {
-    code: 'vi',
-    title: 'Vietnamese · Tiếng Việt',
-    selectAriaLabel: 'Default Vietnamese voice',
-    previewAriaLabel: 'Preview Vietnamese voice',
-  },
-  {
-    code: 'hi',
-    title: 'Hindi · हिन्दी',
-    selectAriaLabel: 'Default Hindi voice',
-    previewAriaLabel: 'Preview Hindi voice',
-  },
-  {
-    code: 'bn',
-    title: 'Bengali · বাংলা',
-    selectAriaLabel: 'Default Bengali voice',
-    previewAriaLabel: 'Preview Bengali voice',
-  },
-  {
-    code: 'ur',
-    title: 'Urdu · اردو',
-    selectAriaLabel: 'Default Urdu voice',
-    previewAriaLabel: 'Preview Urdu voice',
-  },
-  {
-    code: 'id',
-    title: 'Indonesian · Bahasa Indonesia',
-    selectAriaLabel: 'Default Indonesian voice',
-    previewAriaLabel: 'Preview Indonesian voice',
-  },
-  {
-    code: 'sw',
-    title: 'Swahili · Kiswahili',
-    selectAriaLabel: 'Default Swahili voice',
-    previewAriaLabel: 'Preview Swahili voice',
-  },
-  {
-    code: 'tr',
-    title: 'Turkish · Türkçe',
-    selectAriaLabel: 'Default Turkish voice',
-    previewAriaLabel: 'Preview Turkish voice',
-  },
-  {
-    code: 'ht',
-    title: 'Haitian Creole · Kreyòl Ayisyen',
-    selectAriaLabel: 'Default Haitian Creole voice',
-    previewAriaLabel: 'Preview Haitian Creole voice',
-  },
-  {
-    code: 'so',
-    title: 'Somali · Soomaali',
-    selectAriaLabel: 'Default Somali voice',
-    previewAriaLabel: 'Preview Somali voice',
-  },
-  {
-    code: 'zh',
-    title: 'Chinese · 简体中文',
-    selectAriaLabel: 'Default Chinese voice',
-    previewAriaLabel: 'Preview Chinese voice',
-  },
-  {
-    code: 'ar',
-    title: 'Arabic · العربية',
-    selectAriaLabel: 'Default Arabic voice',
-    previewAriaLabel: 'Preview Arabic voice',
-  },
-  {
-    code: 'fr',
-    title: 'French · Français',
-    selectAriaLabel: 'Default French voice',
-    previewAriaLabel: 'Preview French voice',
-  },
-  {
-    code: 'uk',
-    title: 'Ukrainian · Українська',
-    selectAriaLabel: 'Default Ukrainian voice',
-    previewAriaLabel: 'Preview Ukrainian voice',
-  },
-  {
-    code: 'ru',
-    title: 'Russian · Русский',
-    selectAriaLabel: 'Default Russian voice',
-    previewAriaLabel: 'Preview Russian voice',
-  },
-  {
-    code: 'prs',
-    title: 'Dari · دری',
-    selectAriaLabel: 'Default Dari voice',
-    previewAriaLabel: 'Preview Dari voice',
-  },
+/** Each reader-voice language: its English name, and its own name for the second half of the title */
+const VOICE_SETTINGS_LANGUAGES: ReadonlyArray<{ code: PiperLanguage; name: string; native?: string }> = [
+  { code: 'en', name: 'English' },
+  { code: 'es', name: 'Spanish', native: 'Español' },
+  { code: 'pt', name: 'Portuguese', native: 'Português' },
+  { code: 'vi', name: 'Vietnamese', native: 'Tiếng Việt' },
+  { code: 'hi', name: 'Hindi', native: 'हिन्दी' },
+  { code: 'bn', name: 'Bengali', native: 'বাংলা' },
+  { code: 'ur', name: 'Urdu', native: 'اردو' },
+  { code: 'id', name: 'Indonesian', native: 'Bahasa Indonesia' },
+  { code: 'sw', name: 'Swahili', native: 'Kiswahili' },
+  { code: 'tr', name: 'Turkish', native: 'Türkçe' },
+  { code: 'ht', name: 'Haitian Creole', native: 'Kreyòl Ayisyen' },
+  { code: 'so', name: 'Somali', native: 'Soomaali' },
+  { code: 'zh', name: 'Chinese', native: '简体中文' },
+  { code: 'ar', name: 'Arabic', native: 'العربية' },
+  { code: 'fr', name: 'French', native: 'Français' },
+  { code: 'uk', name: 'Ukrainian', native: 'Українська' },
+  { code: 'ru', name: 'Russian', native: 'Русский' },
+  { code: 'prs', name: 'Dari', native: 'دری' },
 ];
 
 interface PreviewState {
@@ -239,7 +146,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
           settled = true;
           handleRef.current = null;
           setPreviewState(null);
-          setPreviewError(err.message || 'Unable to preview voice.');
+          setPreviewError(err.message || ui('voiceSettingsModal.unableToPreviewVoice'));
         },
       });
 
@@ -267,7 +174,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
     try {
       await client.saveForOffline(voiceId);
     } catch {
-      setSaveError({ lang, message: 'Could not save this voice. Check the connection and try again.' });
+      setSaveError({ lang, message: ui('voiceSettingsModal.couldNotSaveThisVoice') });
     }
     setSavingVoice(null);
     await refreshSaved();
@@ -286,7 +193,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Settings"
+      aria-label={ui('voiceSettingsModal.settings')}
       onClick={onBackdropClick}
     >
       <div
@@ -301,7 +208,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
         >
           <div className="flex items-center gap-2.5">
             <Settings className="w-5 h-5 text-[#5843A5] dark:text-[#A78BFA]" aria-hidden="true" />
-            <h2 className="text-lg font-bold tracking-tight">Settings</h2>
+            <h2 className="text-lg font-bold tracking-tight">{ui('voiceSettingsModal.settings')}</h2>
           </div>
           <button
             type="button"
@@ -314,7 +221,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                 ? 'text-[#94A3B8] hover:text-white hover:border-[#2B3952] hover:bg-slate-800'
                 : 'text-slate-500 hover:text-slate-900 hover:border-[#CBD5E1] hover:bg-white'
             }`}
-            aria-label="Close settings"
+            aria-label={ui('voiceSettingsModal.closeSettings')}
           >
             <X className="w-5 h-5" />
           </button>
@@ -323,7 +230,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
         <div className="p-6 space-y-6 overflow-y-auto flex-1">
           {children && (
             <section
-              aria-label="Controls"
+              aria-label={ui('voiceSettingsModal.controls')}
               className={`pb-5 border-b ${darkMode ? 'border-[#1E293B]' : 'border-slate-200'}`}
             >
               {children}
@@ -335,14 +242,10 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
             <div className="space-y-1">
               <div className="flex items-center gap-2 font-semibold text-sm">
                 <Volume2 className="w-4 h-4 text-[#5843A5] dark:text-[#A78BFA]" />
-                <h3>Reader Voices</h3>
+                <h3>{ui('voiceSettingsModal.readerVoices')}</h3>
               </div>
               <p className={`text-sm ${darkMode ? 'text-[#94A3B8]' : 'text-slate-600'}`}>
-                Choose your default reader voice for each language that has one. Your choices save automatically on this
-                device and neural voice models (Piper, and Meta MMS for Swahili, Haitian Creole, Somali, Indonesian and
-                Turkish) download on demand. To use read-aloud offline, click Save offline on a voice while you're
-                online. Each Piper voice takes about 60 MB (a few take up to 115 MB), each Meta MMS voice about 28 MB,
-                and the first one also downloads the voice engine (about 40 MB). The list shows each voice's size.
+                {ui('voiceSettingsModal.chooseYourDefaultReaderVoice')}
               </p>
             </div>
 
@@ -353,7 +256,8 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
             )}
 
             <div className="space-y-3">
-              {VOICE_SETTINGS_LANGUAGES.map(({ code, title, selectAriaLabel, previewAriaLabel }) => {
+              {VOICE_SETTINGS_LANGUAGES.map(({ code, name, native }) => {
+                const title = native ? `${name} · ${native}` : name;
                 const selectedVoiceId = resolveVoiceId(code, voicePrefs);
                 const selectedVoice = findPiperVoice(selectedVoiceId);
                 const canSave =
@@ -378,17 +282,17 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                         {selectedVoiceId !== BROWSER_VOICE_ID && isSaved(selectedVoiceId) && (
                           <span
                             className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-500"
-                            title="This voice is saved on this device and works offline"
+                            title={ui('voiceSettingsModal.thisVoiceIsSavedOn')}
                           >
                             <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
-                            Saved
+                            {ui('voiceSettingsModal.saved')}
                           </span>
                         )}
                       </span>
                       <div className="flex flex-wrap items-center gap-2">
                         <VoiceSelect
                           lang={code}
-                          ariaLabel={selectAriaLabel}
+                          ariaLabel={ui('voiceSettingsModal.defaultLanguageVoice', { language: name })}
                           value={selectedVoiceId}
                           savedModelIds={savedModels}
                           className={`rounded-[2px] border px-2.5 py-1.5 text-xs font-medium outline-none cursor-pointer [&>option]:text-[#0F172A] ${
@@ -404,10 +308,10 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                         {canSave && (
                           <button
                             type="button"
-                            aria-label={`Save ${title.split(' · ')[0]} voice for offline`}
+                            aria-label={ui('voiceSettingsModal.saveLanguageVoiceForOffline', { language: name })}
                             onClick={() => void saveForOffline(code, selectedVoiceId)}
                             disabled={savingVoice !== null || !online}
-                            title={online ? 'Download this voice now so read-aloud works offline' : OFFLINE_TITLE}
+                            title={online ? ui('voiceSettingsModal.downloadThisVoiceNowSo') : offlineTitle()}
                             className={`oh-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-xs font-semibold border transition-colors disabled:opacity-60 ${
                               darkMode
                                 ? 'border-[#2B3952] bg-[#162033] hover:bg-slate-800 text-[#F8FAFC]'
@@ -416,7 +320,11 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                           >
                             <CloudDownload className="w-3.5 h-3.5" />
                             <span>
-                              {isSavingThis ? 'Saving…' : `Save offline (${voiceDownloadLabel(selectedVoiceId)})`}
+                              {isSavingThis
+                                ? ui('voiceSettingsModal.saving')
+                                : ui('voiceSettingsModal.saveOfflineVoicedownloadlabel', {
+                                    voiceDownloadLabel: voiceDownloadLabel(selectedVoiceId),
+                                  })}
                             </span>
                           </button>
                         )}
@@ -427,17 +335,17 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-amber-700 text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white transition-colors"
                           >
                             <Square className="w-3 h-3" />
-                            <span>Stop preview</span>
+                            <span>{ui('voiceSettingsModal.stopPreview')}</span>
                           </button>
                         ) : (
                           <button
                             type="button"
-                            aria-label={previewAriaLabel}
+                            aria-label={ui('voiceSettingsModal.previewLanguageVoice', { language: name })}
                             onClick={() => playPreview(code, selectedVoiceId)}
                             className="oh-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[#443180] text-xs font-semibold bg-[#5843A5] hover:bg-[#4B3891] text-white transition-colors"
                           >
                             <Volume2 className="w-3.5 h-3.5" />
-                            <span>Preview</span>
+                            <span>{ui('voiceSettingsModal.preview')}</span>
                           </button>
                         )}
                       </div>
@@ -452,8 +360,8 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                     {isThisLangActive && previewState?.status === 'downloading' && (
                       <p role="status" className="text-xs font-medium text-[#A78BFA]">
                         {typeof previewState.progress === 'number'
-                          ? `Downloading voice (${previewState.progress}%)…`
-                          : 'Loading voice…'}
+                          ? ui('voiceSettingsModal.downloadingVoiceProgress', { progress: previewState.progress })
+                          : ui('voiceSettingsModal.loadingVoice')}
                       </p>
                     )}
 
@@ -462,7 +370,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                       {code !== 'en' && <p className="opacity-75">{preview.englishHint}</p>}
                       {selectedVoice?.engine === 'mms' && selectedVoice.mmsIso3 && (
                         <p className="opacity-75" data-testid="mms-attribution">
-                          Voice:{' '}
+                          {ui('voiceSettingsModal.voice')}{' '}
                           <a
                             href={MMS_ATTRIBUTION.modelUrl(selectedVoice.mmsIso3)}
                             target="_blank"
@@ -471,11 +379,11 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                           >
                             {MMS_ATTRIBUTION.text}
                           </a>{' '}
-                          (
-                          <a href={MMS_ATTRIBUTION.licenseUrl} target="_blank" rel="noreferrer" className="underline">
-                            license
-                          </a>
-                          ). Non-commercial use only.
+                          {uiRich('voiceSettingsModal.licenseNonCommercialUseOnly', {}, [
+                            <a href={MMS_ATTRIBUTION.licenseUrl} target="_blank" rel="noreferrer" className="underline">
+                              {null}
+                            </a>,
+                          ])}
                         </p>
                       )}
                     </div>
@@ -505,17 +413,16 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                   }`}
                 >
                   <ShieldCheck className="w-4 h-4 shrink-0" />
-                  <span>Zero-Cloud / On-Device Guarantee</span>
+                  <span>{ui('voiceSettingsModal.zeroCloudOnDeviceGuarantee')}</span>
                 </div>
                 <p>
-                  If you select <strong>Only on this device</strong> in the <strong>Translator</strong> menu (with
-                  supported browser speech and language packs installed, plus local Piper or Meta MMS reader voices),
-                  speech recognition, translation, and playback all stay inside your browser —{' '}
-                  <strong>truly none of your student or classroom data goes online anywhere</strong> unless you actively
-                  host a live <strong>Student Room</strong> (which relays the lecture JSON through server memory to
-                  connected students without saving it to disk or a database) or click <strong>Save to Drive</strong>.
-                  That mode never uses an online translator: if on-device translation fails, the header says so and the
-                  line stays untranslated.
+                  {uiRich('voiceSettingsModal.ifYouSelectOnlyOn', {}, [
+                    <strong>{null}</strong>,
+                    <strong>{null}</strong>,
+                    <strong>{null}</strong>,
+                    <strong>{null}</strong>,
+                    <strong>{null}</strong>,
+                  ])}
                 </p>
               </div>
             </section>
@@ -538,7 +445,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
               darkMode ? 'border-[#2B3952] bg-[#162033] text-[#DDD6FE]' : 'border-[#CBD5E1] bg-white text-[#443180]'
             }`}
           >
-            Something not working?
+            {ui('voiceSettingsModal.somethingNotWorking')}
           </button>
           <button
             type="button"
@@ -548,7 +455,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
             }}
             className="oh-btn-primary px-4 py-2 text-xs font-semibold rounded-[2px] border border-[#443180] bg-[#5843A5] hover:bg-[#4B3891] text-white transition-colors"
           >
-            Done
+            {ui('voiceSettingsModal.done')}
           </button>
         </div>
       </div>

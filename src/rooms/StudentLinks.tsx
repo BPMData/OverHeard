@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link2, Presentation, X } from 'lucide-react';
 import { type RoomAlias, type StudentLimit } from './protocol';
 import { studentRoomUrl } from './roomLink';
+import { ui, uiPlural, uiRich } from '../i18n/ui';
 
 /**
  * Extra links a teacher can make here: one per level (-esl1, -esl2, -esl3). The server allows
@@ -13,16 +14,18 @@ export const MAX_PANEL_LINKS = 3;
 export const LIMIT_ORDER: readonly StudentLimit[] = ['full', 'listen-english', 'english-only'];
 
 /** Teacher-facing names for what a student link allows */
-export const LIMIT_LABELS: Record<StudentLimit, string> = {
-  full: 'Full audio and text translations',
-  'listen-english': 'English audio with text translations',
-  'english-only': 'English only; no translations',
-};
-const LIMIT_HINTS: Record<StudentLimit, string> = {
-  full: 'Captions in their language, read aloud in their language',
-  'listen-english': 'Captions in their language, but read aloud only in English',
-  'english-only': 'English captions and English audio; no translation',
-};
+export const limitLabel = (limit: StudentLimit): string =>
+  ({
+    full: ui('studentLinks.levelFull'),
+    'listen-english': ui('studentLinks.levelListenEnglish'),
+    'english-only': ui('studentLinks.levelEnglishOnly'),
+  })[limit];
+const limitHint = (limit: StudentLimit): string =>
+  ({
+    full: ui('studentLinks.levelFullHint'),
+    'listen-english': ui('studentLinks.levelListenEnglishHint'),
+    'english-only': ui('studentLinks.levelEnglishOnlyHint'),
+  })[limit];
 /** The suggested code ending for each level: Full is -esl1, English audio -esl2, English only -esl3 */
 const LIMIT_SUFFIX: Record<StudentLimit, string> = {
   full: 'esl1',
@@ -88,7 +91,9 @@ export function StudentLinks({
   const taken = aliases.map((alias) => alias.code);
   const full = aliases.length >= MAX_PANEL_LINKS;
   const connected = (linkCode: string) =>
-    readersByLink && Object.hasOwn(readersByLink, linkCode) ? ` · ${readersByLink[linkCode]} connected` : '';
+    readersByLink && Object.hasOwn(readersByLink, linkCode)
+      ? ` · ${uiPlural('studentLinks.connected', readersByLink[linkCode])}`
+      : '';
 
   useEffect(() => {
     if (!open) return;
@@ -136,13 +141,17 @@ export function StudentLinks({
 
   const linkButtons = (linkCode: string) => (
     <>
-      <button type="button" aria-label={`Copy link for ${linkCode}`} onClick={() => void copyLink(linkCode)}>
-        {copied === linkCode ? 'Copied' : 'Copy'}
+      <button
+        type="button"
+        aria-label={ui('studentLinks.copyLinkForLinkcode', { linkCode })}
+        onClick={() => void copyLink(linkCode)}
+      >
+        {copied === linkCode ? ui('studentLinks.copied') : ui('studentLinks.copy')}
       </button>
       <button
         type="button"
-        aria-label={`Show join info for ${linkCode}`}
-        title="Show join info"
+        aria-label={ui('studentLinks.showJoinInfoForLinkcode', { linkCode })}
+        title={ui('studentLinks.showJoinInfo')}
         onClick={() => {
           setOpen(false);
           onShowJoin(linkCode);
@@ -159,32 +168,37 @@ export function StudentLinks({
         type="button"
         className={`inline-flex items-center gap-1.5${open ? ' is-open' : ''}`}
         aria-expanded={open}
-        title="Join links for this room, e.g. one for ESL students that reads aloud only in English"
+        title={ui('studentLinks.joinLinksForThisRoom')}
         onClick={openPanel}
       >
         <Link2 size={14} aria-hidden="true" />
-        <span>Student links{aliases.length > 0 ? ` (${aliases.length})` : ''}</span>
+        <span>
+          {aliases.length > 0
+            ? ui('studentLinks.studentLinksCount', { count: aliases.length })
+            : ui('studentLinks.studentLinks')}
+        </span>
       </button>
       {open && (
-        <div className="room-setup-panel room-links-panel" role="dialog" aria-label="Student links">
+        <div className="room-setup-panel room-links-panel" role="dialog" aria-label={ui('studentLinks.studentLinks')}>
           <button
             type="button"
             className="room-setup-close"
-            aria-label="Close student links"
-            title="Close"
+            aria-label={ui('studentLinks.closeStudentLinks')}
+            title={ui('studentLinks.close')}
             onClick={() => setOpen(false)}
           >
             <X size={16} aria-hidden="true" />
           </button>
-          <p className="room-links-hint">
-            Links to this room for different groups. Everyone sees the same live captions.
-          </p>
+          <p className="room-links-hint">{ui('studentLinks.linksToThisRoomFor')}</p>
           <ul className="room-links-list">
             <li className="room-links-main">
-              <span className="room-links-code" title={`The room's own link, always live. ${LIMIT_HINTS.full}.`}>
+              <span
+                className="room-links-code"
+                title={ui('studentLinks.theRoomOwnLinkAlways', { full: limitHint('full') })}
+              >
                 <strong>{roomCode}</strong>
                 <small>
-                  {LIMIT_LABELS.full}
+                  {limitLabel('full')}
                   {connected(roomCode)}
                 </small>
               </span>
@@ -192,18 +206,18 @@ export function StudentLinks({
             </li>
             {aliases.map((alias) => (
               <li key={alias.code}>
-                <span className="room-links-code" title={LIMIT_HINTS[alias.limit]}>
+                <span className="room-links-code" title={limitHint(alias.limit)}>
                   <strong>{alias.code}</strong>
                   <small>
-                    {LIMIT_LABELS[alias.limit]}
+                    {limitLabel(alias.limit)}
                     {connected(alias.code)}
                   </small>
                 </span>
                 {linkButtons(alias.code)}
                 <button
                   type="button"
-                  aria-label={`Remove link ${alias.code}`}
-                  title="Remove this link (students on it are disconnected)"
+                  aria-label={ui('studentLinks.removeLinkCode', { code: alias.code })}
+                  title={ui('studentLinks.removeThisLinkStudentsOn')}
                   onClick={() => onRemove(alias.code)}
                 >
                   <X size={14} aria-hidden="true" />
@@ -212,7 +226,7 @@ export function StudentLinks({
             ))}
           </ul>
           {full ? (
-            <small className="room-links-hint">A room can have up to {MAX_PANEL_LINKS} extra links.</small>
+            <small className="room-links-hint">{uiRich('studentLinks.aRoomCanHaveUp', { MAX_PANEL_LINKS })}</small>
           ) : (
             <form
               className="room-links-add"
@@ -225,10 +239,10 @@ export function StudentLinks({
                 if (ok) suggestNext([...aliases, { code: code.trim().toLowerCase(), limit }]);
               }}
             >
-              <label className="room-setup-field" title={LIMIT_HINTS[limit]}>
-                <span>Students on this link get</span>
+              <label className="room-setup-field" title={limitHint(limit)}>
+                <span>{ui('studentLinks.studentsOnThisLinkGet')}</span>
                 <select
-                  aria-label="Student link limit"
+                  aria-label={ui('studentLinks.studentLinkLimit')}
                   value={limit}
                   onChange={(event) => {
                     const nextLimit = event.target.value as StudentLimit;
@@ -240,17 +254,17 @@ export function StudentLinks({
                   }}
                 >
                   {LIMIT_ORDER.map((value) => (
-                    <option key={value} value={value} title={LIMIT_HINTS[value]}>
-                      {LIMIT_LABELS[value]}
+                    <option key={value} value={value} title={limitHint(value)}>
+                      {limitLabel(value)}
                     </option>
                   ))}
                 </select>
               </label>
-              <small className="room-links-hint">{LIMIT_HINTS[limit]}.</small>
+              <small className="room-links-hint">{limitHint(limit)}.</small>
               <label className="room-setup-field">
-                <span>New link code</span>
+                <span>{ui('studentLinks.newLinkCode')}</span>
                 <input
-                  aria-label="New student link code"
+                  aria-label={ui('studentLinks.newStudentLinkCode')}
                   value={code}
                   maxLength={40}
                   onChange={(event) => {
@@ -260,7 +274,7 @@ export function StudentLinks({
                 />
               </label>
               <button type="submit" className="room-setup-submit" disabled={adding || !code.trim()}>
-                Add a student link
+                {ui('studentLinks.addAStudentLink')}
               </button>
             </form>
           )}

@@ -8,6 +8,7 @@ import { isOffline, wantsLocalSpeech, type SpeechLocality } from '../offline';
 import { logSpeechEvent, logSpeechNote } from '../speechDebug';
 import { createFinalDeduper } from '../speechDedupe';
 import { isFailedSession, restartDelay } from '../speechRestart';
+import { ui } from '../i18n/ui';
 
 export interface LectureSpeechOptions {
   onFinal: (text: string) => void;
@@ -82,7 +83,7 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
 
     const Constructor = recognitionConstructor();
     if (!Constructor) {
-      setError('Speech recognition is unavailable in this browser. You can type a line below.');
+      setError(ui('useLectureSpeech.speechRecognitionIsUnavailableIn'));
       stop();
       return;
     }
@@ -134,11 +135,11 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
       if (!valid()) return;
       current.lastError = code;
       if (code === 'not-allowed' || code === 'service-not-allowed') {
-        setError('Microphone permission is required. You can type a line below.');
+        setError(ui('useLectureSpeech.microphonePermissionIsRequiredYou'));
         stop();
         opts.current.onPermissionDenied?.('denied');
       } else if (code === 'network') {
-        setError('Reconnecting speech service…');
+        setError(ui('useLectureSpeech.reconnectingSpeechService'));
       }
     };
 
@@ -162,7 +163,7 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
         void begin();
       } else {
         if (current.failures >= 3) {
-          setError('Speech service unavailable — retrying…');
+          setError(ui('useLectureSpeech.speechServiceUnavailableRetrying'));
         }
         restartTimer.current = setTimeout(() => {
           restartTimer.current = null;

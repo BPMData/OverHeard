@@ -1,4 +1,5 @@
 import { normalizeRoomCode, validRoomCode } from './protocol';
+import { ui } from '../i18n/ui';
 
 export const ROOM_HISTORY_STORAGE_KEY = 'overheard.teacherRoomHistory';
 export const MAX_ROOM_HISTORY = 20;
@@ -101,11 +102,11 @@ export async function checkRoomLiveStatus(rawCode: string): Promise<Exclude<Room
 export function formatRoomAge(timestamp: number, now = Date.now()): string {
   const diffMs = Math.max(0, now - timestamp);
   const mins = Math.floor(diffMs / 60_000);
-  if (mins < 1) return 'Just now';
-  if (mins < 60) return `${mins}m ago`;
+  if (mins < 1) return ui('roomHistory.justNow');
+  if (mins < 60) return ui('roomHistory.minsMAgo', { mins });
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) return ui('roomHistory.hoursHAgo', { hours });
   const days = Math.floor(hours / 24);
-  if (days < 7) return `${days}d ago`;
+  if (days < 7) return ui('roomHistory.daysDAgo', { days });
   return new Date(timestamp).toLocaleDateString();
 }

@@ -11,6 +11,7 @@ import { BROWSER_VOICE_ID, resolveVoiceId, type VoicePreferences } from '../tts/
 import { VoiceSelect } from '../tts/VoiceSelect';
 import type { ConversationLanguage } from '../types';
 import type { ConversationSettings } from './conversationSettings';
+import { ui, uiRich } from '../i18n/ui';
 
 type SettingsSetter = Dispatch<SetStateAction<ConversationSettings>>;
 type Speech = ReturnType<typeof useConversationSpeech>;
@@ -51,16 +52,16 @@ export function TwoWaySettings({
     <>
       {(['a', 'b'] as const).map((side) => (
         <fieldset key={side}>
-          <legend>Side {side.toUpperCase()}</legend>
+          <legend>{uiRich('twoWayView.sideSide', { side: side.toUpperCase() })}</legend>
           <input
-            aria-label={`Side ${side.toUpperCase()} name`}
+            aria-label={ui('twoWayView.sideSideName', { side: side.toUpperCase() })}
             value={settings[side].name}
             onChange={(e) => setSettings((s) => ({ ...s, [side]: { ...s[side], name: e.target.value } }))}
           />
           {/* A select can't hold the glow's ::after layer, so a wrapper carries it */}
           <span className="oh-beckon oh-beckon-wrap">
             <select
-              aria-label={`Side ${side.toUpperCase()} language`}
+              aria-label={ui('twoWayView.sideSideLanguage', { side: side.toUpperCase() })}
               value={settings[side].lang}
               disabled={speech.isListening}
               onChange={(e) =>
@@ -70,7 +71,7 @@ export function TwoWaySettings({
                 }))
               }
             >
-              <option value="en">English</option>
+              <option value="en">{ui('twoWayView.english')}</option>
               {SUPPORTED_LANGUAGES.map((l) => (
                 <option key={l.code} value={l.code}>
                   {l.name}
@@ -81,29 +82,31 @@ export function TwoWaySettings({
           {(!sameLanguage || settings.readAloud) && (
             <VoiceSelect
               lang={settings[side].lang}
-              ariaLabel={`Side ${side.toUpperCase()} voice`}
+              ariaLabel={ui('twoWayView.sideSideVoice', { side: side.toUpperCase() })}
               value={resolveVoiceId(settings[side].lang, voicePrefs)}
               onChange={(voiceId) => updateVoicePref(settings[side].lang, voiceId)}
             />
           )}
           <button onClick={() => speech.setTurn(side)}>
-            {settings[side].name === 'Me' ? 'My turn' : `${settings[side].name || side.toUpperCase()}'s turn`}
+            {settings[side].name === 'Me'
+              ? ui('twoWayView.myTurn')
+              : ui('twoWayView.valueTurn', { value: settings[side].name || side.toUpperCase() })}
           </button>
         </fieldset>
       ))}
       <label>
-        Turn-taking
+        {ui('twoWayView.turnTaking')}
         <select
           value={settings.manualTurns ? 'manual' : 'auto'}
           onChange={(e) => setSettings((s) => ({ ...s, manualTurns: e.target.value === 'manual' }))}
         >
-          <option value="auto">Hands-free</option>
-          <option value="manual">Tap to switch (or Space)</option>
+          <option value="auto">{ui('twoWayView.handsFree')}</option>
+          <option value="manual">{ui('twoWayView.tapToSwitchOrSpace')}</option>
         </select>
       </label>
       {!settings.manualTurns && (
         <label>
-          Switch after{' '}
+          {ui('twoWayView.switchAfter')}{' '}
           <select
             value={settings.switchAfterMs}
             onChange={(e) => setSettings((s) => ({ ...s, switchAfterMs: Number(e.target.value) }))}
@@ -117,7 +120,7 @@ export function TwoWaySettings({
         </label>
       )}
       <label>
-        Layout{' '}
+        {ui('twoWayView.layout')}{' '}
         <select
           value={settings.layout}
           onChange={(e) =>
@@ -127,19 +130,19 @@ export function TwoWaySettings({
             }))
           }
         >
-          <option value="side-by-side">Side by side</option>
-          <option value="face-to-face">Face to face (sit across the device)</option>
+          <option value="side-by-side">{ui('twoWayView.sideBySide')}</option>
+          <option value="face-to-face">{ui('twoWayView.faceToFaceSitAcross')}</option>
         </select>
       </label>
       {settings.layout === 'side-by-side' && (
         <label>
-          Bubbles on{' '}
+          {ui('twoWayView.bubblesOn')}{' '}
           <select
             value={settings.placement}
             onChange={(e) => setSettings((s) => ({ ...s, placement: e.target.value as 'speaker' | 'reader' }))}
           >
-            <option value="speaker">Speaker's side</option>
-            <option value="reader">Reader's side</option>
+            <option value="speaker">{ui('twoWayView.speakerSide')}</option>
+            <option value="reader">{ui('twoWayView.readerSide')}</option>
           </select>
         </label>
       )}
@@ -149,27 +152,27 @@ export function TwoWaySettings({
         onClick={speech.isListening ? speech.stop : start}
         disabled={!speech.supported}
       >
-        {speech.isListening ? 'Pause conversation' : 'Start conversation'}
+        {speech.isListening ? ui('twoWayView.pauseConversation') : ui('twoWayView.startConversation')}
       </button>
       <button
         onClick={() => {
-          if (window.confirm('Clear the whole conversation?')) onClear();
+          if (window.confirm(ui('twoWayView.clearTheWholeConversation'))) onClear();
         }}
       >
-        Clear conversation
+        {ui('twoWayView.clearConversation')}
       </button>
       <button type="button" onClick={exportJson}>
-        Export JSON
+        {ui('twoWayView.exportJson')}
       </button>
       <button type="button" onClick={() => fileInput.current?.click()}>
-        Import JSON
+        {ui('twoWayView.importJson')}
       </button>
       {driveControls}
       <input
         ref={fileInput}
         type="file"
         accept=".json,application/json"
-        aria-label="Import JSON file"
+        aria-label={ui('twoWayView.importJsonFile')}
         hidden
         onChange={importJson}
       />
@@ -210,7 +213,7 @@ export function TwoWayReadAloud({
           }
         }}
       />
-      Read aloud
+      {ui('twoWayView.readAloud')}
     </label>
   );
 }
@@ -289,9 +292,11 @@ const MessageHistory = memo(function MessageHistory({
                 type="button"
                 className={`conversation-play-btn ${isSpeakingThisBubble ? 'is-playing' : ''}`}
                 aria-label={
-                  isSpeakingThisBubble ? `Stop reading ${message.original}` : `Read aloud: ${message.original}`
+                  isSpeakingThisBubble
+                    ? ui('twoWayView.stopReadingOriginal', { original: message.original })
+                    : ui('twoWayView.readAloudOriginal', { original: message.original })
                 }
-                title={isSpeakingThisBubble ? 'Stop reading' : 'Play translated speech'}
+                title={isSpeakingThisBubble ? ui('twoWayView.stopReading') : ui('twoWayView.playTranslatedSpeech')}
                 onClick={() =>
                   togglePlayMessage({
                     id: message.id,
@@ -303,19 +308,19 @@ const MessageHistory = memo(function MessageHistory({
                 {isSpeakingThisBubble ? (
                   <>
                     <Square size={10} aria-hidden="true" />
-                    <span>{isDownloadingThisBubble ? 'Loading…' : 'Stop'}</span>
+                    <span>{isDownloadingThisBubble ? ui('twoWayView.loading') : ui('twoWayView.stop')}</span>
                   </>
                 ) : (
                   <>
                     <Volume2 size={12} aria-hidden="true" />
-                    <span>Play</span>
+                    <span>{ui('twoWayView.play')}</span>
                   </>
                 )}
               </button>
             )}
             <button
-              aria-label={`Correct speaker for ${message.original}`}
-              title="Move to the other speaker"
+              aria-label={ui('twoWayView.correctSpeakerForOriginal', { original: message.original })}
+              title={ui('twoWayView.moveToTheOtherSpeaker')}
               onClick={() => onCorrectMessage(correctMessage(message))}
             >
               ⇄
@@ -331,8 +336,12 @@ const MessageHistory = memo(function MessageHistory({
             <CaptionGlyphs>{done ? message.translated || message.original : message.original}</CaptionGlyphs>
           </span>
         </div>
-        {message.status === 'translating' && <small className="conversation-pulse">Translating…</small>}
-        {message.status === 'error' && <small className="conversation-error">translation unavailable</small>}
+        {message.status === 'translating' && (
+          <small className="conversation-pulse">{ui('twoWayView.translating')}</small>
+        )}
+        {message.status === 'error' && (
+          <small className="conversation-error">{ui('twoWayView.translationUnavailable')}</small>
+        )}
         {done && message.sender.lang !== message.reader.lang && (
           <div
             className="conversation-original"
@@ -381,11 +390,9 @@ export function TwoWayView({
   return (
     <>
       <p className="conversation-help" hidden={compact}>
-        Each message uses the current speaker’s name.{' '}
-        {settings.manualTurns
-          ? 'Tap Next speaker (or press Space) to pass the turn.'
-          : 'Pause or tap Next speaker to pass the turn.'}{' '}
-        Use ⇄ to move a message to the other speaker.
+        {ui('twoWayView.eachMessageUsesTheCurrent')}{' '}
+        {settings.manualTurns ? ui('twoWayView.tapNextSpeakerOrSpace') : ui('twoWayView.pauseOrTapNextSpeaker')}{' '}
+        {ui('twoWayView.useArrowsToMove')}
       </p>
       {packPanel}
       {driveStatus && (
@@ -393,35 +400,29 @@ export function TwoWayView({
           <span>{driveStatus.message}</span>{' '}
           {driveStatus.link && (
             <a href={driveStatus.link} target="_blank" rel="noopener noreferrer">
-              Open in Drive
+              {ui('twoWayView.openInDrive')}
             </a>
           )}{' '}
           <button type="button" onClick={onDismissDriveStatus}>
-            Dismiss
+            {ui('twoWayView.dismiss')}
           </button>
         </p>
       )}
       {(uiError || speech.error || !speech.supported) && (
-        <p role="alert">
-          {uiError || speech.error || 'Speech recognition is unavailable. You can type messages below.'}
-        </p>
+        <p role="alert">{uiError || speech.error || ui('twoWayView.speechRecognitionIsUnavailableYou')}</p>
       )}
       <div
         className="conversation-thread"
         ref={thread}
         role="log"
-        aria-label="Conversation messages"
+        aria-label={ui('twoWayView.conversationMessages')}
         onScroll={() => {
           const el = thread.current!;
           following.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
           if (following.current) setNewMessage(false);
         }}
       >
-        {!messages.length && (
-          <p className="conversation-empty">
-            Start a conversation or type a message. Messages stay here until you clear them.
-          </p>
-        )}
+        {!messages.length && <p className="conversation-empty">{ui('twoWayView.startAConversationOrType')}</p>}
         <MessageHistory
           messages={messages}
           placement={settings.placement}
@@ -435,12 +436,12 @@ export function TwoWayView({
         {(speech.draft || speech.interim) && (
           <article className={`conversation-bubble side-${livePlacedSide}`}>
             <div className="conversation-meta">
-              <small>{settings[speech.turn].name} · speaking…</small>
+              <small>{uiRich('twoWayView.nameSpeaking', { name: settings[speech.turn].name })}</small>
               {sameSpeechLang && (
                 <button
                   type="button"
-                  aria-label={`Switch live speech to ${settings[otherSide(speech.turn)].name}`}
-                  title={`Switch to ${settings[otherSide(speech.turn)].name}`}
+                  aria-label={ui('twoWayView.switchLiveSpeechToName', { name: settings[otherSide(speech.turn)].name })}
+                  title={ui('twoWayView.switchToName', { name: settings[otherSide(speech.turn)].name })}
                   onClick={() => speech.reassignTurn(otherSide(speech.turn))}
                 >
                   ⇄
@@ -469,7 +470,7 @@ export function TwoWayView({
             setNewMessage(false);
           }}
         >
-          ↓ New message
+          {ui('twoWayView.newMessage')}
         </button>
       )}
       <footer>
@@ -480,18 +481,20 @@ export function TwoWayView({
             speech.isListening ? captionTextStyle(color(speech.turn, settings[speech.turn].lang), isDark) : undefined
           }
         >
-          {speech.isListening ? `Listening for ${settings[speech.turn].name}…` : 'Conversation stopped'}{' '}
+          {speech.isListening
+            ? ui('twoWayView.listeningForName', { name: settings[speech.turn].name })
+            : ui('twoWayView.conversationStopped')}{' '}
           {speech.isListening && <small>🎙 {speech.speechLocal ? 'local' : 'cloud'}</small>}
         </div>
         <div className="conversation-actions">
           {compact &&
             (speech.isListening ? (
               <button type="button" className="conversation-start is-listening" onClick={speech.stop}>
-                Pause
+                {ui('twoWayView.pause')}
               </button>
             ) : (
               <button type="button" className="conversation-start" disabled={!speech.supported} onClick={onStart}>
-                Start
+                {ui('twoWayView.start')}
               </button>
             ))}
           {speech.isListening && (
@@ -502,7 +505,7 @@ export function TwoWayView({
               aria-keyshortcuts={settings.manualTurns ? 'Space' : undefined}
               onClick={() => speech.setTurn(otherSide(speech.turn))}
             >
-              Next speaker · {settings[otherSide(speech.turn)].name}
+              {ui('twoWayView.nextSpeakerName', { name: settings[otherSide(speech.turn)].name })}
               {settings.manualTurns && <kbd>Space</kbd>}
             </button>
           )}
@@ -511,16 +514,16 @@ export function TwoWayView({
             className="conversation-face-to-face"
             data-tour="face-to-face"
             onClick={onFaceToFace}
-            title="For two people sitting across the device from each other: the far half turns upside down"
+            title={ui('twoWayView.forTwoPeopleSittingAcross')}
           >
             <FlipVertical2 size={18} aria-hidden="true" />
-            Face to face
+            {ui('twoWayView.faceToFace')}
           </button>
           {compact && (
             <button
               type="button"
               className="conversation-gear"
-              aria-label="Conversation settings"
+              aria-label={ui('twoWayView.conversationSettings')}
               aria-expanded={controlsOpen}
               onClick={onOpenControls}
             >
@@ -529,7 +532,7 @@ export function TwoWayView({
           )}
         </div>
         <details>
-          <summary>Type a message</summary>
+          <summary>{ui('twoWayView.typeAMessage')}</summary>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -537,17 +540,21 @@ export function TwoWayView({
               setText('');
             }}
           >
-            <select aria-label="Message sender" value={sender} onChange={(e) => setSender(e.target.value as Side)}>
+            <select
+              aria-label={ui('twoWayView.messageSender')}
+              value={sender}
+              onChange={(e) => setSender(e.target.value as Side)}
+            >
               <option value="a">{settings.a.name}</option>
               <option value="b">{settings.b.name}</option>
             </select>
             <input
-              aria-label="Message text"
+              aria-label={ui('twoWayView.messageText')}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder="Type and press Enter"
+              placeholder={ui('twoWayView.typeAndPressEnter')}
             />
-            <button disabled={!text.trim()}>Send</button>
+            <button disabled={!text.trim()}>{ui('twoWayView.send')}</button>
           </form>
         </details>
       </footer>
