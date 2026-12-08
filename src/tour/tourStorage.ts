@@ -5,10 +5,19 @@
  */
 export type TourKind = 'teacher' | 'student';
 
-/** Bump the version to show everyone a tour again after it changes a lot. */
+/**
+ * Bump the version to show everyone a tour again after it changes a lot. v2 (Dec 2026) is the tour
+ * in Bryan's own words: people who saw the v1 tour get it once more.
+ */
 export const TOUR_STORAGE_KEYS: Record<TourKind, string> = {
-  teacher: 'overheard.tour.teacher.v1',
-  student: 'overheard.tour.student.v1',
+  teacher: 'overheard.tour.teacher.v2',
+  student: 'overheard.tour.student.v2',
+};
+
+/** Keys from earlier tour versions, cleared once the current tour is seen */
+export const OLD_TOUR_STORAGE_KEYS: Record<TourKind, readonly string[]> = {
+  teacher: ['overheard.tour.teacher.v1'],
+  student: ['overheard.tour.student.v1'],
 };
 
 export const TOUR_REPLAY_EVENT = 'overheard:tour-replay';
@@ -35,6 +44,7 @@ export function hasSeenTour(kind: TourKind, storage: Storage | null = defaultSto
 export function markTourSeen(kind: TourKind, storage: Storage | null = defaultStorage()): void {
   try {
     storage?.setItem(TOUR_STORAGE_KEYS[kind], new Date().toISOString());
+    for (const key of OLD_TOUR_STORAGE_KEYS[kind]) storage?.removeItem(key);
   } catch {
     /* Private mode or full storage: the tour may show again next visit */
   }

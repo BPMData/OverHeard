@@ -47,6 +47,19 @@ describe('run once', () => {
     expect(storage.items.has(TOUR_STORAGE_KEYS.teacher)).toBe(true);
   });
 
+  it('shows the new tour once to people who saw the old one, then clears the old key', () => {
+    const storage = memoryStorage();
+    storage.setItem('overheard.tour.teacher.v1', '2026-12-07T12:00:00.000Z');
+    storage.setItem('overheard.tour.student.v1', '2026-12-07T12:00:00.000Z');
+    expect(shouldAutoStartTour('teacher', { storage, automated: false })).toBe(true);
+    expect(shouldAutoStartTour('student', { storage, automated: false })).toBe(true);
+    markTourSeen('teacher', storage);
+    expect(shouldAutoStartTour('teacher', { storage, automated: false })).toBe(false);
+    expect(storage.items.has('overheard.tour.teacher.v1')).toBe(false);
+    // The student page keeps its own record
+    expect(storage.items.has('overheard.tour.student.v1')).toBe(true);
+  });
+
   it('starts again after it is forgotten', () => {
     const storage = memoryStorage();
     markTourSeen('student', storage);
