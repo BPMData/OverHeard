@@ -64,3 +64,29 @@ jobs:
       - name: Phone check report
         if: ${{ !cancelled() }}
         run: cat phone-screenshots/report.txt || true
+
+  i18n-layout:
+    name: Translated-UI layout checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      # Fails only on layout problems that e2e/i18n-layout-known.txt doesn't already list
+      - run: npm run test:layout
+      - name: Layout report
+        if: ${{ !cancelled() }}
+        run: node scripts/i18n-layout-report.ts | tee -a "$GITHUB_STEP_SUMMARY"
+      # Screenshots of every view in longer, shorter and real languages, problems outlined in red
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: i18n-layout
+          path: i18n-layout/
+          if-no-files-found: ignore

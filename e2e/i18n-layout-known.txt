@@ -1,0 +1,5 @@
+# Layout problems the translated-UI test (e2e/i18nLayout.spec.ts) already knows about.
+# One per line: size | view | pass | kind | element. Passes: en (the page as it is), long and
+# short (pseudo-translations), es and pt (the student page in Spanish and Portuguese).
+# The test fails only on errors missing from this list. Fix one, then delete its line;
+# `node scripts/i18n-layout-report.ts --update-known` rewrites the list from the last run.
