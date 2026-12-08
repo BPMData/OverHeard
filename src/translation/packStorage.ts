@@ -8,6 +8,7 @@ import { rejectAfter } from '../app/settings';
 import { SUPPORTED_LANGUAGES } from '../constants';
 import { getChromeAvailability, hasChromeTranslator } from '../onDevice';
 import type { StorageCategory } from '../storage/registry';
+import { ui } from '../i18n/ui';
 
 /** Chrome's page with an Uninstall button for each translation pack. */
 export const CHROME_PACKS_PAGE = 'chrome://on-device-translation-internals';
@@ -31,7 +32,7 @@ export function createChromePackStorageCategory(
 ): StorageCategory {
   return {
     id: 'chrome-translation-packs',
-    title: 'Chrome language packs',
+    title: ui('packStorage.chromeLanguagePacks'),
     description:
       'Translation packs Chrome downloaded for “Only on this device” translation. Chrome keeps them for ' +
       'every website and doesn’t tell websites how big they are.',
@@ -49,7 +50,7 @@ export function createChromePackStorageCategory(
       );
       return SUPPORTED_LANGUAGES.filter((_, index) => statuses[index] === 'available').map((lang) => ({
         id: lang.code,
-        label: `English ↔ ${lang.name}`,
+        label: ui('packStorage.englishName', { name: lang.name }),
         bytes: null,
         removable: false,
       }));

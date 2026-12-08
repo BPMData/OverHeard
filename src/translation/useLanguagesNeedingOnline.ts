@@ -4,6 +4,7 @@ import { LANGUAGE_MAP } from '../constants';
 import { getOnDeviceAvailability, hasOnDeviceWorked, onOnDeviceWorkedChange } from '../onDevice';
 import type { ConversationLanguage, LanguageCode } from '../types';
 import { hasBergamotModel } from './bergamot/engine';
+import { ui } from '../i18n/ui';
 
 export interface LanguagePair {
   source: ConversationLanguage;
@@ -79,7 +80,7 @@ export function needOnlineText(
   const many = langs.length > 1;
   return {
     names,
-    label: `⚠ ${names}: ${many ? 'need' : 'needs'} online translation`,
+    label: ui('useLanguagesNeedingOnline.namesValueOnlineTranslation', { names, value: many ? 'need' : 'needs' }),
     title:
       `${names} can’t be translated on this device alone, so ${many ? 'they stay' : 'it stays'} untranslated on this screen. ` +
       `Choose On-device first or an online translator to translate ${many ? 'them' : 'it'}.` +

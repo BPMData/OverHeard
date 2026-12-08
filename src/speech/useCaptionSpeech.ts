@@ -15,6 +15,7 @@ import type { LanguageCode } from '../types';
 import { createRecognition, detachRecognition, recognitionConstructor } from './recognition';
 import { cleanTranscript } from './transcript';
 import type { SpeechRecognitionInstance } from './types';
+import { ui } from '../i18n/ui';
 
 interface CaptionSpeechOptions {
   onFinal: (phrase: string) => void;
@@ -119,7 +120,7 @@ export function useCaptionSpeech({
         // On 'no-speech', 'network', or 'aborted' errors, keep restarting via onend keep-alive
         if (errCode === 'no-speech' || errCode === 'network' || errCode === 'aborted') {
           if (errCode === 'network') {
-            setSpeechStatusNotice('Reconnecting speech service…');
+            setSpeechStatusNotice(ui('useCaptionSpeech.reconnectingSpeechService'));
           }
           return;
         }
@@ -169,7 +170,7 @@ export function useCaptionSpeech({
             restart();
           } else {
             if (restartFailuresRef.current >= 3) {
-              setSpeechStatusNotice('Speech service unavailable — retrying…');
+              setSpeechStatusNotice(ui('useCaptionSpeech.speechServiceUnavailableRetrying'));
             }
             restartTimerRef.current = window.setTimeout(restart, delay);
           }
@@ -207,7 +208,7 @@ export function useCaptionSpeech({
             ? null
             : isOffline()
               ? 'Offline, and on-device speech isn’t installed on this device.'
-              : 'On-device speech not available here — using Google’s speech service.'
+              : ui('useCaptionSpeech.onDeviceSpeechNotAvailable')
         );
         begin(local);
       });
