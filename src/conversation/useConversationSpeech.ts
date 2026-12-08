@@ -1,4 +1,5 @@
 import { createRecognition, detachRecognition, recognitionConstructor } from '../speech/recognition';
+import { chosenMicNeedsOpening, ensureChosenMic, releaseChosenMic, startRecognition } from '../speech/micSource';
 import { cleanTranscript } from '../speech/transcript';
 import type { SpeechRecognitionInstance } from '../speech/types';
 import { appendDistinct, createFinalDeduper, dropLastWords, mergeInterim, stripEcho } from '../speechDedupe';
@@ -159,6 +160,9 @@ export function useConversationSpeech(options: ConversationSpeechOptions) {
     const lang = opts.current.participants[current.side].lang;
     const locale = speechLocale(lang);
     const local = wantsLocalSpeech(current.local) ? await prepareOnDeviceSpeech(locale) : false;
+    // Open the mic chosen in Settings; no wait when it is already open or none is chosen
+    if (chosenMicNeedsOpening()) await ensureChosenMic(session);
+    else void ensureChosenMic(session);
     if (token !== current.generation || !current.active || current.suspended) return;
     setLocal(local);
     const recognition = createRecognition(Constructor, locale);
@@ -284,7 +288,7 @@ export function useConversationSpeech(options: ConversationSpeechOptions) {
     function listen() {
       try {
         logSpeechNote('request start');
-        recognition.start();
+        startRecognition(recognition, session);
       } catch {
         lastError = 'network';
         scheduleRestart();
@@ -408,6 +412,7 @@ export function useConversationSpeech(options: ConversationSpeechOptions) {
     () => () => {
       session.current.active = false;
       invalidate();
+      releaseChosenMic(session);
     },
     []
   );
@@ -418,7 +423,10 @@ export function useConversationSpeech(options: ConversationSpeechOptions) {
   const controls = useMemo(
     () => ({
       start: (local: SpeechLocality = false, side: Side = 'a') => latestControls.current.start(local, side),
-      stop: () => latestControls.current.stop(),
+      stop: () => {
+        latestControls.current.stop();
+        releaseChosenMic(session);
+      },
       setTurn: (side: Side) => latestControls.current.setTurn(side),
       reassignTurn: (side: Side) => latestControls.current.reassignTurn(side),
       suspend: () => latestControls.current.suspend(),

@@ -13,6 +13,7 @@ import type { MtPreference } from '../app/settings';
 import { isOffline, speechLocality, wantsLocalSpeech } from '../offline';
 import type { LanguageCode } from '../types';
 import { createRecognition, detachRecognition, recognitionConstructor } from './recognition';
+import { chosenMicNeedsOpening, ensureChosenMic, releaseChosenMic, startRecognition } from './micSource';
 import { cleanTranscript } from './transcript';
 import type { SpeechRecognitionInstance } from './types';
 import { ui } from '../i18n/ui';
@@ -142,7 +143,7 @@ export function useCaptionSpeech({
             const startNow = () => {
               if (userStoppedRef.current) return;
               try {
-                recognition.start();
+                startRecognition(recognition, recognitionRef);
               } catch {
                 // Ignore InvalidStateError when already running
               }
@@ -189,11 +190,20 @@ export function useCaptionSpeech({
       recognition.processLocally = local;
       setSpeechIsLocal(local);
       try {
-        recognition.start();
+        startRecognition(recognition, recognitionRef);
       } catch {
         // Ignore InvalidStateError if already running
       }
       setIsListening(true);
+    };
+    // Open the mic chosen in Settings first (already open when Start asked for permission)
+    const beginOnChosenMic = (local: boolean) => {
+      if (!chosenMicNeedsOpening()) {
+        void ensureChosenMic(recognitionRef); // claims the mic the permission prompt opened
+        begin(local);
+        return;
+      }
+      void ensureChosenMic(recognitionRef).then(() => begin(local));
     };
 
     if (wantsLocalSpeech(speechLocality(mtPreferenceRef.current))) {
@@ -210,7 +220,7 @@ export function useCaptionSpeech({
               ? ui('useCaptionSpeech.offlineNoOnDeviceSpeech')
               : ui('useCaptionSpeech.onDeviceSpeechNotAvailable')
         );
-        begin(local);
+        beginOnChosenMic(local);
       });
     } else {
       // Auto: fetch the translation packs now (this click is the gesture Chrome requires) so
@@ -227,7 +237,7 @@ export function useCaptionSpeech({
           reportPack
         );
       }
-      begin(false);
+      beginOnChosenMic(false);
     }
   }, [
     onFinal,
@@ -250,6 +260,7 @@ export function useCaptionSpeech({
     onInterim('');
     clearLiveTranslation();
     setSpeechStatusNotice(null);
+    releaseChosenMic(recognitionRef);
     if (recognitionRef.current) {
       try {
         recognitionRef.current.stop();

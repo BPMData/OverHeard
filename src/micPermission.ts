@@ -1,3 +1,5 @@
+import { adoptPermissionStream, permissionConstraints } from './speech/micSource';
+
 export type MicBlock = 'denied' | 'insecure';
 
 /**
@@ -5,8 +7,9 @@ export type MicBlock = 'denied' | 'insecure';
  *
  * Android Chrome often fails `SpeechRecognition.start()` with `not-allowed` without ever
  * showing a permission prompt. `getUserMedia` reliably shows it. Call this straight from the
- * click so the prompt counts as user-initiated. The test stream is closed right away;
- * recognition opens its own.
+ * click so the prompt counts as user-initiated. The prompt asks for the mic chosen in Settings,
+ * and that stream is kept for recognition (see speech/micSource.ts); any other stream is closed
+ * right away and recognition opens its own.
  *
  * Where `getUserMedia` isn't available, recognition starts synchronously as before, unless the
  * page isn't a secure context (plain http on a LAN address), where browsers block the mic outright.
@@ -21,9 +24,9 @@ export function withMicAccess(onGranted: () => void, onBlocked: (reason: MicBloc
     onGranted();
     return;
   }
-  getUserMedia({ audio: true }).then(
+  getUserMedia(permissionConstraints()).then(
     (stream) => {
-      stream.getTracks().forEach((track) => track.stop());
+      if (!adoptPermissionStream(stream)) stream.getTracks().forEach((track) => track.stop());
       onGranted();
     },
     (error: unknown) => {

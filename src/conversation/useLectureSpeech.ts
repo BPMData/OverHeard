@@ -1,4 +1,5 @@
 import { createRecognition, detachRecognition, recognitionConstructor } from '../speech/recognition';
+import { chosenMicNeedsOpening, ensureChosenMic, releaseChosenMic, startRecognition } from '../speech/micSource';
 import { cleanTranscript } from '../speech/transcript';
 import type { SpeechRecognitionInstance } from '../speech/types';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -89,6 +90,9 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
     }
 
     const local = wantsLocalSpeech(current.local) ? await prepareOnDeviceSpeech('en-US') : false;
+    // Open the mic chosen in Settings; no wait when it is already open or none is chosen
+    if (chosenMicNeedsOpening()) await ensureChosenMic(session);
+    else void ensureChosenMic(session);
     if (token !== current.generation || !current.active || current.suspended) return;
     setLocal(local);
 
@@ -175,7 +179,7 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
     rec.onend = scheduleRestart;
 
     try {
-      rec.start();
+      startRecognition(rec, session);
     } catch {
       current.lastError = 'network';
       scheduleRestart();
@@ -194,14 +198,23 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
     void begin();
   }
 
-  useEffect(() => () => stop(), []);
+  useEffect(
+    () => () => {
+      stop();
+      releaseChosenMic(session);
+    },
+    []
+  );
 
   const latest = useRef({ start, stop, suspend, resume });
   latest.current = { start, stop, suspend, resume };
   const controls = useMemo(
     () => ({
       start: (local: SpeechLocality = false) => latest.current.start(local),
-      stop: () => latest.current.stop(),
+      stop: () => {
+        latest.current.stop();
+        releaseChosenMic(session);
+      },
       suspend: () => latest.current.suspend(),
       resume: () => latest.current.resume(),
     }),

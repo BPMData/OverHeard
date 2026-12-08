@@ -559,6 +559,7 @@ export default function App() {
         onClose={() => setIsVoiceSettingsOpen(false)}
         isDark={isDark}
         showPrivacy
+        showMicPicker
       >
         <LectureControlsSetting initialLanguage={languagesOrLast[0]} />
         <TourReplayButton className="mt-4" kind="teacher" onBeforeReplay={() => setIsVoiceSettingsOpen(false)} />

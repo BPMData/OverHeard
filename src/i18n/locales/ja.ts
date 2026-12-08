@@ -1077,6 +1077,29 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'メニュー、ボタン、ヘルプ。字幕は選んだ言語のままです。',
   'uiLanguagePicker.drafted':
     'この翻訳は機械で作成したため、表現が不自然な場合があります。ここでいつでも英語に戻せます。',
+
+  // micPicker
+  'micPicker.microphone': 'マイク',
+  'micPicker.hint':
+    'この端末で OverHeard が聞くマイクです。字幕がノートPCのマイクを拾うときは、ここでワイヤレス受信機を選んでください。',
+  'micPicker.defaultMic': '既定のマイク',
+  'micPicker.unnamedMic': 'マイク {number}',
+  'micPicker.savedMic': '保存したマイク',
+  'micPicker.savedMicMissing': '保存したマイク（未接続）',
+  'micPicker.namesHidden': 'マイクを許可するまで、ブラウザはマイクの名前を表示しません。',
+  'micPicker.showNames': '名前を表示',
+  'micPicker.missing': '保存したマイクが接続されていないため、戻るまで OverHeard は既定のマイクを使います。',
+  'micPicker.restartToSwitch': 'マイクがオンです。すぐに切り替えるには、いったん止めてから開始してください。',
+  'micPicker.unsupported':
+    'このブラウザの音声認識は常に既定のマイクを使います。変更するには、パソコンのサウンド設定で既定の入力を選ぶか、ブラウザのサイト設定でマイクを選んでください。',
+  'micPicker.wrongMic': 'まだ違うマイクを拾っていますか？',
+  'micPicker.browserStepsIntro': 'ブラウザ側でマイクを設定します:',
+  'micPicker.step1': 'このアドレスをコピー:',
+  'micPicker.copy': 'コピー',
+  'micPicker.copied': 'コピーしました',
+  'micPicker.step2': '新しいタブを開き、アドレスバーに貼り付けて Enter を押します。',
+  'micPicker.step3': '上部のメニューでマイク（ワイヤレス受信機など）を選びます。',
+  'micPicker.step4': 'このタブに戻ってページを再読み込みします。',
 };
 
 export default strings;
