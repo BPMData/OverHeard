@@ -1,5 +1,14 @@
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import {
+  holdMic,
+  inSheet,
+  mockTranslation,
+  openApp,
+  openFaceToFace,
+  openStudentRoom,
+  phoneViews,
+} from './support/views';
 
 // Phone-sized checks for the captions-first phone layout. Each phone view must fit the screen
 // width (no sideways scrolling). With PHONE_SHOTS=1 the spec also saves a screenshot of each
@@ -13,13 +22,6 @@ const sizes = [
   { name: 'phone-390', width: 390, height: 844 },
   { name: 'phone-landscape', width: 844, height: 390 },
 ];
-
-async function mockTranslation(page: Page) {
-  await page.route('**/api/mt', async (route) => {
-    const { text, lang } = route.request().postDataJSON();
-    await route.fulfill({ json: { translation: `[${lang}] ${text}`, provider: 'gtx', ms: 1 } });
-  });
-}
 
 /** Measures what a phone user would trip over; returns the page's sideways overflow in px. */
 async function check(page: Page, size: string, view: string) {
@@ -70,149 +72,7 @@ async function check(page: Page, size: string, view: string) {
   return report;
 }
 
-/** Opens the teacher's gear sheet, uses it, and closes it again. */
-async function inSheet(page: Page, name: string, use: () => Promise<unknown>, close = true) {
-  await page.getByRole('button', { name, exact: true }).click();
-  const sheet = page.getByRole('dialog', { name });
-  await expect(sheet).toBeVisible();
-  await use();
-  if (close) await page.getByRole('button', { name: `Close ${name.toLowerCase()}` }).click();
-}
-
-async function openApp(page: Page, query = '') {
-  await mockTranslation(page);
-  await page.goto(`/?langs=es,pt${query}`);
-  await inSheet(page, 'Settings and more', () =>
-    page.getByRole('dialog', { name: 'Settings and more' }).getByRole('combobox').first().selectOption('gtx')
-  );
-}
-
-async function addCaption(page: Page) {
-  await inSheet(page, 'Settings and more', async () => {
-    await page
-      .getByPlaceholder('Type an English classroom sentence to test translation silently…')
-      .fill('Today we will learn about photosynthesis.');
-    await page.getByRole('button', { name: 'Translate', exact: true }).click();
-  });
-  await expect(page.getByText('[es] Today we will learn about photosynthesis.').first()).toBeVisible();
-}
-
-/** Presses and holds the big button until its mode wheel opens (the pointer stays down). */
-async function holdMic(page: Page) {
-  const mic = page.getByRole('button', { name: /Press and hold for modes/ });
-  const box = (await mic.boundingBox())!;
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.mouse.down();
-  await expect(page.getByRole('menuitemradio', { name: 'Convo' })).toBeVisible();
-}
-
-async function chooseMode(page: Page, mode: 'Lecture' | 'Convo') {
-  await inSheet(
-    page,
-    'Settings and more',
-    () =>
-      page.getByRole('dialog', { name: 'Settings and more' }).getByRole('button', { name: mode, exact: true }).click(),
-    false
-  );
-}
-
-async function openTwoWay(page: Page) {
-  await openApp(page);
-  await chooseMode(page, 'Convo');
-  await expect(page.getByRole('button', { name: 'Face to face', exact: true })).toBeVisible();
-}
-
-async function openFaceToFace(page: Page) {
-  await openTwoWay(page);
-  await page.getByRole('button', { name: 'Face to face', exact: true }).click();
-  await expect(page.getByRole('button', { name: /tap, then talk/ }).first()).toBeVisible();
-}
-
-async function openLecture(page: Page) {
-  await openApp(page);
-  await chooseMode(page, 'Lecture');
-  await expect(page.getByRole('button', { name: 'Lecture settings and room', exact: true })).toBeVisible();
-}
-
-async function openStudentRoom(page: Page, query = '') {
-  await mockTranslation(page);
-  const created = await page.request.post('/api/rooms', { data: { pin: '1234' } });
-  const { code, token } = await created.json();
-  const put = await page.request.put(`/api/rooms/${code}`, {
-    headers: { authorization: `Bearer ${token}` },
-    data: {
-      entries: [
-        {
-          id: 'one',
-          english: 'Plants turn sunlight into food in their leaves.',
-          timestamp: Date.now(),
-          translations: { es: 'Las plantas convierten la luz del sol en alimento en sus hojas.' },
-          failedLangs: {},
-        },
-      ],
-      removedIds: [],
-      selectedLangs: ['es', 'pt'],
-      interim: 'This process is called photosynthesis',
-      liveTranslations: {},
-      isListening: true,
-    },
-  });
-  expect(put.ok()).toBe(true);
-  await page.goto(`/?room=${encodeURIComponent(code)}${query}`);
-  await expect(page.getByText('Plants turn sunlight into food in their leaves.').first()).toBeVisible();
-}
-
-const views: Record<string, (page: Page) => Promise<void>> = {
-  'captions-empty': (page) => openApp(page),
-  captions: async (page) => {
-    await openApp(page);
-    await addCaption(page);
-  },
-  'captions-sheet': async (page) => {
-    await openApp(page);
-    await inSheet(page, 'Settings and more', async () => {}, false);
-  },
-  'mode-wheel': async (page) => {
-    await openApp(page);
-    await holdMic(page);
-  },
-  'language-pick': async (page) => {
-    await openApp(page);
-    await page.getByRole('button', { name: /^Translating into .*Change language$/ }).click();
-    await expect(page.getByRole('dialog', { name: 'Translate into' })).toBeVisible();
-  },
-  'two-way': openTwoWay,
-  'face-to-face': openFaceToFace,
-  'two-way-sheet': async (page) => {
-    await openTwoWay(page);
-    await page.getByRole('button', { name: 'Conversation settings', exact: true }).click();
-    await expect(page.getByRole('dialog', { name: 'Conversation settings' })).toBeVisible();
-  },
-  lecture: openLecture,
-  'lecture-lines': async (page) => {
-    await openLecture(page);
-    await inSheet(page, 'Lecture settings and room', async () => {
-      await page.getByLabel('Type a line').fill('Plants turn sunlight into food.');
-      await page.getByRole('button', { name: 'Add', exact: true }).click();
-    });
-    await expect(page.getByText('Plants turn sunlight into food.').first()).toBeVisible();
-  },
-  'lecture-room': async (page) => {
-    await openLecture(page);
-    await page.getByRole('button', { name: 'Create room', exact: true }).click();
-    await expect(page.getByRole('dialog', { name: 'Create a room' })).toBeVisible();
-  },
-  'lecture-sheet': async (page) => {
-    await openLecture(page);
-    await inSheet(page, 'Lecture settings and room', async () => {}, false);
-  },
-  student: (page) => openStudentRoom(page),
-  'student-settings': async (page) => {
-    await openStudentRoom(page);
-    await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
-  },
-};
+const views = phoneViews;
 
 // The layout phones had until now, for side-by-side screenshots in the PR (not size-checked)
 const before: Record<string, (page: Page) => Promise<void>> = {
