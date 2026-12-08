@@ -470,6 +470,7 @@ export function ConversationMode({
         onClose={() => setIsVoiceSettingsOpen(false)}
         isDark={isDark}
         showPrivacy
+        showMicPicker
       >
         <LectureControlsSetting initialLanguage={initialLanguage} />
         <TourReplayButton className="mt-4" kind="teacher" onBeforeReplay={() => setIsVoiceSettingsOpen(false)} />

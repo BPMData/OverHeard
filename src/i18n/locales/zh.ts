@@ -1014,6 +1014,29 @@ const strings: UiStrings = {
   'uiLanguagePicker.pageLanguage': '页面语言',
   'uiLanguagePicker.hint': '菜单、按钮和帮助。字幕仍使用你为它们选择的语言。',
   'uiLanguagePicker.drafted': '此翻译由机器起草，部分措辞可能不准确。你可以随时在这里切换回英语。',
+
+  // micPicker
+  'micPicker.microphone': '麦克风',
+  'micPicker.hint':
+    'OverHeard 在此设备上使用的麦克风。如果字幕听到的是笔记本电脑的麦克风，请在这里选择你的无线接收器。',
+  'micPicker.defaultMic': '默认麦克风',
+  'micPicker.unnamedMic': '麦克风 {number}',
+  'micPicker.savedMic': '已保存的麦克风',
+  'micPicker.savedMicMissing': '已保存的麦克风（未连接）',
+  'micPicker.namesHidden': '在你允许使用麦克风之前，浏览器会隐藏麦克风名称。',
+  'micPicker.showNames': '显示名称',
+  'micPicker.missing': '已保存的麦克风未连接，OverHeard 会先使用默认麦克风，直到它重新连接。',
+  'micPicker.restartToSwitch': '麦克风正在使用。停止后再开始即可立即切换。',
+  'micPicker.unsupported':
+    '此浏览器的语音识别总是使用默认麦克风。要更改，请在电脑的声音设置中选择默认输入，或在浏览器的网站设置中选择麦克风。',
+  'micPicker.wrongMic': '还是听到错误的麦克风？',
+  'micPicker.browserStepsIntro': '在浏览器本身中设置麦克风：',
+  'micPicker.step1': '复制此地址：',
+  'micPicker.copy': '复制',
+  'micPicker.copied': '已复制',
+  'micPicker.step2': '打开新标签页，粘贴到地址栏并按 Enter。',
+  'micPicker.step3': '在顶部的菜单中选择你的麦克风（例如无线接收器）。',
+  'micPicker.step4': '回到此标签页并重新加载页面。',
 };
 
 export default strings;

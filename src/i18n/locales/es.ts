@@ -1114,6 +1114,30 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'Menús, botones y ayuda. Los subtítulos mantienen los idiomas que elegiste para ellos.',
   'uiLanguagePicker.drafted':
     'Esta traducción la hizo una máquina, así que algunas palabras pueden sonar raras. Puedes volver al inglés aquí cuando quieras.',
+
+  // micPicker
+  'micPicker.microphone': 'Micrófono',
+  'micPicker.hint':
+    'El micrófono que OverHeard escucha en este dispositivo. Elige aquí tu receptor inalámbrico si los subtítulos oyen el portátil.',
+  'micPicker.defaultMic': 'Micrófono predeterminado',
+  'micPicker.unnamedMic': 'Micrófono {number}',
+  'micPicker.savedMic': 'Tu micrófono guardado',
+  'micPicker.savedMicMissing': 'Tu micrófono guardado (no conectado)',
+  'micPicker.namesHidden': 'El navegador oculta los nombres de los micrófonos hasta que permites el micrófono.',
+  'micPicker.showNames': 'Mostrar nombres',
+  'micPicker.missing':
+    'Tu micrófono guardado no está conectado, así que OverHeard usa el micrófono predeterminado hasta que vuelva.',
+  'micPicker.restartToSwitch': 'El micrófono está encendido. Detenlo e inícialo para cambiar ya.',
+  'micPicker.unsupported':
+    'El reconocimiento de voz de este navegador siempre usa su micrófono predeterminado. Para cambiarlo, elige la entrada predeterminada en la configuración de sonido del equipo o el micrófono en la configuración del sitio del navegador.',
+  'micPicker.wrongMic': '¿Sigue oyendo el micrófono equivocado?',
+  'micPicker.browserStepsIntro': 'Elige el micrófono en el propio navegador:',
+  'micPicker.step1': 'Copia esta dirección:',
+  'micPicker.copy': 'Copiar',
+  'micPicker.copied': 'Copiado',
+  'micPicker.step2': 'Abre una pestaña nueva, pégala en la barra de direcciones y pulsa Intro.',
+  'micPicker.step3': 'En el menú de arriba, elige tu micrófono (por ejemplo, tu receptor inalámbrico).',
+  'micPicker.step4': 'Vuelve a esta pestaña y recarga la página.',
 };
 
 export default strings;

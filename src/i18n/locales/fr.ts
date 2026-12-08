@@ -1126,6 +1126,29 @@ const strings: UiStrings = {
     'Menus, boutons et aide. Les sous-titres gardent les langues que vous avez choisies pour eux.',
   'uiLanguagePicker.drafted':
     'Cette traduction a été rédigée par une machine, certaines formulations peuvent donc être maladroites. Vous pouvez revenir à l’anglais ici à tout moment.',
+
+  // micPicker
+  'micPicker.microphone': 'Microphone',
+  'micPicker.hint':
+    'Le micro qu’OverHeard écoute sur cet appareil. Choisissez ici votre récepteur sans fil si les sous-titres entendent l’ordinateur.',
+  'micPicker.defaultMic': 'Micro par défaut',
+  'micPicker.unnamedMic': 'Micro {number}',
+  'micPicker.savedMic': 'Votre micro enregistré',
+  'micPicker.savedMicMissing': 'Votre micro enregistré (non branché)',
+  'micPicker.namesHidden': 'Le navigateur masque le nom des micros tant que vous n’avez pas autorisé le micro.',
+  'micPicker.showNames': 'Afficher les noms',
+  'micPicker.missing': 'Votre micro enregistré n’est pas branché : OverHeard utilise le micro par défaut en attendant.',
+  'micPicker.restartToSwitch': 'Le micro est allumé. Arrêtez-le puis relancez-le pour changer tout de suite.',
+  'micPicker.unsupported':
+    'La reconnaissance vocale de ce navigateur utilise toujours son micro par défaut. Pour le changer, choisissez l’entrée par défaut dans les réglages son de l’ordinateur ou le micro dans les paramètres du site du navigateur.',
+  'micPicker.wrongMic': 'Le mauvais micro est toujours utilisé ?',
+  'micPicker.browserStepsIntro': 'Choisissez le micro dans le navigateur lui-même :',
+  'micPicker.step1': 'Copiez cette adresse :',
+  'micPicker.copy': 'Copier',
+  'micPicker.copied': 'Copié',
+  'micPicker.step2': 'Ouvrez un nouvel onglet, collez-la dans la barre d’adresse et appuyez sur Entrée.',
+  'micPicker.step3': 'Dans le menu en haut, choisissez votre micro (par exemple votre récepteur sans fil).',
+  'micPicker.step4': 'Revenez à cet onglet et rechargez la page.',
 };
 
 export default strings;

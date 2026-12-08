@@ -19,6 +19,7 @@ import {
 } from '../tts/voices';
 import { ui, uiRich } from '../i18n/ui';
 import { UiLanguagePicker } from '../i18n/UiLanguagePicker';
+import { MicPicker } from './MicPicker';
 
 interface VoiceSettingsModalProps {
   isOpen: boolean;
@@ -27,6 +28,8 @@ interface VoiceSettingsModalProps {
   client?: SpeechClient;
   /** Show the privacy note about keeping everything on this device */
   showPrivacy?: boolean;
+  /** Teacher pages: the Microphone row (which mic speech recognition listens to) */
+  showMicPicker?: boolean;
   /** Settings for the page that opened this, shown above the reader voices */
   children?: React.ReactNode;
   /** Kinds of downloads listed under "Space used on this device" (default: all registered) */
@@ -67,6 +70,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
   isDark,
   client = piperClient,
   showPrivacy = false,
+  showMicPicker = false,
   children,
   storageCategories,
 }) => {
@@ -230,6 +234,8 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
 
         <div className="p-6 space-y-6 overflow-y-auto flex-1">
           <UiLanguagePicker darkMode={darkMode} />
+
+          {showMicPicker && <MicPicker darkMode={darkMode} />}
 
           {children && (
             <section

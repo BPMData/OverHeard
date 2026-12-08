@@ -1078,6 +1078,29 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'Menu, nút và trợ giúp. Phụ đề giữ nguyên các ngôn ngữ bạn đã chọn cho chúng.',
   'uiLanguagePicker.drafted':
     'Bản dịch này do máy soạn, nên một số chữ có thể chưa chuẩn. Bạn có thể chuyển lại tiếng Anh ở đây bất cứ lúc nào.',
+
+  // micPicker
+  'micPicker.microphone': 'Micrô',
+  'micPicker.hint':
+    'Micrô mà OverHeard nghe trên thiết bị này. Chọn bộ thu không dây ở đây nếu phụ đề đang nghe micrô của máy tính.',
+  'micPicker.defaultMic': 'Micrô mặc định',
+  'micPicker.unnamedMic': 'Micrô {number}',
+  'micPicker.savedMic': 'Micrô đã lưu',
+  'micPicker.savedMicMissing': 'Micrô đã lưu (chưa cắm)',
+  'micPicker.namesHidden': 'Trình duyệt ẩn tên micrô cho đến khi bạn cho phép dùng micrô.',
+  'micPicker.showNames': 'Hiện tên micrô',
+  'micPicker.missing': 'Micrô đã lưu chưa được cắm, nên OverHeard dùng micrô mặc định cho đến khi nó được cắm lại.',
+  'micPicker.restartToSwitch': 'Micrô đang bật. Dừng rồi bật lại để đổi ngay.',
+  'micPicker.unsupported':
+    'Tính năng nhận dạng giọng nói của trình duyệt này luôn dùng micrô mặc định. Để đổi, hãy chọn đầu vào mặc định trong cài đặt âm thanh của máy tính hoặc micrô trong cài đặt trang web của trình duyệt.',
+  'micPicker.wrongMic': 'Vẫn nghe nhầm micrô?',
+  'micPicker.browserStepsIntro': 'Chọn micrô ngay trong trình duyệt:',
+  'micPicker.step1': 'Sao chép địa chỉ này:',
+  'micPicker.copy': 'Sao chép',
+  'micPicker.copied': 'Đã sao chép',
+  'micPicker.step2': 'Mở thẻ mới, dán vào thanh địa chỉ rồi nhấn Enter.',
+  'micPicker.step3': 'Trong menu ở trên cùng, chọn micrô của bạn (ví dụ bộ thu không dây).',
+  'micPicker.step4': 'Quay lại thẻ này và tải lại trang.',
 };
 
 export default strings;

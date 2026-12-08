@@ -1098,6 +1098,30 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'Menus, botões e ajuda. As legendas mantêm os idiomas que você escolheu para elas.',
   'uiLanguagePicker.drafted':
     'Esta tradução foi feita por máquina, então algumas palavras podem estar estranhas. Você pode voltar para o inglês aqui quando quiser.',
+
+  // micPicker
+  'micPicker.microphone': 'Microfone',
+  'micPicker.hint':
+    'O microfone que o OverHeard ouve neste dispositivo. Escolha aqui seu receptor sem fio se as legendas ouvirem o notebook.',
+  'micPicker.defaultMic': 'Microfone padrão',
+  'micPicker.unnamedMic': 'Microfone {number}',
+  'micPicker.savedMic': 'Seu microfone salvo',
+  'micPicker.savedMicMissing': 'Seu microfone salvo (não conectado)',
+  'micPicker.namesHidden': 'O navegador esconde os nomes dos microfones até você permitir o microfone.',
+  'micPicker.showNames': 'Mostrar nomes',
+  'micPicker.missing':
+    'Seu microfone salvo não está conectado, então o OverHeard usa o microfone padrão até ele voltar.',
+  'micPicker.restartToSwitch': 'O microfone está ligado. Pare e inicie de novo para trocar agora.',
+  'micPicker.unsupported':
+    'O reconhecimento de voz deste navegador sempre usa o microfone padrão. Para mudar, escolha a entrada padrão nas configurações de som do computador ou o microfone nas configurações do site no navegador.',
+  'micPicker.wrongMic': 'Ainda ouvindo o microfone errado?',
+  'micPicker.browserStepsIntro': 'Escolha o microfone no próprio navegador:',
+  'micPicker.step1': 'Copie este endereço:',
+  'micPicker.copy': 'Copiar',
+  'micPicker.copied': 'Copiado',
+  'micPicker.step2': 'Abra uma nova aba, cole na barra de endereços e pressione Enter.',
+  'micPicker.step3': 'No menu no topo, escolha seu microfone (por exemplo, seu receptor sem fio).',
+  'micPicker.step4': 'Volte para esta aba e recarregue a página.',
 };
 
 export default strings;

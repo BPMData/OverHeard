@@ -1209,4 +1209,27 @@ export const ENGLISH_UI = {
   'uiLanguagePicker.hint': 'Menus, buttons and help. Captions keep the languages you chose for them.',
   'uiLanguagePicker.drafted':
     'This translation was drafted by machine, so some wording may be off. You can switch back to English here at any time.',
+
+  // micPicker
+  'micPicker.microphone': 'Microphone',
+  'micPicker.hint':
+    'Which mic OverHeard listens to on this device. Pick your wireless receiver here if captions hear the laptop instead.',
+  'micPicker.defaultMic': 'Default microphone',
+  'micPicker.unnamedMic': 'Microphone {number}',
+  'micPicker.savedMic': 'Your saved mic',
+  'micPicker.savedMicMissing': 'Your saved mic (not plugged in)',
+  'micPicker.namesHidden': 'The browser hides mic names until you allow the mic.',
+  'micPicker.showNames': 'Show mic names',
+  'micPicker.missing': 'Your saved mic isn’t plugged in, so OverHeard listens to the default mic until it’s back.',
+  'micPicker.restartToSwitch': 'The mic is on. Stop and start it to switch right away.',
+  'micPicker.unsupported':
+    'This browser’s speech recognition always uses its own default mic. To change it, set the default input in your computer’s sound settings, or the microphone in the browser’s site settings for this page.',
+  'micPicker.wrongMic': 'Still hearing the wrong mic?',
+  'micPicker.browserStepsIntro': 'Set the mic in the browser itself:',
+  'micPicker.step1': 'Copy this address:',
+  'micPicker.copy': 'Copy',
+  'micPicker.copied': 'Copied',
+  'micPicker.step2': 'Open a new tab, paste it into the address bar and press Enter.',
+  'micPicker.step3': 'In the menu at the top, choose your mic (for example your wireless receiver).',
+  'micPicker.step4': 'Come back to this tab and reload the page.',
 };
