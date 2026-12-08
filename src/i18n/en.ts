@@ -52,7 +52,7 @@ export const ENGLISH_UI = {
     'Want to test silently first? Click <0>Test Input</0> in the top bar to try sample Science, Math, or History sentences.',
   'columnsView.speakingLive': 'Speaking live…',
   'columnsView.nameTranslation': '{name} Translation',
-  'columnsView.rtl': ' · RTL',
+  'columnsView.rtl': 'RTL',
   'columnsView.stopReadingNameTranslation': 'Stop reading {name} translation',
   'columnsView.readNameTranslationAloud': 'Read {name} translation aloud',
   'columnsView.stopReading': 'Stop reading',
@@ -343,13 +343,13 @@ export const ENGLISH_UI = {
   'languageModal.targetClassroomLanguages': 'Target Classroom Languages',
   'languageModal.englishOnly': 'English only',
   'languageModal.lengthMaxLanguagesSelected': '{length} / {MAX_LANGUAGES} selected',
-  'languageModal.max3Languages': ' · Max 3 languages',
+  'languageModal.maxLanguages': 'Max {MAX_LANGUAGES} languages',
   'languageModal.closeLanguageSettings': 'Close language settings',
   'languageModal.selectUpToMaxLanguages': 'Select up to {MAX_LANGUAGES} languages to translate simultaneously alongside English. Right-to-left scripts (Arabic, Dari, Pashto, Urdu) render automatically in RTL layout.',
   'languageModal.untickThemAllForEnglish': 'Untick them all to show only English across the whole screen.',
   'languageModal.choosingALanguageStartsDownloading':
     "Choosing a language starts downloading its on-device translation pack (first time only, usually about a minute). Pick your languages before class so captions translate on this device, for free, from the first sentence. Each pack takes space on this device ({size}; Chrome doesn't say exactly). Settings lists the packs you have.",
-  'languageModal.rtl': ' · RTL',
+  'languageModal.rtl': 'RTL',
   'languageModal.needsOnlineTranslation': 'Needs online translation',
   'languageModal.bookmarkableClassroomSetupUrl': 'Bookmarkable Classroom Setup URL',
   'languageModal.copiedUrl': 'Copied URL',
@@ -368,7 +368,7 @@ export const ENGLISH_UI = {
   'lectureToolbar.activeAudioPlayback': 'Active audio playback',
 
   // components/LectureTranscript.tsx
-  'lectureTranscript.rtl': ' · RTL',
+  'lectureTranscript.rtl': 'RTL',
   'lectureTranscript.startLectureOrTypeA':
     'Start lecture or type a line below. Spoken English and live translations stay saved here in side-by-side columns until you clear them.',
   'lectureTranscript.deleteLineNumber': 'Delete line #{line}',
@@ -553,7 +553,6 @@ export const ENGLISH_UI = {
     "Choose your default reader voice for each language that has one. Your choices save automatically on this device and neural voice models (Piper, and Meta MMS for Swahili, Haitian Creole, Somali, Indonesian and Turkish) download on demand. To use read-aloud offline, click Save offline on a voice while you're online. Each Piper voice takes about 60 MB (a few take up to 115 MB), each Meta MMS voice about 28 MB, and the first one also downloads the voice engine (about 40 MB). The list shows each voice's size.",
   'voiceSettingsModal.saved': 'Saved',
   'voiceSettingsModal.thisVoiceIsSavedOn': 'This voice is saved on this device and works offline',
-  'voiceSettingsModal.saveValueVoiceForOffline': 'Save {value} voice for offline',
   'voiceSettingsModal.downloadThisVoiceNowSo': 'Download this voice now so read-aloud works offline',
   'voiceSettingsModal.saving': 'Saving…',
   'voiceSettingsModal.saveOfflineVoicedownloadlabel': 'Save offline ({voiceDownloadLabel})',
@@ -568,6 +567,9 @@ export const ENGLISH_UI = {
     'If you select <0>Only on this device</0> in the <1>Translator</1> menu (with supported browser speech and language packs installed, plus local Piper or Meta MMS reader voices), speech recognition, translation, and playback all stay inside your browser — <2>truly none of your student or classroom data goes online anywhere</2> unless you actively host a live <3>Student Room</3> (which relays the lecture JSON through server memory to connected students without saving it to disk or a database) or click <4>Save to Drive</4>. That mode never uses an online translator: if on-device translation fails, the header says so and the line stays untranslated.',
   'voiceSettingsModal.somethingNotWorking': 'Something not working?',
   'voiceSettingsModal.done': 'Done',
+  'voiceSettingsModal.saveLanguageVoiceForOffline': 'Save {language} voice for offline',
+  'voiceSettingsModal.defaultLanguageVoice': 'Default {language} voice',
+  'voiceSettingsModal.previewLanguageVoice': 'Preview {language} voice',
 
   // header/AppHeader.tsx
   'appHeader.overheardGoToColumnsView': 'OverHeard — Go to Columns view',
@@ -1060,6 +1062,7 @@ export const ENGLISH_UI = {
   // lib/googleDrive.ts
   'googleDrive.savedInDrive': 'Saved "{name}" in Google Drive ({folder}).',
   'googleDrive.updatedInDrive': 'Updated "{name}" in Google Drive ({folder}).',
+  'googleDrive.openedFromDrive': 'Opened "{name}" from Google Drive.',
   'googleDrive.googleDriveRequestFailed': 'Google Drive request failed.',
   'googleDrive.googleSignInWasCancelled': 'Google sign-in was cancelled before finishing.',
   'googleDrive.yourBrowserBlockedTheGoogle':

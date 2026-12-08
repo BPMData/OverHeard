@@ -191,7 +191,7 @@ export function LectureTranscript({
             <span>{lang.name}</span>
             <span dir={lang.dir} lang={lang.code} className="lecture-col-sub">
               {lang.nativeName}
-              {lang.dir === 'rtl' ? ui('lectureTranscript.rtl') : ''}
+              {lang.dir === 'rtl' ? ` · ${ui('lectureTranscript.rtl')}` : ''}
             </span>
           </>
         ) : (

@@ -93,7 +93,7 @@ export function LectureToolbar({
           onSetLanguages?.(imported.selectedLangs);
           adoptFileLinks(imported.studentLinks);
           setDriveStatus({
-            message: `Opened "${file.name}" from Google Drive.`,
+            message: ui('googleDrive.openedFromDrive', { name: file.name }),
           });
         }}
         onError={(msg) => {

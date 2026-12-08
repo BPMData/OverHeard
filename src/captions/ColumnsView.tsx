@@ -191,7 +191,7 @@ export function ColumnsView({
                   </span>
                   <span dir={lang.dir} lang={lang.code} className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                     {lang.nativeName}
-                    {isRtl ? ui('columnsView.rtl') : ''}
+                    {isRtl ? ` · ${ui('columnsView.rtl')}` : ''}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">

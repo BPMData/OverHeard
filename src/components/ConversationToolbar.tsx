@@ -234,7 +234,7 @@ export function ConversationToolbar({
                 title={ui('conversationToolbar.openASavedConversationJson')}
                 onImport={(imported, file) => {
                   applyImport(imported);
-                  setDriveStatus({ message: `Opened "${file.name}" from Google Drive.` });
+                  setDriveStatus({ message: ui('googleDrive.openedFromDrive', { name: file.name }) });
                 }}
                 onError={(msg) => {
                   if (msg) setDriveStatus(null);

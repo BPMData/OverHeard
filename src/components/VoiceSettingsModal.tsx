@@ -32,120 +32,26 @@ interface VoiceSettingsModalProps {
   storageCategories?: StorageCategory[];
 }
 
-const VOICE_SETTINGS_LANGUAGES: ReadonlyArray<{
-  code: PiperLanguage;
-  title: string;
-  selectAriaLabel: string;
-  previewAriaLabel: string;
-}> = [
-  {
-    code: 'en',
-    title: 'English',
-    selectAriaLabel: 'Default English voice',
-    previewAriaLabel: 'Preview English voice',
-  },
-  {
-    code: 'es',
-    title: 'Spanish · Español',
-    selectAriaLabel: 'Default Spanish voice',
-    previewAriaLabel: 'Preview Spanish voice',
-  },
-  {
-    code: 'pt',
-    title: 'Portuguese · Português',
-    selectAriaLabel: 'Default Portuguese voice',
-    previewAriaLabel: 'Preview Portuguese voice',
-  },
-  {
-    code: 'vi',
-    title: 'Vietnamese · Tiếng Việt',
-    selectAriaLabel: 'Default Vietnamese voice',
-    previewAriaLabel: 'Preview Vietnamese voice',
-  },
-  {
-    code: 'hi',
-    title: 'Hindi · हिन्दी',
-    selectAriaLabel: 'Default Hindi voice',
-    previewAriaLabel: 'Preview Hindi voice',
-  },
-  {
-    code: 'bn',
-    title: 'Bengali · বাংলা',
-    selectAriaLabel: 'Default Bengali voice',
-    previewAriaLabel: 'Preview Bengali voice',
-  },
-  {
-    code: 'ur',
-    title: 'Urdu · اردو',
-    selectAriaLabel: 'Default Urdu voice',
-    previewAriaLabel: 'Preview Urdu voice',
-  },
-  {
-    code: 'id',
-    title: 'Indonesian · Bahasa Indonesia',
-    selectAriaLabel: 'Default Indonesian voice',
-    previewAriaLabel: 'Preview Indonesian voice',
-  },
-  {
-    code: 'sw',
-    title: 'Swahili · Kiswahili',
-    selectAriaLabel: 'Default Swahili voice',
-    previewAriaLabel: 'Preview Swahili voice',
-  },
-  {
-    code: 'tr',
-    title: 'Turkish · Türkçe',
-    selectAriaLabel: 'Default Turkish voice',
-    previewAriaLabel: 'Preview Turkish voice',
-  },
-  {
-    code: 'ht',
-    title: 'Haitian Creole · Kreyòl Ayisyen',
-    selectAriaLabel: 'Default Haitian Creole voice',
-    previewAriaLabel: 'Preview Haitian Creole voice',
-  },
-  {
-    code: 'so',
-    title: 'Somali · Soomaali',
-    selectAriaLabel: 'Default Somali voice',
-    previewAriaLabel: 'Preview Somali voice',
-  },
-  {
-    code: 'zh',
-    title: 'Chinese · 简体中文',
-    selectAriaLabel: 'Default Chinese voice',
-    previewAriaLabel: 'Preview Chinese voice',
-  },
-  {
-    code: 'ar',
-    title: 'Arabic · العربية',
-    selectAriaLabel: 'Default Arabic voice',
-    previewAriaLabel: 'Preview Arabic voice',
-  },
-  {
-    code: 'fr',
-    title: 'French · Français',
-    selectAriaLabel: 'Default French voice',
-    previewAriaLabel: 'Preview French voice',
-  },
-  {
-    code: 'uk',
-    title: 'Ukrainian · Українська',
-    selectAriaLabel: 'Default Ukrainian voice',
-    previewAriaLabel: 'Preview Ukrainian voice',
-  },
-  {
-    code: 'ru',
-    title: 'Russian · Русский',
-    selectAriaLabel: 'Default Russian voice',
-    previewAriaLabel: 'Preview Russian voice',
-  },
-  {
-    code: 'prs',
-    title: 'Dari · دری',
-    selectAriaLabel: 'Default Dari voice',
-    previewAriaLabel: 'Preview Dari voice',
-  },
+/** Each reader-voice language: its English name, and its own name for the second half of the title */
+const VOICE_SETTINGS_LANGUAGES: ReadonlyArray<{ code: PiperLanguage; name: string; native?: string }> = [
+  { code: 'en', name: 'English' },
+  { code: 'es', name: 'Spanish', native: 'Español' },
+  { code: 'pt', name: 'Portuguese', native: 'Português' },
+  { code: 'vi', name: 'Vietnamese', native: 'Tiếng Việt' },
+  { code: 'hi', name: 'Hindi', native: 'हिन्दी' },
+  { code: 'bn', name: 'Bengali', native: 'বাংলা' },
+  { code: 'ur', name: 'Urdu', native: 'اردو' },
+  { code: 'id', name: 'Indonesian', native: 'Bahasa Indonesia' },
+  { code: 'sw', name: 'Swahili', native: 'Kiswahili' },
+  { code: 'tr', name: 'Turkish', native: 'Türkçe' },
+  { code: 'ht', name: 'Haitian Creole', native: 'Kreyòl Ayisyen' },
+  { code: 'so', name: 'Somali', native: 'Soomaali' },
+  { code: 'zh', name: 'Chinese', native: '简体中文' },
+  { code: 'ar', name: 'Arabic', native: 'العربية' },
+  { code: 'fr', name: 'French', native: 'Français' },
+  { code: 'uk', name: 'Ukrainian', native: 'Українська' },
+  { code: 'ru', name: 'Russian', native: 'Русский' },
+  { code: 'prs', name: 'Dari', native: 'دری' },
 ];
 
 interface PreviewState {
@@ -350,7 +256,8 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
             )}
 
             <div className="space-y-3">
-              {VOICE_SETTINGS_LANGUAGES.map(({ code, title, selectAriaLabel, previewAriaLabel }) => {
+              {VOICE_SETTINGS_LANGUAGES.map(({ code, name, native }) => {
+                const title = native ? `${name} · ${native}` : name;
                 const selectedVoiceId = resolveVoiceId(code, voicePrefs);
                 const selectedVoice = findPiperVoice(selectedVoiceId);
                 const canSave =
@@ -385,7 +292,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                       <div className="flex flex-wrap items-center gap-2">
                         <VoiceSelect
                           lang={code}
-                          ariaLabel={selectAriaLabel}
+                          ariaLabel={ui('voiceSettingsModal.defaultLanguageVoice', { language: name })}
                           value={selectedVoiceId}
                           savedModelIds={savedModels}
                           className={`rounded-[2px] border px-2.5 py-1.5 text-xs font-medium outline-none cursor-pointer [&>option]:text-[#0F172A] ${
@@ -401,9 +308,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                         {canSave && (
                           <button
                             type="button"
-                            aria-label={ui('voiceSettingsModal.saveValueVoiceForOffline', {
-                              value: title.split(' · ')[0],
-                            })}
+                            aria-label={ui('voiceSettingsModal.saveLanguageVoiceForOffline', { language: name })}
                             onClick={() => void saveForOffline(code, selectedVoiceId)}
                             disabled={savingVoice !== null || !online}
                             title={online ? ui('voiceSettingsModal.downloadThisVoiceNowSo') : OFFLINE_TITLE}
@@ -435,7 +340,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                         ) : (
                           <button
                             type="button"
-                            aria-label={previewAriaLabel}
+                            aria-label={ui('voiceSettingsModal.previewLanguageVoice', { language: name })}
                             onClick={() => playPreview(code, selectedVoiceId)}
                             className="oh-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[#443180] text-xs font-semibold bg-[#5843A5] hover:bg-[#4B3891] text-white transition-colors"
                           >

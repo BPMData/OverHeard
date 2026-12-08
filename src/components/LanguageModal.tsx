@@ -76,7 +76,7 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
               {selectedLangs.length === 0
                 ? ui('languageModal.englishOnly')
                 : ui('languageModal.lengthMaxLanguagesSelected', { length: selectedLangs.length, MAX_LANGUAGES })}
-              {isMaxReached ? ui('languageModal.max3Languages') : ''}
+              {isMaxReached ? ` · ${ui('languageModal.maxLanguages', { MAX_LANGUAGES })}` : ''}
             </span>
             <button
               type="button"
@@ -149,7 +149,7 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
                       className="text-xs text-slate-600 dark:text-[#94A3B8] mt-0.5 truncate"
                     >
                       {lang.nativeName}
-                      {lang.dir === 'rtl' ? ui('languageModal.rtl') : ''}
+                      {lang.dir === 'rtl' ? ` · ${ui('languageModal.rtl')}` : ''}
                     </div>
                     {needOnline.includes(lang.code) && (
                       <div className="text-xs font-semibold text-red-700 dark:text-red-300 mt-0.5">
