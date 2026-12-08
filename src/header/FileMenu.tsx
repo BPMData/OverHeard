@@ -5,6 +5,7 @@ import { loadLectureEntries } from '../conversation/lectureState';
 import { OpenFromDriveButton, SaveJsonToDriveControl } from '../components/DriveLectureActions';
 import { exportFileName } from '../lib/exportFileName';
 import type { SaveLectureToDriveResult } from '../lib/googleDrive';
+import { ui } from '../i18n/ui';
 
 interface FileMenuProps {
   canExport: boolean;
@@ -70,10 +71,10 @@ export function FileMenu({
             ? 'oh-btn-active border-[#5843A5] dark:border-[#A78BFA] bg-[#EDE9FE] dark:bg-[#2E2356] text-[#443180] dark:text-[#DDD6FE]'
             : 'oh-btn border-[#CBD5E1] dark:border-[#2B3952] bg-[#F8FAFC] dark:bg-[#162033] text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#EDF2F7] dark:hover:bg-[#1E293B]'
         }`}
-        title="Import, export, or clear the lecture transcript"
+        title={ui('fileMenu.importExportOrClearThe')}
       >
         <FolderOpen className={ICON} aria-hidden="true" />
-        <span>File</span>
+        <span>{ui('fileMenu.file')}</span>
         <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
 
@@ -89,10 +90,10 @@ export function FileMenu({
             setOpen(false);
             importFileInputRef.current?.click();
           }}
-          title="Open an exported OverHeard lecture JSON file"
+          title={ui('fileMenu.openAnExportedOverheardLecture')}
         >
           <Upload className={ICON} aria-hidden="true" />
-          <span>Import JSON</span>
+          <span>{ui('fileMenu.importJson')}</span>
         </button>
         <OpenFromDriveButton
           hasExistingEntries={() => loadLectureEntries().length > 0}
@@ -117,13 +118,13 @@ export function FileMenu({
             }
           }}
           disabled={!canExport}
-          title="Export transcript as OverHeard JSON"
+          title={ui('fileMenu.exportTranscriptAsOverheardJson')}
         >
           <Download className={ICON} aria-hidden="true" />
-          <span>Export JSON</span>
+          <span>{ui('fileMenu.exportJson')}</span>
         </button>
         <SaveJsonToDriveControl
-          title="Save the captions as an OverHeard JSON file in Google Drive"
+          title={ui('fileMenu.saveTheCaptionsAsAn')}
           getJson={() => roomJson(exportState)}
           canSave={canExport && exportState.entries.length > 0}
           fileName={() => exportFileName(exportKind)}
@@ -146,10 +147,10 @@ export function FileMenu({
             requestClear();
           }}
           disabled={!canClear}
-          title="Clear captions and transcript"
+          title={ui('fileMenu.clearCaptionsAndTranscript')}
         >
           <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Clear</span>
+          <span>{ui('fileMenu.clear')}</span>
         </button>
       </div>
 
@@ -157,7 +158,7 @@ export function FileMenu({
         ref={importFileInputRef}
         type="file"
         accept=".json,application/json"
-        aria-label="Import lecture JSON on home screen"
+        aria-label={ui('fileMenu.importLectureJsonOnHome')}
         hidden
         onChange={async (event) => {
           const file = event.target.files?.[0];

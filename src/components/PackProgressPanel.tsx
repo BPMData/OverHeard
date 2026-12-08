@@ -2,6 +2,7 @@ import React from 'react';
 import { Download, MousePointerClick } from 'lucide-react';
 import { formatElapsed, packLabel } from '../packProgress';
 import { PACK_NEEDS_CLICK, startWaitingPack, waitingPackSize } from '../onDevice';
+import { ui, uiRich } from '../i18n/ui';
 
 interface Props {
   /**
@@ -31,14 +32,14 @@ export const PackProgressPanel: React.FC<Props> = ({ progress, startedAt }) => {
             <MousePointerClick className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>
               {waiting.length === 1
-                ? '1 language pack is waiting for you'
-                : `${waiting.length} language packs are waiting for you`}
+                ? ui('packProgressPanel.n1LanguagePackIsWaiting')
+                : ui('packProgressPanel.lengthLanguagePacksAreWaiting', { length: waiting.length })}
             </span>
           </div>
           <div>
             {allSized
-              ? 'These languages can translate on this device after a one-time download. Click each one to download it; until then its captions stay untranslated or use online translation.'
-              : 'Chrome starts only one download per click. Click each language to start it; until then its captions stay untranslated or use online translation.'}
+              ? ui('packProgressPanel.theseLanguagesCanTranslateOn')
+              : ui('packProgressPanel.chromeStartsOnlyOneDownload')}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {waiting.map(([key]) => {
@@ -48,12 +49,16 @@ export const PackProgressPanel: React.FC<Props> = ({ progress, startedAt }) => {
                   key={key}
                   type="button"
                   onClick={() => startWaitingPack(key)}
-                  title={sized?.note ? `This uses a related language’s model (${sized.note}).` : undefined}
+                  title={
+                    sized?.note ? ui('packProgressPanel.thisUsesARelatedLanguages', { note: sized.note }) : undefined
+                  }
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[2px] font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 animate-pulse"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                  Download {packLabel(key)}
-                  {sized && ` (${sized.note ? `${sized.note}, ` : ''}${sized.size})`}
+                  {uiRich('packProgressPanel.downloadPacklabelValue', {
+                    packLabel: packLabel(key),
+                    value: sized && ` (${sized.note ? `${sized.note}, ` : ''}${sized.size})`,
+                  })}
                 </button>
               );
             })}
@@ -64,17 +69,14 @@ export const PackProgressPanel: React.FC<Props> = ({ progress, startedAt }) => {
         <>
           <div className="flex items-center gap-1.5 font-semibold">
             <Download className="w-3.5 h-3.5 animate-pulse text-[#5843A5] dark:text-[#A78BFA]" />
-            <span>Downloading on-device language packs</span>
+            <span>{ui('packProgressPanel.downloadingOnDeviceLanguagePacks')}</span>
             {startedAt !== null && (
               <span className="font-mono text-[#64748B] dark:text-[#94A3B8]">
                 {formatElapsed(Date.now() - startedAt)}
               </span>
             )}
           </div>
-          <div className="text-[#64748B] dark:text-[#94A3B8]">
-            First time only — usually about a minute. They’re kept on this device for next time. Tip: pick languages
-            before class; choosing one starts its download.
-          </div>
+          <div className="text-[#64748B] dark:text-[#94A3B8]">{ui('packProgressPanel.firstTimeOnlyUsuallyAbout')}</div>
           {downloading.map(([key, fraction]) => (
             <div key={key} className="flex items-center gap-2">
               <span className="w-36 truncate">{packLabel(key)}</span>

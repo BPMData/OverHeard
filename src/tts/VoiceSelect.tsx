@@ -3,6 +3,7 @@ import type { ConversationLanguage } from '../types';
 import { BROWSER_VOICE_ID, BROWSER_VOICE_LABEL, voiceDownloadLabel, voicesForLanguage } from './voices';
 import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
 import type { PlaybackStatus } from './useSpeechPlayback';
+import { ui } from '../i18n/ui';
 
 interface VoiceSelectProps {
   lang: ConversationLanguage;
@@ -20,7 +21,7 @@ export function voiceOptionLabel(
   voice: { id: string; label: string; modelId: string },
   savedModelIds?: ReadonlySet<string> | null
 ): string {
-  if (savedModelIds?.has(voice.modelId)) return `${voice.label} — saved`;
+  if (savedModelIds?.has(voice.modelId)) return ui('voiceSelect.labelSaved', { label: voice.label });
   const size = voiceDownloadLabel(voice.id);
   return size ? `${voice.label} — ${size}` : voice.label;
 }

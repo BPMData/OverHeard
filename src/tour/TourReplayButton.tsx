@@ -1,5 +1,6 @@
 import { Compass } from 'lucide-react';
 import { requestTourReplay, type TourKind } from './tourStorage';
+import { ui } from '../i18n/ui';
 
 interface TourReplayButtonProps {
   kind: TourKind;
@@ -14,8 +15,8 @@ interface TourReplayButtonProps {
 export function TourReplayButton({
   kind,
   onBeforeReplay,
-  label = 'Replay tour',
-  hint = 'A short walk through the main buttons, like on your first visit.',
+  label = ui('tourReplayButton.replayTour'),
+  hint = ui('tourReplayButton.aShortWalkThroughThe'),
   className = '',
 }: TourReplayButtonProps) {
   return (

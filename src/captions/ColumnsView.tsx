@@ -11,6 +11,7 @@ import {
 } from '../captionColors';
 import { EditableCaption, ReadOnlyCaption } from '../components/EditableCaption';
 import { History, Square, Volume2 } from 'lucide-react';
+import { ui, uiRich } from '../i18n/ui';
 
 interface ColumnsViewProps {
   selectedLangs: LanguageCode[];
@@ -64,13 +65,17 @@ export function ColumnsView({
       <div className={`flex-1 grid ${gridColsClass} gap-4 lg:gap-6 items-stretch`}>
         {/* Column 0: English Source Column */}
         <section
-          aria-label="English Captions"
+          aria-label={ui('columnsView.englishCaptions')}
           className="flex flex-col rounded-[3px] border border-[#CBD5E1] dark:border-[#243044] bg-white dark:bg-[#111827] overflow-hidden"
         >
           <div className="oh-panel-header flex items-center justify-between px-5 py-3 border-b border-[#CBD5E1] dark:border-[#243044] bg-[#F1F5F9] dark:bg-[#162033]">
             <div className="flex items-center gap-2.5">
-              <span className="text-base font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">English</span>
-              <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">en-US · Teacher</span>
+              <span className="text-base font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+                {ui('columnsView.english')}
+              </span>
+              <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+                {ui('columnsView.enUsTeacher')}
+              </span>
             </div>
             {currentSegment && (
               <span className="flex items-center gap-2 text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
@@ -84,7 +89,7 @@ export function ColumnsView({
             {showPreviousLine && (
               <div className="border-b border-[#E2E8F0] dark:border-[#1E293B] pb-5 min-h-[4.5rem] flex flex-col justify-end">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#64748B] dark:text-[#94A3B8] mb-1.5">
-                  Previous line
+                  {ui('columnsView.previousLine')}
                 </div>
                 {previousSegment ? (
                   <p
@@ -104,7 +109,9 @@ export function ColumnsView({
                     </EditableCaption>
                   </p>
                 ) : (
-                  <p className="text-sm text-slate-400 dark:text-slate-600 italic">No preceding sentence yet</p>
+                  <p className="text-sm text-slate-400 dark:text-slate-600 italic">
+                    {ui('columnsView.noPrecedingSentenceYet')}
+                  </p>
                 )}
               </div>
             )}
@@ -131,12 +138,11 @@ export function ColumnsView({
                       className="font-semibold text-[#64748B] dark:text-[#94A3B8]"
                     >
                       {isListening
-                        ? 'Listening… speak naturally in English.'
-                        : 'Press Start Listening (or Spacebar) to begin live classroom captions.'}
+                        ? ui('columnsView.listeningSpeakNaturallyInEnglish')
+                        : ui('columnsView.pressStartListeningOrSpacebar')}
                     </p>
                     <p className="text-xs sm:text-sm text-[#64748B] dark:text-[#94A3B8]">
-                      Want to test silently first? Click <strong>Test Input</strong> in the top bar to try sample
-                      Science, Math, or History sentences.
+                      {uiRich('columnsView.wantToTestSilentlyFirst', {}, [<strong>{null}</strong>])}
                     </p>
                   </div>
                 )
@@ -146,7 +152,7 @@ export function ColumnsView({
               {interimTranscript.trim().length > 0 && (
                 <div className="pt-2">
                   <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#5843A5] dark:text-[#C4B5FD] mb-1">
-                    Speaking live…
+                    {ui('columnsView.speakingLive')}
                   </span>
                   <p style={{ fontSize: `${fontSize}px` }} className="font-semibold italic opacity-70 caption-text-ltr">
                     <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
@@ -174,7 +180,7 @@ export function ColumnsView({
           return (
             <section
               key={code}
-              aria-label={`${lang.name} Translation`}
+              aria-label={ui('columnsView.nameTranslation', { name: lang.name })}
               className="flex flex-col rounded-[3px] border border-[#CBD5E1] dark:border-[#243044] bg-white dark:bg-[#111827] overflow-hidden"
             >
               <div className="oh-panel-header flex items-center justify-between px-5 py-3 border-b border-[#CBD5E1] dark:border-[#243044] bg-[#F1F5F9] dark:bg-[#162033]">
@@ -185,7 +191,7 @@ export function ColumnsView({
                   </span>
                   <span dir={lang.dir} lang={lang.code} className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                     {lang.nativeName}
-                    {isRtl ? ' · RTL' : ''}
+                    {isRtl ? ui('columnsView.rtl') : ''}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -197,14 +203,16 @@ export function ColumnsView({
                       else if (currText) speakColumnTranslation(code, currText);
                     }}
                     aria-label={
-                      isThisColActive ? `Stop reading ${lang.name} translation` : `Read ${lang.name} translation aloud`
+                      isThisColActive
+                        ? ui('columnsView.stopReadingNameTranslation', { name: lang.name })
+                        : ui('columnsView.readNameTranslationAloud', { name: lang.name })
                     }
                     title={
                       isThisColActive
-                        ? 'Stop reading'
+                        ? ui('columnsView.stopReading')
                         : canPlay
-                          ? `Read ${lang.name} translation aloud`
-                          : 'Translation appears here after a sentence finishes'
+                          ? ui('columnsView.readNameTranslationAloud', { name: lang.name })
+                          : ui('columnsView.translationAppearsHereAfterA')
                     }
                     className={`inline-flex items-center gap-1 px-2 py-1 rounded-[2px] text-xs font-semibold border transition-colors ${
                       isThisColActive
@@ -215,12 +223,14 @@ export function ColumnsView({
                     {isThisColActive ? (
                       <>
                         <Square className="w-3 h-3" />
-                        <span>{columnPlayback.status === 'downloading' ? 'Loading…' : 'Stop'}</span>
+                        <span>
+                          {columnPlayback.status === 'downloading' ? ui('columnsView.loading') : ui('columnsView.stop')}
+                        </span>
                       </>
                     ) : (
                       <>
                         <Volume2 className="w-3.5 h-3.5 text-[#5843A5] dark:text-[#A78BFA]" />
-                        <span>Play</span>
+                        <span>{ui('columnsView.play')}</span>
                       </>
                     )}
                   </button>
@@ -236,7 +246,7 @@ export function ColumnsView({
                       dir="ltr"
                       className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#64748B] dark:text-[#94A3B8] mb-1.5"
                     >
-                      Previous line
+                      {ui('columnsView.previousLine')}
                     </div>
                     {previousSegment ? (
                       <p
@@ -245,11 +255,12 @@ export function ColumnsView({
                           isRtl ? 'caption-text-rtl' : 'caption-text-ltr'
                         }`}
                       >
-                        {prevText || (previousSegment.status === 'translating' ? '…' : 'translation unavailable')}
+                        {prevText ||
+                          (previousSegment.status === 'translating' ? '…' : ui('columnsView.translationUnavailable'))}
                       </p>
                     ) : (
                       <p dir="ltr" className="text-sm text-slate-400 dark:text-slate-600 italic">
-                        No preceding sentence yet
+                        {ui('columnsView.noPrecedingSentenceYet')}
                       </p>
                     )}
                   </div>
@@ -263,11 +274,11 @@ export function ColumnsView({
                         style={{ fontSize: `${Math.round(fontSize * 0.8)}px` }}
                         className="font-medium text-[#64748B] dark:text-[#94A3B8] animate-pulse"
                       >
-                        Translating…
+                        {ui('columnsView.translating')}
                       </p>
                     ) : isUnavailable ? (
                       <p dir="ltr" className="text-lg font-medium text-amber-600 dark:text-amber-400 italic">
-                        translation unavailable
+                        {ui('columnsView.translationUnavailable')}
                       </p>
                     ) : (
                       <p
@@ -283,7 +294,7 @@ export function ColumnsView({
                     )
                   ) : (
                     <p dir="ltr" className="text-base text-slate-400 dark:text-slate-600">
-                      {lang.name} translation will appear here as each sentence completes.
+                      {uiRich('columnsView.nameTranslationWillAppearHere', { name: lang.name })}
                     </p>
                   )}
 

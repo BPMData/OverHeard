@@ -10,6 +10,7 @@ import {
 } from '../storage/registry';
 import { defaultStorageCategories } from '../storage/defaultCategories';
 import { CHROME_PACKS_PAGE } from '../translation/packStorage';
+import { ui, uiRich } from '../i18n/ui';
 
 interface StorageManagerProps {
   isDark: boolean;
@@ -48,7 +49,7 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
       try {
         listing = { items: await category.list() };
       } catch {
-        listing = { items: [], error: 'Couldn’t check this right now.' };
+        listing = { items: [], error: ui('storageManager.couldntCheckThisRightNow') };
       }
       if (gen === generation.current) setListings((prev) => ({ ...prev, [category.id]: listing }));
     };
@@ -76,7 +77,7 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
         await pending.category.removeAll?.();
         setMessage({
           tone: 'ok',
-          text: `Done. Freed ${sizeText(pending.bytes, pending.approximate)}.`,
+          text: ui('storageManager.doneFreedSizetext', { sizeText: sizeText(pending.bytes, pending.approximate) }),
         });
       } else {
         await pending.category.removeItem?.(pending.item.id);
@@ -84,12 +85,15 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
           tone: 'ok',
           text:
             pending.item.bytes !== null
-              ? `Deleted ${pending.item.label}. Freed ${sizeText(pending.item.bytes, pending.item.approximate)}.`
-              : `Deleted ${pending.item.label}.`,
+              ? ui('storageManager.deletedLabelFreedSizetext', {
+                  label: pending.item.label,
+                  sizeText: sizeText(pending.item.bytes, pending.item.approximate),
+                })
+              : ui('storageManager.deletedLabel', { label: pending.item.label }),
         });
       }
     } catch {
-      setMessage({ tone: 'error', text: 'Couldn’t delete everything. Close other OverHeard tabs and try again.' });
+      setMessage({ tone: 'error', text: ui('storageManager.couldntDeleteEverythingCloseOther') });
     }
     setPending(null);
     setBusy(false);
@@ -108,7 +112,7 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
   };
 
   const muted = isDark ? 'text-[#94A3B8]' : 'text-slate-600';
-  const card = isDark ? 'border-[#243044] bg-[#0D1422]' : 'border-[#CBD5E1] bg-[#F8FAFC]';
+  const card = isDark ? 'border-[#243044] bg-[#0D1422]' : ui('storageManager.borderCbd5e1BgF8fafc');
   const smallBtn = `oh-btn inline-flex items-center gap-1 px-2 py-1 rounded-[2px] text-[11px] font-semibold border transition-colors disabled:opacity-60 ${
     isDark
       ? 'border-[#2B3952] bg-[#162033] hover:bg-slate-800 text-[#F8FAFC]'
@@ -126,37 +130,40 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
     return (
       <div
         role="alertdialog"
-        aria-label={isAll ? `Delete all ${what}?` : `Delete ${what}?`}
+        aria-label={isAll ? ui('storageManager.deleteAllWhat', { what }) : ui('storageManager.deleteWhat', { what })}
         className={`p-3 rounded-[3px] border-2 border-red-500/70 space-y-2 text-sm ${
           isDark ? 'bg-red-950/40 text-red-50' : 'bg-red-50 text-red-950'
         }`}
       >
         <p className="flex items-start gap-2 font-bold">
           <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
-          <span>{isAll ? `Delete all ${what}?` : `Delete ${what}?`}</span>
+          <span>
+            {isAll ? ui('storageManager.deleteAllWhat', { what }) : ui('storageManager.deleteWhat', { what })}
+          </span>
         </p>
         {bytes !== null && bytes > 0 && (
           <p>
-            This frees <strong>{sizeText(bytes, approximate)}</strong> on this device.
+            {ui('storageManager.thisFrees')} <strong>{sizeText(bytes, approximate)}</strong>{' '}
+            {ui('storageManager.onThisDevice')}
           </p>
         )}
         <p>
-          <strong>{isAll ? 'They will be gone from this device.' : 'It will be gone from this device.'}</strong>{' '}
+          <strong>{isAll ? ui('storageManager.theyWillBeGoneFrom') : ui('storageManager.itWillBeGoneFrom')}</strong>{' '}
           {isAll
-            ? (pending.category.afterRemoveNote ?? 'You will have to download them again to use them.')
-            : (pending.category.afterRemoveItemNote ?? 'You will have to download it again to use it.')}
+            ? (pending.category.afterRemoveNote ?? ui('storageManager.youWillHaveToDownload'))
+            : (pending.category.afterRemoveItemNote ?? ui('storageManager.youWillHaveToDownload2'))}
         </p>
         <div className="flex flex-wrap gap-2 pt-1">
           <button type="button" className={dangerBtn} disabled={busy} onClick={() => void confirm()}>
             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
             {busy
-              ? 'Deleting…'
+              ? ui('storageManager.deleting')
               : bytes !== null && bytes > 0
-                ? `Yes, delete and free ${sizeText(bytes, approximate)}`
-                : 'Yes, delete'}
+                ? ui('storageManager.yesDeleteAndFreeSizetext', { sizeText: sizeText(bytes, approximate) })
+                : ui('storageManager.yesDelete')}
           </button>
           <button type="button" className={smallBtn} disabled={busy} onClick={() => setPending(null)}>
-            Cancel
+            {ui('storageManager.cancel')}
           </button>
         </div>
       </div>
@@ -168,22 +175,25 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
       <div className="space-y-1">
         <div className="flex items-center gap-2 font-semibold text-sm">
           <HardDrive className="w-4 h-4 text-[#5843A5] dark:text-[#A78BFA]" aria-hidden="true" />
-          <h3 id="storage-title">Space used on this device</h3>
+          <h3 id="storage-title">{ui('storageManager.spaceUsedOnThisDevice')}</h3>
         </div>
         <p className={`text-sm ${muted}`} aria-live="polite">
           {loading && allItems.length === 0 ? (
-            'Checking…'
+            ui('storageManager.checking')
           ) : overall.bytes > 0 ? (
             <>
-              Downloads from OverHeard take up <strong>{sizeText(overall.bytes, overall.approximate)}</strong>
-              {overall.unknown > 0 ? ', plus Chrome language packs (size not reported)' : ''}.
+              {ui('storageManager.downloadsFromOverheardTakeUp')}{' '}
+              <strong>{sizeText(overall.bytes, overall.approximate)}</strong>
+              {overall.unknown > 0 ? ui('storageManager.plusChromeLanguagePacksSize') : ''}.
             </>
           ) : overall.unknown > 0 ? (
-            'Only Chrome language packs are downloaded (Chrome doesn’t report their size).'
+            ui('storageManager.onlyChromeLanguagePacksAre')
           ) : (
-            'Nothing is downloaded yet.'
+            ui('storageManager.nothingIsDownloadedYet')
           )}
-          {site && site.usage > 0 && <> Chrome reports {formatBytes(site.usage)} used by this site in total.</>}
+          {site && site.usage > 0 && (
+            <> {uiRich('storageManager.chromeReportsBytesUsedBy', { bytes: formatBytes(site.usage) })}</>
+          )}
         </p>
       </div>
 
@@ -209,10 +219,10 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
                 {!listing
                   ? '…'
                   : items.length === 0
-                    ? 'None'
+                    ? ui('storageManager.none')
                     : sub.bytes > 0
                       ? sizeText(sub.bytes, sub.approximate)
-                      : `${items.length} installed`}
+                      : ui('storageManager.lengthInstalled', { length: items.length })}
               </span>
             </div>
             <p className={`text-xs ${muted}`}>{category.description}</p>
@@ -229,13 +239,15 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
                         <span className="min-w-0 truncate">{item.label}</span>
                         <span className="flex items-center gap-2 shrink-0">
                           <span className={`font-mono ${muted}`}>
-                            {item.bytes === null ? 'size not reported' : sizeText(item.bytes, item.approximate)}
+                            {item.bytes === null
+                              ? ui('storageManager.sizeNotReported')
+                              : sizeText(item.bytes, item.approximate)}
                           </span>
                           {item.removable && category.removeItem && (
                             <button
                               type="button"
                               className={smallBtn}
-                              aria-label={`Delete ${item.label}`}
+                              aria-label={ui('storageManager.deleteLabel', { label: item.label })}
                               disabled={busy}
                               onClick={() => {
                                 setMessage(null);
@@ -243,7 +255,7 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
                               }}
                             >
                               <Trash2 className="w-3 h-3" aria-hidden="true" />
-                              Delete
+                              {ui('storageManager.delete')}
                             </button>
                           )}
                         </span>
@@ -266,8 +278,10 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
                 }}
               >
                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                Free up space: {category.removeAllLabel ?? `delete all ${category.title.toLowerCase()}`}
-                {sub.bytes > 0 ? ` (${sizeText(sub.bytes, sub.approximate)})` : ''}
+                {uiRich('storageManager.freeUpSpaceValueValue2', {
+                  value: category.removeAllLabel ?? `delete all ${category.title.toLowerCase()}`,
+                  value2: sub.bytes > 0 ? ` (${sizeText(sub.bytes, sub.approximate)})` : '',
+                })}
               </button>
             )}
             {confirmingAll && renderConfirm()}
@@ -288,7 +302,7 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
                     ) : (
                       <Copy className="w-3 h-3" aria-hidden="true" />
                     )}
-                    {copied ? 'Copied' : 'Copy Chrome address'}
+                    {copied ? ui('storageManager.copied') : ui('storageManager.copyChromeAddress')}
                   </button>
                 )}
               </div>

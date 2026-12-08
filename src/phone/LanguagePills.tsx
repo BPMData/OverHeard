@@ -4,6 +4,7 @@ import { LANGUAGE_MAP, SUPPORTED_LANGUAGES } from '../constants';
 import type { LanguageCode } from '../types';
 import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
 import { PhoneSheet } from './PhoneSheet';
+import { ui } from '../i18n/ui';
 
 interface LanguagePillsProps {
   target: LanguageCode;
@@ -16,7 +17,7 @@ interface LanguagePillsProps {
 const SWIPE_PX = 40;
 
 /** "English → Português" at the top of the screen. Tap the language to change it. */
-export function LanguagePills({ target, recent, onChange, source = 'English' }: LanguagePillsProps) {
+export function LanguagePills({ target, recent, onChange, source = ui('languagePills.english') }: LanguagePillsProps) {
   const [picking, setPicking] = useState(false);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const lang = LANGUAGE_MAP[target];
@@ -31,7 +32,7 @@ export function LanguagePills({ target, recent, onChange, source = 'English' }: 
         className="oh-pills"
         data-tour="phone-languages"
         role="group"
-        aria-label="Languages"
+        aria-label={ui('languagePills.languages')}
         onTouchStart={(event) => {
           swipe.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
         }}
@@ -49,7 +50,7 @@ export function LanguagePills({ target, recent, onChange, source = 'English' }: 
         <button
           type="button"
           className="oh-pill is-target"
-          aria-label={`Translating into ${lang.name}. Change language`}
+          aria-label={ui('languagePills.translatingIntoNameChangeLanguage', { name: lang.name })}
           onClick={() => setPicking(true)}
         >
           <span lang={lang.code} dir={lang.dir}>
@@ -64,7 +65,7 @@ export function LanguagePills({ target, recent, onChange, source = 'English' }: 
           </span>
         )}
       </div>
-      <PhoneSheet open={picking} onClose={() => setPicking(false)} title="Translate into">
+      <PhoneSheet open={picking} onClose={() => setPicking(false)} title={ui('languagePills.translateInto')}>
         <LanguageList
           value={target}
           onPick={(code) => {

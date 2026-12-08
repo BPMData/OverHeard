@@ -1,5 +1,6 @@
 import type { ConversationLanguage } from '../types';
 import { useConversationSettings } from './useConversationSettings';
+import { ui } from '../i18n/ui';
 
 /** The Settings checkbox that keeps every lecture control visible. Shared by every Settings window. */
 export function LectureControlsSetting({ initialLanguage }: { initialLanguage?: ConversationLanguage }) {
@@ -16,10 +17,8 @@ export function LectureControlsSetting({ initialLanguage }: { initialLanguage?: 
         }}
       />
       <span>
-        <span className="font-semibold">Always show all lecture controls</span>
-        <span className="block text-xs opacity-75">
-          Lecture mode opens with every control visible and hides the simple-controls button.
-        </span>
+        <span className="font-semibold">{ui('lectureControlsSetting.alwaysShowAllLectureControls')}</span>
+        <span className="block text-xs opacity-75">{ui('lectureControlsSetting.lectureModeOpensWithEvery')}</span>
       </span>
     </label>
   );

@@ -12,6 +12,7 @@ import type { useLectureWorkspace } from '../conversation/useLectureWorkspace';
 import type { useTwoWayWorkspace } from '../conversation/useTwoWayWorkspace';
 import type { VoicePreferences } from '../tts/voices';
 import type { ConversationLanguage, LanguageCode } from '../types';
+import { ui } from '../i18n/ui';
 
 type Common = {
   settings: ConversationSettings;
@@ -85,43 +86,49 @@ export function ConversationToolbar({
   lectureToolsId,
 }: Props) {
   const langNames =
-    targetLangs.length > 0 ? targetLangs.map((code) => LANGUAGE_MAP[code].name).join(', ') : 'English only';
+    targetLangs.length > 0
+      ? targetLangs.map((code) => LANGUAGE_MAP[code].name).join(', ')
+      : ui('conversationToolbar.englishOnly');
   const voiceSettingsButton = (
     <button
       type="button"
       className="conversation-settings-btn oh-settings-btn"
       onClick={() => setIsVoiceSettingsOpen(true)}
-      title="Open settings: controls, reader voices, and privacy"
+      title={ui('conversationToolbar.openSettingsControlsReaderVoices')}
     >
       <SettingsIcon className="w-3.5 h-3.5" aria-hidden="true" />
-      <span>Settings</span>
+      <span>{ui('conversationToolbar.settings')}</span>
     </button>
   );
   return (
     <div className={`conversation-settings${isLecture ? ' lecture-toolbar' : ''}`} hidden={faceToFace && !controlsOpen}>
-      <div className="conversation-control-group" role="group" aria-label="Workspace">
+      <div className="conversation-control-group" role="group" aria-label={ui('conversationToolbar.workspace')}>
         <button
           type="button"
           className="conversation-brand"
           onClick={goHome}
-          aria-label="OverHeard — Go to Columns view"
-          title="Back to main Columns view"
+          aria-label={ui('conversationToolbar.overheardGoToColumnsView')}
+          title={ui('conversationToolbar.backToMainColumnsView')}
         >
           <WhiteboatIcon app="overheard" size={22} />
-          <span>OverHeard</span>
+          <span>{ui('conversationToolbar.overheard')}</span>
         </button>
-        <div className="conversation-submode" role="group" aria-label="Conversation workspace mode">
+        <div
+          className="conversation-submode"
+          role="group"
+          aria-label={ui('conversationToolbar.conversationWorkspaceMode')}
+        >
           <button
             type="button"
             aria-pressed={!isLecture}
             className={!isLecture ? 'is-active' : ''}
             onClick={() => switchSubMode('two-way')}
             data-tour="conversation-mode"
-            aria-label="Conversation"
+            aria-label={ui('conversationToolbar.conversation')}
           >
-            <span className="submode-long">Conversation</span>
+            <span className="submode-long">{ui('conversationToolbar.conversation')}</span>
             <span className="submode-short" aria-hidden="true">
-              Convo
+              {ui('conversationToolbar.convo')}
             </span>
           </button>
           <button
@@ -130,12 +137,12 @@ export function ConversationToolbar({
             className={isLecture ? 'is-active' : ''}
             onClick={() => switchSubMode('lecture')}
           >
-            Lecture
+            {ui('conversationToolbar.lecture')}
           </button>
         </div>
       </div>
       {isLecture ? (
-        <div className="lecture-teaching-controls" role="group" aria-label="Teaching controls">
+        <div className="lecture-teaching-controls" role="group" aria-label={ui('conversationToolbar.teachingControls')}>
           <button
             type="button"
             className={`conversation-start ${lecture.speech.isListening ? 'is-listening' : ''}`}
@@ -143,16 +150,18 @@ export function ConversationToolbar({
             data-tour="start-lecture"
             disabled={!lecture.speech.supported}
           >
-            {lecture.speech.isListening ? 'Pause lecture' : 'Start lecture'}
+            {lecture.speech.isListening
+              ? ui('conversationToolbar.pauseLecture')
+              : ui('conversationToolbar.startLecture')}
           </button>
           {onOpenLanguages && (
             <button
               type="button"
               className="conversation-langs-btn oh-beckon"
               onClick={onOpenLanguages}
-              aria-label={`Languages: ${langNames}`}
+              aria-label={ui('conversationToolbar.languagesLangnames', { langNames })}
             >
-              Languages
+              {ui('conversationToolbar.languages')}
               <span className="oh-wide-xl">: {langNames}</span>
               <span className="oh-narrow-xl conversation-lang-chip">
                 {targetLangs.length > 0 ? targetLangs.map((code) => code.toUpperCase()).join(' · ') : 'EN'}
@@ -171,7 +180,7 @@ export function ConversationToolbar({
               onClick={toggleRoomSetup}
             >
               <Radio size={16} aria-hidden="true" />
-              Create student room
+              {ui('conversationToolbar.createStudentRoom')}
             </button>
           )}
           {!showAllControls &&
@@ -179,7 +188,7 @@ export function ConversationToolbar({
             !lecture.speech.isListening &&
             (lecture.entries.length > 0 || !!lecture.speech.interim) && (
               <button type="button" onClick={lecture.clear}>
-                Clear lecture
+                {ui('conversationToolbar.clearLecture')}
               </button>
             )}
         </div>
@@ -200,7 +209,7 @@ export function ConversationToolbar({
             <>
               <SaveJsonToDriveControl
                 className="inline-flex items-center justify-center gap-1.5"
-                title="Save this conversation as an OverHeard JSON file in Google Drive"
+                title={ui('conversationToolbar.saveThisConversationAsAn')}
                 getJson={exportContent}
                 canSave={messages.length > 0}
                 fileName={() => exportFileName('conversation')}
@@ -220,8 +229,8 @@ export function ConversationToolbar({
               <OpenJsonFromDriveButton
                 className="inline-flex items-center justify-center gap-1.5"
                 parse={parseImport}
-                pickerTitle="Open an OverHeard Conversation JSON from Google Drive"
-                title="Open a saved Conversation JSON file from Google Drive"
+                pickerTitle={ui('conversationToolbar.openAnOverheardConversationJson')}
+                title={ui('conversationToolbar.openASavedConversationJson')}
                 onImport={(imported, file) => {
                   applyImport(imported);
                   setDriveStatus({ message: `Opened "${file.name}" from Google Drive.` });
@@ -235,24 +244,34 @@ export function ConversationToolbar({
           }
         />
       )}
-      <div className="conversation-control-group" role="group" aria-label="Display settings">
+      <div className="conversation-control-group" role="group" aria-label={ui('conversationToolbar.displaySettings')}>
         {voiceSettingsButton}
         <button
-          aria-label={fullscreen ? 'Exit full screen' : 'Full screen'}
-          title={fullscreen ? 'Exit full screen' : 'Full screen'}
+          aria-label={fullscreen ? ui('conversationToolbar.exitFullScreen') : ui('conversationToolbar.fullScreen')}
+          title={fullscreen ? ui('conversationToolbar.exitFullScreen') : ui('conversationToolbar.fullScreen')}
           onClick={toggleFullscreen}
         >
           <span className="oh-narrow-xl" aria-hidden="true">
             {fullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
           </span>
-          <span className="oh-wide-xl">{fullscreen ? 'Exit full screen' : 'Full screen'}</span>
+          <span className="oh-wide-xl">
+            {fullscreen ? ui('conversationToolbar.exitFullScreen') : ui('conversationToolbar.fullScreen')}
+          </span>
         </button>
         {onAdjustFont && (
-          <div className="conversation-font-controls" role="group" aria-label="Text size">
-            <button type="button" aria-label="Smaller conversation text" onClick={() => onAdjustFont(-4)}>
+          <div className="conversation-font-controls" role="group" aria-label={ui('conversationToolbar.textSize')}>
+            <button
+              type="button"
+              aria-label={ui('conversationToolbar.smallerConversationText')}
+              onClick={() => onAdjustFont(-4)}
+            >
               A−
             </button>
-            <button type="button" aria-label="Larger conversation text" onClick={() => onAdjustFont(4)}>
+            <button
+              type="button"
+              aria-label={ui('conversationToolbar.largerConversationText')}
+              onClick={() => onAdjustFont(4)}
+            >
               A+
             </button>
           </div>
@@ -261,8 +280,10 @@ export function ConversationToolbar({
           <button
             type="button"
             onClick={onToggleDark}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={
+              isDark ? ui('conversationToolbar.switchToLightMode') : ui('conversationToolbar.switchToDarkMode')
+            }
+            title={isDark ? ui('conversationToolbar.switchToLightMode') : ui('conversationToolbar.switchToDarkMode')}
             className="inline-flex items-center gap-1.5"
           >
             {isDark ? (
@@ -270,7 +291,9 @@ export function ConversationToolbar({
             ) : (
               <Moon className="w-3.5 h-3.5" aria-hidden="true" />
             )}
-            <span className="oh-wide-xl">{isDark ? 'Light' : 'Dark'}</span>
+            <span className="oh-wide-xl">
+              {isDark ? ui('conversationToolbar.light') : ui('conversationToolbar.dark')}
+            </span>
           </button>
         )}
       </div>
@@ -283,7 +306,7 @@ export function ConversationToolbar({
           twoWayPlayback={twoWayPlayback}
         />
       )}
-      <div className="conversation-control-group" role="group" aria-label="Navigation">
+      <div className="conversation-control-group" role="group" aria-label={ui('conversationToolbar.navigation')}>
         {isLecture && !settings.alwaysShowAllLectureControls && (
           <button
             type="button"
@@ -295,34 +318,47 @@ export function ConversationToolbar({
                 showAllLectureControls: !current.showAllLectureControls,
               }))
             }
-            aria-label={showAllControls ? 'Use simple controls' : 'Show all controls'}
+            aria-label={
+              showAllControls ? ui('conversationToolbar.useSimpleControls') : ui('conversationToolbar.showAllControls')
+            }
           >
-            <span className="oh-wide-xl">{showAllControls ? 'Use simple controls' : 'Show all controls'}</span>
-            <span className="oh-narrow-xl">{showAllControls ? 'Simple' : 'All controls'}</span>
+            <span className="oh-wide-xl">
+              {showAllControls
+                ? ui('conversationToolbar.useSimpleControls')
+                : ui('conversationToolbar.showAllControls')}
+            </span>
+            <span className="oh-narrow-xl">
+              {showAllControls ? ui('conversationToolbar.simple') : ui('conversationToolbar.allControls')}
+            </span>
           </button>
         )}
         <button
           type="button"
           className="conversation-exit"
           onClick={exit}
-          title={`Leave ${isLecture ? 'Lecture' : 'Conversation'} and go back to ${returnViewName} view`}
-          aria-label={`Back to ${returnViewName} view`}
+          title={ui('conversationToolbar.leaveValueAndGoBack', {
+            value: isLecture ? 'Lecture' : 'Conversation',
+            returnViewName,
+          })}
+          aria-label={ui('conversationToolbar.backToReturnviewnameView', { returnViewName })}
         >
           <span aria-hidden="true">← </span>
-          <span className="oh-wide-xl">Back to </span>
+          <span className="oh-wide-xl">{ui('conversationToolbar.backTo')} </span>
           {returnViewName}
-          <span className="oh-wide-xl"> view</span>
+          <span className="oh-wide-xl"> {ui('conversationToolbar.view')}</span>
         </button>
         <button
           type="button"
           className="inline-flex items-center gap-1.5"
           onClick={() => setIsGuideOpen(true)}
           data-tour="help"
-          aria-label="How to use OverHeard: Guide, FAQ, and Privacy"
-          title="How to use OverHeard: Guide, FAQ, and Privacy Notice"
+          aria-label={ui('conversationToolbar.howToUseOverheardGuide')}
+          title={ui('conversationToolbar.howToUseOverheardGuide2')}
         >
           <HelpCircle className="w-3.5 h-3.5" />
-          <span className="oh-wide-xl">{isLecture ? 'Help' : 'Guide & FAQ'}</span>
+          <span className="oh-wide-xl">
+            {isLecture ? ui('conversationToolbar.help') : ui('conversationToolbar.guideFaq')}
+          </span>
         </button>
       </div>
     </div>

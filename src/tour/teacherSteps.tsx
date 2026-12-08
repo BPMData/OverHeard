@@ -1,4 +1,5 @@
 import type { TourStep } from './GuidedTour';
+import { ui, uiRich } from '../i18n/ui';
 
 /** Where a teacher tour step is: the caption views, or one of the two workspaces */
 export type TeacherTourView = 'columns' | 'lecture' | 'conversation';
@@ -16,8 +17,8 @@ export const TEACHER_TOUR_STEPS: TourStep<TeacherTourView>[] = [
     title: 'Welcome to OverHeard',
     body: (
       <>
-        <p>OverHeard turns what you say into live captions, translated for your students.</p>
-        <p>This short tour points out the main buttons. Nothing changes while it runs.</p>
+        <p>{ui('teacherSteps.overheardTurnsWhatYouSay')}</p>
+        <p>{ui('teacherSteps.thisShortTourPointsOut')}</p>
       </>
     ),
   },
@@ -44,15 +45,9 @@ export const TEACHER_TOUR_STEPS: TourStep<TeacherTourView>[] = [
     title: 'Three ways to show captions',
     body: (
       <ul>
-        <li>
-          <strong>Columns:</strong> each language side by side, for the projector.
-        </li>
-        <li>
-          <strong>Subtitle:</strong> one language in a strip at the bottom.
-        </li>
-        <li>
-          <strong>Lecture/Conversation:</strong> a running transcript and student rooms, or a 1-on-1 talk.
-        </li>
+        <li>{uiRich('teacherSteps.columnsEachLanguageSideBy', {}, [<strong>{null}</strong>])}</li>
+        <li>{uiRich('teacherSteps.subtitleOneLanguageInA', {}, [<strong>{null}</strong>])}</li>
+        <li>{uiRich('teacherSteps.lectureConversationARunningTranscript', {}, [<strong>{null}</strong>])}</li>
       </ul>
     ),
   },
@@ -97,21 +92,12 @@ export const TEACHER_TOUR_STEPS: TourStep<TeacherTourView>[] = [
     title: 'Student room',
     body: (
       <>
-        <p>
-          Open a room and students follow along on their own Chromebooks or phones, in their own language. Use the same
-          room name each class so the link you posted keeps working.
-        </p>
-        <p>Once it's open, Student links makes a link for each level of support:</p>
+        <p>{ui('teacherSteps.openARoomAndStudents')}</p>
+        <p>{ui('teacherSteps.onceItOpenStudentLinks')}</p>
         <ul>
-          <li>
-            <strong>-esl1:</strong> full audio and text translations
-          </li>
-          <li>
-            <strong>-esl2:</strong> English audio with text translations
-          </li>
-          <li>
-            <strong>-esl3:</strong> English only
-          </li>
+          <li>{uiRich('teacherSteps.esl1FullAudioAndText', {}, [<strong>{null}</strong>])}</li>
+          <li>{uiRich('teacherSteps.esl2EnglishAudioWithText', {}, [<strong>{null}</strong>])}</li>
+          <li>{uiRich('teacherSteps.esl3EnglishOnly', {}, [<strong>{null}</strong>])}</li>
         </ul>
       </>
     ),

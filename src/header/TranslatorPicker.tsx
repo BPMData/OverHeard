@@ -12,6 +12,7 @@ import {
 import { hasChromeTranslator, prepareOnDeviceTranslators } from '../onDevice';
 import { useOnline } from '../app/useOnline';
 import { fromEnglish, needOnlineText, useLanguagesNeedingOnline } from '../translation/useLanguagesNeedingOnline';
+import { ui, uiRich } from '../i18n/ui';
 
 /** What each translator choice does, shown as its tooltip. */
 export function translatorTooltip(
@@ -32,11 +33,11 @@ export function translatorTooltip(
         ? 'Only on this device: translation never goes online. Languages this computer can’t ' +
             'translate stay untranslated.' +
             (hasChromeTranslator() ? ' In Chrome, speech recognition also runs on this computer.' : '')
-        : 'Only on this device: needs a newer browser, such as a recent Chrome.';
+        : ui('translatorPicker.onlyOnThisDeviceNeeds');
     case 'gtx':
-      return 'Free (unofficial): always translates online with Google’s free translator. The text is sent to Google.';
+      return ui('translatorPicker.freeUnofficialAlwaysTranslatesOnline');
     case 'google-cloud':
-      return 'Google Cloud: always translates online with Google Cloud Translation, which costs money. The text is sent to Google.';
+      return ui('translatorPicker.googleCloudAlwaysTranslatesOnline');
   }
 }
 
@@ -84,7 +85,7 @@ export function TranslatorPicker({
         (lastUsedProvider ? `\n\nLast caption translated by: ${TRANSLATED_BY[lastUsedProvider].label}` : '')
       }
     >
-      <span className="hidden 2xl:inline text-[#64748B] dark:text-[#94A3B8]">Translator</span>
+      <span className="hidden 2xl:inline text-[#64748B] dark:text-[#94A3B8]">{ui('translatorPicker.translator')}</span>
       <select
         value={effectiveMtPreference}
         onChange={(e) => {
@@ -99,19 +100,19 @@ export function TranslatorPicker({
       >
         <option value="auto" title={tip('auto')}>
           {onDeviceSupported
-            ? 'On-device first'
+            ? ui('translatorPicker.onDeviceFirst')
             : availableProviders[0]
-              ? `Auto (${MT_PROVIDER_LABELS[availableProviders[0]]})`
-              : 'Auto'}
+              ? ui('translatorPicker.autoValue', { value: MT_PROVIDER_LABELS[availableProviders[0]] })
+              : ui('translatorPicker.auto')}
         </option>
         <option value="on-device" disabled={!onDeviceSupported} title={tip('on-device')}>
           {MT_PROVIDER_LABELS['on-device']}
-          {onDeviceSupported ? '' : ' (needs a newer browser)'}
+          {onDeviceSupported ? '' : ui('translatorPicker.needsANewerBrowser')}
         </option>
         {availableProviders.map((p) => (
           <option key={p} value={p} disabled={!online} title={tip(p)}>
             {MT_PROVIDER_LABELS[p]}
-            {online ? '' : ' (needs internet)'}
+            {online ? '' : ui('translatorPicker.needsInternet')}
           </option>
         ))}
       </select>
@@ -122,9 +123,9 @@ export function TranslatorPicker({
               ? 'text-amber-600 dark:text-amber-400'
               : 'text-[#64748B] dark:text-[#94A3B8]'
           }`}
-          title="Time for the most recent translation, measured in this browser. Every translation is also logged in the browser console."
+          title={ui('translatorPicker.timeForTheMostRecent')}
         >
-          {lastTranslateMs} ms{overBy(lastTranslateMs)}
+          {uiRich('translatorPicker.lasttranslatemsMsOverby', { lastTranslateMs, overBy: overBy(lastTranslateMs) })}
         </span>
       )}
       {displayMode !== 'conversation' && effectiveMtPreference === 'on-device' && speechIsLocal !== null && (
@@ -134,8 +135,8 @@ export function TranslatorPicker({
           }`}
           title={
             speechIsLocal
-              ? 'Speech recognition is running on this device'
-              : 'On-device speech is not available here; using Google’s speech service'
+              ? ui('translatorPicker.speechRecognitionIsRunningOn')
+              : ui('translatorPicker.onDeviceSpeechIsNot')
           }
         >
           🎙<span className="hidden xl:inline"> {speechIsLocal ? 'local' : 'cloud'}</span>
@@ -157,9 +158,9 @@ export function TranslatorPicker({
           <span
             role="status"
             className="px-1.5 py-0.5 rounded-[2px] bg-red-600 text-white font-semibold"
-            title="Translation on this device failed. Only on this device never uses online translators, so these lines stay untranslated. Choose On-device first or an online translator to use one."
+            title={ui('translatorPicker.translationOnThisDeviceFailed')}
           >
-            ⚠ On-device translation failing
+            {ui('translatorPicker.onDeviceTranslationFailing')}
           </span>
         )}
       {lastUsedProvider && <TranslatedByBadge provider={lastUsedProvider} compact />}
@@ -199,18 +200,18 @@ export function TranslatedByBadge({
       >
         {page
           ? page.t('lastTranslation', { translator: page.t(TRANSLATED_BY_TEXT[provider][0]) })
-          : `Last translation: ${info.label}`}
+          : ui('translatorPicker.lastTranslationLabel', { label: info.label })}
       </span>
     );
   }
   return (
     <span
       className={`inline-flex items-center px-1.5 py-0.5 rounded-[2px] font-semibold ${TONE_CLASSES[info.tone]}`}
-      title={`Last translation: ${info.label}. ${info.title}`}
+      title={ui('translatorPicker.lastTranslationLabelTitle', { label: info.label, title: info.title })}
     >
       <span className="xl:hidden w-2 h-2 rounded-full bg-current" aria-hidden="true" />
       <span className="hidden xl:inline">
-        <span className="hidden 2xl:inline">Last translation: </span>
+        <span className="hidden 2xl:inline">{ui('translatorPicker.lastTranslation')} </span>
         {info.label}
       </span>
     </span>

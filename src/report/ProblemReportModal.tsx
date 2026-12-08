@@ -26,6 +26,7 @@ import {
   type Diagnostics,
   type ProblemReport,
 } from './protocol';
+import { ui, uiRich } from '../i18n/ui';
 
 const OPEN_EVENT = 'overheard:open-problem-report';
 
@@ -122,7 +123,7 @@ function ManualSend({ report, text, intro }: { report: ProblemReport; text: stri
     <div className="space-y-2.5">
       <p>{intro}</p>
       <p>
-        Copy or download the report, then email it to{' '}
+        {ui('problemReportModal.copyOrDownloadTheReport')}{' '}
         <strong className="font-semibold select-all">{REPORT_INBOX}</strong>.
       </p>
       <div className="flex flex-wrap gap-2">
@@ -138,13 +139,13 @@ function ManualSend({ report, text, intro }: { report: ProblemReport; text: stri
             }
           }}
         >
-          <ClipboardCopy className="w-3.5 h-3.5" aria-hidden="true" /> Copy report
+          <ClipboardCopy className="w-3.5 h-3.5" aria-hidden="true" /> {ui('problemReportModal.copyReport')}
         </button>
         <button type="button" className={secondaryButton} onClick={() => downloadText(text)}>
-          <Download className="w-3.5 h-3.5" aria-hidden="true" /> Download report
+          <Download className="w-3.5 h-3.5" aria-hidden="true" /> {ui('problemReportModal.downloadReport')}
         </button>
         <a className={secondaryButton} href={mailtoLink(report, text)}>
-          <Mail className="w-3.5 h-3.5" aria-hidden="true" /> Open an email
+          <Mail className="w-3.5 h-3.5" aria-hidden="true" /> {ui('problemReportModal.openAnEmail')}
         </a>
       </div>
       <p role="status" aria-live="polite" className="text-xs text-slate-600 dark:text-[#94A3B8] min-h-[1rem]">
@@ -274,10 +275,8 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
   if (step === 'category') {
     body = (
       <fieldset className="space-y-2">
-        <legend className="sr-only">What went wrong?</legend>
-        <p className="text-slate-600 dark:text-[#94A3B8]">
-          Pick the closest one. Nothing is sent until you check it at the end.
-        </p>
+        <legend className="sr-only">{ui('problemReportModal.whatWentWrong')}</legend>
+        <p className="text-slate-600 dark:text-[#94A3B8]">{ui('problemReportModal.pickTheClosestOneNothing')}</p>
         {REPORT_CATEGORIES.map((c) => (
           <label
             key={c.id}
@@ -305,7 +304,7 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
     );
     footer = (
       <button type="button" className={primaryButton} disabled={!category} onClick={goNext}>
-        Next
+        {ui('problemReportModal.next')}
       </button>
     );
   } else if (step === 'details') {
@@ -314,30 +313,31 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
         <p className="flex items-start gap-2 text-slate-600 dark:text-[#94A3B8]">
           <Globe className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>
-            These answers will be <strong className="text-slate-900 dark:text-white">public</strong> on GitHub. Skip
-            anything you don’t know. Don’t write student names, room codes or PINs.
+            {uiRich('problemReportModal.theseAnswersWillBePublic', {}, [
+              <strong className="text-slate-900 dark:text-white">{null}</strong>,
+            ])}
           </span>
         </p>
         <label className="block space-y-1">
-          <span className="font-semibold">What happened? (optional)</span>
+          <span className="font-semibold">{ui('problemReportModal.whatHappenedOptional')}</span>
           <textarea
             className={fieldClass}
             rows={3}
             maxLength={MAX_TEXT}
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
-            placeholder="Example: Spanish captions stopped after a few minutes."
+            placeholder={ui('problemReportModal.exampleSpanishCaptionsStoppedAfter')}
           />
         </label>
         <label className="block space-y-1">
-          <span className="font-semibold">How can we make it happen again? (optional)</span>
+          <span className="font-semibold">{ui('problemReportModal.howCanWeMakeIt')}</span>
           <textarea
             className={fieldClass}
             rows={3}
             maxLength={MAX_TEXT}
             value={steps}
             onChange={(e) => setSteps(e.target.value)}
-            placeholder="Example: Choose Spanish, press Start Listening, talk for 5 minutes."
+            placeholder={ui('problemReportModal.exampleChooseSpanishPressStart')}
           />
         </label>
       </div>
@@ -345,10 +345,10 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
     footer = (
       <>
         <button type="button" className={secondaryButton} onClick={goBack}>
-          Back
+          {ui('problemReportModal.back')}
         </button>
         <button type="button" className={primaryButton} onClick={goNext}>
-          {summary.trim() || steps.trim() ? 'Next' : 'Skip'}
+          {summary.trim() || steps.trim() ? ui('problemReportModal.next') : ui('problemReportModal.skip')}
         </button>
       </>
     );
@@ -358,12 +358,13 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
         <p className="flex items-start gap-2 text-slate-600 dark:text-[#94A3B8]">
           <Lock className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>
-            These are <strong className="text-slate-900 dark:text-white">private</strong>. They go only to the OverHeard
-            maintainer by email, never to GitHub.
+            {uiRich('problemReportModal.theseArePrivateTheyGo', {}, [
+              <strong className="text-slate-900 dark:text-white">{null}</strong>,
+            ])}
           </span>
         </p>
         <label className="block space-y-1">
-          <span className="font-semibold">Other comments (optional)</span>
+          <span className="font-semibold">{ui('problemReportModal.otherCommentsOptional')}</span>
           <textarea
             className={fieldClass}
             rows={3}
@@ -373,7 +374,7 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
           />
         </label>
         <label className="block space-y-1">
-          <span className="font-semibold">Your email, if you want to hear when it’s fixed (optional)</span>
+          <span className="font-semibold">{ui('problemReportModal.yourEmailIfYouWant')}</span>
           <input
             type="email"
             className={fieldClass}
@@ -388,10 +389,10 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
     footer = (
       <>
         <button type="button" className={secondaryButton} onClick={goBack}>
-          Back
+          {ui('problemReportModal.back')}
         </button>
         <button type="button" className={primaryButton} onClick={goNext}>
-          {hasPrivate ? 'Next' : 'Skip'}
+          {hasPrivate ? ui('problemReportModal.next') : ui('problemReportModal.skip')}
         </button>
       </>
     );
@@ -404,23 +405,23 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
           className="p-3 rounded-[3px] border border-[#CBD5E1] dark:border-[#243044] bg-[#F8FAFC] dark:bg-[#0B1120] space-y-2"
         >
           <h3 id="report-public-heading" className="flex items-center gap-2 font-bold">
-            <Globe className="w-4 h-4" aria-hidden="true" /> Public on GitHub: anyone can see this
+            <Globe className="w-4 h-4" aria-hidden="true" /> {ui('problemReportModal.publicOnGithubAnyoneCan')}
           </h3>
           <dl className="space-y-1.5 text-xs sm:text-sm">
             <div>
-              <dt className="font-semibold">Title</dt>
+              <dt className="font-semibold">{ui('problemReportModal.title')}</dt>
               <dd>{publicIssueTitle(report)}</dd>
             </div>
             <div>
-              <dt className="font-semibold">What happened</dt>
-              <dd className="whitespace-pre-wrap">{publicSummary || 'Not given.'}</dd>
+              <dt className="font-semibold">{ui('problemReportModal.whatHappened')}</dt>
+              <dd className="whitespace-pre-wrap">{publicSummary || ui('problemReportModal.notGiven')}</dd>
             </div>
             <div>
-              <dt className="font-semibold">How to make it happen again</dt>
-              <dd className="whitespace-pre-wrap">{publicSteps || 'Not given.'}</dd>
+              <dt className="font-semibold">{ui('problemReportModal.howToMakeItHappen')}</dt>
+              <dd className="whitespace-pre-wrap">{publicSteps || ui('problemReportModal.notGiven')}</dd>
             </div>
             <div>
-              <dt className="font-semibold">Diagnostics</dt>
+              <dt className="font-semibold">{ui('problemReportModal.diagnostics')}</dt>
               <dd>
                 <ul className="list-disc list-inside">
                   {diagnosticRows.map(({ key, label }) => (
@@ -433,7 +434,7 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
             </div>
           </dl>
           <p className="text-xs text-slate-600 dark:text-[#94A3B8]">
-            Never included: audio, captions, translations, student information, room codes, PINs or saved lessons.
+            {ui('problemReportModal.neverIncludedAudioCaptionsTranslations')}
           </p>
         </section>
         <section
@@ -441,16 +442,16 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
           className="p-3 rounded-[3px] border border-[#CBD5E1] dark:border-[#243044] bg-[#F8FAFC] dark:bg-[#0B1120] space-y-2"
         >
           <h3 id="report-private-heading" className="flex items-center gap-2 font-bold">
-            <Lock className="w-4 h-4" aria-hidden="true" /> Private: emailed only to the maintainer
+            <Lock className="w-4 h-4" aria-hidden="true" /> {ui('problemReportModal.privateEmailedOnlyToThe')}
           </h3>
           <dl className="space-y-1.5 text-xs sm:text-sm">
             <div>
-              <dt className="font-semibold">Other comments</dt>
-              <dd className="whitespace-pre-wrap">{comments.trim() || 'None.'}</dd>
+              <dt className="font-semibold">{ui('problemReportModal.otherComments')}</dt>
+              <dd className="whitespace-pre-wrap">{comments.trim() || ui('problemReportModal.none')}</dd>
             </div>
             <div>
-              <dt className="font-semibold">Your email</dt>
-              <dd>{contact.trim() || 'None.'}</dd>
+              <dt className="font-semibold">{ui('problemReportModal.yourEmail')}</dt>
+              <dd>{contact.trim() || ui('problemReportModal.none')}</dd>
             </div>
           </dl>
         </section>
@@ -462,7 +463,7 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
               onChange={(e) => setConfirmed(e.target.checked)}
               className="mt-1 accent-[#5843A5]"
             />
-            <span>I checked this. Send it.</span>
+            <span>{ui('problemReportModal.iCheckedThisSendIt')}</span>
           </label>
         ) : (
           server && (
@@ -471,8 +472,8 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
               text={fullText}
               intro={
                 online
-                  ? 'Automatic sending isn’t set up on this server yet.'
-                  : 'You’re offline, so this can’t be sent right now.'
+                  ? ui('problemReportModal.automaticSendingIsntSetUp')
+                  : ui('problemReportModal.youreOfflineSoThisCant')
               }
             />
           )
@@ -482,16 +483,16 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
     footer = (
       <>
         <button type="button" className={secondaryButton} onClick={goBack}>
-          Back
+          {ui('problemReportModal.back')}
         </button>
         {canSendAutomatically && (
           <button type="button" className={primaryButton} disabled={!confirmed || sending} onClick={send}>
-            {sending ? 'Sending…' : 'Send report'}
+            {sending ? ui('problemReportModal.sending') : ui('problemReportModal.sendReport')}
           </button>
         )}
         {!server && (
           <span role="status" className="text-xs">
-            Checking…
+            {ui('problemReportModal.checking')}
           </span>
         )}
       </>
@@ -501,7 +502,7 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
       body = (
         <div className="space-y-3" role="status" aria-live="polite">
           <p className="flex items-center gap-2 font-semibold text-emerald-700 dark:text-emerald-300">
-            <CheckCircle2 className="w-5 h-5" aria-hidden="true" /> Thank you. Your report was sent.
+            <CheckCircle2 className="w-5 h-5" aria-hidden="true" /> {ui('problemReportModal.thankYouYourReportWas')}
           </p>
           {outcome.issueUrl && (
             <p>
@@ -511,24 +512,24 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 underline font-semibold"
               >
-                See it on GitHub <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                {ui('problemReportModal.seeItOnGithub')} <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </p>
           )}
           {!outcome.emailed && hasPrivate && (
-            <ManualSend report={report} text={fullText} intro="Your private comments or email didn’t go through." />
+            <ManualSend report={report} text={fullText} intro={ui('problemReportModal.yourPrivateCommentsOrEmail')} />
           )}
         </div>
       );
     } else {
       const intro =
         outcome?.why === 'offline'
-          ? 'You’re offline, so the report wasn’t sent.'
+          ? ui('problemReportModal.youreOfflineSoTheReport')
           : outcome?.why === 'not-configured'
-            ? 'Automatic sending isn’t set up on this server yet.'
+            ? ui('problemReportModal.automaticSendingIsntSetUp')
             : outcome?.why === 'rate-limited'
-              ? 'Too many reports were sent from here just now.'
-              : 'The report couldn’t be sent.';
+              ? ui('problemReportModal.tooManyReportsWereSent')
+              : ui('problemReportModal.theReportCouldntBeSent');
       body = (
         <div role="alert">
           <ManualSend report={report} text={fullText} intro={intro} />
@@ -537,13 +538,17 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
     }
     footer = (
       <button type="button" className={primaryButton} onClick={onClose}>
-        Close
+        {ui('problemReportModal.close')}
       </button>
     );
   }
 
   const title =
-    step === 'result' ? (outcome?.kind === 'sent' ? 'Report sent' : 'Send it another way') : STEP_TITLES[step];
+    step === 'result'
+      ? outcome?.kind === 'sent'
+        ? ui('problemReportModal.reportSent')
+        : ui('problemReportModal.sendItAnotherWay')
+      : STEP_TITLES[step];
 
   const modal = (
     <div ref={overlayRef} className={dark ? 'dark' : ''}>
@@ -560,7 +565,9 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
               <MessageSquareWarning className="w-5 h-5 text-[#5843A5] dark:text-[#A78BFA]" aria-hidden="true" />
               <div>
                 <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
-                  Something not working?{step !== 'result' && ` Step ${stepIndex + 1} of ${STEP_ORDER.length}`}
+                  {uiRich('problemReportModal.somethingNotWorkingValue', {
+                    value: step !== 'result' && ` Step ${stepIndex + 1} of ${STEP_ORDER.length}`,
+                  })}
                 </p>
                 <h2
                   id="problem-report-title"
@@ -576,7 +583,7 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
               type="button"
               onClick={onClose}
               className="oh-btn p-1.5 rounded-[2px] border border-transparent hover:border-[#CBD5E1] dark:hover:border-[#2B3952] text-slate-500 hover:text-slate-900 dark:text-[#94A3B8] dark:hover:text-white"
-              aria-label="Close problem report"
+              aria-label={ui('problemReportModal.closeProblemReport')}
             >
               <X className="w-5 h-5" />
             </button>

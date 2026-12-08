@@ -16,6 +16,7 @@ import { VoiceSelect } from '../tts/VoiceSelect';
 import type { ConversationLanguage, LanguageCode } from '../types';
 import type { ConversationSettings } from './conversationSettings';
 import { LectureTranscript } from './LectureTranscript';
+import { ui, uiRich } from '../i18n/ui';
 
 type Lecture = ReturnType<typeof useLectureMode>;
 type Playback = ReturnType<typeof useLecturePlayback>;
@@ -89,7 +90,7 @@ export function LectureTools({
   return (
     <>
       {translatorPicker && <div className="conversation-lecture-translator">{translatorPicker}</div>}
-      <div className="conversation-control-group" role="group" aria-label="Lecture actions">
+      <div className="conversation-control-group" role="group" aria-label={ui('lectureView.lectureActions')}>
         <PasteTextButton onClick={openPastePage} className="lecture-paste-btn" />
         <LecturePip
           state={lectureState}
@@ -101,10 +102,10 @@ export function LectureTools({
           onEditingChange={lecture.setEditing}
         />
         <DropdownMenu
-          label="File"
+          label={ui('lectureView.file')}
           icon={<FolderOpen className="w-3.5 h-3.5" aria-hidden="true" />}
-          title="Clear, export, or import the lecture transcript"
-          panelLabel="Transcript files"
+          title={ui('lectureView.clearExportOrImportThe')}
+          panelLabel={ui('lectureView.transcriptFiles')}
         >
           <button
             type="button"
@@ -112,7 +113,7 @@ export function LectureTools({
             onClick={lecture.clear}
             disabled={lecture.entries.length === 0 && !lecture.speech.interim}
           >
-            Clear lecture
+            {ui('lectureView.clearLecture')}
           </button>
           <LectureFiles
             state={{ ...lectureState, studentLinks }}
@@ -135,34 +136,38 @@ export function LectureTools({
                 disabled={!summaryTools.canMake}
                 title={
                   summaryTools.longEnough
-                    ? 'Have AI write a short summary of the lesson. It goes at the top of the transcript and in exported files.'
-                    : `A summary needs a lecture of at least ${MIN_SUMMARY_LINES} lines.`
+                    ? ui('lectureView.haveAiWriteAShort')
+                    : ui('lectureView.aSummaryNeedsALecture', { MIN_SUMMARY_LINES })
                 }
               >
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                {summaryTools.busy ? 'Writing summary…' : lecture.summary ? 'Make summary again' : 'Make summary'}
+                {summaryTools.busy
+                  ? ui('lectureView.writingSummary')
+                  : lecture.summary
+                    ? ui('lectureView.makeSummaryAgain')
+                    : ui('lectureView.makeSummary')}
               </button>
               {lecture.summary && (
                 <button type="button" className="oh-menu-item" onClick={summaryTools.remove}>
-                  Remove summary
+                  {ui('lectureView.removeSummary')}
                 </button>
               )}
             </>
           )}
         </DropdownMenu>
       </div>
-      <div className="conversation-control-group" role="group" aria-label="Read aloud controls">
+      <div className="conversation-control-group" role="group" aria-label={ui('lectureView.readAloudControls')}>
         <DropdownMenu
           label={
             <>
-              Read
+              {ui('lectureView.read')}
               <span className={`oh-read-chip${readMode === 'off' ? '' : ' is-on'}`}>{READ_MODE_SHORT[readMode]}</span>
             </>
           }
-          ariaLabel={`Read aloud: ${READ_MODE_LABEL[readMode]}`}
+          ariaLabel={ui('lectureView.readAloudValue', { value: READ_MODE_LABEL[readMode] })}
           icon={<BookOpen className="w-3.5 h-3.5" aria-hidden="true" />}
-          title="Read translations aloud, and choose the reading voice"
-          panelLabel="Read aloud"
+          title={ui('lectureView.readTranslationsAloudAndChoose')}
+          panelLabel={ui('lectureView.readAloud')}
           align="right"
         >
           {(['off', 'after', 'live'] as const).map((mode) => (
@@ -172,11 +177,7 @@ export function LectureTools({
               role="radio"
               aria-checked={readMode === mode}
               className={`oh-menu-item oh-radio-item${readMode === mode ? ' is-checked' : ''}`}
-              title={
-                mode === 'live'
-                  ? 'Reads along while you talk instead of after each pause. The microphone keeps listening, so use headphones.'
-                  : undefined
-              }
+              title={mode === 'live' ? ui('lectureView.readsAlongWhileYouTalk') : undefined}
               onClick={() => {
                 const reading = mode !== 'off';
                 setLectureReadAloud(reading);
@@ -197,24 +198,24 @@ export function LectureTools({
           <div className="oh-menu-sep" role="separator" />
           <div className="conversation-voice-controls">
             <label>
-              Voice for
+              {ui('lectureView.voiceFor')}
               <select
-                aria-label="Playback language"
+                aria-label={ui('lectureView.playbackLanguage')}
                 value={effectiveLectureLang}
                 onChange={(e) => setLecturePlaybackLang(e.target.value as ConversationLanguage)}
               >
                 {lectureLangs.map((code) => (
                   <option key={code} value={code}>
-                    {code === 'en' ? 'English' : LANGUAGE_MAP[code].name}
+                    {code === 'en' ? ui('lectureView.english') : LANGUAGE_MAP[code].name}
                   </option>
                 ))}
               </select>
             </label>
             <label>
-              Voice
+              {ui('lectureView.voice')}
               <VoiceSelect
                 lang={effectiveLectureLang}
-                ariaLabel="Voice"
+                ariaLabel={ui('lectureView.voice')}
                 value={resolveVoiceId(effectiveLectureLang, voicePrefs)}
                 onChange={(voiceId) => updateVoicePref(effectiveLectureLang, voiceId)}
               />
@@ -247,16 +248,19 @@ export function SummaryTeacherNote({ lecture, summaryTools }: { lecture: Lecture
     <div className="lecture-summary-note" dir="ltr" lang="en">
       {summaryTools.outOfDate && (
         <span>
-          Made from {summary.lineCount} lines; the lecture has {lecture.entries.length} now.
+          {uiRich('lectureView.madeFromLinecountLinesThe', {
+            lineCount: summary.lineCount,
+            length: lecture.entries.length,
+          })}
         </span>
       )}
       {summaryTools.available && summaryTools.longEnough && (
         <button type="button" onClick={() => void summaryTools.make()} disabled={!summaryTools.canMake}>
-          {summaryTools.busy ? 'Writing…' : 'Make again'}
+          {summaryTools.busy ? ui('lectureView.writing') : ui('lectureView.makeAgain')}
         </button>
       )}
       <button type="button" onClick={summaryTools.remove}>
-        Remove
+        {ui('lectureView.remove')}
       </button>
     </div>
   );
@@ -282,27 +286,24 @@ export function LectureView({
           <span>{driveStatus.message}</span>
           {driveStatus.link && (
             <a href={driveStatus.link} target="_blank" rel="noopener noreferrer" className="underline">
-              Open in Drive
+              {ui('lectureView.openInDrive')}
             </a>
           )}
           <button type="button" onClick={() => setDriveStatus(null)} className="underline">
-            Dismiss
+            {ui('lectureView.dismiss')}
           </button>
         </p>
       )}
       {(uiError || lecture.uiError || lecture.speech.error || !lecture.speech.supported) && (
         <p role="alert">
-          {uiError ||
-            lecture.uiError ||
-            lecture.speech.error ||
-            'Speech recognition is unavailable. You can type a line below.'}
+          {uiError || lecture.uiError || lecture.speech.error || ui('lectureView.speechRecognitionIsUnavailableYou')}
         </p>
       )}
       {summaryTools.error && (
         <p role="alert" className="flex flex-wrap items-center gap-2">
           <span>{summaryTools.error}</span>
           <button type="button" onClick={summaryTools.clearError} className="underline">
-            Dismiss
+            {ui('lectureView.dismiss')}
           </button>
         </p>
       )}

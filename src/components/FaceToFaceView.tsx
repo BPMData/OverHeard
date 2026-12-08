@@ -7,6 +7,7 @@ import { correctMessage, otherSide, type Message, type Side } from '../conversat
 import type { useConversationSpeech } from '../conversation/useConversationSpeech';
 import type { ConversationLanguage } from '../types';
 import type { ConversationSettings } from './conversationSettings';
+import { ui, uiRich } from '../i18n/ui';
 
 type Speech = ReturnType<typeof useConversationSpeech>;
 
@@ -58,8 +59,11 @@ const ReaderHistory = memo(function ReaderHistory({
           <button
             type="button"
             className="f2f-swap"
-            aria-label={`Move "${message.original}" to ${message.reader.name}`}
-            title={`Move to ${message.reader.name}`}
+            aria-label={ui('faceToFaceView.moveOriginalToName', {
+              original: message.original,
+              name: message.reader.name,
+            })}
+            title={ui('faceToFaceView.moveToName', { name: message.reader.name })}
             onClick={() => onCorrectMessage(correctMessage(message))}
           >
             ⇄
@@ -70,8 +74,12 @@ const ReaderHistory = memo(function ReaderHistory({
             <CaptionGlyphs>{shown}</CaptionGlyphs>
           </span>
         </div>
-        {!own && message.status === 'translating' && <small className="conversation-pulse">Translating…</small>}
-        {!own && message.status === 'error' && <small className="conversation-error">translation unavailable</small>}
+        {!own && message.status === 'translating' && (
+          <small className="conversation-pulse">{ui('faceToFaceView.translating')}</small>
+        )}
+        {!own && message.status === 'error' && (
+          <small className="conversation-error">{ui('faceToFaceView.translationUnavailable')}</small>
+        )}
       </article>
     );
   });
@@ -137,13 +145,13 @@ export function FaceToFaceView({
     return (
       <section
         className={`f2f-pane f2f-${reader === 'b' ? 'far' : 'near'}`}
-        aria-label={`${name(reader)}’s half of the screen`}
+        aria-label={ui('faceToFaceView.nameSHalfOfThe', { name: name(reader) })}
       >
         <div
           className="f2f-thread"
           ref={threads[reader]}
           role="log"
-          aria-label={`Conversation for ${name(reader)}`}
+          aria-label={ui('faceToFaceView.conversationForName', { name: name(reader) })}
           onScroll={() => {
             const el = threads[reader].current!;
             following.current[reader] = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
@@ -153,9 +161,9 @@ export function FaceToFaceView({
             <p className="conversation-empty">
               {speech.isListening
                 ? isTurn
-                  ? 'Listening to you — go ahead and talk.'
-                  : `Listening to ${name(other)} — their words will appear here.`
-                : 'Tap your button below, then talk.'}
+                  ? ui('faceToFaceView.listeningToYouGoAhead')
+                  : ui('faceToFaceView.listeningToNameTheirWords', { name: name(other) })
+                : ui('faceToFaceView.tapYourButtonBelowThen')}
             </p>
           )}
           <ReaderHistory
@@ -168,13 +176,13 @@ export function FaceToFaceView({
           {live && (
             <article className={`f2f-message is-live ${speech.turn === reader ? 'is-own' : 'is-other'}`}>
               <div className="f2f-message-head">
-                <small>{name(speech.turn)} · speaking…</small>
+                <small>{uiRich('faceToFaceView.nameSpeaking', { name: name(speech.turn) })}</small>
                 {sameSpeechLang && (
                   <button
                     type="button"
                     className="f2f-swap"
-                    aria-label={`Switch live speech to ${name(otherSide(speech.turn))}`}
-                    title={`Switch to ${name(otherSide(speech.turn))}`}
+                    aria-label={ui('faceToFaceView.switchLiveSpeechToName', { name: name(otherSide(speech.turn)) })}
+                    title={ui('faceToFaceView.switchToName', { name: name(otherSide(speech.turn)) })}
                     onClick={() => speech.reassignTurn(otherSide(speech.turn))}
                   >
                     ⇄
@@ -202,10 +210,11 @@ export function FaceToFaceView({
         >
           {isTurn ? (
             <>
-              {`🎙 Listening to ${name(reader)}`} <span className="f2f-talk-hint">· Tap when done</span>
+              {ui('faceToFaceView.listeningToName', { name: name(reader) })}{' '}
+              <span className="f2f-talk-hint">{ui('faceToFaceView.tapWhenDone')}</span>
             </>
           ) : (
-            `${name(reader)}: tap, then talk`
+            ui('faceToFaceView.nameTapThenTalk', { name: name(reader) })
           )}
         </button>
       </section>
@@ -220,19 +229,21 @@ export function FaceToFaceView({
           {uiError ||
             speech.error ||
             (compact
-              ? 'Speech recognition is unavailable in this browser.'
-              : 'Speech recognition is unavailable in this browser. Switch Layout to Side by side to type messages.')}
+              ? ui('faceToFaceView.speechRecognitionIsUnavailableIn')
+              : ui('faceToFaceView.speechRecognitionIsUnavailableIn2'))}
         </p>
       )}
       <div className="f2f">
         {pane('b')}
-        <div className="f2f-divider" role="group" aria-label="Conversation controls">
+        <div className="f2f-divider" role="group" aria-label={ui('faceToFaceView.conversationControls')}>
           <span role="status" className={speech.isListening ? 'conversation-pulse' : undefined}>
-            {speech.isListening ? `Listening to ${name(speech.turn)}` : 'Stopped'}
+            {speech.isListening
+              ? ui('faceToFaceView.listeningToName2', { name: name(speech.turn) })
+              : ui('faceToFaceView.stopped')}
           </span>
           {speech.isListening ? (
             <button type="button" onClick={speech.stop}>
-              Stop
+              {ui('faceToFaceView.stop')}
             </button>
           ) : (
             <button
@@ -241,7 +252,7 @@ export function FaceToFaceView({
               disabled={!speech.supported}
               onClick={() => onStart(speech.turn)}
             >
-              Start
+              {ui('faceToFaceView.start')}
             </button>
           )}
           <button
@@ -250,42 +261,42 @@ export function FaceToFaceView({
             onClick={onToggleManualTurns}
             title={
               settings.manualTurns
-                ? 'Tap buttons to switch speakers. Click for hands-free auto-switching.'
-                : `Auto-switches after a ${settings.switchAfterMs / 1000}s pause. Click to switch by tapping.`
+                ? ui('faceToFaceView.tapButtonsToSwitchSpeakers')
+                : ui('faceToFaceView.autoSwitchesAfterAValue', { value: settings.switchAfterMs / 1000 })
             }
           >
-            {settings.manualTurns ? 'Turns: Tap' : 'Turns: Auto'}
+            {settings.manualTurns ? ui('faceToFaceView.turnsTap') : ui('faceToFaceView.turnsAuto')}
           </button>
           {onAdjustFont && !compact && (
             <>
-              <button type="button" aria-label="Smaller text" onClick={() => onAdjustFont(-4)}>
+              <button type="button" aria-label={ui('faceToFaceView.smallerText')} onClick={() => onAdjustFont(-4)}>
                 A−
               </button>
-              <button type="button" aria-label="Larger text" onClick={() => onAdjustFont(4)}>
+              <button type="button" aria-label={ui('faceToFaceView.largerText')} onClick={() => onAdjustFont(4)}>
                 A+
               </button>
             </>
           )}
           {!compact && (
             <button type="button" onClick={onToggleFullscreen}>
-              {fullscreen ? 'Exit full screen' : 'Full screen'}
+              {fullscreen ? ui('faceToFaceView.exitFullScreen') : ui('faceToFaceView.fullScreen')}
             </button>
           )}
           <button
             type="button"
             className="f2f-exit"
             onClick={onExit}
-            aria-label="Back to normal view"
-            title="Back to the normal view, everyone reading the same way up"
+            aria-label={ui('faceToFaceView.backToNormalView')}
+            title={ui('faceToFaceView.backToTheNormalView')}
           >
             <Undo2 size={compact ? 22 : 18} aria-hidden="true" />
-            {!compact && 'Normal view'}
+            {!compact && ui('faceToFaceView.normalView')}
           </button>
           {compact ? (
             <button
               type="button"
               className="f2f-gear"
-              aria-label="Conversation settings"
+              aria-label={ui('faceToFaceView.conversationSettings')}
               aria-expanded={controlsOpen}
               onClick={onToggleControls}
             >
@@ -293,7 +304,7 @@ export function FaceToFaceView({
             </button>
           ) : (
             <button type="button" aria-expanded={controlsOpen} onClick={onToggleControls}>
-              {controlsOpen ? 'Hide controls' : 'Show controls'}
+              {controlsOpen ? ui('faceToFaceView.hideControls') : ui('faceToFaceView.showControls')}
             </button>
           )}
         </div>

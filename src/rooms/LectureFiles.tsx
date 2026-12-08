@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { exportFileName } from '../lib/exportFileName';
 import { ENGLISH_PAGE, type PageText } from './pageText';
 import { MAX_ROOM_FILE_BYTES, parseRoomJson, roomJson, type LectureFile } from './protocol';
+import { ui } from '../i18n/ui';
 
 /** Lecture exports (teacher and student): overheard_lecture[_<room>]_<YYYY-MM-DD>.json */
 export function formatLectureFilename(roomCode?: string | null, date: Date = new Date()): string {
@@ -72,13 +73,13 @@ export function LectureFiles({
     <>
       <ExportLectureButton state={state} roomCode={roomCode} className={itemClassName} />
       <button type="button" className={itemClassName} onClick={() => input.current?.click()}>
-        Import JSON
+        {ui('lectureFiles.importJson')}
       </button>
       <input
         ref={input}
         type="file"
         accept=".json,application/json"
-        aria-label="Import lecture JSON"
+        aria-label={ui('lectureFiles.importLectureJson')}
         hidden
         onChange={async (event) => {
           const file = event.target.files?.[0];

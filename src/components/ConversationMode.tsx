@@ -37,6 +37,7 @@ import { PhoneSheet } from '../phone/PhoneSheet';
 import { PhoneLecture } from '../phone/PhoneLecture';
 import { TypeLineForm } from '../phone/TypeLineForm';
 import { setReportContext } from '../report/diagnostics';
+import { ui, uiRich } from '../i18n/ui';
 
 export interface ConversationModeProps {
   active: boolean;
@@ -161,7 +162,11 @@ export function ConversationMode({
       setUiError('');
       summaryTools.markSaved(lecture.entries.length);
       setDriveStatus({
-        message: `${result.updatedExisting ? 'Updated' : 'Saved'} "${result.file.name}" in Google Drive (${result.folder.name}).`,
+        message: ui('conversationMode.valueNameInGoogleDrive', {
+          value: result.updatedExisting ? 'Updated' : 'Saved',
+          name: result.file.name,
+          name2: result.folder.name,
+        }),
         link: result.file.webViewLink,
       });
     },
@@ -214,7 +219,11 @@ export function ConversationMode({
   // Feature status for "Something not working?" reports
   const reportListening = isLecture ? lectureWorkspace.lecture.speech.isListening : speech.isListening;
   useEffect(() => {
-    if (active) setReportContext({ view: isLecture ? 'Lecture' : 'Conversation', listening: reportListening });
+    if (active)
+      setReportContext({
+        view: isLecture ? ui('conversationMode.lecture') : ui('conversationMode.conversation'),
+        listening: reportListening,
+      });
   }, [active, isLecture, reportListening]);
   useWakeLock(active);
   useEffect(() => {
@@ -256,9 +265,11 @@ export function ConversationMode({
   const toggleFullscreen = () => {
     if (fullscreen) void document.exitFullscreen();
     else
-      void root.current?.requestFullscreen?.().catch(() => setUiError('Full screen is unavailable in this browser.'));
+      void root.current
+        ?.requestFullscreen?.()
+        .catch(() => setUiError(ui('conversationMode.fullScreenIsUnavailableIn')));
   };
-  const returnViewName = returnView === 'subtitle' ? 'Subtitle' : 'Columns';
+  const returnViewName = returnView === 'subtitle' ? ui('conversationMode.subtitle') : ui('conversationMode.columns');
   const conversationToolbar = (
     <ConversationToolbar
       {...lectureWorkspace}
@@ -291,23 +302,29 @@ export function ConversationMode({
   const translatorWarning =
     needOnline.length > 0 ? (
       <p className="lecture-translator-warning" role="alert" title={needOnlineNotice.title}>
-        ⚠ {needOnlineNotice.names}: “Only on this device” can’t translate{' '}
-        {needOnline.length > 1 ? 'these languages' : 'this language'}, so{' '}
-        {needOnline.length > 1 ? 'they stay' : 'it stays'} untranslated on this screen
-        {isLecture ? ` (students in a live room still get ${needOnline.length > 1 ? 'them' : 'it'} online)` : ''}.
-        {isLecture && !showAllControls
-          ? ' Open all controls and choose On-device first or an online translator.'
-          : ' Choose On-device first or an online translator.'}
+        {uiRich('conversationMode.namesOnlyOnThisDevice', {
+          names: needOnlineNotice.names,
+          value: needOnline.length > 1 ? 'these languages' : 'this language',
+          value2: needOnline.length > 1 ? 'they stay' : 'it stays',
+          value3: isLecture
+            ? ` (students in a live room still get ${needOnline.length > 1 ? 'them' : 'it'} online)`
+            : '',
+          value4:
+            isLecture && !showAllControls
+              ? ' Open all controls and choose On-device first or an online translator.'
+              : ' Choose On-device first or an online translator.',
+        })}
       </p>
     ) : (
       mtPreference === 'on-device' &&
       onDeviceTranslationFailing && (
         <p className="lecture-translator-warning" role="alert">
-          On-device translation failed. “Only on this device” never uses online translators, so these lines stay
-          untranslated.
-          {isLecture && !showAllControls
-            ? ' Open all controls to choose another translator.'
-            : ' Choose On-device first or an online translator.'}
+          {uiRich('conversationMode.onDeviceTranslationFailedOnly', {
+            value:
+              isLecture && !showAllControls
+                ? ' Open all controls to choose another translator.'
+                : ' Choose On-device first or an online translator.',
+          })}
         </p>
       )
     );
@@ -342,7 +359,9 @@ export function ConversationMode({
         <PhoneSheet
           open={controlsOpen}
           onClose={() => setControlsOpen(false)}
-          title={isLecture ? 'Lecture settings and room' : 'Conversation settings'}
+          title={
+            isLecture ? ui('conversationMode.lectureSettingsAndRoom') : ui('conversationMode.conversationSettings')
+          }
           keepMounted
         >
           {conversationToolbar}
@@ -388,10 +407,10 @@ export function ConversationMode({
                   {uiError ||
                     lecture.uiError ||
                     lecture.speech.error ||
-                    'Speech recognition is unavailable. Open ⚙ to type a line instead.'}
+                    ui('conversationMode.speechRecognitionIsUnavailableOpen')}
                 </p>
               )}
-              {lectureWorkspace.summaryTools.busy && <p role="status">Writing a summary of the lecture…</p>}
+              {lectureWorkspace.summaryTools.busy && <p role="status">{ui('conversationMode.writingASummaryOfThe')}</p>}
               {lectureWorkspace.summaryTools.error && <p role="alert">{lectureWorkspace.summaryTools.error}</p>}
             </>
           }

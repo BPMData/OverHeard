@@ -11,6 +11,7 @@ import {
 import { createPortal } from 'react-dom';
 import { useModalDismiss } from '../components/useModalDismiss';
 import './tour.css';
+import { ui } from '../i18n/ui';
 
 export interface TourStep<View extends string = string> {
   id: string;
@@ -42,7 +43,7 @@ export const ENGLISH_TOUR_LABELS: TourLabels = {
   back: 'Back',
   done: 'Done',
   skip: 'Skip tour',
-  stepOf: (step, total) => `Step ${step} of ${total}`,
+  stepOf: (step, total) => ui('guidedTour.stepStepOfTotal', { step, total }),
   name: 'OverHeard tour',
 };
 

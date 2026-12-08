@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { ui } from '../i18n/ui';
 
 interface PhoneSheetProps {
   open: boolean;
@@ -17,7 +18,7 @@ export function PhoneSheet({
   open,
   onClose,
   title,
-  closeLabel = `Close ${title.toLowerCase()}`,
+  closeLabel = ui('phoneSheet.closeTitle', { title: title.toLowerCase() }),
   children,
   keepMounted = false,
 }: PhoneSheetProps) {
@@ -43,9 +44,9 @@ export function PhoneSheet({
         return;
       }
 
-      const controls = Array.from(
-        panel.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, summary, [tabindex]')
-      ).filter((element) => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length);
+      const controls = Array.from(panel.querySelectorAll<HTMLElement>(ui('phoneSheet.buttonAHrefInputSelect'))).filter(
+        (element) => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length
+      );
       const active = document.activeElement;
       const first = controls[0];
       const last = controls[controls.length - 1];

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react';
 import { Mic } from 'lucide-react';
+import { ui, uiRich } from '../i18n/ui';
 
 export interface RadialOption {
   id: string;
@@ -80,7 +81,12 @@ export function MicButton({ listening, disabled, onToggle, options, startLabel, 
       {open && (
         <div className="oh-radial-layer">
           <div className="oh-radial-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />
-          <div className="oh-radial" role="menu" aria-label="Modes" style={{ left: origin.x, top: origin.y }}>
+          <div
+            className="oh-radial"
+            role="menu"
+            aria-label={ui('micButton.modes')}
+            style={{ left: origin.x, top: origin.y }}
+          >
             {options.map((option, index) => {
               // Spread the options over a 120° arc facing the middle of the screen
               const spread = (Math.PI * 2) / 3;
@@ -114,7 +120,7 @@ export function MicButton({ listening, disabled, onToggle, options, startLabel, 
         type="button"
         className={`oh-mic${listening ? ' is-listening' : ''}`}
         data-tour="phone-mic"
-        aria-label={`${listening ? stopLabel : startLabel}. Press and hold for modes`}
+        aria-label={ui('micButton.valuePressAndHoldFor', { value: listening ? stopLabel : startLabel })}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-pressed={listening}
@@ -165,7 +171,7 @@ export function MicButton({ listening, disabled, onToggle, options, startLabel, 
         <Mic size={34} aria-hidden="true" />
       </button>
       <span className="oh-mic-hint" aria-hidden="true">
-        {listening ? 'Tap to stop' : 'Tap to start'} · hold for modes
+        {uiRich('micButton.valueHoldForModes', { value: listening ? 'Tap to stop' : 'Tap to start' })}
       </span>
     </div>
   );

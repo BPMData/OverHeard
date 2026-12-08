@@ -13,6 +13,7 @@ import { modeOptions, type PhoneMode } from './PhoneCaptions';
 import { useIdleFade } from './useIdleFade';
 import { PlaybackToolbar } from '../tts/VoiceSelect';
 import './phone.css';
+import { ui } from '../i18n/ui';
 
 interface PhoneLectureProps {
   lecture: ReturnType<typeof useLectureMode>;
@@ -59,7 +60,7 @@ export function PhoneLecture({
     language: target,
     showEnglish: true,
     onTap: (id) => lecturePlayback.playFrom(id, target),
-    tapLabel: 'Read aloud from here',
+    tapLabel: ui('phoneLecture.readAloudFromHere'),
   });
   const live = liveStreamLine(lecture.speech.interim, lecture.liveTranslations[target], {
     language: target,
@@ -79,7 +80,7 @@ export function PhoneLecture({
         {!activeRoomCode && onCreateRoom && (
           <button type="button" className="oh-room-chip" onClick={onCreateRoom}>
             <Radio size={16} aria-hidden="true" />
-            Create room
+            {ui('phoneLecture.createRoom')}
           </button>
         )}
         {activeRoomCode && (
@@ -87,7 +88,7 @@ export function PhoneLecture({
             type="button"
             className="oh-room-chip"
             onClick={onOpenControls}
-            aria-label={`Student room ${activeRoomCode}. Show room controls`}
+            aria-label={ui('phoneLecture.studentRoomActiveroomcodeShowRoom', { activeRoomCode })}
           >
             <Radio size={16} aria-hidden="true" />
             {activeRoomCode}
@@ -97,7 +98,7 @@ export function PhoneLecture({
         <button
           type="button"
           className="oh-phone-icon-btn oh-gear"
-          aria-label="Lecture settings and room"
+          aria-label={ui('phoneLecture.lectureSettingsAndRoom')}
           aria-expanded={controlsOpen}
           onClick={onOpenControls}
         >
@@ -112,18 +113,18 @@ export function PhoneLecture({
         onFontSize={(size) => onAdjustFont?.(size - fontSize)}
         isDark={isDark}
         activeId={lecturePlayback.activePlayback?.entryId}
-        label="Lecture transcript"
+        label={ui('phoneLecture.lectureTranscript')}
         empty={
           <>
-            <p>Tap the button to start the lecture.</p>
+            <p>{ui('phoneLecture.tapTheButtonToStart')}</p>
             <p>
-              {activeRoomCode ? 'Students can follow along now.' : 'Create a room to share the captions with students.'}
+              {activeRoomCode ? ui('phoneLecture.studentsCanFollowAlongNow') : ui('phoneLecture.createARoomToShare')}
             </p>
           </>
         }
       />
       {lecturePlayback.status !== 'idle' && (
-        <div className="oh-playback" role="group" aria-label="Reading aloud">
+        <div className="oh-playback" role="group" aria-label={ui('phoneLecture.readingAloud')}>
           <PlaybackToolbar
             status={lecturePlayback.status}
             downloadProgress={lecturePlayback.downloadProgress}
@@ -140,10 +141,12 @@ export function PhoneLecture({
           options={modeOptions(
             'lecture',
             onMode,
-            listening ? [{ id: 'pause', label: 'Pause', icon: <Pause size={22} />, onSelect: lecture.stop }] : []
+            listening
+              ? [{ id: 'pause', label: ui('phoneLecture.pause'), icon: <Pause size={22} />, onSelect: lecture.stop }]
+              : []
           )}
-          startLabel="Start lecture"
-          stopLabel="Pause lecture"
+          startLabel={ui('phoneLecture.startLecture')}
+          stopLabel={ui('phoneLecture.pauseLecture')}
         />
       </div>
     </div>

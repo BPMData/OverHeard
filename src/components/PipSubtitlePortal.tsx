@@ -7,6 +7,7 @@ import { WhiteboatIcon } from './WhiteboatIcon';
 import { LANGUAGE_MAP, MAX_FONT_SIZE, MIN_FONT_SIZE } from '../constants';
 import { ENGLISH_PAGE, type PageText } from '../rooms/pageText';
 import { CaptionSegment, LanguageCode, PipLayout, PipLine } from '../types';
+import { ui } from '../i18n/ui';
 
 /** Most caption lines the pop-out shows at once (e.g. English + 2 languages). */
 export const MAX_PIP_LINES = 3;
@@ -68,9 +69,12 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
   const englishLine = isSpeaking ? interimTranscript : currentSegment?.english || '';
 
   const translationFor = (code: LanguageCode): string => {
-    if (isSpeaking) return liveTranslations[code] || 'Translating…';
+    if (isSpeaking) return liveTranslations[code] || ui('pipSubtitlePortal.translating');
     if (!currentSegment) return '';
-    return currentSegment.translations[code] || (currentSegment.status === 'translating' ? 'Translating…' : '');
+    return (
+      currentSegment.translations[code] ||
+      (currentSegment.status === 'translating' ? ui('pipSubtitlePortal.translating') : '')
+    );
   };
 
   const isSideBySide = layout === 'columns' && visibleLines.length > 1;
@@ -99,7 +103,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1.5 font-bold tracking-tight text-slate-900 dark:text-white">
             <WhiteboatIcon app="overheard" size={18} />
-            <span>OverHeard</span>
+            <span>{ui('pipSubtitlePortal.overheard')}</span>
           </span>
           {onToggleListening && (
             <button
@@ -114,12 +118,12 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
               {isListening ? (
                 <>
                   <Mic className="w-3.5 h-3.5 animate-pulse" />
-                  <span>Listening</span>
+                  <span>{ui('pipSubtitlePortal.listening')}</span>
                 </>
               ) : (
                 <>
                   <MicOff className="w-3.5 h-3.5" />
-                  <span>Start Mic</span>
+                  <span>{ui('pipSubtitlePortal.startMic')}</span>
                 </>
               )}
             </button>
@@ -241,7 +245,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
                       {isListening
                         ? t('listeningForTeacher')
                         : onToggleListening
-                          ? 'Press Start Mic to caption over your slides. Hover for controls.'
+                          ? ui('pipSubtitlePortal.pressStartMicToCaption')
                           : t('waitingForCaptions')}
                     </span>
                   )}

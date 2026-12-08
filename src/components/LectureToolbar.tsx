@@ -8,6 +8,7 @@ import type { ConversationSettings } from './conversationSettings';
 import type { useLectureWorkspace } from '../conversation/useLectureWorkspace';
 import type { VoicePreferences } from '../tts/voices';
 import type { ConversationLanguage } from '../types';
+import { ui } from '../i18n/ui';
 
 type Common = {
   settings: ConversationSettings;
@@ -64,7 +65,7 @@ export function LectureToolbar({
   const driveArchive = (className: string) => (
     <>
       <SaveLectureToDriveControl
-        label="Save room archive to Drive"
+        label={ui('lectureToolbar.saveRoomArchiveToDrive')}
         state={lectureFile}
         roomCode={activeRoomCode}
         className={className}
@@ -82,7 +83,7 @@ export function LectureToolbar({
         }}
       />
       <OpenFromDriveButton
-        label="Open room archive from Drive"
+        label={ui('lectureToolbar.openRoomArchiveFromDrive')}
         className={className}
         hasExistingEntries={() => lecture.entries.length > 0}
         onImport={(imported, file) => {
@@ -126,7 +127,7 @@ export function LectureToolbar({
             id={lectureToolsId}
             className="conversation-settings lecture-tools"
             role="group"
-            aria-label="Additional lecture controls"
+            aria-label={ui('lectureToolbar.additionalLectureControls')}
             hidden={!showAllControls}
           >
             <LectureTools
@@ -159,7 +160,7 @@ export function LectureToolbar({
       {isLecture && (
         <>
           {lecturePlayback.status !== 'idle' && (
-            <div className="conversation-settings" role="group" aria-label="Active audio playback">
+            <div className="conversation-settings" role="group" aria-label={ui('lectureToolbar.activeAudioPlayback')}>
               <PlaybackToolbar
                 status={lecturePlayback.status}
                 downloadProgress={lecturePlayback.downloadProgress}

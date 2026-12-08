@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { ui, uiRich } from '../i18n/ui';
 
 /** Font size of the correction box, whatever size the caption itself is shown at. */
 export const EDITOR_FONT_PX = 18;
@@ -79,7 +80,7 @@ export function EditableCaption({
     return (
       <span className="block">
         <textarea
-          aria-label="Correct this English line"
+          aria-label={ui('editableCaption.correctThisEnglishLine')}
           autoFocus
           value={draft}
           rows={Math.min(8, Math.max(3, Math.ceil(draft.length / 48)))}
@@ -102,8 +103,7 @@ export function EditableCaption({
           className={`oh-caption-editor block w-full resize-y select-text rounded-[2px] border-2 border-amber-500 bg-white text-[#0F172A] dark:bg-[#0B1220] dark:text-[#F8FAFC] px-2 py-1.5 font-normal not-italic tracking-normal outline-none ${className ?? ''}`}
         />
         <span className="block pt-1 text-xs font-normal not-italic tracking-normal text-[#64748B] dark:text-[#94A3B8]">
-          Enter to save · Esc to cancel · Shift+Enter for a new line
-          {onDelete && ' · Empty it to delete the line'}
+          {uiRich('editableCaption.enterToSaveEscTo', { value: onDelete && ' · Empty it to delete the line' })}
         </span>
       </span>
     );
@@ -115,8 +115,8 @@ export function EditableCaption({
     <span
       role="button"
       tabIndex={0}
-      title="Click to correct this line"
-      aria-label={`Correct line: ${text}`}
+      title={ui('editableCaption.clickToCorrectThisLine')}
+      aria-label={ui('editableCaption.correctLineText', { text })}
       onClick={begin}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -171,7 +171,7 @@ export function ReadOnlyCaption({ active, children }: { active: boolean; childre
   if (!active) return <>{children}</>;
   return (
     <span
-      title="Translations follow the English. Click the English line to correct it."
+      title={ui('editableCaption.translationsFollowTheEnglishClick')}
       className={`oh-read-only-caption${shaking ? ' oh-no-edit-shake' : ''}`}
       onClick={(e) => {
         const win = e.currentTarget.ownerDocument.defaultView;
