@@ -224,7 +224,10 @@ export function TranslatedByBadge({
   return (
     <span
       className={`inline-flex items-center px-1.5 py-0.5 rounded-[2px] font-semibold ${TONE_CLASSES[info.tone]}`}
-      title={ui('translatorPicker.lastTranslationLabelTitle', { label: translatedBy(provider).label, title: translatedBy(provider).title })}
+      title={ui('translatorPicker.lastTranslationLabelTitle', {
+        label: translatedBy(provider).label,
+        title: translatedBy(provider).title,
+      })}
     >
       <span className="xl:hidden w-2 h-2 rounded-full bg-current" aria-hidden="true" />
       <span className="hidden xl:inline">

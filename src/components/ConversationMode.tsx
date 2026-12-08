@@ -37,7 +37,7 @@ import { PhoneSheet } from '../phone/PhoneSheet';
 import { PhoneLecture } from '../phone/PhoneLecture';
 import { TypeLineForm } from '../phone/TypeLineForm';
 import { setReportContext } from '../report/diagnostics';
-import { ui, uiPlural, uiRich } from '../i18n/ui';
+import { ui, uiPlural } from '../i18n/ui';
 import { driveSavedMessage } from '../lib/googleDrive';
 
 export interface ConversationModeProps {

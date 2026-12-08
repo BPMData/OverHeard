@@ -173,7 +173,9 @@ export function StudentLinks({
       >
         <Link2 size={14} aria-hidden="true" />
         <span>
-          {aliases.length > 0 ? ui('studentLinks.studentLinksCount', { count: aliases.length }) : ui('studentLinks.studentLinks')}
+          {aliases.length > 0
+            ? ui('studentLinks.studentLinksCount', { count: aliases.length })
+            : ui('studentLinks.studentLinks')}
         </span>
       </button>
       {open && (

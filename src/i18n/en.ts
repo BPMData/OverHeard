@@ -7,11 +7,13 @@ export const ENGLISH_UI = {
   'appBanners.onIpadOrIphoneOpen':
     "<0>On iPad or iPhone, open OverHeard in Safari.</0> Other browsers there (Chrome included) can't hear speech.",
   'appBanners.speechRecognitionIsOffOn': 'Speech recognition is off on this device.',
-  'appBanners.browserCompatibilityNoticeOverheardIs': '<0>Browser Compatibility Notice:</0> OverHeard is designed for <1>Google Chrome</1> or <2>Microsoft Edge</2> using the Web Speech API.',
+  'appBanners.browserCompatibilityNoticeOverheardIs':
+    '<0>Browser Compatibility Notice:</0> OverHeard is designed for <1>Google Chrome</1> or <2>Microsoft Edge</2> using the Web Speech API.',
   'appBanners.openFullTab': 'Open Full Tab',
   'appBanners.dismiss': 'Dismiss',
   'appBanners.openInDrive': 'Open in Drive',
-  'appBanners.speechRecognitionNotAvailable': 'SpeechRecognition is not available in this browser — use the Silent Test Bar below or open in Chrome/Edge.',
+  'appBanners.speechRecognitionNotAvailable':
+    'SpeechRecognition is not available in this browser — use the Silent Test Bar below or open in Chrome/Edge.',
 
   // app/AppleSpeechHelp.tsx
   'appleSpeechHelp.inSafariTurnOnDictation':
@@ -23,7 +25,8 @@ export const ENGLISH_UI = {
   'permissionBanner.speechIsBlockedOnThis': 'Speech is blocked on this iPad or iPhone.',
   'permissionBanner.startConversation': 'Start conversation',
   'permissionBanner.startListening': 'Start Listening',
-  'permissionBanner.microphonePermissionBlockedTheBrowser': '<0>Microphone Permission Blocked:</0> the browser didn\'t allow the microphone. On a computer, click the tune/lock icon in the address bar and set <1>Microphone</1> to <2>Allow</2>. On Android, tap the tune/lock icon → <3>Permissions</3> → <4>Microphone</4> → Allow (in the installed app: long-press its icon → App info → Permissions). If Chrome itself lacks mic access, enable it in Android Settings → Apps → Chrome → Permissions.',
+  'permissionBanner.microphonePermissionBlockedTheBrowser':
+    "<0>Microphone Permission Blocked:</0> the browser didn't allow the microphone. On a computer, click the tune/lock icon in the address bar and set <1>Microphone</1> to <2>Allow</2>. On Android, tap the tune/lock icon → <3>Permissions</3> → <4>Microphone</4> → Allow (in the installed app: long-press its icon → App info → Permissions). If Chrome itself lacks mic access, enable it in Android Settings → Apps → Chrome → Permissions.",
   'permissionBanner.noteMicrophonesAreOftenBlocked':
     '(Note: Microphones are often blocked inside embedded preview panes — open OverHeard in a full browser tab.)',
   'permissionBanner.openFullTab': 'Open Full Tab',
@@ -134,7 +137,8 @@ export const ENGLISH_UI = {
     '<0>Open a room:</0> In Lecture, click <1>Create student room</1>, choose a room name and a PIN (4+ characters). Students open <2>bpmdata.github.io/your-room-name</2> and pick their language. They need no account.',
   'aboutModal.reuseTheRoomNameEvery':
     '<0>Reuse the room name every class.</0> The link you posted in Google Classroom then keeps working all year. <1>Rejoin room</1> reopens a room with its PIN; PINs are never saved.',
-  'aboutModal.studentLinksForEachLevel': '<0>Student links for each level of support:</0> the room\'s own link always gets everything. Open <1>Student links</1> to add up to three more:',
+  'aboutModal.studentLinksForEachLevel':
+    "<0>Student links for each level of support:</0> the room's own link always gets everything. Open <1>Student links</1> to add up to three more:",
   'aboutModal.esl1FullAudioAndText': '<0>-esl1</0> Full audio and text translations',
   'aboutModal.esl2EnglishAudioWithText': '<0>-esl2</0> English audio with text translations',
   'aboutModal.esl3EnglishOnlyNoTranslations': '<0>-esl3</0> English only; no translations',
@@ -155,7 +159,8 @@ export const ENGLISH_UI = {
     '<0>Spacebar Shortcut (Columns & Subtitle views):</0> In <1>Columns</1> or <2>Subtitle</2>, press <3>Space</3> anytime (when not typing in a text box or menu) to toggle Start and Pause.',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>Spacebar in Conversation / Lecture Mode:</0> In <1>Conversation</1> with <2>Tap to switch (or Space)</2> turn-taking, <3>Space</3> switches to the next speaker instead of toggling Start/Pause (and <4>Left Shift</4> / <5>Right Shift</5> jumps to Speaker A or B). In <6>Lecture</6> mode, use the Start/Pause button.',
-  'aboutModal.floatingCaptionsEverywherePopOut': '<0>Floating Captions Everywhere (<1>Pop out captions</1>):</0> Click <2>Pop out captions</2> to open an always-on-top Picture-in-Picture caption bar that floats above everything on your screen — fullscreen Google Slides, PowerPoint, PDFs, browser tabs, and other desktop windows (exclusive fullscreen apps like some PC games may still stay on top).',
+  'aboutModal.floatingCaptionsEverywherePopOut':
+    '<0>Floating Captions Everywhere (<1>Pop out captions</1>):</0> Click <2>Pop out captions</2> to open an always-on-top Picture-in-Picture caption bar that floats above everything on your screen — fullscreen Google Slides, PowerPoint, PDFs, browser tabs, and other desktop windows (exclusive fullscreen apps like some PC games may still stay on top).',
   'aboutModal.pasteTextTheGoldPaste':
     '<0>Paste Text:</0> The gold <1>Paste text</1> button opens a full page: paste a handout or an email on the left and read the translation on the right, each with a Copy button. Press <2>Esc</2> or Back to return.',
   'aboutModal.fixAMisheardLineClick':
@@ -197,7 +202,8 @@ export const ENGLISH_UI = {
   'conversationMode.fullScreenIsUnavailableIn': 'Full screen is unavailable in this browser.',
   'conversationMode.subtitle': 'Subtitle',
   'conversationMode.columns': 'Columns',
-  'conversationMode.onDeviceTranslationFailedOnly': 'On-device translation failed. “Only on this device” never uses online translators, so these lines stay untranslated.',
+  'conversationMode.onDeviceTranslationFailedOnly':
+    'On-device translation failed. “Only on this device” never uses online translators, so these lines stay untranslated.',
   'conversationMode.lectureSettingsAndRoom': 'Lecture settings and room',
   'conversationMode.conversationSettings': 'Conversation settings',
   'conversationMode.speechRecognitionIsUnavailableOpen':
@@ -342,7 +348,8 @@ export const ENGLISH_UI = {
   'languageModal.lengthMaxLanguagesSelected': '{length} / {MAX_LANGUAGES} selected',
   'languageModal.maxLanguages': 'Max {MAX_LANGUAGES} languages',
   'languageModal.closeLanguageSettings': 'Close language settings',
-  'languageModal.selectUpToMaxLanguages': 'Select up to {MAX_LANGUAGES} languages to translate simultaneously alongside English. Right-to-left scripts (Arabic, Dari, Pashto, Urdu) render automatically in RTL layout.',
+  'languageModal.selectUpToMaxLanguages':
+    'Select up to {MAX_LANGUAGES} languages to translate simultaneously alongside English. Right-to-left scripts (Arabic, Dari, Pashto, Urdu) render automatically in RTL layout.',
   'languageModal.untickThemAllForEnglish': 'Untick them all to show only English across the whole screen.',
   'languageModal.choosingALanguageStartsDownloading':
     "Choosing a language starts downloading its on-device translation pack (first time only, usually about a minute). Pick your languages before class so captions translate on this device, for free, from the first sentence. Each pack takes space on this device ({size}; Chrome doesn't say exactly). Settings lists the packs you have.",
@@ -457,7 +464,8 @@ export const ENGLISH_UI = {
   'storageManager.spaceUsedOnThisDevice': 'Space used on this device',
   'storageManager.checking': 'Checking…',
   'storageManager.downloadsTakeUp': 'Downloads from OverHeard take up <0>{size}</0>.',
-  'storageManager.downloadsTakeUpPlusChrome': 'Downloads from OverHeard take up <0>{size}</0>, plus Chrome language packs (size not reported).',
+  'storageManager.downloadsTakeUpPlusChrome':
+    'Downloads from OverHeard take up <0>{size}</0>, plus Chrome language packs (size not reported).',
   'storageManager.onlyChromeLanguagePacksAre':
     'Only Chrome language packs are downloaded (Chrome doesn’t report their size).',
   'storageManager.nothingIsDownloadedYet': 'Nothing is downloaded yet.',
@@ -616,7 +624,8 @@ export const ENGLISH_UI = {
   'fileMenu.clearCaptionsAndTranscript': 'Clear captions and transcript',
   'fileMenu.clear': 'Clear',
   'fileMenu.importLectureJsonOnHome': 'Import lecture JSON on home screen',
-  'fileMenu.replaceTheSavedLectureWithImported': 'Replace the saved lecture with the imported file? Export JSON first to keep the current transcript.',
+  'fileMenu.replaceTheSavedLectureWithImported':
+    'Replace the saved lecture with the imported file? Export JSON first to keep the current transcript.',
   'fileMenu.roomFileTooLarge': 'Room file is too large (8 MB maximum).',
   'fileMenu.couldNotReadRoomFile': 'Could not read room file.',
   'fileMenu.couldNotExport': 'Could not export the transcript.',
@@ -655,20 +664,25 @@ export const ENGLISH_UI = {
   'translatorPicker.lastTranslationLabelTitle': 'Last translation: {label}. {title}',
   'translatorPicker.lastTranslation': 'Last translation:',
   'translatorPicker.autoTranslator': 'Auto ({translator})',
-  'translatorPicker.autoTip': 'On-device first: translates on this computer when it can (private, free, works offline). Languages this computer can’t translate, and packs still downloading, use online translation.',
-  'translatorPicker.autoOnlineFirstTip': 'Auto: translates online, with {translator} first. This browser can’t translate on the device.',
+  'translatorPicker.autoTip':
+    'On-device first: translates on this computer when it can (private, free, works offline). Languages this computer can’t translate, and packs still downloading, use online translation.',
+  'translatorPicker.autoOnlineFirstTip':
+    'Auto: translates online, with {translator} first. This browser can’t translate on the device.',
   'translatorPicker.autoOnlineTip': 'Auto: translates online. This browser can’t translate on the device.',
-  'translatorPicker.onDeviceTip': 'Only on this device: translation never goes online. Languages this computer can’t translate stay untranslated.',
+  'translatorPicker.onDeviceTip':
+    'Only on this device: translation never goes online. Languages this computer can’t translate stay untranslated.',
   'translatorPicker.chromeSpeechOnDevice': 'In Chrome, speech recognition also runs on this computer.',
   'translatorPicker.googleCloud': 'Google Cloud',
   'translatorPicker.freeUnofficial': 'Free (unofficial)',
   'translatorPicker.onlyOnThisDevice': 'Only on this device',
   'translatorPicker.byThisDevice': 'this device',
-  'translatorPicker.byThisDeviceTip': 'Translated on this device, by Chrome or by Firefox Translations (Bergamot). The text did not leave this computer.',
+  'translatorPicker.byThisDeviceTip':
+    'Translated on this device, by Chrome or by Firefox Translations (Bergamot). The text did not leave this computer.',
   'translatorPicker.byGoogleFree': 'Google, free',
   'translatorPicker.byGoogleFreeTip': 'Translated online by Google’s free translator. The text was sent to Google.',
   'translatorPicker.byGoogleCloud': 'Google Cloud, paid',
-  'translatorPicker.byGoogleCloudTip': 'Translated online by Google Cloud Translation, which costs money. The text was sent to Google.',
+  'translatorPicker.byGoogleCloudTip':
+    'Translated online by Google Cloud Translation, which costs money. The text was sent to Google.',
   'translatorPicker.lastCaptionTranslatedBy': 'Last caption translated by: {translator}',
 
   // phone/CaptionStream.tsx
@@ -811,7 +825,8 @@ export const ENGLISH_UI = {
   // rooms/LectureFiles.tsx
   'lectureFiles.importJson': 'Import JSON',
   'lectureFiles.importLectureJson': 'Import lecture JSON',
-  'lectureFiles.replaceThisLectureWithImported': 'Replace this lecture with the imported file? Export JSON first to keep the current transcript.',
+  'lectureFiles.replaceThisLectureWithImported':
+    'Replace this lecture with the imported file? Export JSON first to keep the current transcript.',
 
   // rooms/LecturePip.tsx
   'lecturePip.translationUnavailable': 'translation unavailable',
@@ -911,8 +926,10 @@ export const ENGLISH_UI = {
   'teacherRoomControls.retry': 'Retry',
   'teacherRoomControls.youreOfflineRoomsNeedAn':
     'You’re offline. Rooms need an internet connection; you can still start the lecture on this device.',
-  'teacherRoomControls.createOrRejoinThenStart': 'Create or rejoin a room, then click Start lecture. You can share the join code before you start.',
-  'teacherRoomControls.useTheSameRoomCode': 'Use the same room code every day (e.g. murphy-p3) and post its link once; students who open it early wait until you start. Create room reopens a code that is still active when the PIN matches. Export JSON to keep a copy.',
+  'teacherRoomControls.createOrRejoinThenStart':
+    'Create or rejoin a room, then click Start lecture. You can share the join code before you start.',
+  'teacherRoomControls.useTheSameRoomCode':
+    'Use the same room code every day (e.g. murphy-p3) and post its link once; students who open it early wait until you start. Create room reopens a code that is still active when the PIN matches. Export JSON to keep a copy.',
   'teacherRoomControls.howRoomsWork': 'How rooms work',
   'teacherRoomControls.orOpenAndEnterCode': 'or open <0>{host}</0> and enter code <1>{code}</1>',
 
@@ -950,29 +967,38 @@ export const ENGLISH_UI = {
   // tour/teacherSteps.tsx
   'teacherSteps.welcomeTitle': 'Welcome to OverHeard',
   'teacherSteps.listenTitle': 'Start listening',
-  'teacherSteps.listenBody': 'Click this, or press the Space bar, and talk. Your words appear in English with the translations beside them.',
+  'teacherSteps.listenBody':
+    'Click this, or press the Space bar, and talk. Your words appear in English with the translations beside them.',
   'teacherSteps.languagesTitle': 'Pick languages',
   'teacherSteps.languagesBody': 'Choose up to 3 languages to translate into. Columns can also show English only.',
   'teacherSteps.viewsTitle': 'Three ways to show captions',
   'teacherSteps.popOutTitle': 'Pop out captions',
   'teacherSteps.popOutBody': 'Opens a small caption window that stays on top of your slides, PDFs and other apps.',
   'teacherSteps.pasteTitle': 'Paste text',
-  'teacherSteps.pasteBody': 'Paste a reading or the directions for an assignment. You get the translation beside it, ready to read aloud or copy.',
+  'teacherSteps.pasteBody':
+    'Paste a reading or the directions for an assignment. You get the translation beside it, ready to read aloud or copy.',
   'teacherSteps.fileTitle': 'Save and open',
-  'teacherSteps.fileBody': 'Export or import a transcript as a JSON file, or save it to and open it from Google Drive. No account is needed for JSON files.',
+  'teacherSteps.fileBody':
+    'Export or import a transcript as a JSON file, or save it to and open it from Google Drive. No account is needed for JSON files.',
   'teacherSteps.lectureTitle': 'Lecture',
-  'teacherSteps.lectureBody': 'Lecture keeps a timestamped transcript of the whole lesson. Start lecture begins listening. Click a line to fix a misheard word.',
+  'teacherSteps.lectureBody':
+    'Lecture keeps a timestamped transcript of the whole lesson. Start lecture begins listening. Click a line to fix a misheard word.',
   'teacherSteps.studentRoomTitle': 'Student room',
   'teacherSteps.lectureFileTitle': 'After class',
-  'teacherSteps.lectureFileBody': 'When a long lecture ends, OverHeard offers to add a short AI summary at the top and save it to Drive. Students can open that file later from their link.',
+  'teacherSteps.lectureFileBody':
+    'When a long lecture ends, OverHeard offers to add a short AI summary at the top and save it to Drive. Students can open that file later from their link.',
   'teacherSteps.conversationTitle': 'Conversation',
-  'teacherSteps.conversationBody': 'For a 1-on-1 talk, like a parent meeting: each person speaks their own language and reads the other’s words translated.',
+  'teacherSteps.conversationBody':
+    'For a 1-on-1 talk, like a parent meeting: each person speaks their own language and reads the other’s words translated.',
   'teacherSteps.faceToFaceTitle': 'Face to face',
-  'teacherSteps.faceToFaceBody': 'Tablet flat on the table between you? This turns the far half upside down so each person reads their own side.',
+  'teacherSteps.faceToFaceBody':
+    'Tablet flat on the table between you? This turns the far half upside down so each person reads their own side.',
   'teacherSteps.helpTitle': 'Help is always here',
-  'teacherSteps.helpBody': 'This button opens the full guide. Replay this tour anytime from the guide or from Settings.',
+  'teacherSteps.helpBody':
+    'This button opens the full guide. Replay this tour anytime from the guide or from Settings.',
   'teacherSteps.phoneWelcomeTitle': 'Welcome to OverHeard',
-  'teacherSteps.phoneWelcomeBody': 'OverHeard turns what you say into live captions in another language. Here are the 4 things to know.',
+  'teacherSteps.phoneWelcomeBody':
+    'OverHeard turns what you say into live captions in another language. Here are the 4 things to know.',
   'teacherSteps.phoneLanguageTitle': 'Pick a language',
   'teacherSteps.phoneLanguageBody': 'Your words are translated into this language. Tap it to pick another one.',
   'teacherSteps.phoneMicTitle': 'Tap to talk',
@@ -1060,7 +1086,8 @@ export const ENGLISH_UI = {
   'useLectureSpeech.speechServiceUnavailableRetrying': 'Speech service unavailable — retrying…',
 
   // conversation/useTwoWayWorkspace.ts
-  'useTwoWayWorkspace.speechRecognitionDoesnTSupport': 'Speech recognition doesn\'t support {language} in this browser. You can type a message below.',
+  'useTwoWayWorkspace.speechRecognitionDoesnTSupport':
+    "Speech recognition doesn't support {language} in this browser. You can type a message below.",
   'useTwoWayWorkspace.couldNotImportJson': 'Could not import JSON.',
 
   // conversation/useConversationSpeech.ts
@@ -1099,8 +1126,10 @@ export const ENGLISH_UI = {
   // translation/packStorage.ts
   'packStorage.chromeLanguagePacks': 'Chrome language packs',
   'packStorage.englishName': 'English ↔ {name}',
-  'packStorage.description': 'Translation packs Chrome downloaded for “Only on this device” translation. Chrome keeps them for every website and doesn’t tell websites how big they are.',
-  'packStorage.cannotRemove': 'Chrome doesn’t let websites delete these packs, so OverHeard can’t do it for you. To remove them, copy {page} into Chrome’s address bar, press Enter, and click Uninstall next to each language. Chrome downloads a pack again the next time you pick that language with “Only on this device” translation.',
+  'packStorage.description':
+    'Translation packs Chrome downloaded for “Only on this device” translation. Chrome keeps them for every website and doesn’t tell websites how big they are.',
+  'packStorage.cannotRemove':
+    'Chrome doesn’t let websites delete these packs, so OverHeard can’t do it for you. To remove them, copy {page} into Chrome’s address bar, press Enter, and click Uninstall next to each language. Chrome downloads a pack again the next time you pick that language with “Only on this device” translation.',
   'packStorage.sizeHint': 'tens of MB each',
 
   // translation/useLanguagesNeedingOnline.ts
@@ -1108,13 +1137,20 @@ export const ENGLISH_UI = {
   // translation/useLanguagesNeedingOnline.ts
   'needOnline.label.one': '⚠ {names}: needs online translation',
   'needOnline.label.other': '⚠ {names}: need online translation',
-  'needOnline.cantTranslateHere.one': '{names} can’t be translated on this device alone, so it stays untranslated on this screen. Choose On-device first or an online translator to translate it.',
-  'needOnline.cantTranslateHere.other': '{names} can’t be translated on this device alone, so they stay untranslated on this screen. Choose On-device first or an online translator to translate them.',
-  'needOnline.studentsStillTranslate': 'Students in a live room still get these translations on their own devices, online, unless they chose Only on this device.',
-  'needOnline.onlyDeviceCantTranslate.one': '⚠ {names}: “Only on this device” can’t translate this language, so it stays untranslated on this screen.',
-  'needOnline.onlyDeviceCantTranslate.other': '⚠ {names}: “Only on this device” can’t translate these languages, so they stay untranslated on this screen.',
-  'needOnline.onlyDeviceCantTranslateLecture.one': '⚠ {names}: “Only on this device” can’t translate this language, so it stays untranslated on this screen (students in a live room still get it online).',
-  'needOnline.onlyDeviceCantTranslateLecture.other': '⚠ {names}: “Only on this device” can’t translate these languages, so they stay untranslated on this screen (students in a live room still get them online).',
+  'needOnline.cantTranslateHere.one':
+    '{names} can’t be translated on this device alone, so it stays untranslated on this screen. Choose On-device first or an online translator to translate it.',
+  'needOnline.cantTranslateHere.other':
+    '{names} can’t be translated on this device alone, so they stay untranslated on this screen. Choose On-device first or an online translator to translate them.',
+  'needOnline.studentsStillTranslate':
+    'Students in a live room still get these translations on their own devices, online, unless they chose Only on this device.',
+  'needOnline.onlyDeviceCantTranslate.one':
+    '⚠ {names}: “Only on this device” can’t translate this language, so it stays untranslated on this screen.',
+  'needOnline.onlyDeviceCantTranslate.other':
+    '⚠ {names}: “Only on this device” can’t translate these languages, so they stay untranslated on this screen.',
+  'needOnline.onlyDeviceCantTranslateLecture.one':
+    '⚠ {names}: “Only on this device” can’t translate this language, so it stays untranslated on this screen (students in a live room still get it online).',
+  'needOnline.onlyDeviceCantTranslateLecture.other':
+    '⚠ {names}: “Only on this device” can’t translate these languages, so they stay untranslated on this screen (students in a live room still get them online).',
   'needOnline.chooseTranslator': 'Choose On-device first or an online translator.',
   'needOnline.openAllControlsAndChoose': 'Open all controls and choose On-device first or an online translator.',
   'needOnline.openAllControlsToChoose': 'Open all controls to choose another translator.',
@@ -1122,27 +1158,36 @@ export const ENGLISH_UI = {
 
   // translation/bergamot/storage.ts
   'bergamotStorage.title': 'On-device translation models',
-  'bergamotStorage.description': 'Translation models saved on this device so captions can translate here, without sending the text online, where Chrome’s built-in translator can’t (Safari, Firefox, some Chromebooks, and languages like Urdu and Swahili).',
+  'bergamotStorage.description':
+    'Translation models saved on this device so captions can translate here, without sending the text online, where Chrome’s built-in translator can’t (Safari, Firefox, some Chromebooks, and languages like Urdu and Swahili).',
   'bergamotStorage.removeAll': 'delete all on-device translation models',
-  'bergamotStorage.afterRemove': 'Each language will need to download its model again ({size} each) before it can translate on this device. Until then captions use online translation, or stay untranslated with “Only on this device”.',
-  'bergamotStorage.afterRemoveItem': 'This language will need to download its model again before it can translate on this device. Until then its captions use online translation, or stay untranslated with “Only on this device”.',
+  'bergamotStorage.afterRemove':
+    'Each language will need to download its model again ({size} each) before it can translate on this device. Until then captions use online translation, or stay untranslated with “Only on this device”.',
+  'bergamotStorage.afterRemoveItem':
+    'This language will need to download its model again before it can translate on this device. Until then its captions use online translation, or stay untranslated with “Only on this device”.',
   'bergamotStorage.leftovers': 'Unfinished or old translation downloads',
   'bergamotStorage.engine': 'Translation engine (shared by every language except Swahili)',
 
   // tts/voiceStorage.ts
   'voiceStorage.title': 'Downloaded voices',
-  'voiceStorage.description': 'Reader voices saved on this device so read-aloud starts fast and works offline. A deleted voice downloads again the next time it reads aloud (you need to be online).',
+  'voiceStorage.description':
+    'Reader voices saved on this device so read-aloud starts fast and works offline. A deleted voice downloads again the next time it reads aloud (you need to be online).',
   'voiceStorage.removeAll': 'delete all downloaded voices',
-  'voiceStorage.afterRemove': 'Read-aloud will need to download each voice again (about 60–120 MB each) before it can speak, and won’t work offline until you save the voices again.',
-  'voiceStorage.afterRemoveItem': 'Read-aloud will need to download it again before this voice can speak, and it won’t work offline until you save it again.',
+  'voiceStorage.afterRemove':
+    'Read-aloud will need to download each voice again (about 60–120 MB each) before it can speak, and won’t work offline until you save the voices again.',
+  'voiceStorage.afterRemoveItem':
+    'Read-aloud will need to download it again before this voice can speak, and it won’t work offline until you save it again.',
   'voiceStorage.leftovers': 'Unfinished voice downloads',
   'voiceStorage.engine': 'Voice engine (shared by every voice and on-device Swahili translation)',
   'voiceStorage.noLongerOffered': 'Voice no longer offered ({id})',
   'voiceStorage.mmsTitle': 'Downloaded Meta MMS voices',
-  'voiceStorage.mmsDescription': 'Meta MMS reader voices (Swahili, Haitian Creole, Somali, Indonesian, Turkish) saved on this device so read-aloud starts fast and works offline. They use the same voice engine as the voices above. A deleted voice downloads again the next time it reads aloud (you need to be online).',
+  'voiceStorage.mmsDescription':
+    'Meta MMS reader voices (Swahili, Haitian Creole, Somali, Indonesian, Turkish) saved on this device so read-aloud starts fast and works offline. They use the same voice engine as the voices above. A deleted voice downloads again the next time it reads aloud (you need to be online).',
   'voiceStorage.mmsRemoveAll': 'delete all downloaded Meta MMS voices',
-  'voiceStorage.mmsAfterRemove': 'Read-aloud will need to download each Meta MMS voice again ({size} each) before it can speak, and won’t work offline until you save the voices again.',
-  'voiceStorage.mmsAfterRemoveItem': 'Read-aloud will need to download it again ({size}) before this voice can speak, and it won’t work offline until you save it again.',
+  'voiceStorage.mmsAfterRemove':
+    'Read-aloud will need to download each Meta MMS voice again ({size} each) before it can speak, and won’t work offline until you save the voices again.',
+  'voiceStorage.mmsAfterRemoveItem':
+    'Read-aloud will need to download it again ({size}) before this voice can speak, and it won’t work offline until you save it again.',
   'voiceStorage.mmsLeftovers': 'Unfinished Meta MMS voice downloads',
 
   // useOnline

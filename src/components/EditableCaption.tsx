@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ui, uiRich } from '../i18n/ui';
+import { ui } from '../i18n/ui';
 
 /** Font size of the correction box, whatever size the caption itself is shown at. */
 export const EDITOR_FONT_PX = 18;

@@ -261,7 +261,11 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
                 ])}
               </li>
               <li>
-                {uiRich('aboutModal.floatingCaptionsEverywherePopOut', {}, [<B>{null}</B>, <K>{null}</K>, <B>{null}</B>])}
+                {uiRich('aboutModal.floatingCaptionsEverywherePopOut', {}, [
+                  <B>{null}</B>,
+                  <K>{null}</K>,
+                  <B>{null}</B>,
+                ])}
               </li>
               <li>{uiRich('aboutModal.pasteTextTheGoldPaste', {}, [<B>{null}</B>, <B>{null}</B>, <K>{null}</K>])}</li>
               <li>

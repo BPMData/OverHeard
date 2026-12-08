@@ -5,11 +5,7 @@ import { LanguageCode } from '../types';
 import { chromePackSizeHint } from '../translation/packStorage';
 import { useModalDismiss } from './useModalDismiss';
 import { langsParam } from '../app/settings';
-import {
-  fromEnglish,
-  needOnlineText,
-  useLanguagesNeedingOnline,
-} from '../translation/useLanguagesNeedingOnline';
+import { fromEnglish, needOnlineText, useLanguagesNeedingOnline } from '../translation/useLanguagesNeedingOnline';
 import { ui, uiPlural, uiRich } from '../i18n/ui';
 
 interface LanguageModalProps {

@@ -170,10 +170,7 @@ export function FileMenu({
             }
             const raw = typeof file.text === 'function' ? await file.text() : await new Response(file).text();
             const imported = parseRoomJson(raw);
-            if (
-              loadLectureEntries().length > 0 &&
-              !window.confirm(ui('fileMenu.replaceTheSavedLectureWithImported'))
-            ) {
+            if (loadLectureEntries().length > 0 && !window.confirm(ui('fileMenu.replaceTheSavedLectureWithImported'))) {
               return;
             }
             applyImportedLecture(imported);

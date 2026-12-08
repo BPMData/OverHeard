@@ -44,9 +44,9 @@ export function PhoneSheet({
         return;
       }
 
-      const controls = Array.from(panel.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, summary, [tabindex]')).filter(
-        (element) => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length
-      );
+      const controls = Array.from(
+        panel.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, summary, [tabindex]')
+      ).filter((element) => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length);
       const active = document.activeElement;
       const first = controls[0];
       const last = controls[controls.length - 1];

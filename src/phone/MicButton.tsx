@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from 'react';
 import { Mic } from 'lucide-react';
-import { ui, uiRich } from '../i18n/ui';
+import { ui } from '../i18n/ui';
 
 export interface RadialOption {
   id: string;

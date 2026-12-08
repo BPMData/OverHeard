@@ -85,14 +85,20 @@ interface ServerStatus {
 /** A category's name and hint on screen. The report itself keeps protocol.ts's English label. */
 const categoryText = (id: string): { label: string; hint: string } => {
   const text: Record<string, { label: string; hint: string }> = {
-    'mic-captions': { label: ui('problemReportModal.catMicCaptions'), hint: ui('problemReportModal.catMicCaptionsHint') },
+    'mic-captions': {
+      label: ui('problemReportModal.catMicCaptions'),
+      hint: ui('problemReportModal.catMicCaptionsHint'),
+    },
     translation: { label: ui('problemReportModal.catTranslation'), hint: ui('problemReportModal.catTranslationHint') },
     'read-aloud': { label: ui('problemReportModal.catReadAloud'), hint: ui('problemReportModal.catReadAloudHint') },
     'conversation-lecture': {
       label: ui('problemReportModal.catConversationLecture'),
       hint: ui('problemReportModal.catConversationLectureHint'),
     },
-    'student-room': { label: ui('problemReportModal.catStudentRoom'), hint: ui('problemReportModal.catStudentRoomHint') },
+    'student-room': {
+      label: ui('problemReportModal.catStudentRoom'),
+      hint: ui('problemReportModal.catStudentRoomHint'),
+    },
     'popout-display': {
       label: ui('problemReportModal.catPopoutDisplay'),
       hint: ui('problemReportModal.catPopoutDisplayHint'),

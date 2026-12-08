@@ -1,5 +1,5 @@
 import { ArrowDownToLine, X } from 'lucide-react';
-import { ui, uiPlural, uiRich } from '../i18n/ui';
+import { ui, uiPlural } from '../i18n/ui';
 
 interface BringOverOfferProps {
   /** How many caption lines would come over */

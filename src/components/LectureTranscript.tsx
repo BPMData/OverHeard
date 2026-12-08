@@ -159,9 +159,7 @@ export function LectureTranscript({
 
   const narrow = useNarrowScreen();
   const stacked = stackWhenNarrow && narrow && selectedLangs.length > 0;
-  const gridTemplateColumns = stacked
-    ? 'minmax(0, 1fr)'
-    : `repeat(${1 + selectedLangs.length}, minmax(210px, 1fr))`;
+  const gridTemplateColumns = stacked ? 'minmax(0, 1fr)' : `repeat(${1 + selectedLangs.length}, minmax(210px, 1fr))`;
   // Reorders the elements themselves, so reading and Tab order match what is on screen
   const inOrder = (english: ReactNode, translations: ReactNode) =>
     stacked ? (

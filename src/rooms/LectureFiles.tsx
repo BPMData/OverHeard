@@ -88,11 +88,7 @@ export function LectureFiles({
           try {
             if (file.size > MAX_ROOM_FILE_BYTES) throw new Error(ui('fileMenu.roomFileTooLarge'));
             const imported = parseRoomJson(await file.text());
-            if (
-              state.entries.length &&
-              !window.confirm(ui('lectureFiles.replaceThisLectureWithImported'))
-            )
-              return;
+            if (state.entries.length && !window.confirm(ui('lectureFiles.replaceThisLectureWithImported'))) return;
             onImport(imported);
             setError('');
           } catch (error) {
