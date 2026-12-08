@@ -124,8 +124,9 @@ function ManualSend({ report, text, intro }: { report: ProblemReport; text: stri
     <div className="space-y-2.5">
       <p>{intro}</p>
       <p>
-        {ui('problemReportModal.copyOrDownloadTheReport')}{' '}
-        <strong className="font-semibold select-all">{REPORT_INBOX}</strong>.
+        {uiRich('problemReportModal.copyOrDownloadTheReport', { inbox: REPORT_INBOX }, [
+          <strong className="font-semibold select-all">{null}</strong>,
+        ])}
       </p>
       <div className="flex flex-wrap gap-2">
         <button

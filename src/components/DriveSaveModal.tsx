@@ -214,8 +214,10 @@ export const DriveSaveModal: React.FC<DriveSaveModalProps> = ({
           {canUpdateExisting && lastSave && (
             <div className="rounded-[3px] border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/70 dark:bg-indigo-950/30 px-3 py-2.5 space-y-2">
               <div className="text-xs font-medium text-[#0F172A] dark:text-[#F8FAFC]">
-                {ui('driveSaveModal.aSavedCopyNamed')} <span className="font-semibold">{lastSave.name}</span>{' '}
-                {ui('driveSaveModal.alreadyExistsIn')} <span className="font-semibold">{lastSave.folderName}</span>.
+                {uiRich('driveSaveModal.savedCopyExists', { name: lastSave.name, folder: lastSave.folderName }, [
+                  <span className="font-semibold">{null}</span>,
+                  <span className="font-semibold">{null}</span>,
+                ])}
               </div>
               <div className="flex items-center gap-4 text-xs">
                 <label className="inline-flex items-center gap-1.5 cursor-pointer text-[#0F172A] dark:text-[#F8FAFC]">

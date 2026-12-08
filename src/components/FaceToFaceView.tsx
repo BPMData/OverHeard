@@ -211,7 +211,7 @@ export function FaceToFaceView({
           {isTurn ? (
             <>
               {ui('faceToFaceView.listeningToName', { name: name(reader) })}{' '}
-              <span className="f2f-talk-hint">{ui('faceToFaceView.tapWhenDone')}</span>
+              <span className="f2f-talk-hint">· {ui('faceToFaceView.tapWhenDone')}</span>
             </>
           ) : (
             ui('faceToFaceView.nameTapThenTalk', { name: name(reader) })

@@ -242,14 +242,13 @@ export const ENGLISH_UI = {
   'conversationToolbar.simple': 'Simple',
   'conversationToolbar.allControls': 'All controls',
   'conversationToolbar.backToReturnviewnameView': 'Back to {returnViewName} view',
-  'conversationToolbar.backTo': 'Back to',
-  'conversationToolbar.view': 'view',
   'conversationToolbar.howToUseOverheardGuide': 'How to use OverHeard: Guide, FAQ, and Privacy',
   'conversationToolbar.howToUseOverheardGuide2': 'How to use OverHeard: Guide, FAQ, and Privacy Notice',
   'conversationToolbar.help': 'Help',
   'conversationToolbar.guideFaq': 'Guide & FAQ',
   'conversationToolbar.leaveLectureAndGoBack': 'Leave Lecture and go back to {returnViewName} view',
   'conversationToolbar.leaveConversationAndGoBack': 'Leave Conversation and go back to {returnViewName} view',
+  'conversationToolbar.backToView': '<0>Back to </0>{view}<1> view</1>',
 
   // components/DriveLectureActions.tsx
   'driveLectureActions.replaceWhatIsOnScreen':
@@ -282,14 +281,13 @@ export const ENGLISH_UI = {
     'Automatically creates or reuses "{DEFAULT_DRIVE_FOLDER_NAME}" in My Drive when saving.',
   'driveSaveModal.newDriveFolderName': 'New Drive folder name',
   'driveSaveModal.create': 'Create',
-  'driveSaveModal.aSavedCopyNamed': 'A saved copy named',
-  'driveSaveModal.alreadyExistsIn': 'already exists in',
   'driveSaveModal.updateExistingFile': 'Update existing file',
   'driveSaveModal.saveAsNewCopy': 'Save as new copy',
   'driveSaveModal.cancel': 'Cancel',
   'driveSaveModal.saving': 'Saving...',
   'driveSaveModal.updateInDrive': 'Update in Drive',
   'driveSaveModal.saveToDrive': 'Save to Drive',
+  'driveSaveModal.savedCopyExists': 'A saved copy named <0>{name}</0> already exists in <1>{folder}</1>.',
 
   // components/EditableCaption.tsx
   'editableCaption.correctThisEnglishLine': 'Correct this English line',
@@ -314,7 +312,7 @@ export const ENGLISH_UI = {
   'faceToFaceView.switchLiveSpeechToName': 'Switch live speech to {name}',
   'faceToFaceView.switchToName': 'Switch to {name}',
   'faceToFaceView.listeningToName': '🎙 Listening to {name}',
-  'faceToFaceView.tapWhenDone': '· Tap when done',
+  'faceToFaceView.tapWhenDone': 'Tap when done',
   'faceToFaceView.nameTapThenTalk': '{name}: tap, then talk',
   'faceToFaceView.speechRecognitionIsUnavailableIn': 'Speech recognition is unavailable in this browser.',
   'faceToFaceView.speechRecognitionIsUnavailableIn2':
@@ -695,7 +693,7 @@ export const ENGLISH_UI = {
   'phoneCaptions.pause': 'Pause',
   'phoneCaptions.settingsAndMore': 'Settings and more',
   'phoneCaptions.tapTheButtonAndTalk': 'Tap the button and talk.',
-  'phoneCaptions.yourWordsAppearHereIn': 'Your words appear here in',
+  'phoneCaptions.yourWordsAppearHereIn': 'Your words appear here in <0>{language}</0>.',
   'phoneCaptions.startListening': 'Start listening',
   'phoneCaptions.stopListening': 'Stop listening',
   'phoneCaptions.languages': 'Languages',
@@ -739,7 +737,7 @@ export const ENGLISH_UI = {
   'typeLineForm.add': 'Add',
 
   // report/ProblemReportModal.tsx
-  'problemReportModal.copyOrDownloadTheReport': 'Copy or download the report, then email it to',
+  'problemReportModal.copyOrDownloadTheReport': 'Copy or download the report, then email it to <0>{inbox}</0>.',
   'problemReportModal.copyReport': 'Copy report',
   'problemReportModal.downloadReport': 'Download report',
   'problemReportModal.openAnEmail': 'Open an email',
@@ -852,8 +850,6 @@ export const ENGLISH_UI = {
   'teacherRoomControls.closeJoinInfo': 'Close join info',
   'teacherRoomControls.followTheLiveCaptionsIn': 'Follow the live captions in English',
   'teacherRoomControls.followTheLiveCaptionsIn2': 'Follow the live captions in your language',
-  'teacherRoomControls.orOpen': 'or open',
-  'teacherRoomControls.andEnterCode': 'and enter code',
   'teacherRoomControls.dismissUnavailableRoom': 'Dismiss unavailable room',
   'teacherRoomControls.endRoom': 'End room',
   'teacherRoomControls.enterARoomCodeAnd': 'Enter a room code and PIN to open a room for students',
@@ -902,6 +898,7 @@ export const ENGLISH_UI = {
   'teacherRoomControls.createOrRejoinThenStart': 'Create or rejoin a room, then click Start lecture. You can share the join code before you start.',
   'teacherRoomControls.useTheSameRoomCode': 'Use the same room code every day (e.g. murphy-p3) and post its link once; students who open it early wait until you start. Create room reopens a code that is still active when the PIN matches. Export JSON to keep a copy.',
   'teacherRoomControls.howRoomsWork': 'How rooms work',
+  'teacherRoomControls.orOpenAndEnterCode': 'or open <0>{host}</0> and enter code <1>{code}</1>',
 
   // summary/SummaryOffer.tsx
   'summaryOffer.theLectureChangedLinecountLines': 'The lecture changed ({lineCount} lines now).',

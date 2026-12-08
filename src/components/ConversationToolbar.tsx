@@ -12,7 +12,7 @@ import type { useLectureWorkspace } from '../conversation/useLectureWorkspace';
 import type { useTwoWayWorkspace } from '../conversation/useTwoWayWorkspace';
 import type { VoicePreferences } from '../tts/voices';
 import type { ConversationLanguage, LanguageCode } from '../types';
-import { ui } from '../i18n/ui';
+import { ui, uiRich } from '../i18n/ui';
 import { driveSavedMessage } from '../lib/googleDrive';
 
 type Common = {
@@ -345,9 +345,10 @@ export function ConversationToolbar({
           aria-label={ui('conversationToolbar.backToReturnviewnameView', { returnViewName })}
         >
           <span aria-hidden="true">← </span>
-          <span className="oh-wide-xl">{ui('conversationToolbar.backTo')} </span>
-          {returnViewName}
-          <span className="oh-wide-xl"> {ui('conversationToolbar.view')}</span>
+          {uiRich('conversationToolbar.backToView', { view: returnViewName }, [
+            <span className="oh-wide-xl">{null}</span>,
+            <span className="oh-wide-xl">{null}</span>,
+          ])}
         </button>
         <button
           type="button"

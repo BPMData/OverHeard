@@ -204,11 +204,11 @@ export function PhoneCaptions({
           <>
             <p>{ui('phoneCaptions.tapTheButtonAndTalk')}</p>
             <p>
-              {ui('phoneCaptions.yourWordsAppearHereIn')}{' '}
-              <span lang={lang.code} dir={lang.dir}>
-                {lang.nativeName}
-              </span>
-              .
+              {uiRich('phoneCaptions.yourWordsAppearHereIn', { language: lang.nativeName }, [
+                <span lang={lang.code} dir={lang.dir}>
+                  {null}
+                </span>,
+              ])}
             </p>
           </>
         }

@@ -354,8 +354,10 @@ export function TeacherRoomControls({
               </p>
               {!shortBase && (
                 <p className="room-join-card-alt">
-                  {ui('teacherRoomControls.orOpen')} <strong>{window.location.host}</strong>{' '}
-                  {ui('teacherRoomControls.andEnterCode')} <strong>{joinCode}</strong>
+                  {uiRich('teacherRoomControls.orOpenAndEnterCode', { host: window.location.host, code: joinCode }, [
+                    <strong>{null}</strong>,
+                    <strong>{null}</strong>,
+                  ])}
                 </p>
               )}
             </div>
