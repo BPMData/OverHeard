@@ -2,7 +2,7 @@ import React from 'react';
 import { Download, MousePointerClick } from 'lucide-react';
 import { formatElapsed, packLabel } from '../packProgress';
 import { PACK_NEEDS_CLICK, startWaitingPack, waitingPackSize } from '../onDevice';
-import { ui, uiRich } from '../i18n/ui';
+import { ui, uiPlural, uiRich } from '../i18n/ui';
 
 interface Props {
   /**
@@ -31,9 +31,7 @@ export const PackProgressPanel: React.FC<Props> = ({ progress, startedAt }) => {
           <div className="flex items-center gap-1.5 font-semibold">
             <MousePointerClick className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>
-              {waiting.length === 1
-                ? ui('packProgressPanel.n1LanguagePackIsWaiting')
-                : ui('packProgressPanel.lengthLanguagePacksAreWaiting', { length: waiting.length })}
+              {uiPlural('packProgressPanel.packsWaiting', waiting.length)}
             </span>
           </div>
           <div>

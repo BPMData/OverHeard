@@ -11,7 +11,7 @@ import {
 } from './roomHistory';
 import type { LectureState, RoomAlias } from './protocol';
 import { displayRoomUrl, loadShortLinkBase, studentRoomUrl } from './roomLink';
-import { OFFLINE_TITLE, useOnline } from '../app/useOnline';
+import { offlineTitle, useOnline } from '../app/useOnline';
 import { InfoPopover } from '../components/DropdownMenu';
 import { limitLabel, StudentLinks } from './StudentLinks';
 import { ui, uiRich } from '../i18n/ui';
@@ -374,7 +374,7 @@ export function TeacherRoomControls({
               className={`conversation-start oh-beckon${setupMode === 'create' ? ' is-open' : ''}`}
               aria-expanded={setupMode === 'create'}
               disabled={busy || !online}
-              title={online ? ui('teacherRoomControls.enterARoomCodeAnd') : OFFLINE_TITLE}
+              title={online ? ui('teacherRoomControls.enterARoomCodeAnd') : offlineTitle()}
               onClick={() => openSetup('create')}
             >
               {busy && setupMode !== 'rejoin'
@@ -386,7 +386,7 @@ export function TeacherRoomControls({
               className={setupMode === 'rejoin' ? 'is-open' : undefined}
               aria-expanded={setupMode === 'rejoin'}
               disabled={busy || !online}
-              title={online ? ui('teacherRoomControls.reopenARoomYouCreated') : OFFLINE_TITLE}
+              title={online ? ui('teacherRoomControls.reopenARoomYouCreated') : offlineTitle()}
               onClick={() => openSetup('rejoin')}
             >
               {ui('teacherRoomControls.rejoinRoom')}

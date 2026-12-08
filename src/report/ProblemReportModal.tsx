@@ -82,6 +82,25 @@ interface ServerStatus {
   appVersion: string;
 }
 
+/** A category's name and hint on screen. The report itself keeps protocol.ts's English label. */
+const categoryText = (id: string): { label: string; hint: string } => {
+  const text: Record<string, { label: string; hint: string }> = {
+    'mic-captions': { label: ui('problemReportModal.catMicCaptions'), hint: ui('problemReportModal.catMicCaptionsHint') },
+    translation: { label: ui('problemReportModal.catTranslation'), hint: ui('problemReportModal.catTranslationHint') },
+    'read-aloud': { label: ui('problemReportModal.catReadAloud'), hint: ui('problemReportModal.catReadAloudHint') },
+    'conversation-lecture': {
+      label: ui('problemReportModal.catConversationLecture'),
+      hint: ui('problemReportModal.catConversationLectureHint'),
+    },
+    'student-room': { label: ui('problemReportModal.catStudentRoom'), hint: ui('problemReportModal.catStudentRoomHint') },
+    'popout-display': {
+      label: ui('problemReportModal.catPopoutDisplay'),
+      hint: ui('problemReportModal.catPopoutDisplayHint'),
+    },
+    other: { label: ui('problemReportModal.catOther'), hint: ui('problemReportModal.catOtherHint') },
+  };
+  return text[id] ?? text.other;
+};
 const stepTitle = (step: Exclude<Step, 'result'>): string =>
   ({
     category: ui('problemReportModal.whatWentWrong'),
@@ -297,8 +316,8 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
               className="mt-1 accent-[#5843A5]"
             />
             <span>
-              <span className="block font-semibold text-slate-900 dark:text-[#F8FAFC]">{c.label}</span>
-              <span className="block text-xs text-slate-600 dark:text-[#94A3B8]">{c.hint}</span>
+              <span className="block font-semibold text-slate-900 dark:text-[#F8FAFC]">{categoryText(c.id).label}</span>
+              <span className="block text-xs text-slate-600 dark:text-[#94A3B8]">{categoryText(c.id).hint}</span>
             </span>
           </label>
         ))}

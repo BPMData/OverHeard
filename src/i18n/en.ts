@@ -33,12 +33,11 @@ export const ENGLISH_UI = {
   'captionColors.correctedAfterItWasSpoken': 'Corrected after it was spoken',
 
   // captions/BringOverOffer.tsx
-  'bringOverOffer.n1Line': '1 line',
-  'bringOverOffer.countLines': '{count} lines',
   'bringOverOffer.bringOverWhatYouSaid': 'Bring over what you said',
-  'bringOverOffer.youSaidLinesBeforeSwitching': 'You said {lines} before switching to Lecture.',
   'bringOverOffer.bringOverWhatISaid': 'Bring over what I said',
   'bringOverOffer.noThanks': 'No thanks',
+  'bringOverOffer.youSaidLines.one': 'You said {count} line before switching to Lecture.',
+  'bringOverOffer.youSaidLines.other': 'You said {count} lines before switching to Lecture.',
 
   // captions/ColumnsView.tsx
   'columnsView.englishCaptions': 'English Captions',
@@ -417,8 +416,6 @@ export const ENGLISH_UI = {
   'lectureView.readLiveShort': 'Live',
 
   // components/PackProgressPanel.tsx
-  'packProgressPanel.n1LanguagePackIsWaiting': '1 language pack is waiting for you',
-  'packProgressPanel.lengthLanguagePacksAreWaiting': '{length} language packs are waiting for you',
   'packProgressPanel.theseLanguagesCanTranslateOn':
     'These languages can translate on this device after a one-time download. Click each one to download it; until then its captions stay untranslated or use online translation.',
   'packProgressPanel.chromeStartsOnlyOneDownload':
@@ -430,6 +427,8 @@ export const ENGLISH_UI = {
   'packProgressPanel.downloadPack': 'Download {packLabel}',
   'packProgressPanel.downloadPackSize': 'Download {packLabel} ({size})',
   'packProgressPanel.downloadPackNoteSize': 'Download {packLabel} ({note}, {size})',
+  'packProgressPanel.packsWaiting.one': '{count} language pack is waiting for you',
+  'packProgressPanel.packsWaiting.other': '{count} language packs are waiting for you',
 
   // components/PipSubtitlePortal.tsx
   'pipSubtitlePortal.translating': 'Translating…',
@@ -791,6 +790,20 @@ export const ENGLISH_UI = {
   'problemReportModal.couldntCopyUseDownload': 'Couldn’t copy here. Use Download instead.',
   'problemReportModal.somethingNotWorking': 'Something not working?',
   'problemReportModal.somethingNotWorkingStep': 'Something not working? Step {step} of {total}',
+  'problemReportModal.catMicCaptions': 'Microphone or captions',
+  'problemReportModal.catMicCaptionsHint': 'Listening won’t start, stops, or captions are wrong or missing.',
+  'problemReportModal.catTranslation': 'Translation',
+  'problemReportModal.catTranslationHint': 'A language doesn’t translate, is slow, or says it needs the internet.',
+  'problemReportModal.catReadAloud': 'Read-aloud voices',
+  'problemReportModal.catReadAloudHint': 'A voice won’t download, play, or sounds wrong.',
+  'problemReportModal.catConversationLecture': 'Conversation or Lecture',
+  'problemReportModal.catConversationLectureHint': 'Speaker switching, the lecture transcript, or saving it.',
+  'problemReportModal.catStudentRoom': 'Student rooms',
+  'problemReportModal.catStudentRoomHint': 'Students can’t join, or captions don’t reach their devices.',
+  'problemReportModal.catPopoutDisplay': 'Pop-out or display',
+  'problemReportModal.catPopoutDisplayHint': 'The floating caption window, text size, or dark mode.',
+  'problemReportModal.catOther': 'Something else',
+  'problemReportModal.catOtherHint': 'Anything that doesn’t fit above.',
 
   // rooms/LectureFiles.tsx
   'lectureFiles.importJson': 'Import JSON',
@@ -1127,4 +1140,18 @@ export const ENGLISH_UI = {
   'voiceStorage.mmsAfterRemove': 'Read-aloud will need to download each Meta MMS voice again ({size} each) before it can speak, and won’t work offline until you save the voices again.',
   'voiceStorage.mmsAfterRemoveItem': 'Read-aloud will need to download it again ({size}) before this voice can speak, and it won’t work offline until you save it again.',
   'voiceStorage.mmsLeftovers': 'Unfinished Meta MMS voice downloads',
+
+  // useOnline
+  'useOnline.needsInternet': 'Needs an internet connection',
+
+  // summaryApi
+  'summaryApi.notConfigured': 'Summaries aren’t set up on this OverHeard server yet.',
+  'summaryApi.tooShort': 'A summary needs a lecture of at least {lines} lines.',
+  'summaryApi.tooLong': 'This lecture is too long to summarize in one go.',
+  'summaryApi.invalid': 'Couldn’t make the summary: the server didn’t accept the transcript.',
+  'summaryApi.rateLimited': 'Too many summaries were asked for in the last few minutes. Try again in a minute.',
+  'summaryApi.dailyLimit': 'OverHeard has made all the summaries it can today. Try again tomorrow.',
+  'summaryApi.noLesson': 'The AI didn’t find a lesson to summarize in this transcript.',
+  'summaryApi.failed': 'Couldn’t make the summary just now. Try again in a moment.',
+  'summaryApi.offline': 'You’re offline. Summaries need the internet.',
 };

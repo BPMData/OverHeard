@@ -1,5 +1,5 @@
 import { LANGUAGE_MAP } from '../constants';
-import { OFFLINE_TITLE } from '../app/useOnline';
+import { offlineTitle } from '../app/useOnline';
 import { TwoWayReadAloud, TwoWaySettings } from './TwoWayView';
 import { OpenJsonFromDriveButton, SaveJsonToDriveControl } from './DriveLectureActions';
 import { exportFileName } from '../lib/exportFileName';
@@ -175,7 +175,7 @@ export function ConversationToolbar({
               aria-expanded={shareSetupOpen}
               aria-controls={roomControlsId}
               disabled={!online}
-              title={online ? undefined : OFFLINE_TITLE}
+              title={online ? undefined : offlineTitle()}
               className="conversation-room-btn oh-beckon"
               data-tour="create-room"
               onClick={toggleRoomSetup}

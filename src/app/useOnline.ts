@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { ui } from '../i18n/ui';
 
 const subscribe = (onChange: () => void) => {
   window.addEventListener('online', onChange);
@@ -18,4 +19,5 @@ export function useOnline(): boolean {
   );
 }
 
-export const OFFLINE_TITLE = 'Needs an internet connection';
+/** Tooltip on a control that needs the internet */
+export const offlineTitle = () => ui('useOnline.needsInternet');

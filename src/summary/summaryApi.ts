@@ -5,6 +5,7 @@ import {
   type SummaryStatusResponse,
   type SummarySuccessResponse,
 } from './protocol';
+import { ui } from '../i18n/ui';
 
 let status: Promise<boolean> | null = null;
 
@@ -26,21 +27,33 @@ export function resetSummaryStatus() {
   status = null;
 }
 
-const MESSAGES: Record<SummaryFailureReason, string> = {
-  'not-configured': 'Summaries aren’t set up on this OverHeard server yet.',
-  'too-short': `A summary needs a lecture of at least ${MIN_SUMMARY_LINES} lines.`,
-  'too-long': 'This lecture is too long to summarize in one go.',
-  invalid: 'Couldn’t make the summary: the server didn’t accept the transcript.',
-  'rate-limited': 'Too many summaries were asked for in the last few minutes. Try again in a minute.',
-  'daily-limit': 'OverHeard has made all the summaries it can today. Try again tomorrow.',
-  'no-lesson': 'The AI didn’t find a lesson to summarize in this transcript.',
-  failed: 'Couldn’t make the summary just now. Try again in a moment.',
-};
+const REASONS: readonly SummaryFailureReason[] = [
+  'not-configured',
+  'too-short',
+  'too-long',
+  'invalid',
+  'rate-limited',
+  'daily-limit',
+  'no-lesson',
+  'failed',
+];
+
+const message = (reason: SummaryFailureReason): string =>
+  ({
+    'not-configured': ui('summaryApi.notConfigured'),
+    'too-short': ui('summaryApi.tooShort', { lines: MIN_SUMMARY_LINES }),
+    'too-long': ui('summaryApi.tooLong'),
+    invalid: ui('summaryApi.invalid'),
+    'rate-limited': ui('summaryApi.rateLimited'),
+    'daily-limit': ui('summaryApi.dailyLimit'),
+    'no-lesson': ui('summaryApi.noLesson'),
+    failed: ui('summaryApi.failed'),
+  })[reason];
 
 export class SummaryError extends Error {
   readonly reason: SummaryFailureReason | 'offline';
   constructor(reason: SummaryFailureReason | 'offline') {
-    super(reason === 'offline' ? 'You’re offline. Summaries need the internet.' : MESSAGES[reason]);
+    super(reason === 'offline' ? ui('summaryApi.offline') : message(reason));
     this.reason = reason;
   }
 }
@@ -63,6 +76,6 @@ export async function requestSummary(lines: string[]): Promise<string> {
   if (response.ok && data?.ok === true && typeof data.english === 'string' && data.english.trim()) {
     return data.english;
   }
-  const reason = data && data.ok === false && data.reason in MESSAGES ? data.reason : 'failed';
+  const reason = data && data.ok === false && REASONS.includes(data.reason) ? data.reason : 'failed';
   throw new SummaryError(reason);
 }

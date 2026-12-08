@@ -22,7 +22,7 @@ import {
   type SaveLectureToDriveResult,
 } from '../lib/googleDrive';
 import { DriveSaveModal } from './DriveSaveModal';
-import { OFFLINE_TITLE, useOnline } from '../app/useOnline';
+import { offlineTitle, useOnline } from '../app/useOnline';
 import { ui } from '../i18n/ui';
 
 type ParsedLecture = ReturnType<typeof parseRoomJson>;
@@ -89,7 +89,7 @@ export function OpenJsonFromDriveButton<T>({
       onClick={() => void handleClick()}
       disabled={busy || !online}
       className={className}
-      title={online ? title : OFFLINE_TITLE}
+      title={online ? title : offlineTitle()}
     >
       <CloudDownload className={iconClassName ?? 'w-3.5 h-3.5'} aria-hidden="true" />
       <span>{busy ? busyLabel : label}</span>
@@ -289,7 +289,7 @@ export const SaveJsonToDriveControl: React.FC<SaveJsonToDriveControlProps> = ({
         }}
         disabled={openingAuth || !canSave || !online}
         className={className}
-        title={online ? title : OFFLINE_TITLE}
+        title={online ? title : offlineTitle()}
       >
         <Cloud className={iconClassName ?? 'w-3.5 h-3.5'} aria-hidden="true" />
         <span>{openingAuth ? ui('driveLectureActions.connecting') : label}</span>

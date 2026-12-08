@@ -1,5 +1,5 @@
 import { ArrowDownToLine, X } from 'lucide-react';
-import { ui, uiRich } from '../i18n/ui';
+import { ui, uiPlural, uiRich } from '../i18n/ui';
 
 interface BringOverOfferProps {
   /** How many caption lines would come over */
@@ -12,7 +12,6 @@ interface BringOverOfferProps {
 
 /** One-time offer, on switching to Lecture, to copy what was said in Columns or Subtitle view */
 export function BringOverOffer({ count, onBringOver, onDismiss, phone }: BringOverOfferProps) {
-  const lines = count === 1 ? ui('bringOverOffer.n1Line') : ui('bringOverOffer.countLines', { count });
   return (
     <div
       role="region"
@@ -20,7 +19,7 @@ export function BringOverOffer({ count, onBringOver, onDismiss, phone }: BringOv
       className={`fixed left-1/2 -translate-x-1/2 ${phone ? 'bottom-[calc(env(safe-area-inset-bottom)+9rem)]' : 'bottom-6'} z-[55] w-[calc(100%-2rem)] max-w-md rounded-[4px] border border-[#443180] dark:border-[#6D56C6] bg-white dark:bg-[#111827] text-[#0F172A] dark:text-[#F8FAFC] shadow-lg px-3 py-2.5 flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-2`}
     >
       <p className="w-full sm:w-auto sm:flex-1 text-sm leading-snug">
-        {uiRich('bringOverOffer.youSaidLinesBeforeSwitching', { lines })}
+        {uiPlural('bringOverOffer.youSaidLines', count)}
       </p>
       <button
         type="button"

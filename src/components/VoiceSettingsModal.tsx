@@ -3,7 +3,7 @@ import { useModalDismiss } from './useModalDismiss';
 import { CheckCircle2, CloudDownload, Settings, ShieldCheck, Square, Volume2, X } from 'lucide-react';
 import { piperClient, type PlaybackHandle, type SpeechClient } from '../tts/piperClient';
 import { VoiceSelect } from '../tts/VoiceSelect';
-import { OFFLINE_TITLE, useOnline } from '../app/useOnline';
+import { offlineTitle, useOnline } from '../app/useOnline';
 import { StorageManager } from './StorageManager';
 import { openProblemReport } from '../report/ProblemReportModal';
 import { notifyStorageChanged, type StorageCategory } from '../storage/registry';
@@ -311,7 +311,7 @@ export const VoiceSettingsModal: React.FC<VoiceSettingsModalProps> = ({
                             aria-label={ui('voiceSettingsModal.saveLanguageVoiceForOffline', { language: name })}
                             onClick={() => void saveForOffline(code, selectedVoiceId)}
                             disabled={savingVoice !== null || !online}
-                            title={online ? ui('voiceSettingsModal.downloadThisVoiceNowSo') : OFFLINE_TITLE}
+                            title={online ? ui('voiceSettingsModal.downloadThisVoiceNowSo') : offlineTitle()}
                             className={`oh-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-xs font-semibold border transition-colors disabled:opacity-60 ${
                               darkMode
                                 ? 'border-[#2B3952] bg-[#162033] hover:bg-slate-800 text-[#F8FAFC]'
