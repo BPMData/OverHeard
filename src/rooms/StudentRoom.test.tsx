@@ -18,6 +18,7 @@ vi.mock('../onDevice', () => ({
   startWaitingPack: vi.fn(),
   waitingPackSize: vi.fn(() => ({ size: '34 MB' })),
   isOnDeviceTranslationSupported: vi.fn(() => true),
+  hasChromeTranslator: vi.fn(() => true),
   hasOnDeviceWorked: vi.fn(() => false),
   onOnDeviceWorkedChange: vi.fn(() => () => {}),
 }));
