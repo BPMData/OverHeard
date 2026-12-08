@@ -171,7 +171,7 @@ export function MicButton({ listening, disabled, onToggle, options, startLabel, 
         <Mic size={34} aria-hidden="true" />
       </button>
       <span className="oh-mic-hint" aria-hidden="true">
-        {uiRich('micButton.valueHoldForModes', { value: listening ? 'Tap to stop' : 'Tap to start' })}
+        {listening ? ui('micButton.tapToStopHoldForModes') : ui('micButton.tapToStartHoldForModes')}
       </span>
     </div>
   );

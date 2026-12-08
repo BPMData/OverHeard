@@ -13,7 +13,7 @@ import type { LectureState, RoomAlias } from './protocol';
 import { displayRoomUrl, loadShortLinkBase, studentRoomUrl } from './roomLink';
 import { OFFLINE_TITLE, useOnline } from '../app/useOnline';
 import { InfoPopover } from '../components/DropdownMenu';
-import { LIMIT_LABELS, StudentLinks } from './StudentLinks';
+import { limitLabel, StudentLinks } from './StudentLinks';
 import { ui, uiRich } from '../i18n/ui';
 
 const STATUS_RANK: Record<RoomLiveStatus, number> = {
@@ -344,7 +344,7 @@ export function TeacherRoomControls({
                 {joinLimit === 'english-only'
                   ? ui('teacherRoomControls.followTheLiveCaptionsIn')
                   : ui('teacherRoomControls.followTheLiveCaptionsIn2')}
-                {joinLimit && joinLimit !== 'full' && ` · ${LIMIT_LABELS[joinLimit]}`}
+                {joinLimit && joinLimit !== 'full' && ` · ${limitLabel(joinLimit)}`}
               </p>
               <p className="room-join-card-url">
                 {/* Break only after the host, never inside the room code */}
@@ -600,15 +600,14 @@ export function TeacherRoomControls({
       {!room && !online && <small>{ui('teacherRoomControls.youreOfflineRoomsNeedAn')}</small>}
       {!room && online && (
         <InfoPopover label={ui('teacherRoomControls.howRoomsWork')}>
-          {uiRich('teacherRoomControls.valueUseTheSameRoom', {
-            value: guideSetup && (
-              <>
-                Create or rejoin a room, then click Start lecture. You can share the join code before you start.
-                <br />
-                <br />
-              </>
-            ),
-          })}
+          {guideSetup && (
+            <>
+              {ui('teacherRoomControls.createOrRejoinThenStart')}
+              <br />
+              <br />
+            </>
+          )}
+          {ui('teacherRoomControls.useTheSameRoomCode')}
         </InfoPopover>
       )}
     </div>

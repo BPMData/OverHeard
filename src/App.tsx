@@ -49,7 +49,7 @@ import type { LectureSummary } from './summary/protocol';
 import { onPastePageRequest } from './paste/PasteTextButton';
 import { GuidedTour, type TourStep } from './tour/GuidedTour';
 import { useTour } from './tour/useTour';
-import { PHONE_TEACHER_TOUR_STEPS, TEACHER_TOUR_STEPS, type TeacherTourView } from './tour/teacherSteps';
+import { phoneTeacherTourSteps, teacherTourSteps, type TeacherTourView } from './tour/teacherSteps';
 import { TourReplayButton } from './tour/TourReplayButton';
 import { driveSavedMessage } from './lib/googleDrive';
 
@@ -564,7 +564,7 @@ export default function App() {
       <GuidedTour
         key={tour.run}
         open={tour.open}
-        steps={phone ? PHONE_TEACHER_TOUR_STEPS : TEACHER_TOUR_STEPS}
+        steps={phone ? phoneTeacherTourSteps() : teacherTourSteps()}
         onShowStep={onTourStep}
         onClose={closeTour}
         isDark={isDark}

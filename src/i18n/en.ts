@@ -410,6 +410,11 @@ export const ENGLISH_UI = {
   'lectureView.openInDrive': 'Open in Drive',
   'lectureView.dismiss': 'Dismiss',
   'lectureView.speechRecognitionIsUnavailableYou': 'Speech recognition is unavailable. You can type a line below.',
+  'lectureView.readOff': 'Off',
+  'lectureView.readAfterIFinish': 'After I finish speaking',
+  'lectureView.readWhileITalk': 'While I talk (headphones)',
+  'lectureView.readAfterShort': 'After',
+  'lectureView.readLiveShort': 'Live',
 
   // components/PackProgressPanel.tsx
   'packProgressPanel.n1LanguagePackIsWaiting': '1 language pack is waiting for you',
@@ -502,8 +507,10 @@ export const ENGLISH_UI = {
   'twoWayView.moveToTheOtherSpeaker': 'Move to the other speaker',
   'twoWayView.translating': 'Translating…',
   'twoWayView.translationUnavailable': 'translation unavailable',
-  'twoWayView.eachMessageUsesTheCurrent':
-    'Each message uses the current speaker’s name. {value} Use ⇄ to move a message to the other speaker.',
+  'twoWayView.eachMessageUsesTheCurrent': 'Each message uses the current speaker’s name.',
+  'twoWayView.tapNextSpeakerOrSpace': 'Tap Next speaker (or press Space) to pass the turn.',
+  'twoWayView.pauseOrTapNextSpeaker': 'Pause or tap Next speaker to pass the turn.',
+  'twoWayView.useArrowsToMove': 'Use ⇄ to move a message to the other speaker.',
   'twoWayView.openInDrive': 'Open in Drive',
   'twoWayView.dismiss': 'Dismiss',
   'twoWayView.speechRecognitionIsUnavailableYou': 'Speech recognition is unavailable. You can type messages below.',
@@ -518,7 +525,7 @@ export const ENGLISH_UI = {
   'twoWayView.conversationStopped': 'Conversation stopped',
   'twoWayView.pause': 'Pause',
   'twoWayView.start': 'Start',
-  'twoWayView.nextSpeakerNameValue': 'Next speaker · {name}{value}',
+  'twoWayView.nextSpeakerName': 'Next speaker · {name}',
   'twoWayView.faceToFace': 'Face to face',
   'twoWayView.forTwoPeopleSittingAcross':
     'For two people sitting across the device from each other: the far half turns upside down',
@@ -653,7 +660,8 @@ export const ENGLISH_UI = {
   // phone/MicButton.tsx
   'micButton.modes': 'Modes',
   'micButton.valuePressAndHoldFor': '{value}. Press and hold for modes',
-  'micButton.valueHoldForModes': '{value} · hold for modes',
+  'micButton.tapToStopHoldForModes': 'Tap to stop · hold for modes',
+  'micButton.tapToStartHoldForModes': 'Tap to start · hold for modes',
 
   // phone/PhoneCaptions.tsx
   'phoneCaptions.captions': 'Captions',
@@ -730,7 +738,7 @@ export const ENGLISH_UI = {
   'problemReportModal.yourEmailIfYouWant': 'Your email, if you want to hear when it’s fixed (optional)',
   'problemReportModal.publicOnGithubAnyoneCan': 'Public on GitHub: anyone can see this',
   'problemReportModal.title': 'Title',
-  'problemReportModal.whatHappened': 'What happened',
+  'problemReportModal.whatHappened': 'What happened?',
   'problemReportModal.notGiven': 'Not given.',
   'problemReportModal.howToMakeItHappen': 'How to make it happen again',
   'problemReportModal.diagnostics': 'Diagnostics',
@@ -755,8 +763,13 @@ export const ENGLISH_UI = {
   'problemReportModal.close': 'Close',
   'problemReportModal.reportSent': 'Report sent',
   'problemReportModal.sendItAnotherWay': 'Send it another way',
-  'problemReportModal.somethingNotWorkingValue': 'Something not working?{value}',
   'problemReportModal.closeProblemReport': 'Close problem report',
+  'problemReportModal.anythingPrivateToAdd': 'Anything private to add?',
+  'problemReportModal.checkBeforeSending': 'Check before sending',
+  'problemReportModal.copiedPasteIntoEmail': 'Copied. Paste it into an email.',
+  'problemReportModal.couldntCopyUseDownload': 'Couldn’t copy here. Use Download instead.',
+  'problemReportModal.somethingNotWorking': 'Something not working?',
+  'problemReportModal.somethingNotWorkingStep': 'Something not working? Step {step} of {total}',
 
   // rooms/LectureFiles.tsx
   'lectureFiles.importJson': 'Import JSON',
@@ -791,6 +804,12 @@ export const ENGLISH_UI = {
   'studentLinks.newLinkCode': 'New link code',
   'studentLinks.newStudentLinkCode': 'New student link code',
   'studentLinks.addAStudentLink': 'Add a student link',
+  'studentLinks.levelFull': 'Full audio and text translations',
+  'studentLinks.levelListenEnglish': 'English audio with text translations',
+  'studentLinks.levelEnglishOnly': 'English only; no translations',
+  'studentLinks.levelFullHint': 'Captions in their language, read aloud in their language',
+  'studentLinks.levelListenEnglishHint': 'Captions in their language, but read aloud only in English',
+  'studentLinks.levelEnglishOnlyHint': 'English captions and English audio; no translation',
 
   // rooms/TeacherRoomControls.tsx
   'teacherRoomControls.live': 'Live',
@@ -856,17 +875,18 @@ export const ENGLISH_UI = {
   'teacherRoomControls.retry': 'Retry',
   'teacherRoomControls.youreOfflineRoomsNeedAn':
     'You’re offline. Rooms need an internet connection; you can still start the lecture on this device.',
-  'teacherRoomControls.valueUseTheSameRoom':
-    '{value}Use the same room code every day (e.g. murphy-p3) and post its link once; students who open it early wait until you start. Create room reopens a code that is still active when the PIN matches. Export JSON to keep a copy.',
+  'teacherRoomControls.createOrRejoinThenStart': 'Create or rejoin a room, then click Start lecture. You can share the join code before you start.',
+  'teacherRoomControls.useTheSameRoomCode': 'Use the same room code every day (e.g. murphy-p3) and post its link once; students who open it early wait until you start. Create room reopens a code that is still active when the PIN matches. Export JSON to keep a copy.',
   'teacherRoomControls.howRoomsWork': 'How rooms work',
 
   // summary/SummaryOffer.tsx
   'summaryOffer.theLectureChangedLinecountLines': 'The lecture changed ({lineCount} lines now).',
   'summaryOffer.thisLectureHasLinecountLines': 'This lecture has {lineCount} lines.',
-  'summaryOffer.startValueToGoogleDrive': '{start} {value} to Google Drive?',
+  'summaryOffer.updateSummaryAndSave': 'Update the summary and save it to Google Drive?',
+  'summaryOffer.addSummaryAndSave': 'Add a summary at the top and save it to Google Drive?',
   'summaryOffer.makeItsSummaryAgain': 'Make its summary again?',
   'summaryOffer.addASummaryAtThe': 'Add a summary at the top for students?',
-  'summaryOffer.startSaveItToGoogle': '{start} Save it to Google Drive?',
+  'summaryOffer.saveItToGoogleDrive': 'Save it to Google Drive?',
   'summaryOffer.updateAndSave': 'Update and save',
   'summaryOffer.summarizeAndSave': 'Summarize and save',
   'summaryOffer.makeItAgain': 'Make it again',
@@ -880,12 +900,50 @@ export const ENGLISH_UI = {
 
   // tour/GuidedTour.tsx
   'guidedTour.stepStepOfTotal': 'Step {step} of {total}',
+  'guidedTour.next': 'Next',
+  'guidedTour.back': 'Back',
+  'guidedTour.done': 'Done',
+  'guidedTour.skipTour': 'Skip tour',
+  'guidedTour.overheardTour': 'OverHeard tour',
 
   // tour/TourReplayButton.tsx
   'tourReplayButton.replayTour': 'Replay tour',
   'tourReplayButton.aShortWalkThroughThe': 'A short walk through the main buttons, like on your first visit.',
 
   // tour/teacherSteps.tsx
+  'teacherSteps.welcomeTitle': 'Welcome to OverHeard',
+  'teacherSteps.listenTitle': 'Start listening',
+  'teacherSteps.listenBody': 'Click this, or press the Space bar, and talk. Your words appear in English with the translations beside them.',
+  'teacherSteps.languagesTitle': 'Pick languages',
+  'teacherSteps.languagesBody': 'Choose up to 3 languages to translate into. Columns can also show English only.',
+  'teacherSteps.viewsTitle': 'Three ways to show captions',
+  'teacherSteps.popOutTitle': 'Pop out captions',
+  'teacherSteps.popOutBody': 'Opens a small caption window that stays on top of your slides, PDFs and other apps.',
+  'teacherSteps.pasteTitle': 'Paste text',
+  'teacherSteps.pasteBody': 'Paste a reading or the directions for an assignment. You get the translation beside it, ready to read aloud or copy.',
+  'teacherSteps.fileTitle': 'Save and open',
+  'teacherSteps.fileBody': 'Export or import a transcript as a JSON file, or save it to and open it from Google Drive. No account is needed for JSON files.',
+  'teacherSteps.lectureTitle': 'Lecture',
+  'teacherSteps.lectureBody': 'Lecture keeps a timestamped transcript of the whole lesson. Start lecture begins listening. Click a line to fix a misheard word.',
+  'teacherSteps.studentRoomTitle': 'Student room',
+  'teacherSteps.lectureFileTitle': 'After class',
+  'teacherSteps.lectureFileBody': 'When a long lecture ends, OverHeard offers to add a short AI summary at the top and save it to Drive. Students can open that file later from their link.',
+  'teacherSteps.conversationTitle': 'Conversation',
+  'teacherSteps.conversationBody': 'For a 1-on-1 talk, like a parent meeting: each person speaks their own language and reads the other’s words translated.',
+  'teacherSteps.faceToFaceTitle': 'Face to face',
+  'teacherSteps.faceToFaceBody': 'Tablet flat on the table between you? This turns the far half upside down so each person reads their own side.',
+  'teacherSteps.helpTitle': 'Help is always here',
+  'teacherSteps.helpBody': 'This button opens the full guide. Replay this tour anytime from the guide or from Settings.',
+  'teacherSteps.phoneWelcomeTitle': 'Welcome to OverHeard',
+  'teacherSteps.phoneWelcomeBody': 'OverHeard turns what you say into live captions in another language. Here are the 4 things to know.',
+  'teacherSteps.phoneLanguageTitle': 'Pick a language',
+  'teacherSteps.phoneLanguageBody': 'Your words are translated into this language. Tap it to pick another one.',
+  'teacherSteps.phoneMicTitle': 'Tap to talk',
+  'teacherSteps.phoneMicBody': 'Tap the big button to start or stop. Press and hold it to switch to Lecture or Convo.',
+  'teacherSteps.phonePasteTitle': 'Paste text',
+  'teacherSteps.phonePasteBody': 'Paste any text to translate it and read it aloud.',
+  'teacherSteps.phoneSettingsTitle': 'Settings and more',
+  'teacherSteps.phoneSettingsBody': 'Text size, dark mode, saving, help, and Replay tour are all in here.',
   'teacherSteps.overheardTurnsWhatYouSay':
     'OverHeard turns what you say into live captions, translated for your students.',
   'teacherSteps.thisShortTourPointsOut': 'This short tour points out the main buttons. Nothing changes while it runs.',

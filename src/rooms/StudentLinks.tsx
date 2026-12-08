@@ -14,16 +14,18 @@ export const MAX_PANEL_LINKS = 3;
 export const LIMIT_ORDER: readonly StudentLimit[] = ['full', 'listen-english', 'english-only'];
 
 /** Teacher-facing names for what a student link allows */
-export const LIMIT_LABELS: Record<StudentLimit, string> = {
-  full: 'Full audio and text translations',
-  'listen-english': 'English audio with text translations',
-  'english-only': 'English only; no translations',
-};
-const LIMIT_HINTS: Record<StudentLimit, string> = {
-  full: 'Captions in their language, read aloud in their language',
-  'listen-english': 'Captions in their language, but read aloud only in English',
-  'english-only': 'English captions and English audio; no translation',
-};
+export const limitLabel = (limit: StudentLimit): string =>
+  ({
+    full: ui('studentLinks.levelFull'),
+    'listen-english': ui('studentLinks.levelListenEnglish'),
+    'english-only': ui('studentLinks.levelEnglishOnly'),
+  })[limit];
+const limitHint = (limit: StudentLimit): string =>
+  ({
+    full: ui('studentLinks.levelFullHint'),
+    'listen-english': ui('studentLinks.levelListenEnglishHint'),
+    'english-only': ui('studentLinks.levelEnglishOnlyHint'),
+  })[limit];
 /** The suggested code ending for each level: Full is -esl1, English audio -esl2, English only -esl3 */
 const LIMIT_SUFFIX: Record<StudentLimit, string> = {
   full: 'esl1',
@@ -190,11 +192,11 @@ export function StudentLinks({
             <li className="room-links-main">
               <span
                 className="room-links-code"
-                title={ui('studentLinks.theRoomOwnLinkAlways', { full: LIMIT_HINTS.full })}
+                title={ui('studentLinks.theRoomOwnLinkAlways', { full: limitHint('full') })}
               >
                 <strong>{roomCode}</strong>
                 <small>
-                  {LIMIT_LABELS.full}
+                  {limitLabel('full')}
                   {connected(roomCode)}
                 </small>
               </span>
@@ -202,10 +204,10 @@ export function StudentLinks({
             </li>
             {aliases.map((alias) => (
               <li key={alias.code}>
-                <span className="room-links-code" title={LIMIT_HINTS[alias.limit]}>
+                <span className="room-links-code" title={limitHint(alias.limit)}>
                   <strong>{alias.code}</strong>
                   <small>
-                    {LIMIT_LABELS[alias.limit]}
+                    {limitLabel(alias.limit)}
                     {connected(alias.code)}
                   </small>
                 </span>
@@ -235,7 +237,7 @@ export function StudentLinks({
                 if (ok) suggestNext([...aliases, { code: code.trim().toLowerCase(), limit }]);
               }}
             >
-              <label className="room-setup-field" title={LIMIT_HINTS[limit]}>
+              <label className="room-setup-field" title={limitHint(limit)}>
                 <span>{ui('studentLinks.studentsOnThisLinkGet')}</span>
                 <select
                   aria-label={ui('studentLinks.studentLinkLimit')}
@@ -250,13 +252,13 @@ export function StudentLinks({
                   }}
                 >
                   {LIMIT_ORDER.map((value) => (
-                    <option key={value} value={value} title={LIMIT_HINTS[value]}>
-                      {LIMIT_LABELS[value]}
+                    <option key={value} value={value} title={limitHint(value)}>
+                      {limitLabel(value)}
                     </option>
                   ))}
                 </select>
               </label>
-              <small className="room-links-hint">{LIMIT_HINTS[limit]}.</small>
+              <small className="room-links-hint">{limitHint(limit)}.</small>
               <label className="room-setup-field">
                 <span>{ui('studentLinks.newLinkCode')}</span>
                 <input

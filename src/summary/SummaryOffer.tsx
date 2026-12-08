@@ -20,13 +20,10 @@ function offerText(lineCount: number, wantsSummary: boolean, wantsSave: boolean,
     ? ui('summaryOffer.theLectureChangedLinecountLines', { lineCount })
     : ui('summaryOffer.thisLectureHasLinecountLines', { lineCount });
   if (wantsSummary && wantsSave)
-    return ui('summaryOffer.startValueToGoogleDrive', {
-      start,
-      value: changed ? 'Update the summary and save it' : 'Add a summary at the top and save it',
-    });
+    return `${start} ${changed ? ui('summaryOffer.updateSummaryAndSave') : ui('summaryOffer.addSummaryAndSave')}`;
   if (wantsSummary)
     return `${start} ${changed ? ui('summaryOffer.makeItsSummaryAgain') : ui('summaryOffer.addASummaryAtThe')}`;
-  return ui('summaryOffer.startSaveItToGoogle', { start });
+  return `${start} ${ui('summaryOffer.saveItToGoogleDrive')}`;
 }
 
 function buttonText(wantsSummary: boolean, wantsSave: boolean, changed: boolean) {

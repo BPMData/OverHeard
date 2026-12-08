@@ -82,12 +82,13 @@ interface ServerStatus {
   appVersion: string;
 }
 
-const STEP_TITLES: Record<Exclude<Step, 'result'>, string> = {
-  category: 'What went wrong?',
-  details: 'What happened?',
-  private: 'Anything private to add?',
-  review: 'Check before sending',
-};
+const stepTitle = (step: Exclude<Step, 'result'>): string =>
+  ({
+    category: ui('problemReportModal.whatWentWrong'),
+    details: ui('problemReportModal.whatHappened'),
+    private: ui('problemReportModal.anythingPrivateToAdd'),
+    review: ui('problemReportModal.checkBeforeSending'),
+  })[step];
 const STEP_ORDER: Array<Exclude<Step, 'result'>> = ['category', 'details', 'private', 'review'];
 
 const fieldClass =
@@ -133,9 +134,9 @@ function ManualSend({ report, text, intro }: { report: ProblemReport; text: stri
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(text);
-              setCopyStatus('Copied. Paste it into an email.');
+              setCopyStatus(ui('problemReportModal.copiedPasteIntoEmail'));
             } catch {
-              setCopyStatus('Couldn’t copy here. Use Download instead.');
+              setCopyStatus(ui('problemReportModal.couldntCopyUseDownload'));
             }
           }}
         >
@@ -548,7 +549,7 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
       ? outcome?.kind === 'sent'
         ? ui('problemReportModal.reportSent')
         : ui('problemReportModal.sendItAnotherWay')
-      : STEP_TITLES[step];
+      : stepTitle(step);
 
   const modal = (
     <div ref={overlayRef} className={dark ? 'dark' : ''}>
@@ -565,9 +566,12 @@ export function ProblemReportModal({ onClose, fetchImpl = (...args) => fetch(...
               <MessageSquareWarning className="w-5 h-5 text-[#5843A5] dark:text-[#A78BFA]" aria-hidden="true" />
               <div>
                 <p className="text-xs text-slate-500 dark:text-[#94A3B8]">
-                  {uiRich('problemReportModal.somethingNotWorkingValue', {
-                    value: step !== 'result' && ` Step ${stepIndex + 1} of ${STEP_ORDER.length}`,
-                  })}
+                  {step === 'result'
+                    ? ui('problemReportModal.somethingNotWorking')
+                    : ui('problemReportModal.somethingNotWorkingStep', {
+                        step: stepIndex + 1,
+                        total: STEP_ORDER.length,
+                      })}
                 </p>
                 <h2
                   id="problem-report-title"

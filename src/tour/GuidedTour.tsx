@@ -38,14 +38,15 @@ export interface TourLabels {
   name: string;
 }
 
-export const ENGLISH_TOUR_LABELS: TourLabels = {
-  next: 'Next',
-  back: 'Back',
-  done: 'Done',
-  skip: 'Skip tour',
+/** The teacher page's tour labels, in the page's language */
+export const teacherTourLabels = (): TourLabels => ({
+  next: ui('guidedTour.next'),
+  back: ui('guidedTour.back'),
+  done: ui('guidedTour.done'),
+  skip: ui('guidedTour.skipTour'),
   stepOf: (step, total) => ui('guidedTour.stepStepOfTotal', { step, total }),
-  name: 'OverHeard tour',
-};
+  name: ui('guidedTour.overheardTour'),
+});
 
 interface GuidedTourProps<View extends string> {
   open: boolean;
@@ -132,7 +133,7 @@ export function GuidedTour<View extends string>({
   steps,
   onClose,
   onShowStep,
-  labels = ENGLISH_TOUR_LABELS,
+  labels = teacherTourLabels(),
   isDark = false,
   lang,
   targetWaitMs = 1500,

@@ -55,12 +55,17 @@ interface LectureToolsProps {
   summaryTools: SummaryTools;
 }
 
-const READ_MODE_LABEL = {
-  off: 'Off',
-  after: 'After I finish speaking',
-  live: 'While I talk (headphones)',
-} as const;
-const READ_MODE_SHORT = { off: 'Off', after: 'After', live: 'Live' } as const;
+type ReadMode = 'off' | 'after' | 'live';
+const readModeLabel = (mode: ReadMode) =>
+  ({
+    off: ui('lectureView.readOff'),
+    after: ui('lectureView.readAfterIFinish'),
+    live: ui('lectureView.readWhileITalk'),
+  })[mode];
+const readModeShort = (mode: ReadMode) =>
+  ({ off: ui('lectureView.readOff'), after: ui('lectureView.readAfterShort'), live: ui('lectureView.readLiveShort') })[
+    mode
+  ];
 
 export function LectureTools({
   active,
@@ -161,10 +166,10 @@ export function LectureTools({
           label={
             <>
               {ui('lectureView.read')}
-              <span className={`oh-read-chip${readMode === 'off' ? '' : ' is-on'}`}>{READ_MODE_SHORT[readMode]}</span>
+              <span className={`oh-read-chip${readMode === 'off' ? '' : ' is-on'}`}>{readModeShort(readMode)}</span>
             </>
           }
-          ariaLabel={ui('lectureView.readAloudValue', { value: READ_MODE_LABEL[readMode] })}
+          ariaLabel={ui('lectureView.readAloudValue', { value: readModeLabel(readMode) })}
           icon={<BookOpen className="w-3.5 h-3.5" aria-hidden="true" />}
           title={ui('lectureView.readTranslationsAloudAndChoose')}
           panelLabel={ui('lectureView.readAloud')}
@@ -192,7 +197,7 @@ export function LectureTools({
               }}
             >
               <span className="oh-radio-dot" aria-hidden="true" />
-              {READ_MODE_LABEL[mode]}
+              {readModeLabel(mode)}
             </button>
           ))}
           <div className="oh-menu-sep" role="separator" />

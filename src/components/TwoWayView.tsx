@@ -390,11 +390,9 @@ export function TwoWayView({
   return (
     <>
       <p className="conversation-help" hidden={compact}>
-        {uiRich('twoWayView.eachMessageUsesTheCurrent', {
-          value: settings.manualTurns
-            ? 'Tap Next speaker (or press Space) to pass the turn.'
-            : 'Pause or tap Next speaker to pass the turn.',
-        })}
+        {ui('twoWayView.eachMessageUsesTheCurrent')}{' '}
+        {settings.manualTurns ? ui('twoWayView.tapNextSpeakerOrSpace') : ui('twoWayView.pauseOrTapNextSpeaker')}{' '}
+        {ui('twoWayView.useArrowsToMove')}
       </p>
       {packPanel}
       {driveStatus && (
@@ -507,10 +505,8 @@ export function TwoWayView({
               aria-keyshortcuts={settings.manualTurns ? 'Space' : undefined}
               onClick={() => speech.setTurn(otherSide(speech.turn))}
             >
-              {uiRich('twoWayView.nextSpeakerNameValue', {
-                name: settings[otherSide(speech.turn)].name,
-                value: settings.manualTurns && <kbd>Space</kbd>,
-              })}
+              {ui('twoWayView.nextSpeakerName', { name: settings[otherSide(speech.turn)].name })}
+              {settings.manualTurns && <kbd>Space</kbd>}
             </button>
           )}
           <button
