@@ -17,7 +17,7 @@ export const CHROME_PACKS_PAGE = 'chrome://on-device-translation-internals';
  * Chrome doesn't publish pack sizes. This rough range is what we tell teachers before a pack
  * downloads; replace it if Chrome ever reports real numbers.
  */
-export const CHROME_PACK_SIZE_HINT = 'tens of MB each';
+export const chromePackSizeHint = () => ui('packStorage.sizeHint');
 
 /** Chrome's availability() can hang (e.g. while its translation service starts); don't wait forever. */
 const AVAILABILITY_TIMEOUT_MS = 3000;
@@ -32,15 +32,16 @@ export function createChromePackStorageCategory(
 ): StorageCategory {
   return {
     id: 'chrome-translation-packs',
-    title: ui('packStorage.chromeLanguagePacks'),
-    description:
-      'Translation packs Chrome downloaded for “Only on this device” translation. Chrome keeps them for ' +
-      'every website and doesn’t tell websites how big they are.',
-    cannotRemoveNote:
-      `Chrome doesn’t let websites delete these packs, so OverHeard can’t do it for you. To remove ` +
-      `them, copy ${CHROME_PACKS_PAGE} into Chrome’s address bar, press Enter, and click ` +
-      `Uninstall next to each language. Chrome downloads a pack again the next time you pick that ` +
-      `language with “Only on this device” translation.`,
+    // Getters, so the words follow the page's language
+    get title() {
+      return ui('packStorage.chromeLanguagePacks');
+    },
+    get description() {
+      return ui('packStorage.description');
+    },
+    get cannotRemoveNote() {
+      return ui('packStorage.cannotRemove', { page: CHROME_PACKS_PAGE });
+    },
     list: async () => {
       if (!supported()) return [];
       const statuses = await Promise.all(

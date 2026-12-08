@@ -10,7 +10,7 @@ import {
 } from '../storage/registry';
 import { defaultStorageCategories } from '../storage/defaultCategories';
 import { CHROME_PACKS_PAGE } from '../translation/packStorage';
-import { ui, uiRich } from '../i18n/ui';
+import { ui, uiPlural, uiRich } from '../i18n/ui';
 
 interface StorageManagerProps {
   isDark: boolean;
@@ -143,8 +143,7 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
         </p>
         {bytes !== null && bytes > 0 && (
           <p>
-            {ui('storageManager.thisFrees')} <strong>{sizeText(bytes, approximate)}</strong>{' '}
-            {ui('storageManager.onThisDevice')}
+            {uiRich('storageManager.thisFreesSize', { size: sizeText(bytes, approximate) }, [<strong>{null}</strong>])}
           </p>
         )}
         <p>
@@ -182,9 +181,11 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
             ui('storageManager.checking')
           ) : overall.bytes > 0 ? (
             <>
-              {ui('storageManager.downloadsFromOverheardTakeUp')}{' '}
-              <strong>{sizeText(overall.bytes, overall.approximate)}</strong>
-              {overall.unknown > 0 ? ui('storageManager.plusChromeLanguagePacksSize') : ''}.
+              {uiRich(
+                overall.unknown > 0 ? 'storageManager.downloadsTakeUpPlusChrome' : 'storageManager.downloadsTakeUp',
+                { size: sizeText(overall.bytes, overall.approximate) },
+                [<strong>{null}</strong>]
+              )}
             </>
           ) : overall.unknown > 0 ? (
             ui('storageManager.onlyChromeLanguagePacksAre')
@@ -222,7 +223,7 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
                     ? ui('storageManager.none')
                     : sub.bytes > 0
                       ? sizeText(sub.bytes, sub.approximate)
-                      : ui('storageManager.lengthInstalled', { length: items.length })}
+                      : uiPlural('storageManager.installed', items.length)}
               </span>
             </div>
             <p className={`text-xs ${muted}`}>{category.description}</p>
@@ -278,10 +279,12 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
                 }}
               >
                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                {uiRich('storageManager.freeUpSpaceValueValue2', {
-                  value: category.removeAllLabel ?? `delete all ${category.title.toLowerCase()}`,
-                  value2: sub.bytes > 0 ? ` (${sizeText(sub.bytes, sub.approximate)})` : '',
-                })}
+                {sub.bytes > 0
+                  ? ui('storageManager.freeUpSpaceSize', {
+                      action: category.removeAllLabel ?? category.title,
+                      size: sizeText(sub.bytes, sub.approximate),
+                    })
+                  : ui('storageManager.freeUpSpace', { action: category.removeAllLabel ?? category.title })}
               </button>
             )}
             {confirmingAll && renderConfirm()}

@@ -102,7 +102,7 @@ export function TranslatorPicker({
           {onDeviceSupported
             ? ui('translatorPicker.onDeviceFirst')
             : availableProviders[0]
-              ? ui('translatorPicker.autoValue', { value: MT_PROVIDER_LABELS[availableProviders[0]] })
+              ? ui('translatorPicker.autoTranslator', { translator: MT_PROVIDER_LABELS[availableProviders[0]] })
               : ui('translatorPicker.auto')}
         </option>
         <option value="on-device" disabled={!onDeviceSupported} title={tip('on-device')}>

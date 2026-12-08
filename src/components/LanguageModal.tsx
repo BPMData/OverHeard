@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Check, Copy, Globe, X } from 'lucide-react';
 import { SUPPORTED_LANGUAGES, MAX_LANGUAGES } from '../constants';
 import { LanguageCode } from '../types';
-import { CHROME_PACK_SIZE_HINT } from '../translation/packStorage';
+import { chromePackSizeHint } from '../translation/packStorage';
 import { useModalDismiss } from './useModalDismiss';
 import { langsParam } from '../app/settings';
 import {
@@ -91,15 +91,13 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-6 space-y-5">
           <p className="text-sm text-slate-600 dark:text-[#94A3B8]">
-            {uiRich('languageModal.selectUpToMaxLanguages', {
-              MAX_LANGUAGES,
-              value: allowNone && ' Untick them all to show only English across the whole screen.',
-            })}
+            {ui('languageModal.selectUpToMaxLanguages', { MAX_LANGUAGES })}
+            {allowNone && ` ${ui('languageModal.untickThemAllForEnglish')}`}
           </p>
 
           {downloadsPacks && (
             <p className="text-sm font-medium px-3 py-2 rounded-[2px] border border-amber-500/50 bg-amber-500/10 text-amber-900 dark:text-amber-100">
-              {uiRich('languageModal.choosingALanguageStartsDownloading', { CHROME_PACK_SIZE_HINT })}
+              {uiRich('languageModal.choosingALanguageStartsDownloading', { size: chromePackSizeHint() })}
             </p>
           )}
 

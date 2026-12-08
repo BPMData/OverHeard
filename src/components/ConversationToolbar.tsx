@@ -337,10 +337,11 @@ export function ConversationToolbar({
           type="button"
           className="conversation-exit"
           onClick={exit}
-          title={ui('conversationToolbar.leaveValueAndGoBack', {
-            value: isLecture ? 'Lecture' : 'Conversation',
-            returnViewName,
-          })}
+          title={
+            isLecture
+              ? ui('conversationToolbar.leaveLectureAndGoBack', { returnViewName })
+              : ui('conversationToolbar.leaveConversationAndGoBack', { returnViewName })
+          }
           aria-label={ui('conversationToolbar.backToReturnviewnameView', { returnViewName })}
         >
           <span aria-hidden="true">← </span>

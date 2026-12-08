@@ -103,7 +103,8 @@ export function EditableCaption({
           className={`oh-caption-editor block w-full resize-y select-text rounded-[2px] border-2 border-amber-500 bg-white text-[#0F172A] dark:bg-[#0B1220] dark:text-[#F8FAFC] px-2 py-1.5 font-normal not-italic tracking-normal outline-none ${className ?? ''}`}
         />
         <span className="block pt-1 text-xs font-normal not-italic tracking-normal text-[#64748B] dark:text-[#94A3B8]">
-          {uiRich('editableCaption.enterToSaveEscTo', { value: onDelete && ' · Empty it to delete the line' })}
+          {ui('editableCaption.enterToSaveEscTo')}
+          {onDelete && ` · ${ui('editableCaption.emptyItToDelete')}`}
         </span>
       </span>
     );

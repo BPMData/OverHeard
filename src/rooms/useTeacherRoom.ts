@@ -15,7 +15,7 @@ import {
 } from './protocol';
 
 import { recordRoomHistory } from './roomHistory';
-import { ui } from '../i18n/ui';
+import { ui, uiPlural } from '../i18n/ui';
 
 const STORAGE_KEY = 'overheard.teacherRoom';
 const RETRY_DELAYS_MS = [500, 1000] as const;
@@ -486,12 +486,7 @@ export function useTeacherRoom(
       const summary = data?.readers;
       setStatus(
         summary && typeof summary.peak === 'number' && typeof summary.joined === 'number'
-          ? ui('useTeacherRoom.roomCodeEndedJoinedValue', {
-              code: room.code,
-              joined: summary.joined,
-              value: summary.joined === 1 ? 'student' : 'different students',
-              peak: summary.peak,
-            })
+          ? uiPlural('useTeacherRoom.roomEndedJoined', summary.joined, { code: room.code, peak: summary.peak })
           : ''
       );
       setUnavailable(false);

@@ -287,7 +287,7 @@ export function LectureTranscript({
                         <button
                           type="button"
                           className="lecture-play-btn lecture-delete-btn"
-                          aria-label={ui('lectureTranscript.deleteLineValue', { value: idx + 1 })}
+                          aria-label={ui('lectureTranscript.deleteLineNumber', { line: idx + 1 })}
                           title={ui('lectureTranscript.deleteThisLineAndIts')}
                           onClick={() => deleteLine(entry.id, idx + 1, entry.english)}
                         >

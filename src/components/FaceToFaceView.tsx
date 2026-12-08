@@ -262,7 +262,7 @@ export function FaceToFaceView({
             title={
               settings.manualTurns
                 ? ui('faceToFaceView.tapButtonsToSwitchSpeakers')
-                : ui('faceToFaceView.autoSwitchesAfterAValue', { value: settings.switchAfterMs / 1000 })
+                : ui('faceToFaceView.autoSwitchesAfterSeconds', { seconds: settings.switchAfterMs / 1000 })
             }
           >
             {settings.manualTurns ? ui('faceToFaceView.turnsTap') : ui('faceToFaceView.turnsAuto')}

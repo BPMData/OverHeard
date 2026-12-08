@@ -241,7 +241,6 @@ export const ENGLISH_UI = {
   'conversationToolbar.showAllControls': 'Show all controls',
   'conversationToolbar.simple': 'Simple',
   'conversationToolbar.allControls': 'All controls',
-  'conversationToolbar.leaveValueAndGoBack': 'Leave {value} and go back to {returnViewName} view',
   'conversationToolbar.backToReturnviewnameView': 'Back to {returnViewName} view',
   'conversationToolbar.backTo': 'Back to',
   'conversationToolbar.view': 'view',
@@ -249,6 +248,8 @@ export const ENGLISH_UI = {
   'conversationToolbar.howToUseOverheardGuide2': 'How to use OverHeard: Guide, FAQ, and Privacy Notice',
   'conversationToolbar.help': 'Help',
   'conversationToolbar.guideFaq': 'Guide & FAQ',
+  'conversationToolbar.leaveLectureAndGoBack': 'Leave Lecture and go back to {returnViewName} view',
+  'conversationToolbar.leaveConversationAndGoBack': 'Leave Conversation and go back to {returnViewName} view',
 
   // components/DriveLectureActions.tsx
   'driveLectureActions.replaceWhatIsOnScreen':
@@ -292,7 +293,8 @@ export const ENGLISH_UI = {
 
   // components/EditableCaption.tsx
   'editableCaption.correctThisEnglishLine': 'Correct this English line',
-  'editableCaption.enterToSaveEscTo': 'Enter to save · Esc to cancel · Shift+Enter for a new line{value}',
+  'editableCaption.enterToSaveEscTo': 'Enter to save · Esc to cancel · Shift+Enter for a new line',
+  'editableCaption.emptyItToDelete': 'Empty it to delete the line',
   'editableCaption.clickToCorrectThisLine': 'Click to correct this line',
   'editableCaption.correctLineText': 'Correct line: {text}',
   'editableCaption.translationsFollowTheEnglishClick':
@@ -323,7 +325,7 @@ export const ENGLISH_UI = {
   'faceToFaceView.stop': 'Stop',
   'faceToFaceView.start': 'Start',
   'faceToFaceView.tapButtonsToSwitchSpeakers': 'Tap buttons to switch speakers. Click for hands-free auto-switching.',
-  'faceToFaceView.autoSwitchesAfterAValue': 'Auto-switches after a {value}s pause. Click to switch by tapping.',
+  'faceToFaceView.autoSwitchesAfterSeconds': 'Auto-switches after a {seconds}s pause. Click to switch by tapping.',
   'faceToFaceView.turnsTap': 'Turns: Tap',
   'faceToFaceView.turnsAuto': 'Turns: Auto',
   'faceToFaceView.smallerText': 'Smaller text',
@@ -343,10 +345,10 @@ export const ENGLISH_UI = {
   'languageModal.lengthMaxLanguagesSelected': '{length} / {MAX_LANGUAGES} selected',
   'languageModal.max3Languages': ' · Max 3 languages',
   'languageModal.closeLanguageSettings': 'Close language settings',
-  'languageModal.selectUpToMaxLanguages':
-    'Select up to {MAX_LANGUAGES} languages to translate simultaneously alongside English. Right-to-left scripts (Arabic, Dari, Pashto, Urdu) render automatically in RTL layout.{value}',
+  'languageModal.selectUpToMaxLanguages': 'Select up to {MAX_LANGUAGES} languages to translate simultaneously alongside English. Right-to-left scripts (Arabic, Dari, Pashto, Urdu) render automatically in RTL layout.',
+  'languageModal.untickThemAllForEnglish': 'Untick them all to show only English across the whole screen.',
   'languageModal.choosingALanguageStartsDownloading':
-    "Choosing a language starts downloading its on-device translation pack (first time only, usually about a minute). Pick your languages before class so captions translate on this device, for free, from the first sentence. Each pack takes space on this device ({CHROME_PACK_SIZE_HINT}; Chrome doesn't say exactly). Settings lists the packs you have.",
+    "Choosing a language starts downloading its on-device translation pack (first time only, usually about a minute). Pick your languages before class so captions translate on this device, for free, from the first sentence. Each pack takes space on this device ({size}; Chrome doesn't say exactly). Settings lists the packs you have.",
   'languageModal.rtl': ' · RTL',
   'languageModal.needsOnlineTranslation': 'Needs online translation',
   'languageModal.bookmarkableClassroomSetupUrl': 'Bookmarkable Classroom Setup URL',
@@ -369,7 +371,7 @@ export const ENGLISH_UI = {
   'lectureTranscript.rtl': ' · RTL',
   'lectureTranscript.startLectureOrTypeA':
     'Start lecture or type a line below. Spoken English and live translations stay saved here in side-by-side columns until you clear them.',
-  'lectureTranscript.deleteLineValue': 'Delete line #{value}',
+  'lectureTranscript.deleteLineNumber': 'Delete line #{line}',
   'lectureTranscript.deleteThisLineAndIts': 'Delete this line and its translations',
   'lectureTranscript.listeningContinuouslyInEnglish': 'Listening continuously in English…',
   'lectureTranscript.lectureStopped': 'Lecture stopped',
@@ -423,11 +425,13 @@ export const ENGLISH_UI = {
     'These languages can translate on this device after a one-time download. Click each one to download it; until then its captions stay untranslated or use online translation.',
   'packProgressPanel.chromeStartsOnlyOneDownload':
     'Chrome starts only one download per click. Click each language to start it; until then its captions stay untranslated or use online translation.',
-  'packProgressPanel.downloadPacklabelValue': 'Download {packLabel}{value}',
   'packProgressPanel.thisUsesARelatedLanguages': 'This uses a related language’s model ({note}).',
   'packProgressPanel.downloadingOnDeviceLanguagePacks': 'Downloading on-device language packs',
   'packProgressPanel.firstTimeOnlyUsuallyAbout':
     'First time only — usually about a minute. They’re kept on this device for next time. Tip: pick languages before class; choosing one starts its download.',
+  'packProgressPanel.downloadPack': 'Download {packLabel}',
+  'packProgressPanel.downloadPackSize': 'Download {packLabel} ({size})',
+  'packProgressPanel.downloadPackNoteSize': 'Download {packLabel} ({note}, {size})',
 
   // components/PipSubtitlePortal.tsx
   'pipSubtitlePortal.translating': 'Translating…',
@@ -444,8 +448,7 @@ export const ENGLISH_UI = {
     'Couldn’t delete everything. Close other OverHeard tabs and try again.',
   'storageManager.deleteAllWhat': 'Delete all {what}?',
   'storageManager.deleteWhat': 'Delete {what}?',
-  'storageManager.thisFrees': 'This frees',
-  'storageManager.onThisDevice': 'on this device.',
+  'storageManager.thisFreesSize': 'This frees <0>{size}</0> on this device.',
   'storageManager.theyWillBeGoneFrom': 'They will be gone from this device.',
   'storageManager.itWillBeGoneFrom': 'It will be gone from this device.',
   'storageManager.youWillHaveToDownload': 'You will have to download them again to use them.',
@@ -456,18 +459,20 @@ export const ENGLISH_UI = {
   'storageManager.cancel': 'Cancel',
   'storageManager.spaceUsedOnThisDevice': 'Space used on this device',
   'storageManager.checking': 'Checking…',
-  'storageManager.downloadsFromOverheardTakeUp': 'Downloads from OverHeard take up',
-  'storageManager.plusChromeLanguagePacksSize': ', plus Chrome language packs (size not reported)',
+  'storageManager.downloadsTakeUp': 'Downloads from OverHeard take up <0>{size}</0>.',
+  'storageManager.downloadsTakeUpPlusChrome': 'Downloads from OverHeard take up <0>{size}</0>, plus Chrome language packs (size not reported).',
   'storageManager.onlyChromeLanguagePacksAre':
     'Only Chrome language packs are downloaded (Chrome doesn’t report their size).',
   'storageManager.nothingIsDownloadedYet': 'Nothing is downloaded yet.',
   'storageManager.chromeReportsBytesUsedBy': 'Chrome reports {bytes} used by this site in total.',
   'storageManager.none': 'None',
-  'storageManager.lengthInstalled': '{length} installed',
+  'storageManager.installed.one': '{count} installed',
+  'storageManager.installed.other': '{count} installed',
   'storageManager.sizeNotReported': 'size not reported',
   'storageManager.delete': 'Delete',
   'storageManager.deleteLabel': 'Delete {label}',
-  'storageManager.freeUpSpaceValueValue2': 'Free up space: {value}{value2}',
+  'storageManager.freeUpSpace': 'Free up space: {action}',
+  'storageManager.freeUpSpaceSize': 'Free up space: {action} ({size})',
   'storageManager.copied': 'Copied',
   'storageManager.copyChromeAddress': 'Copy Chrome address',
 
@@ -572,7 +577,6 @@ export const ENGLISH_UI = {
   'appHeader.openFloatingAlwaysOnTop': 'Open floating always-on-top caption window over slides',
   'appHeader.closePopOut': 'Close Pop-out',
   'appHeader.popOutCaptions': 'Pop out captions',
-  'appHeader.languagesValue': 'Languages ({value})',
   'appHeader.chooseWhichLanguagesTheCaptions': 'Choose which languages the captions are translated into',
   'appHeader.languages': 'Languages',
   'appHeader.enOnly': 'EN only',
@@ -589,6 +593,8 @@ export const ENGLISH_UI = {
   'appHeader.reportAProblem': 'Report a problem',
   'appHeader.howToUseOverheardGuide': 'How to use OverHeard: Guide, FAQ, and Privacy',
   'appHeader.guideFaqHowToUse': 'Guide & FAQ: how to use OverHeard, plus the privacy notice',
+  'appHeader.languagesList': 'Languages ({list})',
+  'appHeader.languagesNone': 'Languages (none, English only)',
 
   // header/ClearTranscriptButton.tsx
   'clearTranscriptButton.clearAll': 'Clear all?',
@@ -632,7 +638,6 @@ export const ENGLISH_UI = {
     'Google Cloud: always translates online with Google Cloud Translation, which costs money. The text is sent to Google.',
   'translatorPicker.translator': 'Translator',
   'translatorPicker.onDeviceFirst': 'On-device first',
-  'translatorPicker.autoValue': 'Auto ({value})',
   'translatorPicker.auto': 'Auto',
   'translatorPicker.needsANewerBrowser': ' (needs a newer browser)',
   'translatorPicker.needsInternet': ' (needs internet)',
@@ -647,6 +652,7 @@ export const ENGLISH_UI = {
   'translatorPicker.lastTranslationLabel': 'Last translation: {label}',
   'translatorPicker.lastTranslationLabelTitle': 'Last translation: {label}. {title}',
   'translatorPicker.lastTranslation': 'Last translation:',
+  'translatorPicker.autoTranslator': 'Auto ({translator})',
 
   // phone/CaptionStream.tsx
   'captionStream.captions': 'Captions',
@@ -659,9 +665,9 @@ export const ENGLISH_UI = {
 
   // phone/MicButton.tsx
   'micButton.modes': 'Modes',
-  'micButton.valuePressAndHoldFor': '{value}. Press and hold for modes',
   'micButton.tapToStopHoldForModes': 'Tap to stop · hold for modes',
   'micButton.tapToStartHoldForModes': 'Tap to start · hold for modes',
+  'micButton.actionPressAndHold': '{action}. Press and hold for modes',
 
   // phone/PhoneCaptions.tsx
   'phoneCaptions.captions': 'Captions',
@@ -782,7 +788,6 @@ export const ENGLISH_UI = {
   'lecturePip.popOutLecture': 'Pop out<0> lecture</0>',
 
   // rooms/StudentLinks.tsx
-  'studentLinks.valueConnected': ' · {value} connected',
   'studentLinks.copyLinkForLinkcode': 'Copy link for {linkCode}',
   'studentLinks.copied': 'Copied',
   'studentLinks.copy': 'Copy',
@@ -790,7 +795,6 @@ export const ENGLISH_UI = {
   'studentLinks.showJoinInfo': 'Show join info',
   'studentLinks.joinLinksForThisRoom':
     'Join links for this room, e.g. one for ESL students that reads aloud only in English',
-  'studentLinks.studentLinksValue': 'Student links{value}',
   'studentLinks.studentLinks': 'Student links',
   'studentLinks.closeStudentLinks': 'Close student links',
   'studentLinks.close': 'Close',
@@ -810,6 +814,9 @@ export const ENGLISH_UI = {
   'studentLinks.levelFullHint': 'Captions in their language, read aloud in their language',
   'studentLinks.levelListenEnglishHint': 'Captions in their language, but read aloud only in English',
   'studentLinks.levelEnglishOnlyHint': 'English captions and English audio; no translation',
+  'studentLinks.connected.one': '{count} connected',
+  'studentLinks.connected.other': '{count} connected',
+  'studentLinks.studentLinksCount': 'Student links ({count})',
 
   // rooms/TeacherRoomControls.tsx
   'teacherRoomControls.live': 'Live',
@@ -985,8 +992,9 @@ export const ENGLISH_UI = {
   'useTeacherRoom.enterARoomPin420': 'Enter a room PIN (4–20 characters) so you can rejoin if disconnected.',
   'useTeacherRoom.connecting': 'Connecting…',
   'useTeacherRoom.couldNotCreateRoom': 'Could not create room.',
-  'useTeacherRoom.roomCodeEndedJoinedValue': 'Room {code} ended. {joined} {value} joined; most at once: {peak}.',
   'useTeacherRoom.couldNotEndRoom': 'Could not end room.',
+  'useTeacherRoom.roomEndedJoined.one': 'Room {code} ended. {count} student joined; most at once: {peak}.',
+  'useTeacherRoom.roomEndedJoined.other': 'Room {code} ended. {count} different students joined; most at once: {peak}.',
 
   // rooms/roomHistory.ts
   'roomHistory.justNow': 'Just now',
@@ -1021,8 +1029,7 @@ export const ENGLISH_UI = {
   'useLectureSpeech.speechServiceUnavailableRetrying': 'Speech service unavailable — retrying…',
 
   // conversation/useTwoWayWorkspace.ts
-  'useTwoWayWorkspace.speechRecognitionDoesnTSupport':
-    "Speech recognition doesn't support {value} in this browser. You can type a message below.",
+  'useTwoWayWorkspace.speechRecognitionDoesnTSupport': 'Speech recognition doesn\'t support {language} in this browser. You can type a message below.',
   'useTwoWayWorkspace.couldNotImportJson': 'Could not import JSON.',
 
   // conversation/useConversationSpeech.ts
@@ -1060,6 +1067,9 @@ export const ENGLISH_UI = {
   // translation/packStorage.ts
   'packStorage.chromeLanguagePacks': 'Chrome language packs',
   'packStorage.englishName': 'English ↔ {name}',
+  'packStorage.description': 'Translation packs Chrome downloaded for “Only on this device” translation. Chrome keeps them for every website and doesn’t tell websites how big they are.',
+  'packStorage.cannotRemove': 'Chrome doesn’t let websites delete these packs, so OverHeard can’t do it for you. To remove them, copy {page} into Chrome’s address bar, press Enter, and click Uninstall next to each language. Chrome downloads a pack again the next time you pick that language with “Only on this device” translation.',
+  'packStorage.sizeHint': 'tens of MB each',
 
   // translation/useLanguagesNeedingOnline.ts
 
@@ -1077,4 +1087,29 @@ export const ENGLISH_UI = {
   'needOnline.openAllControlsAndChoose': 'Open all controls and choose On-device first or an online translator.',
   'needOnline.openAllControlsToChoose': 'Open all controls to choose another translator.',
   'needOnline.chooseInTranslatorMenu': 'Choose <0>On-device first</0> or an online translator in the Translator menu.',
+
+  // translation/bergamot/storage.ts
+  'bergamotStorage.title': 'On-device translation models',
+  'bergamotStorage.description': 'Translation models saved on this device so captions can translate here, without sending the text online, where Chrome’s built-in translator can’t (Safari, Firefox, some Chromebooks, and languages like Urdu and Swahili).',
+  'bergamotStorage.removeAll': 'delete all on-device translation models',
+  'bergamotStorage.afterRemove': 'Each language will need to download its model again ({size} each) before it can translate on this device. Until then captions use online translation, or stay untranslated with “Only on this device”.',
+  'bergamotStorage.afterRemoveItem': 'This language will need to download its model again before it can translate on this device. Until then its captions use online translation, or stay untranslated with “Only on this device”.',
+  'bergamotStorage.leftovers': 'Unfinished or old translation downloads',
+  'bergamotStorage.engine': 'Translation engine (shared by every language except Swahili)',
+
+  // tts/voiceStorage.ts
+  'voiceStorage.title': 'Downloaded voices',
+  'voiceStorage.description': 'Reader voices saved on this device so read-aloud starts fast and works offline. A deleted voice downloads again the next time it reads aloud (you need to be online).',
+  'voiceStorage.removeAll': 'delete all downloaded voices',
+  'voiceStorage.afterRemove': 'Read-aloud will need to download each voice again (about 60–120 MB each) before it can speak, and won’t work offline until you save the voices again.',
+  'voiceStorage.afterRemoveItem': 'Read-aloud will need to download it again before this voice can speak, and it won’t work offline until you save it again.',
+  'voiceStorage.leftovers': 'Unfinished voice downloads',
+  'voiceStorage.engine': 'Voice engine (shared by every voice and on-device Swahili translation)',
+  'voiceStorage.noLongerOffered': 'Voice no longer offered ({id})',
+  'voiceStorage.mmsTitle': 'Downloaded Meta MMS voices',
+  'voiceStorage.mmsDescription': 'Meta MMS reader voices (Swahili, Haitian Creole, Somali, Indonesian, Turkish) saved on this device so read-aloud starts fast and works offline. They use the same voice engine as the voices above. A deleted voice downloads again the next time it reads aloud (you need to be online).',
+  'voiceStorage.mmsRemoveAll': 'delete all downloaded Meta MMS voices',
+  'voiceStorage.mmsAfterRemove': 'Read-aloud will need to download each Meta MMS voice again ({size} each) before it can speak, and won’t work offline until you save the voices again.',
+  'voiceStorage.mmsAfterRemoveItem': 'Read-aloud will need to download it again ({size}) before this voice can speak, and it won’t work offline until you save it again.',
+  'voiceStorage.mmsLeftovers': 'Unfinished Meta MMS voice downloads',
 };

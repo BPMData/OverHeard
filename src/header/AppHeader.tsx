@@ -161,9 +161,11 @@ export function AppHeader({
               type="button"
               onClick={() => setIsLangModalOpen(true)}
               data-tour="languages"
-              aria-label={ui('appHeader.languagesValue', {
-                value: selectedLangs.length > 0 ? selectedLangs.join(', ') : 'none, English only',
-              })}
+              aria-label={
+                selectedLangs.length > 0
+                  ? ui('appHeader.languagesList', { list: selectedLangs.join(', ') })
+                  : ui('appHeader.languagesNone')
+              }
               title={ui('appHeader.chooseWhichLanguagesTheCaptions')}
               className="oh-btn oh-beckon inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] text-xs font-semibold border border-[#CBD5E1] dark:border-[#2B3952] bg-[#F8FAFC] dark:bg-[#162033] text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#EDF2F7] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
             >

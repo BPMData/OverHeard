@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link2, Presentation, X } from 'lucide-react';
 import { type RoomAlias, type StudentLimit } from './protocol';
 import { studentRoomUrl } from './roomLink';
-import { ui, uiRich } from '../i18n/ui';
+import { ui, uiPlural, uiRich } from '../i18n/ui';
 
 /**
  * Extra links a teacher can make here: one per level (-esl1, -esl2, -esl3). The server allows
@@ -92,7 +92,7 @@ export function StudentLinks({
   const full = aliases.length >= MAX_PANEL_LINKS;
   const connected = (linkCode: string) =>
     readersByLink && Object.hasOwn(readersByLink, linkCode)
-      ? ui('studentLinks.valueConnected', { value: readersByLink[linkCode] })
+      ? ` · ${uiPlural('studentLinks.connected', readersByLink[linkCode])}`
       : '';
 
   useEffect(() => {
@@ -173,7 +173,7 @@ export function StudentLinks({
       >
         <Link2 size={14} aria-hidden="true" />
         <span>
-          {uiRich('studentLinks.studentLinksValue', { value: aliases.length > 0 ? ` (${aliases.length})` : '' })}
+          {aliases.length > 0 ? ui('studentLinks.studentLinksCount', { count: aliases.length }) : ui('studentLinks.studentLinks')}
         </span>
       </button>
       {open && (

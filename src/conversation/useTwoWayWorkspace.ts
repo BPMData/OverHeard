@@ -67,7 +67,7 @@ export function useTwoWayWorkspace({
     onUnsupportedLanguage: (language) =>
       setUiError(
         ui('useTwoWayWorkspace.speechRecognitionDoesnTSupport', {
-          value: SUPPORTED_LANGUAGES.find((l) => l.code === language)?.name ?? 'English',
+          language: SUPPORTED_LANGUAGES.find((l) => l.code === language)?.name ?? 'English',
         })
       ),
   });

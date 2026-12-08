@@ -55,10 +55,15 @@ export const PackProgressPanel: React.FC<Props> = ({ progress, startedAt }) => {
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[2px] font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 animate-pulse"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                  {uiRich('packProgressPanel.downloadPacklabelValue', {
-                    packLabel: packLabel(key),
-                    value: sized && ` (${sized.note ? `${sized.note}, ` : ''}${sized.size})`,
-                  })}
+                  {!sized
+                    ? ui('packProgressPanel.downloadPack', { packLabel: packLabel(key) })
+                    : sized.note
+                      ? ui('packProgressPanel.downloadPackNoteSize', {
+                          packLabel: packLabel(key),
+                          note: sized.note,
+                          size: sized.size,
+                        })
+                      : ui('packProgressPanel.downloadPackSize', { packLabel: packLabel(key), size: sized.size })}
                 </button>
               );
             })}
