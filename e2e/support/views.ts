@@ -199,11 +199,6 @@ async function openDialog(page: Page, button: string | RegExp, dialog: string | 
 
 export const desktopViews: Record<string, (page: Page) => Promise<void>> = {
   columns: openDesktopCaptions,
-  subtitle: async (page) => {
-    await openDesktopCaptions(page);
-    await page.getByRole('button', { name: 'Subtitle', exact: true }).click();
-    await expect(page.getByLabel('Bottom Subtitle Bar')).toBeVisible();
-  },
   'file-menu': async (page) => {
     await openDesktop(page);
     await page.getByRole('button', { name: 'File', exact: true }).click();

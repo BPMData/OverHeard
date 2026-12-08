@@ -10,7 +10,7 @@ interface BringOverOfferProps {
   phone: boolean;
 }
 
-/** One-time offer, on switching to Lecture, to copy what was said in Columns or Subtitle view */
+/** One-time offer, on switching to Lecture, to copy what was said in Columns view */
 export function BringOverOffer({ count, onBringOver, onDismiss, phone }: BringOverOfferProps) {
   return (
     <div

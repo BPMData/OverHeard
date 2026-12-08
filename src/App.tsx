@@ -33,7 +33,6 @@ import { AppBanners, type DriveNotice } from './app/AppBanners';
 import { PermissionBanner } from './app/PermissionBanner';
 import { useColumnPlayback } from './captions/useColumnPlayback';
 import { ColumnsView } from './captions/ColumnsView';
-import { SubtitleBar } from './captions/SubtitleBar';
 import { AppHeader } from './header/AppHeader';
 import { TranslatorPicker } from './header/TranslatorPicker';
 import { useCaptionHotkey } from './speech/useCaptionHotkey';
@@ -77,7 +76,6 @@ export default function App() {
     languagesOrLast,
   } = useAppSettings(phone, conversationMode === 'lecture');
   const [conversationVisited, setConversationVisited] = useState(false);
-  const previousMode = useRef<'columns' | 'subtitle'>('columns');
   const { columnPlayback, speakColumnTranslation, stopColumnPlayback } = useColumnPlayback(displayMode);
 
   // Modals & drawers
@@ -172,7 +170,7 @@ export default function App() {
 
   useCaptionHotkey(displayMode, toggleListening);
 
-  // Switching to Lecture after talking in Columns or Subtitle view offers to bring those lines over
+  // Switching to Lecture after talking in Columns view offers to bring those lines over
   const [conversationSettings] = useConversationSettings(languagesOrLast[0]);
   const bringOverOffer = useBringOverOffer({
     segments,
@@ -208,9 +206,7 @@ export default function App() {
       onDeviceTranslation: onDeviceSupported,
       languages: selectedLangs,
       isDark,
-      ...(displayMode === 'conversation'
-        ? {}
-        : { view: displayMode === 'columns' ? 'Columns' : 'Subtitle', listening: isListening }),
+      ...(displayMode === 'conversation' ? {} : { view: 'Columns', listening: isListening }),
     });
   }, [effectiveMtPreference, lastUsedProvider, onDeviceSupported, selectedLangs, isDark, displayMode, isListening]);
 
@@ -234,9 +230,6 @@ export default function App() {
       if (imported.selectedLangs.length > 0) {
         setSelectedLangs(imported.selectedLangs.slice(0, MAX_LANGUAGES));
       }
-      if (displayMode !== 'conversation') {
-        previousMode.current = displayMode;
-      }
       stopListening();
       closePipForConversation();
       setMicPermissionDenied(false);
@@ -249,7 +242,6 @@ export default function App() {
 
   const enterConversation = () => {
     if (displayMode === 'conversation') return;
-    previousMode.current = displayMode;
     stopListening();
     closePipForConversation();
     setMicPermissionDenied(false);
@@ -346,7 +338,6 @@ export default function App() {
       canClear={segments.length > 0 || !!interimTranscript}
       applyImportedLecture={applyImportedLecture}
       setImportError={setImportError}
-      exportKind={displayMode === 'subtitle' ? 'subtitle' : 'columns'}
       exportState={exportState}
       handleExportJson={handleExportJson}
       onDriveSaved={(result) =>
@@ -438,44 +429,22 @@ export default function App() {
             clear={{ confirmClear, segments, interimTranscript, setConfirmClear, handleClearConfirm }}
             testInput={{ manualInput, setManualInput, handleManualSubmit, handleFinalizedPhrase, handleBurstTest }}
           />
-          {displayMode === 'columns' ? (
-            <ColumnsView
-              selectedLangs={selectedLangs}
-              isListening={isListening}
-              isDark={isDark}
-              showPreviousLine={showPreviousLine}
-              fontSize={fontSize}
-              currentSegment={currentSegment}
-              previousSegment={previousSegment}
-              liveTranslations={liveTranslations}
-              interimTranscript={interimTranscript}
-              columnPlayback={columnPlayback}
-              speakColumnTranslation={speakColumnTranslation}
-              stopColumnPlayback={stopColumnPlayback}
-              onEditSegment={editSegment}
-              onEditingChange={handleCaptionEditing}
-            />
-          ) : (
-            <SubtitleBar
-              selectedLangs={selectedLangs}
-              subtitleLang={subtitleLang}
-              isListening={isListening}
-              isDark={isDark}
-              hasPipApi={hasPipApi}
-              showPreviousLine={showPreviousLine}
-              fontSize={fontSize}
-              currentSegment={currentSegment}
-              previousSegment={previousSegment}
-              segments={segments}
-              liveTranslations={liveTranslations}
-              pipWindow={pipWindow}
-              interimTranscript={interimTranscript}
-              setSubtitleLang={setSubtitleLang}
-              handleTogglePip={handleTogglePip}
-              onEditSegment={editSegment}
-              onEditingChange={handleCaptionEditing}
-            />
-          )}
+          <ColumnsView
+            selectedLangs={selectedLangs}
+            isListening={isListening}
+            isDark={isDark}
+            showPreviousLine={showPreviousLine}
+            fontSize={fontSize}
+            currentSegment={currentSegment}
+            previousSegment={previousSegment}
+            liveTranslations={liveTranslations}
+            interimTranscript={interimTranscript}
+            columnPlayback={columnPlayback}
+            speakColumnTranslation={speakColumnTranslation}
+            stopColumnPlayback={stopColumnPlayback}
+            onEditSegment={editSegment}
+            onEditingChange={handleCaptionEditing}
+          />
         </>
       )}
       {conversationVisited && (
@@ -507,10 +476,9 @@ export default function App() {
             setMicInsecure(reason === 'insecure');
             setMicPermissionDenied(true);
           }}
-          returnView={previousMode.current}
           onExit={() => {
             setMicPermissionDenied(false);
-            setDisplayMode(previousMode.current);
+            setDisplayMode('columns');
           }}
           onHome={() => {
             setMicPermissionDenied(false);

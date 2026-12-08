@@ -43,7 +43,7 @@ To reproduce device-specific speech behavior, open the app with `?debugSpeech=1`
 | **Translation chain** | **Device-first** (Chrome Translator API → Bergamot / Opus-MT WASM) → `/api/mt` (`gtx` → optional `google-cloud`) | Minimizes latency and API spend in classrooms. Live interim speech and student pages send `freeOnly: true` so speculative typing/speaking never spends paid Google Cloud quota. Pending identical `/api/mt` requests coalesce in memory (`server/mt.ts`). |
 | **Single-threaded WASM + OAuth headers** | `Cross-Origin-Opener-Policy: same-origin-allow-popups`, **no `COEP`** (`server/app.ts`) | Setting `COEP: require-corp` would unlock multi-threaded WASM (`SharedArrayBuffer`), but breaks Google OAuth sign-in popups and cross-origin Google Picker iframes (`cross-origin-resource-policy: same-site`). Piper, Meta MMS, Bergamot, and Opus-MT all run cleanly single-threaded in Web Workers. |
 | **Dual neural TTS engines** | **Piper TTS** (`@mintplex-labs/piper-tts-web`) + **Meta MMS** (`src/tts/mmsEngine.ts`) in one worker (`src/tts/piperWorker.ts`) | Piper covers major languages well with eSpeak/pinyin phonemes, while low-resource languages (Swahili, Haitian Creole, Somali, Indonesian, Turkish) use character-tokenized Meta MMS VITS models (`int8` ONNX). Both cache in OPFS and fall back to `window.speechSynthesis`. |
-| **Keep `ConversationMode` mounted** | Rendered conditionally with `hidden={!active}` once visited (`src/App.tsx`) | Preserves the in-memory two-way conversation thread and lecture transcript when switching back and forth between Columns / Subtitle and Conversation mode during a class session. |
+| **Keep `ConversationMode` mounted** | Rendered conditionally with `hidden={!active}` once visited (`src/App.tsx`) | Preserves the in-memory two-way conversation thread and lecture transcript when switching back and forth between Columns and Conversation mode during a class session. |
 | **TypeScript server execution** | **Node 22 native type stripping** (`node server.ts`) | Eliminates a server transpile step in Cloud Run Buildpacks. Requires strictly erasable TS (`import type`, `.ts` extensions on relative server imports, no `enum`/`namespace`/parameter properties), enforced by `server/nodeBoot.test.ts` and `scripts/smoke.sh`. |
 
 ---
@@ -64,10 +64,10 @@ server/
 
 src/
   main.tsx              Routes ?room= or /<code> to StudentRoom; otherwise mounts App
-  App.tsx               App shell: picks Columns / Subtitle / Conversation and wires hooks to views
+  App.tsx               App shell: picks Columns / Conversation and wires hooks to views
   app/                  useAppSettings (theme, font, ?langs=, mode), useBrowserSupport, usePackProgress, banners
   speech/               Shared recognizer setup/teardown (recognition.ts), useCaptionSpeech, Space hotkey, types
-  captions/             useCaptionTranscript, useColumnPlayback, ColumnsView, SubtitleBar, TestInputBar
+  captions/             useCaptionTranscript, useColumnPlayback, ColumnsView, TestInputBar
   translation/          protocol.ts (shared HTTP contract), useServerConfig, useTranslator, useDeviceFirstTranslator, translationCache,
                         useLanguagesNeedingOnline, bergamot/ (Bergamot + Opus-MT workers & Cache Storage store)
   pip/                  usePipWindow, copyStyles (Document Picture-in-Picture lifecycle & theme sync)

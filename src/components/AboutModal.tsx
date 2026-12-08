@@ -167,9 +167,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
                 {uiRich('aboutModal.openOverheardInGoogleChrome', {}, [<B>{null}</B>, <B>{null}</B>, <B>{null}</B>])}
               </li>
               <li>{uiRich('aboutModal.clickStartListeningOrPress', {}, [<B>{null}</B>, <K>{null}</K>])}</li>
-              <li>
-                {uiRich('aboutModal.pickAViewOnThe', {}, [<B>{null}</B>, <B>{null}</B>, <B>{null}</B>, <B>{null}</B>])}
-              </li>
+              <li>{uiRich('aboutModal.pickAViewOnThe', {}, [<B>{null}</B>, <B>{null}</B>, <B>{null}</B>])}</li>
               <li>{uiRich('aboutModal.wantStudentsToFollowAlong', {}, [<B>{null}</B>, <B>{null}</B>])}</li>
               <li>{uiRich('aboutModal.needQuietTestingClickTest', {}, [<B>{null}</B>])}</li>
               <li>{uiRich('aboutModal.bookmarkThePageUrlLike', {}, [<K>{null}</K>])}</li>
@@ -183,8 +181,8 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
               <h3>{ui('aboutModal.whichViewShouldIUse')}</h3>
             </div>
             <div className="grid sm:grid-cols-2 gap-3 text-xs">
-              <ModeCard title={ui('aboutModal.columnsSubtitle')}>
-                {uiRich('aboutModal.bestForProjectingToThe', {}, [<B>{null}</B>, <B>{null}</B>, <B>{null}</B>])}
+              <ModeCard title={ui('displayModeSwitch.columns')}>
+                {uiRich('aboutModal.bestForProjectingToThe', {}, [<B>{null}</B>, <B>{null}</B>])}
               </ModeCard>
               <ModeCard title={ui('aboutModal.lectureStudentRooms')}>
                 {uiRich('aboutModal.keepsARunningTranscriptOf', {}, [<B>{null}</B>, <B>{null}</B>])}
@@ -242,12 +240,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
             </div>
             <ul className="space-y-2 text-slate-600 dark:text-[#94A3B8]">
               <li>
-                {uiRich('aboutModal.spacebarShortcutColumnsSubtitleViews', {}, [
-                  <B>{null}</B>,
-                  <B>{null}</B>,
-                  <B>{null}</B>,
-                  <K>{null}</K>,
-                ])}
+                {uiRich('aboutModal.spacebarShortcutColumnsView', {}, [<B>{null}</B>, <B>{null}</B>, <K>{null}</K>])}
               </li>
               <li>
                 {uiRich('aboutModal.spacebarInConversationLectureMode', {}, [

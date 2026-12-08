@@ -54,21 +54,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': 'çeviri yok',
   'columnsView.translating': 'Çevriliyor…',
   'columnsView.nameTranslationWillAppearHere': '{name} çevirisi her cümle bittikçe burada görünecek.',
-  'subtitleBar.subtitleBarModeActive': 'Altyazı Çubuğu Modu Açık',
-  'subtitleBar.theCompactTwoLineCaption':
-    'Kompakt iki satırlık altyazı çubuğu ekranın altına sabitlendi; slaytları üstüne yerleştirebilir veya kayan bir pencereye ayırabilirsiniz.',
-  'subtitleBar.closeFloatingWindow': 'Kayan pencereyi kapat',
-  'subtitleBar.popOutCaptionsOverSlides': 'Altyazıyı slaytların üstüne ayır',
-  'subtitleBar.tipResizeOrTileThis':
-    'İpucu: Bu pencereyi yeniden boyutlandırın veya sunum slaytlarınızın altına yerleştirin.',
-  'subtitleBar.recentTranscriptLengthPhrases': 'Son metin ({length} ifade)',
-  'subtitleBar.bottomSubtitleBar': 'Alt Altyazı Çubuğu',
-  'subtitleBar.listeningForTeacherSpeech': 'Öğretmenin konuşması bekleniyor…',
-  'subtitleBar.pressStartListeningOrSpacebar':
-    "Canlı altyazıları göstermek için Dinlemeye başla'ya (veya Boşluk tuşuna) basın.",
-  'subtitleBar.translating': 'Çevriliyor…',
-  'subtitleBar.translationUnavailable': 'çeviri yok',
-  'subtitleBar.nameSubtitleLine': '{name} altyazı satırı',
   'testInputBar.typeAnEnglishClassroomSentence': 'Çeviriyi sessizce denemek için İngilizce bir sınıf cümlesi yazın…',
   'testInputBar.translate': 'Çevir',
   'testInputBar.samples': 'Örnekler:',
@@ -97,7 +82,7 @@ const strings: UiStrings = {
   'aboutModal.clickStartListeningOrPress':
     "<0>Dinlemeye başla</0>'ya tıklayın (veya <1>Boşluk</1>'a basın) ve istenirse mikrofona izin verin. Sözleriniz İngilizce ve seçtiğiniz her dilde görünür.",
   'aboutModal.pickAViewOnThe':
-    'Üst çubuktan bir görünüm seçin: <0>Sütunlar</0>, <1>Altyazı</1>, <2>Ders</2> veya <3>Konuşma</3> (aşağıya bakın).',
+    'Üst çubuktan bir görünüm seçin: <0>Sütunlar</0>, <1>Ders</1> veya <2>Konuşma</2> (aşağıya bakın).',
   'aboutModal.wantStudentsToFollowAlong':
     "Öğrencilerin kendi Chromebook veya telefonlarından takip etmesini mi istiyorsunuz? <0>Ders</0>'i açın ve <1>Öğrenci odası oluştur</1>'a tıklayın.",
   'aboutModal.needQuietTestingClickTest':
@@ -106,8 +91,7 @@ const strings: UiStrings = {
     'Farklı ders saatlerinin dil ayarlarını saklamak için sayfa adresini (ör. <0>?langs=es,pt</0>) yer imlerine ekleyin.',
   'aboutModal.whichViewShouldIUse': 'Hangi görünümü kullanmalıyım?',
   'aboutModal.bestForProjectingToThe':
-    "Tüm sınıfa yansıtmak için en iyisi. <0>Sütunlar</0> her dili yan yana koyar (veya yalnızca İngilizce); <1>Altyazı</1> tek bir altyazı şerididir. Slaytlarınızın üstünde yüzmeleri için <2>Altyazıyı ayır</2>'ı ekleyin.",
-  'aboutModal.columnsSubtitle': 'Sütunlar / Altyazı',
+    "Tüm sınıfa yansıtmak için en iyisi. <0>Sütunlar</0> her dili yan yana koyar (veya yalnızca İngilizce). Slaytlarınızın üstünde yüzmeleri için <1>Altyazıyı ayır</1>'ı ekleyin.",
   'aboutModal.keepsARunningTranscriptOf':
     'Dersin süren bir metnini tutar. Bir <0>öğrenci odası</0> açın; öğrenciler onu kendi cihazlarında, her biri kendi dilinde canlı okur. Yeni bir öğretmen buradan başlar. <1>Tüm kontrolleri göster</1> diğer ders araçlarını açar.',
   'aboutModal.lectureStudentRooms': 'Ders (+ öğrenci odaları)',
@@ -140,8 +124,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     "<0>Dersi ayır</0>, onlar başka pencerelerde çalışırken altyazıları üstte tutar; <1>JSON dışa aktar</1> veya <2>Drive'a kaydet</2> dersi sonra yeniden okumak için saklar.",
   'aboutModal.shortcutsPasteTextAlwaysOn': 'Kısayollar, metin yapıştırma ve her zaman üstte kayan altyazılar',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    "<0>Boşluk kısayolu (Sütunlar ve Altyazı görünümleri):</0> <1>Sütunlar</1> veya <2>Altyazı</2>'da (bir metin kutusuna veya menüye yazmıyorken) istediğiniz zaman <3>Boşluk</3>'a basarak Başlat ve Duraklat arasında geçiş yapın.",
+  'aboutModal.spacebarShortcutColumnsView':
+    "<0>Boşluk kısayolu (Sütunlar görünümü):</0> <1>Sütunlar</1>'da (bir metin kutusuna veya menüye yazmıyorken) istediğiniz zaman <2>Boşluk</2>'a basarak Başlat ve Duraklat arasında geçiş yapın.",
   'aboutModal.spacebarInConversationLectureMode':
     "<0>Konuşma / Ders modunda Boşluk:</0> <1>Konuşma</1>'da <2>Değiştirmek için dokun (veya Boşluk)</2> sırası seçiliyken <3>Boşluk</3>, Başlat/Duraklat yerine sırayı sonraki konuşmacıya geçirir (<4>Sol Shift</4> / <5>Sağ Shift</5> doğrudan A veya B konuşmacısına geçer). <6>Ders</6> modunda Başlat/Duraklat düğmesini kullanın.",
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -149,14 +133,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     "<0>Metin yapıştır:</0> Altın renkli <1>Metin yapıştır</1> düğmesi tam bir sayfa açar: solda bir ders notu veya e-posta yapıştırın, sağda çeviriyi okuyun; ikisinin de Kopyala düğmesi vardır. Dönmek için <2>Esc</2>'ye veya Geri'ye basın.",
   'aboutModal.fixAMisheardLineClick':
-    "<0>Yanlış duyulan satırı düzeltin:</0> Düzeltmek için bitmiş herhangi bir İngilizce satıra (Sütunlar, Altyazı, Ders veya kayan pencerede) tıklayın. Siz yazarken mikrofon duraklar. Kaydetmek için <1>Enter</1>'a basın veya başka yere tıklayın, iptal için <2>Esc</2>. Satır bir kez yeniden çevrilir, <3>düzenlendi</3> etiketiyle turuncuya döner ve öğrenci odasında öğrenciler de düzeltmeyi görür. Çeviriler doğrudan düzenlenemez; bunun yerine İngilizceyi düzeltin.",
+    "<0>Yanlış duyulan satırı düzeltin:</0> Düzeltmek için bitmiş herhangi bir İngilizce satıra (Sütunlar, Ders veya kayan pencerede) tıklayın. Siz yazarken mikrofon duraklar. Kaydetmek için <1>Enter</1>'a basın veya başka yere tıklayın, iptal için <2>Esc</2>. Satır bir kez yeniden çevrilir, <3>düzenlendi</3> etiketiyle turuncuya döner ve öğrenci odasında öğrenciler de düzeltmeyi görür. Çeviriler doğrudan düzenlenemez; bunun yerine İngilizceyi düzeltin.",
   'aboutModal.voicesJsonFilesGoogleDrive': 'Sesler, JSON dosyaları ve Google Drive kayıtları',
   'aboutModal.settingsVoicesPrivacyClickTo':
     "<0>Ayarlar (Sesler ve Gizlilik) ve tıklayarak okuma:</0> <2>İngilizce</2>, <3>İspanyolca</3> ve <4>Portekizce</4> için varsayılan Piper sinirsel seslerini anında önizlemeyle seçmek üzere <1>Ayarlar</1>'ı açın (ana çubukta, Konuşma ve Ders'te ve öğrenci odası sayfalarında dişli simgesi). Konuşma veya Ders'te, basit ders araç çubuğunu hiç istemiyorsanız Ayarlar'da <5>Tüm ders kontrollerini her zaman göster</5> de vardır. Oradan sesli okumak için herhangi bir satırın oynat düğmesine tıklayın veya <6>Sesli oku</6>'yu açın. Ayarlar'daki <7>Turu tekrar göster</7> ilk ziyaret turunu yeniden gösterir.",
   'aboutModal.localJsonExportImportBoth':
-    "<0>Yerel JSON dışa ve içe aktarma:</0> Hem öğretmenler hem öğrenciler moda, odaya ve tarihe göre adlandırılmış taşınabilir <1>.json</1> metinleri dışa aktarabilir (örneğin <2>overheard_lecture_cs-1_2026-12-03.json</2>). Bunları Sütunlar, Altyazı, Ders veya Konuşma'daki <3>JSON içe aktar</3> ile istediğiniz zaman yeniden açın — Google hesabı gerekmez.",
+    "<0>Yerel JSON dışa ve içe aktarma:</0> Hem öğretmenler hem öğrenciler moda, odaya ve tarihe göre adlandırılmış taşınabilir <1>.json</1> metinleri dışa aktarabilir (örneğin <2>overheard_lecture_cs-1_2026-12-03.json</2>). Bunları Sütunlar, Ders veya Konuşma'daki <3>JSON içe aktar</3> ile istediğiniz zaman yeniden açın — Google hesabı gerekmez.",
   'aboutModal.googleDriveSavesEverywhereExport':
-    "<0>Google Drive kayıtları:</0> JSON dışa aktarmanın olduğu her yerde (Sütunlar, Altyazı, Ders, Konuşma ve öğrenci sayfası) <1>Drive'a kaydet</1>, Drive'ınızda otomatik olarak bir <2>OverHeard Saves</2> klasörü oluşturur veya onu kullanır (ya da başka bir klasör seçmenize/oluşturmanıza, var olan bir dosyayı yerinde güncellemenize veya yeni bir kopya kaydetmenize izin verir). <3>Drive'dan aç</3> her JSON içe aktar'ın yanında durur. Kaydedilen dosyalar asla öğretmenin oda PIN'lerini veya kimlik bilgilerini içermez.",
+    "<0>Google Drive kayıtları:</0> JSON dışa aktarmanın olduğu her yerde (Sütunlar, Ders, Konuşma ve öğrenci sayfası) <1>Drive'a kaydet</1>, Drive'ınızda otomatik olarak bir <2>OverHeard Saves</2> klasörü oluşturur veya onu kullanır (ya da başka bir klasör seçmenize/oluşturmanıza, var olan bir dosyayı yerinde güncellemenize veya yeni bir kopya kaydetmenize izin verir). <3>Drive'dan aç</3> her JSON içe aktar'ın yanında durur. Kaydedilen dosyalar asla öğretmenin oda PIN'lerini veya kimlik bilgilerini içermez.",
   'aboutModal.frequentlyAskedQuestions': 'Sık sorulan sorular',
   'aboutModal.whyIsnTStartListening': 'Dinlemeye başla neden çalışmıyor veya neden bir tarayıcı uyarısı görüyorum?',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -183,7 +167,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'Ders',
   'conversationMode.conversation': 'Konuşma',
   'conversationMode.fullScreenIsUnavailableIn': 'Bu tarayıcıda tam ekran kullanılamıyor.',
-  'conversationMode.subtitle': 'Altyazı',
   'conversationMode.columns': 'Sütunlar',
   'conversationMode.onDeviceTranslationFailedOnly':
     'Cihaz içi çeviri başarısız oldu. “Yalnızca bu cihazda” asla çevrimiçi çevirmen kullanmaz, bu yüzden bu satırlar çevrilmeden kalır.',
@@ -560,7 +543,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'Evet',
   'clearTranscriptButton.no': 'Hayır',
   'displayModeSwitch.columns': 'Sütunlar',
-  'displayModeSwitch.subtitle': 'Altyazı',
   'displayModeSwitch.lectureConversation': 'Ders/Konuşma',
   'fileMenu.importExportOrClearThe': 'Ders metnini içe aktar, dışa aktar veya temizle',
   'fileMenu.file': 'Dosya',
@@ -924,7 +906,6 @@ const strings: UiStrings = {
     'OverHeard söylediklerinizi öğrencileriniz için çevrilmiş canlı altyazılara dönüştürür.',
   'teacherSteps.thisShortTourPointsOut': 'Bu kısa tur ana düğmeleri gösterir. O sürerken hiçbir şey değişmez.',
   'teacherSteps.columnsEachLanguageSideBy': '<0>Sütunlar:</0> projeksiyon için her dil yan yana.',
-  'teacherSteps.subtitleOneLanguageInA': '<0>Altyazı:</0> altta bir şeritte tek dil.',
   'teacherSteps.lectureConversationARunningTranscript':
     '<0>Ders/Konuşma:</0> süren bir metin ve öğrenci odaları ya da birebir bir konuşma.',
   'teacherSteps.openARoomAndStudents':
@@ -977,11 +958,12 @@ const strings: UiStrings = {
     "Burada cihaz içi konuşma yok — Google'ın konuşma hizmeti kullanılıyor.",
   'useCaptionSpeech.offlineNoOnDeviceSpeech': 'Çevrimdışı ve bu cihazda cihaz içi konuşma yüklü değil.',
   'usePipWindow.floatingPictureInPictureRequires':
-    'Kayan resim içinde resim için masaüstü Chrome veya Edge gerekir. Altyazı modunu kullanın veya pencereleri yan yana yerleştirin.',
+    'Kayan resim içinde resim için masaüstü Chrome veya Edge gerekir. Bunun yerine pencereleri yan yana yerleştirin.',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — Canlı altyazılar',
   'usePipWindow.popOutWindowsAreBlocked':
     'Gömülü önizleme çerçevelerinde ayrık pencereler engellenir. Altyazıları slaytların üstüne ayırmak için üstteki şeritte "Tam sekmede aç"a tıklayın.',
-  'usePipWindow.couldNotOpenFloatingWindow': 'Kayan pencere açılamadı. Ekranın altındaki Altyazı modunu deneyin.',
+  'usePipWindow.couldNotOpenFloatingWindow':
+    'Kayan pencere açılamadı. Tekrar deneyin veya pencereleri yan yana yerleştirin.',
   'useLectureSpeech.speechRecognitionIsUnavailableIn':
     'Bu tarayıcıda konuşma tanıma kullanılamıyor. Aşağıya bir satır yazabilirsiniz.',
   'useLectureSpeech.microphonePermissionIsRequiredYou': 'Mikrofon izni gerekiyor. Aşağıya bir satır yazabilirsiniz.',

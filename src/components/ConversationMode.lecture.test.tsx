@@ -651,7 +651,6 @@ it('keeps Settings and an exit to the previous view in the simple lecture toolba
       fontSize={32}
       isDark
       translate={vi.fn()}
-      returnView="subtitle"
       selectedLangs={['es']}
       mtPreference="auto"
       onExit={vi.fn()}
@@ -661,7 +660,7 @@ it('keeps Settings and an exit to the previous view in the simple lecture toolba
   fireEvent.click(screen.getByRole('button', { name: /^Lecture$/ }));
   expect(screen.getByRole('button', { name: 'Show all controls' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Settings' }).className).toContain('conversation-settings-btn');
-  expect(screen.getByRole('button', { name: 'Back to Subtitle view' }).className).toContain('conversation-exit');
+  expect(screen.getByRole('button', { name: 'Back to Columns view' }).className).toContain('conversation-exit');
 });
 
 it('can always show all lecture controls from Settings, and remembers it', () => {

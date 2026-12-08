@@ -54,21 +54,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': 'tafsiri haipatikani',
   'columnsView.translating': 'Inatafsiri…',
   'columnsView.nameTranslationWillAppearHere': 'Tafsiri ya {name} itaonekana hapa kila sentensi inapomalizika.',
-  'subtitleBar.subtitleBarModeActive': 'Hali ya upau wa manukuu imewashwa',
-  'subtitleBar.theCompactTwoLineCaption':
-    'Upau mdogo wa manukuu wenye mistari miwili umebandikwa chini ya skrini, ili uweze kuweka slaidi zako juu yake au kuutoa kwenye dirisha linaloelea.',
-  'subtitleBar.closeFloatingWindow': 'Funga dirisha linaloelea',
-  'subtitleBar.popOutCaptionsOverSlides': 'Toa manukuu juu ya slaidi',
-  'subtitleBar.tipResizeOrTileThis':
-    'Kidokezo: Badilisha ukubwa wa dirisha hili au liweke chini ya slaidi za wasilisho lako.',
-  'subtitleBar.recentTranscriptLengthPhrases': 'Nukuu ya hivi karibuni (vifungu {length})',
-  'subtitleBar.bottomSubtitleBar': 'Upau wa manukuu wa chini',
-  'subtitleBar.listeningForTeacherSpeech': 'Inasubiri sauti ya mwalimu…',
-  'subtitleBar.pressStartListeningOrSpacebar':
-    'Bonyeza Anza kusikiliza (au Space) ili kuonyesha manukuu ya moja kwa moja.',
-  'subtitleBar.translating': 'Inatafsiri…',
-  'subtitleBar.translationUnavailable': 'tafsiri haipatikani',
-  'subtitleBar.nameSubtitleLine': 'Mstari wa manukuu wa {name}',
   'testInputBar.typeAnEnglishClassroomSentence':
     'Andika sentensi ya darasani kwa Kiingereza ili kujaribu tafsiri bila sauti…',
   'testInputBar.translate': 'Tafsiri',
@@ -98,7 +83,7 @@ const strings: UiStrings = {
   'aboutModal.clickStartListeningOrPress':
     'Bofya <0>Anza kusikiliza</0> (au bonyeza <1>Space</1>) na uruhusu maikrofoni ukiombwa. Unachosema kinaonekana kwa Kiingereza na kwa kila lugha uliyochagua.',
   'aboutModal.pickAViewOnThe':
-    'Chagua mwonekano kwenye upau wa juu: <0>Safu</0>, <1>Manukuu</1>, <2>Mhadhara</2> au <3>Mazungumzo</3> (tazama hapa chini).',
+    'Chagua mwonekano kwenye upau wa juu: <0>Safu</0>, <1>Mhadhara</1> au <2>Mazungumzo</2> (tazama hapa chini).',
   'aboutModal.wantStudentsToFollowAlong':
     'Unataka wanafunzi wafuatilie kwenye Chromebook au simu zao? Nenda <0>Mhadhara</0> na ubofye <1>Unda chumba cha wanafunzi</1>.',
   'aboutModal.needQuietTestingClickTest':
@@ -107,8 +92,7 @@ const strings: UiStrings = {
     'Weka alamisho kwenye URL ya ukurasa (kama <0>?langs=es,pt</0>) ili kuhifadhi mipangilio ya lugha kwa vipindi tofauti vya darasa.',
   'aboutModal.whichViewShouldIUse': 'Nitumie mwonekano upi?',
   'aboutModal.bestForProjectingToThe':
-    'Bora zaidi kwa kuonyesha darasa zima kwenye projekta. <0>Safu</0> huweka kila lugha kando kwa kando (au Kiingereza pekee); <1>Manukuu</1> ni ukanda mmoja wa manukuu. Ongeza <2>Toa manukuu</2> ili yaelee juu ya slaidi zako.',
-  'aboutModal.columnsSubtitle': 'Safu / Manukuu',
+    'Bora zaidi kwa kuonyesha darasa zima kwenye projekta. <0>Safu</0> huweka kila lugha kando kwa kando (au Kiingereza pekee). Ongeza <1>Toa manukuu</1> ili yaelee juu ya slaidi zako.',
   'aboutModal.keepsARunningTranscriptOf':
     'Huhifadhi nukuu ya somo inayoendelea. Fungua <0>chumba cha wanafunzi</0> na wanafunzi wanaisoma moja kwa moja kwenye vifaa vyao, kwa lugha zao. Walimu wapya huanzia hapa. <1>Onyesha vidhibiti vyote</1> huleta zana nyingine za mhadhara.',
   'aboutModal.lectureStudentRooms': 'Mhadhara (+ vyumba vya wanafunzi)',
@@ -141,8 +125,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>Toa mhadhara</0> huweka manukuu juu wanapofanya kazi katika madirisha mengine, na <1>Hamisha JSON</1> au <2>Hifadhi kwenye Drive</2> huhifadhi somo ili kulisoma tena baadaye.',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'Njia za mkato, bandika maandishi & manukuu yanayoelea juu kila wakati',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>Njia ya mkato ya Space (mionekano ya Safu & Manukuu):</0> Katika <1>Safu</1> au <2>Manukuu</2>, bonyeza <3>Space</3> wakati wowote (usipokuwa unaandika kwenye kisanduku cha maandishi au menyu) ili kubadili kati ya Anza na Sitisha.',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>Njia ya mkato ya Space (mwonekano wa Safu):</0> Katika <1>Safu</1>, bonyeza <2>Space</2> wakati wowote (usipokuwa unaandika kwenye kisanduku cha maandishi au menyu) ili kubadili kati ya Anza na Sitisha.',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>Space katika hali ya Mazungumzo / Mhadhara:</0> Katika <1>Mazungumzo</1> yenye zamu za <2>Gusa ili kubadili (au Space)</2>, <3>Space</3> hupitisha zamu kwa mzungumzaji anayefuata badala ya Anza/Sitisha (na <4>Shift kushoto</4> / <5>Shift kulia</5> huenda moja kwa moja kwa mzungumzaji A au B). Katika hali ya <6>Mhadhara</6>, tumia kitufe cha Anza/Sitisha.',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -150,14 +134,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>Bandika maandishi:</0> Kitufe cha dhahabu cha <1>Bandika maandishi</1> hufungua ukurasa mzima: bandika karatasi ya kazi au barua pepe upande wa kushoto na usome tafsiri upande wa kulia, kila kimoja kikiwa na kitufe cha Nakili. Bonyeza <2>Esc</2> au Rudi ili kurudi.',
   'aboutModal.fixAMisheardLineClick':
-    '<0>Sahihisha mstari uliosikika vibaya:</0> Bofya mstari wa Kiingereza uliokamilika (katika Safu, Manukuu, Mhadhara au dirisha linaloelea) ili kuusahihisha. Maikrofoni husitishwa unapoandika. Bonyeza <1>Enter</1> au bofya mahali pengine ili kuhifadhi, au <2>Esc</2> ili kughairi. Mstari hutafsiriwa upya mara moja, unakuwa wa rangi ya chungwa wenye alama ya <3>umehaririwa</3>, na katika chumba cha wanafunzi, wanafunzi pia wanaona marekebisho. Tafsiri haziwezi kuhaririwa moja kwa moja; sahihisha Kiingereza.',
+    '<0>Sahihisha mstari uliosikika vibaya:</0> Bofya mstari wa Kiingereza uliokamilika (katika Safu, Mhadhara au dirisha linaloelea) ili kuusahihisha. Maikrofoni husitishwa unapoandika. Bonyeza <1>Enter</1> au bofya mahali pengine ili kuhifadhi, au <2>Esc</2> ili kughairi. Mstari hutafsiriwa upya mara moja, unakuwa wa rangi ya chungwa wenye alama ya <3>umehaririwa</3>, na katika chumba cha wanafunzi, wanafunzi pia wanaona marekebisho. Tafsiri haziwezi kuhaririwa moja kwa moja; sahihisha Kiingereza.',
   'aboutModal.voicesJsonFilesGoogleDrive': 'Sauti, faili za JSON & kuhifadhi kwenye Google Drive',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>Mipangilio (Sauti & Faragha) & bofya ili kusoma:</0> Fungua <1>Mipangilio</1> (aikoni ya gia kwenye upau mkuu, katika Mazungumzo na Mhadhara, na kwenye ukurasa wa chumba cha wanafunzi) ili kuchagua sauti za neva za Piper za chaguo-msingi za <2>Kiingereza</2>, <3>Kihispania</3> na <4>Kireno</4> pamoja na onyesho la sauti la moja kwa moja. Katika Mazungumzo au Mhadhara, Mipangilio pia ina <5>Onyesha vidhibiti vyote vya mhadhara kila wakati</5> ikiwa hutaki kamwe upau rahisi wa zana za mhadhara. Bofya kitufe cha kucheza kwenye mstari wowote ili kusoma kwa sauti kuanzia hapo, au washa <6>Soma kwa sauti</6>. <7>Rudia ziara</7> katika Mipangilio huonyesha tena ziara ya mara ya kwanza.',
   'aboutModal.localJsonExportImportBoth':
-    '<0>Kuhamisha & kuleta JSON ya ndani:</0> Walimu na wanafunzi wanaweza kuhamisha nukuu ya <1>.json</1> inayobebeka iliyopewa jina la hali, chumba na tarehe (kwa mfano <2>overheard_lecture_cs-1_2026-12-03.json</2>). Ifungue tena wakati wowote kupitia <3>Leta JSON</3> katika Safu, Manukuu, Mhadhara au Mazungumzo — hakuna akaunti ya Google inayohitajika.',
+    '<0>Kuhamisha & kuleta JSON ya ndani:</0> Walimu na wanafunzi wanaweza kuhamisha nukuu ya <1>.json</1> inayobebeka iliyopewa jina la hali, chumba na tarehe (kwa mfano <2>overheard_lecture_cs-1_2026-12-03.json</2>). Ifungue tena wakati wowote kupitia <3>Leta JSON</3> katika Safu, Mhadhara au Mazungumzo — hakuna akaunti ya Google inayohitajika.',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>Kuhifadhi kwenye Google Drive:</0> Popote Hamisha JSON inapoonekana (Safu, Manukuu, Mhadhara, Mazungumzo na kurasa za wanafunzi), <1>Hifadhi kwenye Drive</1> huunda au kutumia tena kiotomatiki folda ya <2>OverHeard Saves</2> katika Drive yako (au hukuruhusu kuchagua/kuunda folda nyingine, kusasisha faili lililopo au kuhifadhi nakala mpya). <3>Fungua kutoka Drive</3> iko kando ya kila Leta JSON. Faili zilizohifadhiwa hazina kamwe PIN ya chumba cha mwalimu wala vitambulisho.',
+    '<0>Kuhifadhi kwenye Google Drive:</0> Popote Hamisha JSON inapoonekana (Safu, Mhadhara, Mazungumzo na kurasa za wanafunzi), <1>Hifadhi kwenye Drive</1> huunda au kutumia tena kiotomatiki folda ya <2>OverHeard Saves</2> katika Drive yako (au hukuruhusu kuchagua/kuunda folda nyingine, kusasisha faili lililopo au kuhifadhi nakala mpya). <3>Fungua kutoka Drive</3> iko kando ya kila Leta JSON. Faili zilizohifadhiwa hazina kamwe PIN ya chumba cha mwalimu wala vitambulisho.',
   'aboutModal.frequentlyAskedQuestions': 'Maswali yanayoulizwa mara kwa mara',
   'aboutModal.whyIsnTStartListening': 'Kwa nini Anza kusikiliza haifanyi kazi au kwa nini naona onyo la kivinjari?',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -184,7 +168,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'Mhadhara',
   'conversationMode.conversation': 'Mazungumzo',
   'conversationMode.fullScreenIsUnavailableIn': 'Skrini nzima haipatikani katika kivinjari hiki.',
-  'conversationMode.subtitle': 'Manukuu',
   'conversationMode.columns': 'Safu',
   'conversationMode.onDeviceTranslationFailedOnly':
     'Tafsiri ya kwenye kifaa imeshindwa. “Kwenye kifaa hiki pekee” haitumii kamwe kitafsiri cha mtandaoni, kwa hivyo mstari huu unabaki bila kutafsiriwa.',
@@ -565,7 +548,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'Ndiyo',
   'clearTranscriptButton.no': 'Hapana',
   'displayModeSwitch.columns': 'Safu',
-  'displayModeSwitch.subtitle': 'Manukuu',
   'displayModeSwitch.lectureConversation': 'Mhadhara/Mazungumzo',
   'fileMenu.importExportOrClearThe': 'Leta, hamisha au futa nukuu ya mhadhara',
   'fileMenu.file': 'Faili',
@@ -934,7 +916,6 @@ const strings: UiStrings = {
     'OverHeard hugeuza unachosema kuwa manukuu ya moja kwa moja, yaliyotafsiriwa kwa ajili ya wanafunzi wako.',
   'teacherSteps.thisShortTourPointsOut': 'Ziara hii fupi inaonyesha vitufe vikuu. Hakuna kinachobadilika inapoendelea.',
   'teacherSteps.columnsEachLanguageSideBy': '<0>Safu:</0> kila lugha kando kwa kando, kwa ajili ya projekta.',
-  'teacherSteps.subtitleOneLanguageInA': '<0>Manukuu:</0> lugha moja katika ukanda wa chini.',
   'teacherSteps.lectureConversationARunningTranscript':
     '<0>Mhadhara/Mazungumzo:</0> nukuu inayoendelea na vyumba vya wanafunzi, au mazungumzo ya watu wawili.',
   'teacherSteps.openARoomAndStudents':
@@ -990,12 +971,12 @@ const strings: UiStrings = {
   'useCaptionSpeech.offlineNoOnDeviceSpeech':
     'Uko nje ya mtandao, na usemi wa kwenye kifaa haujasakinishwa kwenye kifaa hiki.',
   'usePipWindow.floatingPictureInPictureRequires':
-    'Picha-ndani-ya-picha inayoelea inahitaji Chrome au Edge ya kompyuta. Tumia Hali ya Manukuu au panga madirisha kando kwa kando.',
+    'Picha-ndani-ya-picha inayoelea inahitaji Chrome au Edge ya kompyuta. Badala yake, panga madirisha kando kwa kando.',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — Manukuu ya moja kwa moja',
   'usePipWindow.popOutWindowsAreBlocked':
     'Madirisha yanayoelea yamezuiwa ndani ya fremu za onyesho zilizopachikwa. Bofya "Fungua katika kichupo kizima" kwenye bango la juu ili kutoa manukuu juu ya slaidi.',
   'usePipWindow.couldNotOpenFloatingWindow':
-    'Haikuweza kufungua dirisha linaloelea. Jaribu Hali ya Manukuu chini ya skrini.',
+    'Haikuweza kufungua dirisha linaloelea. Jaribu tena, au panga madirisha kando kwa kando.',
   'useLectureSpeech.speechRecognitionIsUnavailableIn':
     'Utambuzi wa sauti haupatikani katika kivinjari hiki. Unaweza kuandika mstari hapa chini.',
   'useLectureSpeech.microphonePermissionIsRequiredYou':

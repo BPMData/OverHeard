@@ -106,7 +106,7 @@ interface OpenFromDriveButtonProps {
   label?: string;
 }
 
-/** Opens a lecture JSON (the format Columns, Subtitle and Lecture export) from Google Drive. */
+/** Opens a lecture JSON (the format Columns and Lecture export) from Google Drive. */
 export const OpenFromDriveButton: React.FC<OpenFromDriveButtonProps> = (props) => (
   <OpenJsonFromDriveButton
     {...props}
@@ -312,7 +312,7 @@ interface SaveLectureToDriveControlProps {
   iconClassName?: string;
 }
 
-/** Saves a lecture JSON (the format Columns, Subtitle and Lecture export) to Google Drive. */
+/** Saves a lecture JSON (the format Columns and Lecture export) to Google Drive. */
 export const SaveLectureToDriveControl: React.FC<SaveLectureToDriveControlProps> = ({
   state,
   roomCode,

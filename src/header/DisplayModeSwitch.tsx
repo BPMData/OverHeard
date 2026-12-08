@@ -1,5 +1,5 @@
 import type { DisplayMode } from '../types';
-import { Columns3, MessagesSquare, Subtitles } from 'lucide-react';
+import { Columns3, MessagesSquare } from 'lucide-react';
 import { ui } from '../i18n/ui';
 
 interface DisplayModeSwitchProps {
@@ -25,18 +25,6 @@ export function DisplayModeSwitch({ displayMode, setDisplayMode, enterConversati
       >
         <Columns3 className="hidden xl:block w-3.5 h-3.5" />
         <span>{ui('displayModeSwitch.columns')}</span>
-      </button>
-      <button
-        type="button"
-        onClick={() => setDisplayMode('subtitle')}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] text-xs font-semibold transition-colors whitespace-nowrap ${
-          displayMode === 'subtitle'
-            ? 'oh-btn-primary border border-[#443180] bg-[#5843A5] dark:bg-[#6D56C6] text-white shadow-2xs'
-            : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white'
-        }`}
-      >
-        <Subtitles className="hidden xl:block w-3.5 h-3.5" />
-        <span>{ui('displayModeSwitch.subtitle')}</span>
       </button>
       <button
         type="button"

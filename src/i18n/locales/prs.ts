@@ -53,19 +53,6 @@ const strings: UiStrings = {
   'columnsView.translationUnavailable': 'ترجمه موجود نیست',
   'columnsView.translating': 'در حال ترجمه…',
   'columnsView.nameTranslationWillAppearHere': 'ترجمهٔ {name} هر بار که جمله‌ای تمام شود این‌جا دیده می‌شود.',
-  'subtitleBar.subtitleBarModeActive': 'حالت نوار زیرنویس فعال است',
-  'subtitleBar.theCompactTwoLineCaption':
-    'یک نوار کوچک زیرنویس دو سطری در پایین صفحه چسپیده است، تا بتوانید اسلاید خود را بالای آن بگذارید یا آن را در یک کلکین شناور جدا کنید.',
-  'subtitleBar.closeFloatingWindow': 'بستن کلکین شناور',
-  'subtitleBar.popOutCaptionsOverSlides': 'جدا کردن زیرنویس بالای اسلایدها',
-  'subtitleBar.tipResizeOrTileThis': 'پیشنهاد: اندازهٔ این کلکین را تغییر دهید یا آن را زیر اسلاید ارائهٔ خود بگذارید.',
-  'subtitleBar.recentTranscriptLengthPhrases': 'رونوشت اخیر ({length} عبارت)',
-  'subtitleBar.bottomSubtitleBar': 'نوار زیرنویس پایین',
-  'subtitleBar.listeningForTeacherSpeech': 'در انتظار صدای معلم…',
-  'subtitleBar.pressStartListeningOrSpacebar': 'برای نشان دادن زیرنویس زنده، شروع شنیدن (یا Space) را بزنید.',
-  'subtitleBar.translating': 'در حال ترجمه…',
-  'subtitleBar.translationUnavailable': 'ترجمه موجود نیست',
-  'subtitleBar.nameSubtitleLine': 'سطر زیرنویس {name}',
   'testInputBar.typeAnEnglishClassroomSentence': 'برای امتحان ترجمه بدون صحبت، یک جملهٔ انگلیسی صنف را بنویسید…',
   'testInputBar.translate': 'ترجمه',
   'testInputBar.samples': 'نمونه‌ها:',
@@ -94,7 +81,7 @@ const strings: UiStrings = {
   'aboutModal.clickStartListeningOrPress':
     'روی <0>شروع شنیدن</0> کلیک کنید (یا <1>Space</1> را بزنید) و وقتی پرسیده شد اجازهٔ میکروفون را بدهید. گفته‌های شما به انگلیسی و به هر زبانی که انتخاب کرده‌اید دیده می‌شود.',
   'aboutModal.pickAViewOnThe':
-    'از نوار بالا یک نما انتخاب کنید: <0>ستون‌ها</0>، <1>زیرنویس</1>، <2>لکچر</2> یا <3>گفتگو</3> (پایین را ببینید).',
+    'از نوار بالا یک نما انتخاب کنید: <0>ستون‌ها</0>، <1>لکچر</1> یا <2>گفتگو</2> (پایین را ببینید).',
   'aboutModal.wantStudentsToFollowAlong':
     'می‌خواهید شاگردان روی Chromebook یا تلفن خود همراهی کنند؟ به <0>لکچر</0> بروید و روی <1>ساختن اتاق شاگردان</1> کلیک کنید.',
   'aboutModal.needQuietTestingClickTest':
@@ -103,8 +90,7 @@ const strings: UiStrings = {
     'برای نگه‌داشتن تنظیمات زبان برای ساعت‌های درسی مختلف، آدرس صفحه (مثلاً <0>?langs=es,pt</0>) را نشانه‌گذاری کنید.',
   'aboutModal.whichViewShouldIUse': 'کدام نما را استفاده کنم؟',
   'aboutModal.bestForProjectingToThe':
-    'بهترین برای نشان دادن به تمام صنف روی پروجکتور. <0>ستون‌ها</0> هر زبان را کنار هم می‌گذارد (یا فقط انگلیسی)؛ <1>زیرنویس</1> یک نوار زیرنویس است. برای شناور کردن آن بالای اسلایدها، <2>جدا کردن زیرنویس</2> را اضافه کنید.',
-  'aboutModal.columnsSubtitle': 'ستون‌ها / زیرنویس',
+    'بهترین برای نشان دادن به تمام صنف روی پروجکتور. <0>ستون‌ها</0> هر زبان را کنار هم می‌گذارد (یا فقط انگلیسی). برای شناور کردن آن بالای اسلایدها، <1>جدا کردن زیرنویس</1> را اضافه کنید.',
   'aboutModal.keepsARunningTranscriptOf':
     'رونوشت پیوستهٔ درس را نگه می‌دارد. <0>اتاق شاگردان</0> را باز کنید و شاگردان آن را زنده، روی دستگاه خود و به زبان خود می‌خوانند. معلمان تازه از همین‌جا شروع می‌کنند. <1>نشان دادن همهٔ کنترول‌ها</1> بقیهٔ ابزارهای لکچر را نشان می‌دهد.',
   'aboutModal.lectureStudentRooms': 'لکچر (+ اتاق شاگردان)',
@@ -137,8 +123,8 @@ const strings: UiStrings = {
   'aboutModal.popOutLectureKeepsThe':
     '<0>جدا کردن لکچر</0> زیرنویس را هنگام کار در کلکین دیگر بالا نگه می‌دارد، و <1>صادر کردن JSON</1> یا <2>ذخیره در Drive</2> درس را برای خواندن دوباره نگه می‌دارد.',
   'aboutModal.shortcutsPasteTextAlwaysOn': 'میان‌برها، چسپاندن متن و زیرنویس شناور همیشه در بالا',
-  'aboutModal.spacebarShortcutColumnsSubtitleViews':
-    '<0>میان‌بر Space (نماهای ستون‌ها و زیرنویس):</0> در <1>ستون‌ها</1> یا <2>زیرنویس</2>، هر وقت <3>Space</3> را بزنید تا بین شروع و توقف عوض شود (وقتی در جعبهٔ متن یا منو نمی‌نویسید).',
+  'aboutModal.spacebarShortcutColumnsView':
+    '<0>میان‌بر Space (نمای ستون‌ها):</0> در <1>ستون‌ها</1>، هر وقت <2>Space</2> را بزنید تا بین شروع و توقف عوض شود (وقتی در جعبهٔ متن یا منو نمی‌نویسید).',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>Space در حالت گفتگو / لکچر:</0> در <1>گفتگو</1> با نوبت <2>برای عوض کردن بزنید (یا Space)</2>، <3>Space</3> به جای شروع/توقف به گوینده بعدی می‌رود (و <4>Shift چپ</4> / <5>Shift راست</5> مستقیم به گوینده A یا B می‌روند). در حالت <6>لکچر</6> از دکمهٔ شروع/توقف استفاده کنید.',
   'aboutModal.floatingCaptionsEverywherePopOut':
@@ -146,14 +132,14 @@ const strings: UiStrings = {
   'aboutModal.pasteTextTheGoldPaste':
     '<0>چسپاندن متن:</0> دکمهٔ طلایی <1>چسپاندن متن</1> یک صفحهٔ کامل باز می‌کند: یک ورق کار یا ایمیل را در یک طرف بچسپانید و ترجمه را در طرف دیگر بخوانید، هر دو با دکمهٔ کاپی. برای برگشت <2>Esc</2> یا برگشت را بزنید.',
   'aboutModal.fixAMisheardLineClick':
-    '<0>اصلاح سطری که اشتباه شنیده شد:</0> روی یک سطر انگلیسی تمام‌شده کلیک کنید (در ستون‌ها، زیرنویس، لکچر یا کلکین شناور) تا آن را اصلاح کنید. هنگام نوشتن میکروفون متوقف می‌شود. برای ذخیره <1>Enter</1> را بزنید یا جای دیگری کلیک کنید، یا برای لغو <2>Esc</2>. سطر یک بار دیگر ترجمه می‌شود، با نشان <3>ویرایش‌شده</3> نارنجی می‌شود، و شاگردان در اتاق شاگردان هم اصلاح را می‌بینند. ترجمه‌ها مستقیم ویرایش نمی‌شوند؛ انگلیسی را اصلاح کنید.',
+    '<0>اصلاح سطری که اشتباه شنیده شد:</0> روی یک سطر انگلیسی تمام‌شده کلیک کنید (در ستون‌ها، لکچر یا کلکین شناور) تا آن را اصلاح کنید. هنگام نوشتن میکروفون متوقف می‌شود. برای ذخیره <1>Enter</1> را بزنید یا جای دیگری کلیک کنید، یا برای لغو <2>Esc</2>. سطر یک بار دیگر ترجمه می‌شود، با نشان <3>ویرایش‌شده</3> نارنجی می‌شود، و شاگردان در اتاق شاگردان هم اصلاح را می‌بینند. ترجمه‌ها مستقیم ویرایش نمی‌شوند؛ انگلیسی را اصلاح کنید.',
   'aboutModal.voicesJsonFilesGoogleDrive': 'صداها، فایل‌های JSON و ذخیره در Google Drive',
   'aboutModal.settingsVoicesPrivacyClickTo':
     '<0>تنظیمات (صداها و حریم خصوصی) و کلیک برای خواندن:</0> <1>تنظیمات</1> را باز کنید (آیکن چرخ‌دنده در نوار اصلی، گفتگو و لکچر، و صفحهٔ اتاق شاگردان) تا صداهای عصبی پیش‌فرض Piper را برای <2>انگلیسی</2>، <3>هسپانوی</3> و <4>پرتگالی</4> با پیش‌نمایش زندهٔ صدا انتخاب کنید. در گفتگو یا لکچر، تنظیمات <5>همیشه همهٔ کنترول‌های لکچر را نشان بده</5> را هم دارد اگر هرگز نوار ابزار سادهٔ لکچر را نمی‌خواهید. از همان‌جا روی دکمهٔ پخش هر سطر کلیک کنید تا بلند خوانده شود، یا <6>بلند خواندن</6> را روشن کنید. <7>دیدن دوبارهٔ گشت</7> در تنظیمات گشت بار اول را دوباره نشان می‌دهد.',
   'aboutModal.localJsonExportImportBoth':
-    '<0>صادر و وارد کردن محلی JSON:</0> هم معلمان و هم شاگردان می‌توانند رونوشت‌های قابل انتقال <1>.json</1> را با نام حالت، اتاق و تاریخ صادر کنند (مثلاً <2>overheard_lecture_cs-1_2026-12-03.json</2>). هر وقت با <3>وارد کردن JSON</3> در ستون‌ها، زیرنویس، لکچر یا گفتگو دوباره باز کنید — حساب Google لازم نیست.',
+    '<0>صادر و وارد کردن محلی JSON:</0> هم معلمان و هم شاگردان می‌توانند رونوشت‌های قابل انتقال <1>.json</1> را با نام حالت، اتاق و تاریخ صادر کنند (مثلاً <2>overheard_lecture_cs-1_2026-12-03.json</2>). هر وقت با <3>وارد کردن JSON</3> در ستون‌ها، لکچر یا گفتگو دوباره باز کنید — حساب Google لازم نیست.',
   'aboutModal.googleDriveSavesEverywhereExport':
-    '<0>ذخیره در Google Drive:</0> هر جا صادر کردن JSON دیده شود (ستون‌ها، زیرنویس، لکچر، گفتگو و صفحه‌های شاگرد)، <1>ذخیره در Drive</1> به‌طور خودکار پوشهٔ <2>OverHeard Saves</2> را در Drive شما می‌سازد یا دوباره استفاده می‌کند (یا اجازه می‌دهد پوشهٔ دیگری انتخاب/بسازید، فایل موجود را تازه کنید یا یک کاپی تازه ذخیره کنید). کنار هر وارد کردن JSON، <3>باز کردن از Drive</3> هست. فایل‌های ذخیره‌شده هرگز PIN اتاق یا معلومات ورود معلم را ندارند.',
+    '<0>ذخیره در Google Drive:</0> هر جا صادر کردن JSON دیده شود (ستون‌ها، لکچر، گفتگو و صفحه‌های شاگرد)، <1>ذخیره در Drive</1> به‌طور خودکار پوشهٔ <2>OverHeard Saves</2> را در Drive شما می‌سازد یا دوباره استفاده می‌کند (یا اجازه می‌دهد پوشهٔ دیگری انتخاب/بسازید، فایل موجود را تازه کنید یا یک کاپی تازه ذخیره کنید). کنار هر وارد کردن JSON، <3>باز کردن از Drive</3> هست. فایل‌های ذخیره‌شده هرگز PIN اتاق یا معلومات ورود معلم را ندارند.',
   'aboutModal.frequentlyAskedQuestions': 'پرسش‌های پرتکرار',
   'aboutModal.whyIsnTStartListening': 'چرا شروع شنیدن کار نمی‌کند یا چرا هشدار مرورگر می‌بینم؟',
   'aboutModal.liveMicrophoneSpeechRecognitionRelies':
@@ -179,7 +165,6 @@ const strings: UiStrings = {
   'conversationMode.lecture': 'لکچر',
   'conversationMode.conversation': 'گفتگو',
   'conversationMode.fullScreenIsUnavailableIn': 'صفحهٔ کامل در این مرورگر موجود نیست.',
-  'conversationMode.subtitle': 'زیرنویس',
   'conversationMode.columns': 'ستون‌ها',
   'conversationMode.onDeviceTranslationFailedOnly':
     'ترجمه در دستگاه ناکام شد. «فقط در این دستگاه» هرگز از مترجم آنلاین استفاده نمی‌کند، پس این سطر بدون ترجمه می‌ماند.',
@@ -556,7 +541,6 @@ const strings: UiStrings = {
   'clearTranscriptButton.yes': 'بلی',
   'clearTranscriptButton.no': 'نه',
   'displayModeSwitch.columns': 'ستون‌ها',
-  'displayModeSwitch.subtitle': 'زیرنویس',
   'displayModeSwitch.lectureConversation': 'لکچر/گفتگو',
   'fileMenu.importExportOrClearThe': 'وارد، صادر یا پاک کردن رونوشت لکچر',
   'fileMenu.file': 'فایل',
@@ -916,7 +900,6 @@ const strings: UiStrings = {
   'teacherSteps.thisShortTourPointsOut':
     'این گشت کوتاه دکمه‌های اصلی را نشان می‌دهد. تا وقتی اجرا می‌شود چیزی تغییر نمی‌کند.',
   'teacherSteps.columnsEachLanguageSideBy': '<0>ستون‌ها:</0> هر زبان پهلوی هم، برای پروجکتور.',
-  'teacherSteps.subtitleOneLanguageInA': '<0>زیرنویس:</0> یک زبان در یک نوار در پایین.',
   'teacherSteps.lectureConversationARunningTranscript':
     '<0>لکچر/گفتگو:</0> رونوشت جاری و اتاق‌های شاگردان، یا صحبت دو نفره.',
   'teacherSteps.openARoomAndStudents':
@@ -965,11 +948,11 @@ const strings: UiStrings = {
     'گفتار داخل دستگاه این‌جا موجود نیست — از خدمت گفتار Google استفاده می‌شود.',
   'useCaptionSpeech.offlineNoOnDeviceSpeech': 'آفلاین هستید، و گفتار داخل دستگاه روی این دستگاه نصب نیست.',
   'usePipWindow.floatingPictureInPictureRequires':
-    'Picture-in-Picture شناور به Chrome یا Edge کمپیوتر نیاز دارد. از حالت زیرنویس استفاده کنید یا کلکین‌ها را پهلوی هم بچینید.',
+    'Picture-in-Picture شناور به Chrome یا Edge کمپیوتر نیاز دارد. به جای آن کلکین‌ها را پهلوی هم بچینید.',
   'usePipWindow.overheardLiveCaptions': 'OverHeard — زیرنویس زنده',
   'usePipWindow.popOutWindowsAreBlocked':
     'کلکین‌های جدا در داخل چوکات‌های پیش‌نمایش جاسازی‌شده بسته هستند. برای جدا کردن زیرنویس بالای سلایدها، در نوار بالا روی «باز کردن در تب کامل» کلیک کنید.',
-  'usePipWindow.couldNotOpenFloatingWindow': 'کلکین شناور باز نشد. حالت زیرنویس را در پایین صفحه امتحان کنید.',
+  'usePipWindow.couldNotOpenFloatingWindow': 'کلکین شناور باز نشد. دوباره کوشش کنید، یا کلکین‌ها را پهلوی هم بچینید.',
   'useLectureSpeech.speechRecognitionIsUnavailableIn':
     'تشخیص گفتار در این مرورگر موجود نیست. می‌توانید یک سطر را در پایین بنویسید.',
   'useLectureSpeech.microphonePermissionIsRequiredYou':

@@ -91,7 +91,6 @@ async function enterConversation() {
 describe('App conversation integration', () => {
   it('hands off the microphone, disables Space in conversation and restores the previous mode stopped', async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Subtitle' }));
     fireEvent.click(screen.getByRole('button', { name: /Start Listening/ }));
     const recognition = speech.instances[0];
     expect(recognition.start).toHaveBeenCalledTimes(1);
@@ -102,7 +101,7 @@ describe('App conversation integration', () => {
     expect(recognition.start).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole('button', { name: 'Exit conversation' }));
     expect(screen.getByRole('button', { name: /Start Listening/ })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Subtitle' }).className).toContain('shadow-2xs');
+    expect(screen.getByRole('button', { name: 'Columns' }).className).toContain('shadow-2xs');
     expect(recognition.start).toHaveBeenCalledTimes(1);
     fireEvent.keyDown(window, { code: 'Space' });
     expect(recognition.start).toHaveBeenCalledTimes(2);
@@ -240,22 +239,11 @@ describe('App conversation integration', () => {
     }
   });
 
-  it('returns to Columns view when clicking the top-left OverHeard brand from Subtitle or Conversation mode', async () => {
+  it('returns to Columns view when clicking the top-left OverHeard brand from Conversation mode', async () => {
     render(<App />);
-
-    // Switch to Subtitle view, then click top-left OverHeard brand -> returns to Columns view
-    fireEvent.click(screen.getByRole('button', { name: 'Subtitle' }));
-    expect(screen.getByRole('button', { name: 'Subtitle' }).className).toContain('shadow-2xs');
-    fireEvent.click(screen.getByRole('button', { name: 'OverHeard — Go to Columns view' }));
-    expect(screen.getByRole('button', { name: 'Columns' }).className).toContain('shadow-2xs');
-    expect(screen.getByRole('button', { name: 'Subtitle' }).className).not.toContain('shadow-2xs');
-
-    // Enter Conversation mode from Subtitle view, then click OverHeard brand -> goes to Columns (not Subtitle)
-    fireEvent.click(screen.getByRole('button', { name: 'Subtitle' }));
     await enterConversation();
     fireEvent.click(screen.getByRole('button', { name: 'OverHeard — Go to Columns view' }));
     expect(screen.getByRole('button', { name: 'Columns' }).className).toContain('shadow-2xs');
-    expect(screen.getByRole('button', { name: 'Subtitle' }).className).not.toContain('shadow-2xs');
   });
 
   it('translates finished captions with /api/mt only, with no Gemini refinement option', async () => {
