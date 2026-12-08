@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { pageTextFor, type TranslatedPageLanguage } from '../src/rooms/pageText';
 import { STUDENT_PREFS_STORAGE_KEY } from '../src/rooms/studentPrefs';
@@ -25,6 +25,13 @@ const KNOWN = new Set(
     .filter((line) => line && !line.startsWith('#'))
 );
 const REAL_LANGUAGES: TranslatedPageLanguage[] = ['es', 'pt'];
+// Teacher-page translations (src/i18n/locales), each checked at the two tightest sizes
+const UI_LANGUAGES = readdirSync('src/i18n/locales')
+  .filter((file) => file.endsWith('.ts'))
+  .map((file) => file.replace(/\.ts$/, ''))
+  .sort();
+const UI_LANGUAGE_SIZES = new Set(['tablet-1024', 'phone-360']);
+const STUDENT_VIEWS = new Set(['student', 'student-settings']);
 
 type Views = Record<string, (page: Page) => Promise<void>>;
 const sizes: { name: string; width: number; height: number; phone?: boolean; views: Views }[] = [
@@ -47,6 +54,12 @@ async function shot(page: Page, name: string) {
     content: '[data-oh-layout-flag]{outline:3px solid #e11d48 !important;outline-offset:-2px !important}',
   });
   await page.screenshot({ path: `${OUT}/shots/${name}.png` });
+}
+
+/** Switches the teacher page's words in place (see src/i18n/uiLanguage.ts) and waits for them */
+async function switchUiLanguage(page: Page, lang: string) {
+  await page.evaluate((code) => window.dispatchEvent(new CustomEvent('overheard:ui-language', { detail: code })), lang);
+  await page.waitForFunction((code) => document.documentElement.lang === code, lang);
 }
 
 /** One line per finding, the form e2e/i18n-layout-known.txt uses */
@@ -108,6 +121,18 @@ for (const size of sizes) {
         await shot(page, `${size.name}--${view}--short`);
         await probe(page, 'unflag');
         await probe(page, 'restore');
+
+        // The real translations, compared with the same English baseline
+        if (UI_LANGUAGE_SIZES.has(size.name) && !STUDENT_VIEWS.has(view)) {
+          for (const lang of UI_LANGUAGES) {
+            await switchUiLanguage(page, lang);
+            await settle(page);
+            results.add(lang, await probe(page, 'measure'));
+            await shot(page, `${size.name}--${view}--${lang}`);
+            await probe(page, 'unflag');
+          }
+          await switchUiLanguage(page, 'en');
+        }
 
         results.finish(`${size.name}--${view}`);
       });

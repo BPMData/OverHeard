@@ -15,15 +15,20 @@ export interface UiLanguageOption {
   dir: 'ltr' | 'rtl';
 }
 
+// One file per language in ./locales, loaded only when chosen (and kept for offline use by the service worker)
+const LOADERS = import.meta.glob<UiStrings>('./locales/*.ts', { import: 'default' });
+
+/** English plus every caption language that has a translation file */
 export const UI_LANGUAGES: UiLanguageOption[] = [
   { code: 'en', nativeName: 'English', dir: 'ltr' },
-  ...SUPPORTED_LANGUAGES.map(({ code, nativeName, dir }) => ({ code, nativeName, dir })),
+  ...SUPPORTED_LANGUAGES.filter(({ code }) => `./locales/${code}.ts` in LOADERS).map(({ code, nativeName, dir }) => ({
+    code,
+    nativeName,
+    dir,
+  })),
 ];
 
 const BY_CODE = new Map(UI_LANGUAGES.map((option) => [option.code, option]));
-
-// One file per language in ./locales, loaded only when chosen (and kept for offline use by the service worker)
-const LOADERS = import.meta.glob<UiStrings>('./locales/*.ts', { import: 'default' });
 
 export function savedUiLanguage(): string {
   try {
@@ -72,6 +77,14 @@ export async function chooseUiLanguage(code: string, { save = true }: { save?: b
       // The choice still applies for this visit
     }
   }
+}
+
+// Lets a script on the page (the layout tests) switch the language in place, without saving it
+if (typeof window !== 'undefined') {
+  window.addEventListener('overheard:ui-language', (event) => {
+    const code = (event as CustomEvent<unknown>).detail;
+    if (typeof code === 'string') void chooseUiLanguage(code, { save: false });
+  });
 }
 
 const INTL_CODES: Record<string, string> = { zh: 'zh-Hans' };
