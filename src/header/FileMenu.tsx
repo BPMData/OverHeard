@@ -114,7 +114,7 @@ export function FileMenu({
               handleExportJson(exportKind);
               setImportError('');
             } catch (err) {
-              setImportError(err instanceof Error ? err.message : 'Could not export the transcript.');
+              setImportError(err instanceof Error ? err.message : ui('fileMenu.couldNotExport'));
             }
           }}
           disabled={!canExport}
@@ -166,7 +166,7 @@ export function FileMenu({
           if (!file) return;
           try {
             if (file.size > MAX_ROOM_FILE_BYTES) {
-              throw new Error('Room file is too large (8 MB maximum).');
+              throw new Error(ui('fileMenu.roomFileTooLarge'));
             }
             const raw = typeof file.text === 'function' ? await file.text() : await new Response(file).text();
             const imported = parseRoomJson(raw);
@@ -178,7 +178,7 @@ export function FileMenu({
             }
             applyImportedLecture(imported);
           } catch (err) {
-            setImportError(err instanceof Error ? err.message : 'Could not read room file.');
+            setImportError(err instanceof Error ? err.message : ui('fileMenu.couldNotReadRoomFile'));
           }
         }}
       />

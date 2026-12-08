@@ -161,7 +161,7 @@ export function useCaptionSpeech({
             void prepareOnDeviceSpeech('en-US').then((local) => {
               recognition.processLocally = local;
               setSpeechIsLocal(local);
-              setSpeechStatusNotice(local ? null : 'Offline, and on-device speech isn’t installed on this device.');
+              setSpeechStatusNotice(local ? null : ui('useCaptionSpeech.offlineNoOnDeviceSpeech'));
               startNow();
             });
           };
@@ -207,7 +207,7 @@ export function useCaptionSpeech({
           local
             ? null
             : isOffline()
-              ? 'Offline, and on-device speech isn’t installed on this device.'
+              ? ui('useCaptionSpeech.offlineNoOnDeviceSpeech')
               : ui('useCaptionSpeech.onDeviceSpeechNotAvailable')
         );
         begin(local);

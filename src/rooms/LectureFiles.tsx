@@ -86,7 +86,7 @@ export function LectureFiles({
           event.target.value = '';
           if (!file) return;
           try {
-            if (file.size > MAX_ROOM_FILE_BYTES) throw new Error('Room file is too large (8 MB maximum).');
+            if (file.size > MAX_ROOM_FILE_BYTES) throw new Error(ui('fileMenu.roomFileTooLarge'));
             const imported = parseRoomJson(await file.text());
             if (
               state.entries.length &&
@@ -96,7 +96,7 @@ export function LectureFiles({
             onImport(imported);
             setError('');
           } catch (error) {
-            setError(error instanceof Error ? error.message : 'Could not read room file.');
+            setError(error instanceof Error ? error.message : ui('fileMenu.couldNotReadRoomFile'));
           }
         }}
       />

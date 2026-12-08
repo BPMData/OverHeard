@@ -617,6 +617,9 @@ export const ENGLISH_UI = {
   'fileMenu.clear': 'Clear',
   'fileMenu.importLectureJsonOnHome': 'Import lecture JSON on home screen',
   'fileMenu.replaceTheSavedLectureWithImported': 'Replace the saved lecture with the imported file? Export JSON first to keep the current transcript.',
+  'fileMenu.roomFileTooLarge': 'Room file is too large (8 MB maximum).',
+  'fileMenu.couldNotReadRoomFile': 'Could not read room file.',
+  'fileMenu.couldNotExport': 'Could not export the transcript.',
 
   // header/FontSizeControls.tsx
   'fontSizeControls.captionFontSize': 'Caption font size',
@@ -1038,6 +1041,7 @@ export const ENGLISH_UI = {
   'useCaptionSpeech.reconnectingSpeechService': 'Reconnecting speech service…',
   'useCaptionSpeech.speechServiceUnavailableRetrying': 'Speech service unavailable — retrying…',
   'useCaptionSpeech.onDeviceSpeechNotAvailable': 'On-device speech not available here — using Google’s speech service.',
+  'useCaptionSpeech.offlineNoOnDeviceSpeech': 'Offline, and on-device speech isn’t installed on this device.',
 
   // pip/usePipWindow.ts
   'usePipWindow.floatingPictureInPictureRequires':
