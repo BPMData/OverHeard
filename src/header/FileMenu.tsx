@@ -172,9 +172,7 @@ export function FileMenu({
             const imported = parseRoomJson(raw);
             if (
               loadLectureEntries().length > 0 &&
-              !window.confirm(
-                'Replace the saved lecture with the imported file? Export JSON first to keep the current transcript.'
-              )
+              !window.confirm(ui('fileMenu.replaceTheSavedLectureWithImported'))
             ) {
               return;
             }

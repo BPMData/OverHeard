@@ -11,6 +11,8 @@ interface PermissionBannerProps {
 }
 
 export function PermissionBanner({ displayMode, isEmbeddedIframe, micInsecure }: PermissionBannerProps) {
+  const startLabel =
+    displayMode === 'conversation' ? ui('permissionBanner.startConversation') : ui('permissionBanner.startListening');
   return (
     <div className="bg-red-500/15 border-b border-red-500/30 px-4 py-3 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-4">
       <div className="flex items-start sm:items-center gap-2.5 text-red-800 dark:text-red-200">
@@ -26,13 +28,7 @@ export function PermissionBanner({ displayMode, isEmbeddedIframe, micInsecure }:
           ) : isAppleMobile() ? (
             <>
               <strong>{ui('permissionBanner.speechIsBlockedOnThis')}</strong> <AppleSpeechSteps />{' '}
-              {ui('permissionBanner.thenPress')}{' '}
-              <strong>
-                {displayMode === 'conversation'
-                  ? ui('permissionBanner.startConversation')
-                  : ui('permissionBanner.startListening')}
-              </strong>{' '}
-              {ui('permissionBanner.again')}
+              {uiRich('permissionBanner.thenPressAgain', { button: startLabel }, [<strong>{null}</strong>])}
             </>
           ) : (
             <>
@@ -43,12 +39,7 @@ export function PermissionBanner({ displayMode, isEmbeddedIframe, micInsecure }:
                 <strong>{null}</strong>,
                 <strong>{null}</strong>,
               ])}{' '}
-              <strong>
-                {displayMode === 'conversation'
-                  ? ui('permissionBanner.startConversation')
-                  : ui('permissionBanner.startListening')}
-              </strong>{' '}
-              {ui('permissionBanner.again')}
+              {uiRich('permissionBanner.thenPressAgain', { button: startLabel }, [<strong>{null}</strong>])}
             </>
           )}
           {isEmbeddedIframe && <span> {ui('permissionBanner.noteMicrophonesAreOftenBlocked')}</span>}

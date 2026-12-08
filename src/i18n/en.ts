@@ -7,11 +7,11 @@ export const ENGLISH_UI = {
   'appBanners.onIpadOrIphoneOpen':
     "<0>On iPad or iPhone, open OverHeard in Safari.</0> Other browsers there (Chrome included) can't hear speech.",
   'appBanners.speechRecognitionIsOffOn': 'Speech recognition is off on this device.',
-  'appBanners.browserCompatibilityNoticeOverheardIs':
-    '<0>Browser Compatibility Notice:</0> OverHeard is designed for <1>Google Chrome</1> or <2>Microsoft Edge</2> using the Web Speech API.{value}',
+  'appBanners.browserCompatibilityNoticeOverheardIs': '<0>Browser Compatibility Notice:</0> OverHeard is designed for <1>Google Chrome</1> or <2>Microsoft Edge</2> using the Web Speech API.',
   'appBanners.openFullTab': 'Open Full Tab',
   'appBanners.dismiss': 'Dismiss',
   'appBanners.openInDrive': 'Open in Drive',
+  'appBanners.speechRecognitionNotAvailable': 'SpeechRecognition is not available in this browser — use the Silent Test Bar below or open in Chrome/Edge.',
 
   // app/AppleSpeechHelp.tsx
   'appleSpeechHelp.inSafariTurnOnDictation':
@@ -21,18 +21,15 @@ export const ENGLISH_UI = {
   'permissionBanner.microphoneUnavailableOnThisAddress':
     '<0>Microphone unavailable on this address:</0> browsers only allow the microphone on <1>https://</1> pages (or localhost). Open OverHeard from its https link instead of {origin}.',
   'permissionBanner.speechIsBlockedOnThis': 'Speech is blocked on this iPad or iPhone.',
-  'permissionBanner.thenPress': 'Then press',
-  'permissionBanner.again': 'again.',
   'permissionBanner.startConversation': 'Start conversation',
   'permissionBanner.startListening': 'Start Listening',
-  'permissionBanner.microphonePermissionBlockedTheBrowser':
-    "<0>Microphone Permission Blocked:</0> the browser didn't allow the microphone. On a computer, click the tune/lock icon in the address bar and set <1>Microphone</1> to <2>Allow</2>. On Android, tap the tune/lock icon → <3>Permissions</3> → <4>Microphone</4> → Allow (in the installed app: long-press its icon → App info → Permissions). If Chrome itself lacks mic access, enable it in Android Settings → Apps → Chrome → Permissions. Then press",
+  'permissionBanner.microphonePermissionBlockedTheBrowser': '<0>Microphone Permission Blocked:</0> the browser didn\'t allow the microphone. On a computer, click the tune/lock icon in the address bar and set <1>Microphone</1> to <2>Allow</2>. On Android, tap the tune/lock icon → <3>Permissions</3> → <4>Microphone</4> → Allow (in the installed app: long-press its icon → App info → Permissions). If Chrome itself lacks mic access, enable it in Android Settings → Apps → Chrome → Permissions.',
   'permissionBanner.noteMicrophonesAreOftenBlocked':
     '(Note: Microphones are often blocked inside embedded preview panes — open OverHeard in a full browser tab.)',
   'permissionBanner.openFullTab': 'Open Full Tab',
+  'permissionBanner.thenPressAgain': 'Then press <0>{button}</0> again.',
 
   // captionColors.tsx
-  'captionColors.n004em028em': '0.04em 0.28em',
   'captionColors.correctedAfterItWasSpoken': 'Corrected after it was spoken',
 
   // captions/BringOverOffer.tsx
@@ -93,9 +90,6 @@ export const ENGLISH_UI = {
   // components/AboutModal.tsx
   'aboutModal.howToUseOverheardGuide': 'How to Use OverHeard — Guide & FAQ',
   'aboutModal.partOfTheFamily': 'Part of the family:',
-  'aboutModal.overboard': 'OverBoard',
-  'aboutModal.allaboard': 'AllAboard',
-  'aboutModal.overheard': 'OverHeard',
   'aboutModal.closeGuideDialog': 'Close guide dialog',
   'aboutModal.quickStart': 'Quick Start',
   'aboutModal.views': 'Views',
@@ -141,6 +135,7 @@ export const ENGLISH_UI = {
     '<0>Open a room:</0> In Lecture, click <1>Create student room</1>, choose a room name and a PIN (4+ characters). Students open <2>bpmdata.github.io/your-room-name</2> and pick their language. They need no account.',
   'aboutModal.reuseTheRoomNameEvery':
     '<0>Reuse the room name every class.</0> The link you posted in Google Classroom then keeps working all year. <1>Rejoin room</1> reopens a room with its PIN; PINs are never saved.',
+  'aboutModal.studentLinksForEachLevel': '<0>Student links for each level of support:</0> the room\'s own link always gets everything. Open <1>Student links</1> to add up to three more:',
   'aboutModal.esl1FullAudioAndText': '<0>-esl1</0> Full audio and text translations',
   'aboutModal.esl2EnglishAudioWithText': '<0>-esl2</0> English audio with text translations',
   'aboutModal.esl3EnglishOnlyNoTranslations': '<0>-esl3</0> English only; no translations',
@@ -161,8 +156,7 @@ export const ENGLISH_UI = {
     '<0>Spacebar Shortcut (Columns & Subtitle views):</0> In <1>Columns</1> or <2>Subtitle</2>, press <3>Space</3> anytime (when not typing in a text box or menu) to toggle Start and Pause.',
   'aboutModal.spacebarInConversationLectureMode':
     '<0>Spacebar in Conversation / Lecture Mode:</0> In <1>Conversation</1> with <2>Tap to switch (or Space)</2> turn-taking, <3>Space</3> switches to the next speaker instead of toggling Start/Pause (and <4>Left Shift</4> / <5>Right Shift</5> jumps to Speaker A or B). In <6>Lecture</6> mode, use the Start/Pause button.',
-  'aboutModal.floatingCaptionsEverywherePopOut': 'Floating Captions Everywhere (<0>Pop out captions</0>):',
-  'aboutModal.popOutCaptions': 'Pop out captions',
+  'aboutModal.floatingCaptionsEverywherePopOut': '<0>Floating Captions Everywhere (<1>Pop out captions</1>):</0> Click <2>Pop out captions</2> to open an always-on-top Picture-in-Picture caption bar that floats above everything on your screen — fullscreen Google Slides, PowerPoint, PDFs, browser tabs, and other desktop windows (exclusive fullscreen apps like some PC games may still stay on top).',
   'aboutModal.pasteTextTheGoldPaste':
     '<0>Paste Text:</0> The gold <1>Paste text</1> button opens a full page: paste a handout or an email on the left and read the translation on the right, each with a Copy button. Press <2>Esc</2> or Back to return.',
   'aboutModal.fixAMisheardLineClick':
@@ -222,7 +216,6 @@ export const ENGLISH_UI = {
   'conversationToolbar.workspace': 'Workspace',
   'conversationToolbar.overheardGoToColumnsView': 'OverHeard — Go to Columns view',
   'conversationToolbar.backToMainColumnsView': 'Back to main Columns view',
-  'conversationToolbar.overheard': 'OverHeard',
   'conversationToolbar.conversationWorkspaceMode': 'Conversation workspace mode',
   'conversationToolbar.conversation': 'Conversation',
   'conversationToolbar.convo': 'Convo',
@@ -379,8 +372,6 @@ export const ENGLISH_UI = {
   'lectureToolbar.activeAudioPlayback': 'Active audio playback',
 
   // components/LectureTranscript.tsx
-  'lectureTranscript.minmax01fr': 'minmax(0, 1fr)',
-  'lectureTranscript.repeatValueMinmax210px1fr': 'repeat({value}, minmax(210px, 1fr))',
   'lectureTranscript.rtl': ' · RTL',
   'lectureTranscript.startLectureOrTypeA':
     'Start lecture or type a line below. Spoken English and live translations stay saved here in side-by-side columns until you clear them.',
@@ -392,6 +383,7 @@ export const ENGLISH_UI = {
   'lectureTranscript.lectureLineText': 'Lecture line text',
   'lectureTranscript.typeAnEnglishSentenceTo': 'Type an English sentence to add to the lecture transcript',
   'lectureTranscript.send': 'Send',
+  'lectureTranscript.deleteLine': 'Delete line #{rowNum} and its translations?\n\n“{preview}”',
 
   // components/LectureView.tsx
   'lectureView.lectureActions': 'Lecture actions',
@@ -440,7 +432,6 @@ export const ENGLISH_UI = {
 
   // components/PipSubtitlePortal.tsx
   'pipSubtitlePortal.translating': 'Translating…',
-  'pipSubtitlePortal.overheard': 'OverHeard',
   'pipSubtitlePortal.listening': 'Listening',
   'pipSubtitlePortal.startMic': 'Start Mic',
   'pipSubtitlePortal.pressStartMicToCaption': 'Press Start Mic to caption over your slides. Hover for controls.',
@@ -452,7 +443,6 @@ export const ENGLISH_UI = {
   'storageManager.deletedLabel': 'Deleted {label}.',
   'storageManager.couldntDeleteEverythingCloseOther':
     'Couldn’t delete everything. Close other OverHeard tabs and try again.',
-  'storageManager.borderCbd5e1BgF8fafc': 'border-[#CBD5E1] bg-[#F8FAFC]',
   'storageManager.deleteAllWhat': 'Delete all {what}?',
   'storageManager.deleteWhat': 'Delete {what}?',
   'storageManager.thisFrees': 'This frees',
@@ -489,10 +479,13 @@ export const ENGLISH_UI = {
   'twoWayView.english': 'English',
   'twoWayView.sideSideVoice': 'Side {side} voice',
   'twoWayView.myTurn': 'My turn',
+  'twoWayView.turnTaking': 'Turn-taking',
   'twoWayView.valueTurn': "{value}'s turn",
   'twoWayView.handsFree': 'Hands-free',
   'twoWayView.tapToSwitchOrSpace': 'Tap to switch (or Space)',
   'twoWayView.switchAfter': 'Switch after',
+  'twoWayView.layout': 'Layout',
+  'twoWayView.bubblesOn': 'Bubbles on',
   'twoWayView.sideBySide': 'Side by side',
   'twoWayView.faceToFaceSitAcross': 'Face to face (sit across the device)',
   'twoWayView.speakerSide': "Speaker's side",
@@ -541,6 +534,7 @@ export const ENGLISH_UI = {
   'twoWayView.messageText': 'Message text',
   'twoWayView.typeAndPressEnter': 'Type and press Enter',
   'twoWayView.send': 'Send',
+  'twoWayView.clearTheWholeConversation': 'Clear the whole conversation?',
 
   // components/VoiceSettingsModal.tsx
   'voiceSettingsModal.unableToPreviewVoice': 'Unable to preview voice.',
@@ -572,7 +566,6 @@ export const ENGLISH_UI = {
   // header/AppHeader.tsx
   'appHeader.overheardGoToColumnsView': 'OverHeard — Go to Columns view',
   'appHeader.backToMainColumnsView': 'Back to main Columns view',
-  'appHeader.overheard': 'OverHeard',
   'appHeader.showOrHideThePreceding': 'Show or hide the preceding caption line',
   'appHeader.prevLine': 'Prev Line',
   'appHeader.openFloatingAlwaysOnTop': 'Open floating always-on-top caption window over slides',
@@ -617,6 +610,7 @@ export const ENGLISH_UI = {
   'fileMenu.clearCaptionsAndTranscript': 'Clear captions and transcript',
   'fileMenu.clear': 'Clear',
   'fileMenu.importLectureJsonOnHome': 'Import lecture JSON on home screen',
+  'fileMenu.replaceTheSavedLectureWithImported': 'Replace the saved lecture with the imported file? Export JSON first to keep the current transcript.',
 
   // header/FontSizeControls.tsx
   'fontSizeControls.captionFontSize': 'Caption font size',
@@ -713,7 +707,6 @@ export const ENGLISH_UI = {
 
   // phone/PhoneSheet.tsx
   'phoneSheet.closeTitle': 'Close {title}',
-  'phoneSheet.buttonAHrefInputSelect': 'button, a[href], input, select, textarea, summary, [tabindex]',
 
   // phone/TypeLineForm.tsx
   'typeLineForm.typeALine': 'Type a line',
@@ -774,6 +767,7 @@ export const ENGLISH_UI = {
   // rooms/LectureFiles.tsx
   'lectureFiles.importJson': 'Import JSON',
   'lectureFiles.importLectureJson': 'Import lecture JSON',
+  'lectureFiles.replaceThisLectureWithImported': 'Replace this lecture with the imported file? Export JSON first to keep the current transcript.',
 
   // rooms/LecturePip.tsx
   'lecturePip.translationUnavailable': 'translation unavailable',
@@ -950,6 +944,8 @@ export const ENGLISH_UI = {
 
   // summary/useLectureSummary.ts
   'useLectureSummary.couldntMakeTheSummary': 'Couldn’t make the summary.',
+  'useLectureSummary.removeTheLectureSummary': 'Remove the lecture summary? You can make a new one from the File menu.',
+  'useLectureMode.clearTheEntireLectureTranscript': 'Clear the entire lecture transcript?',
 
   // speech/useCaptionSpeech.ts
   'useCaptionSpeech.reconnectingSpeechService': 'Reconnecting speech service…',

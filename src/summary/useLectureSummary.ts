@@ -92,7 +92,7 @@ export function useLectureSummary({
   }, [busy, entries, setSummary]);
 
   const remove = useCallback(() => {
-    if (window.confirm('Remove the lecture summary? You can make a new one from the File menu.')) {
+    if (window.confirm(ui('useLectureSummary.removeTheLectureSummary'))) {
       setSummary(null);
       setError('');
     }

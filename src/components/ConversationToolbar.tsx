@@ -111,7 +111,7 @@ export function ConversationToolbar({
           title={ui('conversationToolbar.backToMainColumnsView')}
         >
           <WhiteboatIcon app="overheard" size={22} />
-          <span>{ui('conversationToolbar.overheard')}</span>
+          <span>{'OverHeard'}</span>
         </button>
         <div
           className="conversation-submode"

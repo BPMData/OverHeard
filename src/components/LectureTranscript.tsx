@@ -102,7 +102,7 @@ export function LectureTranscript({
     onDeleteLine &&
     ((id: string, rowNum: number, english: string) => {
       const preview = english.length > 80 ? `${english.slice(0, 80)}…` : english;
-      if (window.confirm(`Delete line #${rowNum} and its translations?\n\n“${preview}”`)) onDeleteLine(id);
+      if (window.confirm(ui('lectureTranscript.deleteLine', { rowNum, preview }))) onDeleteLine(id);
     });
 
   const renderCellActions = (entryId: string, rowNum: number, langCode: ConversationLanguage, langName: string) => {
@@ -160,8 +160,8 @@ export function LectureTranscript({
   const narrow = useNarrowScreen();
   const stacked = stackWhenNarrow && narrow && selectedLangs.length > 0;
   const gridTemplateColumns = stacked
-    ? ui('lectureTranscript.minmax01fr')
-    : ui('lectureTranscript.repeatValueMinmax210px1fr', { value: 1 + selectedLangs.length });
+    ? 'minmax(0, 1fr)'
+    : `repeat(${1 + selectedLangs.length}, minmax(210px, 1fr))`;
   // Reorders the elements themselves, so reading and Tab order match what is on screen
   const inOrder = (english: ReactNode, translations: ReactNode) =>
     stacked ? (

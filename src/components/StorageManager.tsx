@@ -112,7 +112,7 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
   };
 
   const muted = isDark ? 'text-[#94A3B8]' : 'text-slate-600';
-  const card = isDark ? 'border-[#243044] bg-[#0D1422]' : ui('storageManager.borderCbd5e1BgF8fafc');
+  const card = isDark ? 'border-[#243044] bg-[#0D1422]' : 'border-[#CBD5E1] bg-[#F8FAFC]';
   const smallBtn = `oh-btn inline-flex items-center gap-1 px-2 py-1 rounded-[2px] text-[11px] font-semibold border transition-colors disabled:opacity-60 ${
     isDark
       ? 'border-[#2B3952] bg-[#162033] hover:bg-slate-800 text-[#F8FAFC]'

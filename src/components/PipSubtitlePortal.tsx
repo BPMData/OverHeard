@@ -103,7 +103,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1.5 font-bold tracking-tight text-slate-900 dark:text-white">
             <WhiteboatIcon app="overheard" size={18} />
-            <span>{ui('pipSubtitlePortal.overheard')}</span>
+            <span>{'OverHeard'}</span>
           </span>
           {onToggleListening && (
             <button

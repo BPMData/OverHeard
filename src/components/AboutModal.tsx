@@ -83,17 +83,17 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
                 <span>{ui('aboutModal.partOfTheFamily')}</span>
                 <span className="inline-flex items-center gap-1 font-medium text-slate-700 dark:text-slate-200">
                   <WhiteboatIcon app="overboard" size={15} />
-                  <span>{ui('aboutModal.overboard')}</span>
+                  <span>{'OverBoard'}</span>
                 </span>
                 <span aria-hidden="true">·</span>
                 <span className="inline-flex items-center gap-1 font-medium text-slate-700 dark:text-slate-200">
                   <WhiteboatIcon app="allaboard" size={15} />
-                  <span>{ui('aboutModal.allaboard')}</span>
+                  <span>{'AllAboard'}</span>
                 </span>
                 <span aria-hidden="true">·</span>
                 <span className="inline-flex items-center gap-1 font-semibold text-[#5843A5] dark:text-[#C4B5FD]">
                   <WhiteboatIcon app="overheard" size={15} />
-                  <span>{ui('aboutModal.overheard')}</span>
+                  <span>{'OverHeard'}</span>
                 </span>
               </p>
             </div>
@@ -208,8 +208,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
               <li>{uiRich('aboutModal.openARoomInLecture', {}, [<B>{null}</B>, <B>{null}</B>, <K>{null}</K>])}</li>
               <li>{uiRich('aboutModal.reuseTheRoomNameEvery', {}, [<B>{null}</B>, <B>{null}</B>])}</li>
               <li>
-                <B>Student links for each level of support:</B> the room&apos;s own link always gets everything. Open{' '}
-                <B>Student links</B> to add up to three more:
+                {uiRich('aboutModal.studentLinksForEachLevel', {}, [<B>{null}</B>, <B>{null}</B>])}
                 <ul className="mt-1 ml-4 list-disc space-y-0.5">
                   <li>{uiRich('aboutModal.esl1FullAudioAndText', {}, [<K>{null}</K>])}</li>
                   <li>{uiRich('aboutModal.esl2EnglishAudioWithText', {}, [<K>{null}</K>])}</li>
@@ -262,10 +261,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
                 ])}
               </li>
               <li>
-                <B>{uiRich('aboutModal.floatingCaptionsEverywherePopOut', {}, [<K>{null}</K>])}</B> Click{' '}
-                <B>{ui('aboutModal.popOutCaptions')}</B> to open an always-on-top Picture-in-Picture caption bar that
-                floats above everything on your screen — fullscreen Google Slides, PowerPoint, PDFs, browser tabs, and
-                other desktop windows (exclusive fullscreen apps like some PC games may still stay on top).
+                {uiRich('aboutModal.floatingCaptionsEverywherePopOut', {}, [<B>{null}</B>, <K>{null}</K>, <B>{null}</B>])}
               </li>
               <li>{uiRich('aboutModal.pasteTextTheGoldPaste', {}, [<B>{null}</B>, <B>{null}</B>, <K>{null}</K>])}</li>
               <li>

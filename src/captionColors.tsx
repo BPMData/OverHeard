@@ -37,7 +37,7 @@ export function captionTextStyle(color: string, isDark: boolean): React.CSSPrope
   return {
     color,
     backgroundColor: '#000000',
-    padding: ui('captionColors.n004em028em'),
+    padding: '0.04em 0.28em',
     borderRadius: '0.18em',
     boxDecorationBreak: 'clone',
     WebkitBoxDecorationBreak: 'clone',

@@ -65,15 +65,12 @@ export function AppBanners({
           <div className="flex items-center gap-2.5 text-amber-800 dark:text-amber-200">
             <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
             <span>
-              {uiRich(
-                'appBanners.browserCompatibilityNoticeOverheardIs',
-                {
-                  value:
-                    !hasSpeechApi &&
-                    ' SpeechRecognition is not available in this browser — use the Silent Test Bar below or open in Chrome/Edge.',
-                },
-                [<strong>{null}</strong>, <strong>{null}</strong>, <strong>{null}</strong>]
-              )}
+              {uiRich('appBanners.browserCompatibilityNoticeOverheardIs', {}, [
+                <strong>{null}</strong>,
+                <strong>{null}</strong>,
+                <strong>{null}</strong>,
+              ])}
+              {!hasSpeechApi && ` ${ui('appBanners.speechRecognitionNotAvailable')}`}
             </span>
           </div>
         </div>

@@ -96,7 +96,7 @@ export function AppHeader({
             >
               <WhiteboatIcon app="overheard" size={28} />
               <span className="text-xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap">
-                {ui('appHeader.overheard')}
+                {'OverHeard'}
               </span>
             </button>
 

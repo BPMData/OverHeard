@@ -90,9 +90,7 @@ export function LectureFiles({
             const imported = parseRoomJson(await file.text());
             if (
               state.entries.length &&
-              !window.confirm(
-                'Replace this lecture with the imported file? Export JSON first to keep the current transcript.'
-              )
+              !window.confirm(ui('lectureFiles.replaceThisLectureWithImported'))
             )
               return;
             onImport(imported);

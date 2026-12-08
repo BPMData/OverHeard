@@ -95,7 +95,7 @@ export function TwoWaySettings({
         </fieldset>
       ))}
       <label>
-        Turn-taking
+        {ui('twoWayView.turnTaking')}
         <select
           value={settings.manualTurns ? 'manual' : 'auto'}
           onChange={(e) => setSettings((s) => ({ ...s, manualTurns: e.target.value === 'manual' }))}
@@ -120,7 +120,7 @@ export function TwoWaySettings({
         </label>
       )}
       <label>
-        Layout{' '}
+        {ui('twoWayView.layout')}{' '}
         <select
           value={settings.layout}
           onChange={(e) =>
@@ -136,7 +136,7 @@ export function TwoWaySettings({
       </label>
       {settings.layout === 'side-by-side' && (
         <label>
-          Bubbles on{' '}
+          {ui('twoWayView.bubblesOn')}{' '}
           <select
             value={settings.placement}
             onChange={(e) => setSettings((s) => ({ ...s, placement: e.target.value as 'speaker' | 'reader' }))}
@@ -156,7 +156,7 @@ export function TwoWaySettings({
       </button>
       <button
         onClick={() => {
-          if (window.confirm('Clear the whole conversation?')) onClear();
+          if (window.confirm(ui('twoWayView.clearTheWholeConversation'))) onClear();
         }}
       >
         {ui('twoWayView.clearConversation')}
