@@ -13,11 +13,14 @@ export function ExportLectureButton({
   roomCode,
   className,
   page = ENGLISH_PAGE,
+  tourId,
 }: {
   state: LectureFile;
   roomCode?: string | null;
   className?: string;
   page?: PageText;
+  /** Marks the button for the guided tour (data-tour) */
+  tourId?: string;
 }) {
   const [error, setError] = useState<{ detail: string } | null>(null);
   return (
@@ -25,6 +28,7 @@ export function ExportLectureButton({
       <button
         type="button"
         className={className}
+        data-tour={tourId}
         disabled={state.entries.length === 0}
         onClick={() => {
           let json: string;

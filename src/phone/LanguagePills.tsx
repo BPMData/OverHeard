@@ -29,6 +29,7 @@ export function LanguagePills({ target, recent, onChange, source = 'English' }: 
     <>
       <div
         className="oh-pills"
+        data-tour="phone-languages"
         role="group"
         aria-label="Languages"
         onTouchStart={(event) => {

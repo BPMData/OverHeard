@@ -9,7 +9,10 @@ interface DisplayModeSwitchProps {
 
 export function DisplayModeSwitch({ displayMode, setDisplayMode, enterConversation }: DisplayModeSwitchProps) {
   return (
-    <div className="inline-flex items-stretch rounded-[2px] border border-[#CBD5E1] dark:border-[#2B3952] bg-[#EAEFF6] dark:bg-[#090D16] p-0.5">
+    <div
+      data-tour="views"
+      className="inline-flex items-stretch rounded-[2px] border border-[#CBD5E1] dark:border-[#2B3952] bg-[#EAEFF6] dark:bg-[#090D16] p-0.5"
+    >
       <button
         type="button"
         onClick={() => setDisplayMode('columns')}

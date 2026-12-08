@@ -113,6 +113,7 @@ export function MicButton({ listening, disabled, onToggle, options, startLabel, 
         ref={button}
         type="button"
         className={`oh-mic${listening ? ' is-listening' : ''}`}
+        data-tour="phone-mic"
         aria-label={`${listening ? stopLabel : startLabel}. Press and hold for modes`}
         aria-haspopup="menu"
         aria-expanded={open}

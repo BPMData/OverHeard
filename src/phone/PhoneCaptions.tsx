@@ -1,5 +1,16 @@
 import { useState, type ReactNode } from 'react';
-import { BookOpen, Captions, HelpCircle, MessageSquareWarning, Moon, Pause, Settings, Sun, Users } from 'lucide-react';
+import {
+  BookOpen,
+  Captions,
+  Compass,
+  HelpCircle,
+  MessageSquareWarning,
+  Moon,
+  Pause,
+  Settings,
+  Sun,
+  Users,
+} from 'lucide-react';
 import { openPastePage, PasteTextButton } from '../paste/PasteTextButton';
 import { LANGUAGE_MAP, MAX_LANGUAGES } from '../constants';
 import { openProblemReport } from '../report/ProblemReportModal';
@@ -12,6 +23,7 @@ import { MicButton, type RadialOption } from './MicButton';
 import { PhoneSheet, SheetSection } from './PhoneSheet';
 import { useIdleFade } from './useIdleFade';
 import { savePhoneLayoutChoice } from './usePhoneLayout';
+import { requestTourReplay } from '../tour/tourStorage';
 import './phone.css';
 
 export type PhoneMode = 'captions' | 'lecture' | 'two-way';
@@ -154,6 +166,7 @@ export function PhoneCaptions({
         <button
           type="button"
           className="oh-phone-icon-btn oh-gear"
+          data-tour="phone-settings"
           aria-label="Settings and more"
           aria-expanded={open}
           onClick={() => setOpen(true)}
@@ -247,6 +260,16 @@ export function PhoneCaptions({
           </button>
           <button type="button" className="inline-flex items-center gap-1.5" onClick={onOpenGuide}>
             <HelpCircle size={16} aria-hidden="true" /> Guide
+          </button>
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5"
+            onClick={() => {
+              setOpen(false);
+              requestTourReplay('teacher', { afterModalClose: true });
+            }}
+          >
+            <Compass size={16} aria-hidden="true" /> Replay tour
           </button>
           <button type="button" className="inline-flex items-center gap-1.5" onClick={() => openProblemReport()}>
             <MessageSquareWarning size={16} aria-hidden="true" /> Report a problem

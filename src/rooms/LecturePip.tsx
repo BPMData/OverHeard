@@ -97,6 +97,7 @@ export function LecturePip({
       <button
         type="button"
         className={`lecture-pip-btn${pip ? ' is-open' : ''}`}
+        data-tour="pop-out"
         onClick={() => void toggle()}
         aria-label={pip ? page.t('closePopOut') : page.t('popOut')}
         title={page.t('popOutTip')}

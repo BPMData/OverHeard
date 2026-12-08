@@ -10,6 +10,7 @@ export function ListenButton({ isListening, toggleListening }: ListenButtonProps
     <button
       type="button"
       onClick={toggleListening}
+      data-tour="listen"
       className={`inline-flex items-center gap-2.5 px-4 xl:px-5 py-2 rounded-[2px] border font-bold text-sm transition-all cursor-pointer whitespace-nowrap shrink-0 ${
         isListening
           ? 'oh-btn-listening border-[#047857] bg-[#059669] dark:bg-[#10B981] text-white dark:text-slate-950 ring-2 ring-emerald-500/35'

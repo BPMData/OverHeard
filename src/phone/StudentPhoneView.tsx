@@ -151,6 +151,7 @@ export function StudentPhoneView({
         <button
           type="button"
           className="oh-phone-icon-btn oh-gear"
+          data-tour="phone-settings"
           aria-label={t('settings')}
           aria-expanded={open}
           onClick={() => {

@@ -128,6 +128,24 @@ describe('App conversation integration', () => {
     expect(mtCalls).toHaveLength(3);
   });
 
+  it('replays the teacher tour from Settings and from the guide', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Replay tour' }));
+    expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull();
+    let tour = await screen.findByRole('dialog', { name: 'OverHeard tour' });
+    expect(tour.textContent).toContain('Welcome to OverHeard');
+    fireEvent.click(screen.getByRole('button', { name: 'Skip tour' }));
+    expect(screen.queryByRole('dialog', { name: 'OverHeard tour' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'How to use OverHeard: Guide, FAQ, and Privacy' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Take the tour' }));
+    tour = await screen.findByRole('dialog', { name: 'OverHeard tour' });
+    expect(tour.textContent).toContain('Welcome to OverHeard');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'OverHeard tour' })).toBeNull();
+  });
+
   it('opens Settings from the home page and imports a lecture JSON file into Lecture mode', async () => {
     // Last used Conversation, so the import has to switch to Lecture
     localStorage.setItem('overheard.conversation', JSON.stringify({ mode: 'two-way' }));
