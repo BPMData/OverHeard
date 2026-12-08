@@ -18,6 +18,8 @@ interface StorageManagerProps {
   categories?: StorageCategory[];
   /** Called after something was deleted, so the page can update its "Saved" marks */
   onChanged?: () => void;
+  /** False when a collapsible Settings section already shows the title */
+  showHeading?: boolean;
 }
 
 type Listing = { items: StoredItem[]; error?: string };
@@ -30,7 +32,12 @@ type Pending =
 const sizeText = (bytes: number, approximate = false) => `${approximate ? 'about ' : ''}${formatBytes(bytes)}`;
 
 /** Settings section: how much space downloads take on this device, with buttons to free it. */
-export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categories, onChanged }) => {
+export const StorageManager: React.FC<StorageManagerProps> = ({
+  isDark,
+  categories,
+  onChanged,
+  showHeading = true,
+}) => {
   const [list] = useState(() => categories ?? defaultStorageCategories());
   const [listings, setListings] = useState<Record<string, Listing>>({});
   const [loading, setLoading] = useState(true);
@@ -170,12 +177,18 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ isDark, categori
   };
 
   return (
-    <section aria-labelledby="storage-title" className="space-y-3">
+    <section
+      aria-labelledby={showHeading ? 'storage-title' : undefined}
+      aria-label={showHeading ? undefined : ui('storageManager.spaceUsedOnThisDevice')}
+      className="space-y-3"
+    >
       <div className="space-y-1">
-        <div className="flex items-center gap-2 font-semibold text-sm">
-          <HardDrive className="w-4 h-4 text-[#5843A5] dark:text-[#A78BFA]" aria-hidden="true" />
-          <h3 id="storage-title">{ui('storageManager.spaceUsedOnThisDevice')}</h3>
-        </div>
+        {showHeading && (
+          <div className="flex items-center gap-2 font-semibold text-sm">
+            <HardDrive className="w-4 h-4 text-[#5843A5] dark:text-[#A78BFA]" aria-hidden="true" />
+            <h3 id="storage-title">{ui('storageManager.spaceUsedOnThisDevice')}</h3>
+          </div>
+        )}
         <p className={`text-sm ${muted}`} aria-live="polite">
           {loading && allItems.length === 0 ? (
             ui('storageManager.checking')

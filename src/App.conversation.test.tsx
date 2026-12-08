@@ -153,6 +153,7 @@ describe('App conversation integration', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     expect(screen.getByRole('dialog', { name: 'Settings' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Reader Voices' }));
     fireEvent.change(screen.getByLabelText('Default Portuguese voice'), {
       target: { value: 'pt_BR-cadu-medium' },
     });

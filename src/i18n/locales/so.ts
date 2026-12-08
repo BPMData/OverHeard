@@ -1080,6 +1080,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'Matoorka turjumaadda (luqad kasta way wadaagtaa marka laga reebo Sawaaxili)',
   'bergamotStorage.emptyWithChrome':
     'Halkan wax looma baahna weli: biraawsarkan, xirmooyinka luqadda Chrome ee kore ayaa turjumaadda ku sameeya qalabka. OverHeard wuxuu halkan ku kaydiyaa moodal kaliya luqad Chrome aanu turjumi karin, sida Urdu ama Sawaaxili, marka aad gujiso badhanka soo dejinteeda.',
+  'languagePacks.title': 'Xirmooyinka luqadda',
+  'languagePacks.description':
+    'Horay u soo deji luqad si turjumaadda “Kaliya qalabkan” ay diyaar u noqoto marka fasalku bilaabmo, xitaa internet la’aan. Chrome wuxuu soo dejiyaa xirmadiisa luqadaha badankood; inta kale, iyo biraawsarrada kale, OverHeard wuxuu kaydiyaa moodalkiisa (cabbirka waa la muujiyaa).',
+  'languagePacks.installed': 'La rakibay',
+  'languagePacks.download': 'Soo deji',
+  'languagePacks.downloadLanguage': 'Soo deji {language}',
+  'languagePacks.downloading': 'Waa la soo dejinayaa…',
+  'languagePacks.downloadingPercent': 'Waa la soo dejinayaa {percent}%',
+  'languagePacks.unavailable': 'Kuma jiro qalabkan',
+  'languagePacks.failed': 'Lama soo dejin. Mar kale isku day.',
+  'languagePacks.clickAgain': 'Chrome wuxuu u baahan yahay guji kale',
   'voiceStorage.title': 'Codadka la soo dejiyay',
   'voiceStorage.description':
     "Codadka akhriska ee lagu kaydiyay qalabkan si akhriska cod dheer u bilaabmo si degdeg ah oo internet la'aan u shaqeeyo. Cod la tirtiray mar kale ayuu soo degayaa marka xigta ee uu cod dheer wax ku akhriyo (waa inaad onlayn ahaataa).",

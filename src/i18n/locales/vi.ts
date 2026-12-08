@@ -1045,6 +1045,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'Bộ máy dịch (dùng chung cho mọi ngôn ngữ trừ Swahili)',
   'bergamotStorage.emptyWithChrome':
     'Chưa cần gì ở đây: trên trình duyệt này, các gói ngôn ngữ Chrome ở trên đang dịch ngay trên thiết bị. OverHeard chỉ lưu mô hình ở đây cho ngôn ngữ mà Chrome không dịch được, như Urdu hoặc Swahili, sau khi bạn bấm nút tải xuống của ngôn ngữ đó.',
+  'languagePacks.title': 'Gói ngôn ngữ',
+  'languagePacks.description':
+    'Tải trước một ngôn ngữ để bản dịch “Chỉ trên thiết bị này” sẵn sàng ngay khi lớp bắt đầu, kể cả khi không có mạng. Với hầu hết ngôn ngữ, Chrome tải gói riêng của nó; với các ngôn ngữ còn lại, và trên trình duyệt khác, OverHeard lưu mô hình riêng (có hiện dung lượng).',
+  'languagePacks.installed': 'Đã cài',
+  'languagePacks.download': 'Tải xuống',
+  'languagePacks.downloadLanguage': 'Tải xuống {language}',
+  'languagePacks.downloading': 'Đang tải…',
+  'languagePacks.downloadingPercent': 'Đang tải {percent}%',
+  'languagePacks.unavailable': 'Không có trên thiết bị này',
+  'languagePacks.failed': 'Chưa tải được. Hãy thử lại.',
+  'languagePacks.clickAgain': 'Chrome cần bấm thêm một lần',
   'voiceStorage.title': 'Giọng đã tải',
   'voiceStorage.description':
     'Giọng đọc lưu trên thiết bị này để đọc to khởi động nhanh và dùng được ngoại tuyến. Giọng đã xóa sẽ được tải lại vào lần đọc to tiếp theo (cần có mạng).',

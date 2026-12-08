@@ -984,6 +984,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': '翻译引擎（除斯瓦希里语外所有语言共用）',
   'bergamotStorage.emptyWithChrome':
     '这里暂时不需要任何东西：在这个浏览器中，上面的 Chrome 语言包会在本机完成翻译。只有当你为 Chrome 无法翻译的语言（如乌尔都语或斯瓦希里语）点击下载按钮时，OverHeard 才会在这里保存模型。',
+  'languagePacks.title': '语言包',
+  'languagePacks.description':
+    '提前下载一种语言，课堂一开始“仅限此设备”的翻译就能使用，即使没有网络。大多数语言由 Chrome 下载它自己的语言包；其余语言以及在其他浏览器中，OverHeard 会保存自己的模型（会显示大小）。',
+  'languagePacks.installed': '已安装',
+  'languagePacks.download': '下载',
+  'languagePacks.downloadLanguage': '下载{language}',
+  'languagePacks.downloading': '正在下载…',
+  'languagePacks.downloadingPercent': '正在下载 {percent}%',
+  'languagePacks.unavailable': '此设备上不可用',
+  'languagePacks.failed': '下载失败，请重试。',
+  'languagePacks.clickAgain': 'Chrome 需要再点击一次',
   'voiceStorage.title': '已下载的语音',
   'voiceStorage.description':
     '保存在这台设备上的朗读语音，让朗读启动更快并可离线使用。删除的语音会在下次朗读时重新下载（需要联网）。',

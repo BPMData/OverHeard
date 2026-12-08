@@ -1054,6 +1054,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'Çeviri motoru (Svahili dışındaki tüm dillerin ortak kullandığı)',
   'bergamotStorage.emptyWithChrome':
     "Burada henüz bir şeye gerek yok: bu tarayıcıda cihaz içi çeviriyi yukarıdaki Chrome dil paketleri yapıyor. OverHeard buraya yalnızca Chrome'un çeviremediği bir dil için, örneğin Urduca veya Svahili, o dilin indirme düğmesine tıkladığınızda model kaydeder.",
+  'languagePacks.title': 'Dil paketleri',
+  'languagePacks.description':
+    '“Yalnızca bu cihazda” çevirinin ders başlar başlamaz, internet olmasa bile hazır olması için bir dili önceden indirin. Chrome çoğu dil için kendi paketini indirir; diğerleri için ve başka tarayıcılarda OverHeard kendi modelini kaydeder (boyutu gösterilir).',
+  'languagePacks.installed': 'Yüklü',
+  'languagePacks.download': 'İndir',
+  'languagePacks.downloadLanguage': '{language} indir',
+  'languagePacks.downloading': 'İndiriliyor…',
+  'languagePacks.downloadingPercent': 'İndiriliyor %{percent}',
+  'languagePacks.unavailable': 'Bu cihazda kullanılamıyor',
+  'languagePacks.failed': 'İndirilemedi. Tekrar deneyin.',
+  'languagePacks.clickAgain': 'Chrome bir tıklama daha istiyor',
   'voiceStorage.title': 'İndirilen sesler',
   'voiceStorage.description':
     'Sesli okuma hızlı başlasın ve çevrimdışı çalışsın diye bu cihaza kaydedilen okuma sesleri. Silinen bir ses, bir sonraki sesli okumada yeniden iner (çevrimiçi olmanız gerekir).',

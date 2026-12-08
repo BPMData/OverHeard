@@ -1080,6 +1080,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'Motor de traducción (compartido por todos los idiomas menos el suajili)',
   'bergamotStorage.emptyWithChrome':
     'Aquí no hace falta nada todavía: en este navegador, los paquetes de idioma de Chrome de arriba hacen la traducción en el dispositivo. OverHeard guarda aquí un modelo solo para un idioma que Chrome no puede traducir, como el urdu o el suajili, cuando haces clic en su botón de descarga.',
+  'languagePacks.title': 'Paquetes de idioma',
+  'languagePacks.description':
+    'Descarga un idioma con antelación para que la traducción «Solo en este dispositivo» esté lista en cuanto empiece la clase, incluso sin internet. Chrome descarga su propio paquete para la mayoría de los idiomas; para los demás, y en otros navegadores, OverHeard guarda su propio modelo (se muestra el tamaño).',
+  'languagePacks.installed': 'Instalado',
+  'languagePacks.download': 'Descargar',
+  'languagePacks.downloadLanguage': 'Descargar {language}',
+  'languagePacks.downloading': 'Descargando…',
+  'languagePacks.downloadingPercent': 'Descargando {percent}%',
+  'languagePacks.unavailable': 'No disponible en este dispositivo',
+  'languagePacks.failed': 'No se descargó. Inténtalo de nuevo.',
+  'languagePacks.clickAgain': 'Chrome necesita un clic más',
   'voiceStorage.title': 'Voces descargadas',
   'voiceStorage.description':
     'Voces de lectura guardadas en este dispositivo para que la lectura en voz alta empiece rápido y funcione sin conexión. Una voz borrada se vuelve a descargar la próxima vez que lee en voz alta (necesitas conexión).',

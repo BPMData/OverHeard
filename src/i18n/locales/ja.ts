@@ -1044,6 +1044,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': '翻訳エンジン（スワヒリ語以外のすべての言語で共用）',
   'bergamotStorage.emptyWithChrome':
     'ここにはまだ何も必要ありません。このブラウザーでは、上の Chrome の言語パックが端末内で翻訳しています。OverHeard がここにモデルを保存するのは、ウルドゥー語やスワヒリ語など Chrome が翻訳できない言語のダウンロードボタンをクリックしたときだけです。',
+  'languagePacks.title': '言語パック',
+  'languagePacks.description':
+    '事前に言語をダウンロードしておくと、授業が始まった瞬間から、インターネットがなくても「この端末のみ」の翻訳が使えます。ほとんどの言語は Chrome が独自のパックをダウンロードします。それ以外の言語や他のブラウザーでは、OverHeard が独自のモデルを保存します（サイズを表示）。',
+  'languagePacks.installed': 'インストール済み',
+  'languagePacks.download': 'ダウンロード',
+  'languagePacks.downloadLanguage': '{language}をダウンロード',
+  'languagePacks.downloading': 'ダウンロード中…',
+  'languagePacks.downloadingPercent': 'ダウンロード中 {percent}%',
+  'languagePacks.unavailable': 'この端末では使えません',
+  'languagePacks.failed': 'ダウンロードできませんでした。もう一度お試しください。',
+  'languagePacks.clickAgain': 'Chrome でもう一度クリックが必要です',
   'voiceStorage.title': 'ダウンロード済みの声',
   'voiceStorage.description':
     '読み上げをすばやく始め、オフラインでも使えるよう、この端末に保存された読み上げ音声です。削除した声は次に読み上げるときに再度ダウンロードされます（オンラインが必要）。',

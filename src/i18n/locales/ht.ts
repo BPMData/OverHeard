@@ -1042,6 +1042,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'Motè tradiksyon (tout lang pataje l eksepte swahili)',
   'bergamotStorage.emptyWithChrome':
     'Ou pa bezwen anyen isit la pou kounye a: nan navigatè sa a, pake lang Chrome ki anwo yo fè tradiksyon an sou aparèy la. OverHeard sove yon modèl isit la sèlman pou yon lang Chrome pa ka tradui, tankou ourdou oswa swahili, lè ou klike sou bouton telechajman li.',
+  'languagePacks.title': 'Pake lang',
+  'languagePacks.description':
+    'Telechaje yon lang davans pou tradiksyon “Sèlman sou aparèy sa a” pare depi klas la kòmanse, menm san entènèt. Chrome telechaje pwòp pake pa l pou pifò lang; pou lòt yo, ak nan lòt navigatè, OverHeard sove pwòp modèl pa l (gwosè a parèt).',
+  'languagePacks.installed': 'Enstale',
+  'languagePacks.download': 'Telechaje',
+  'languagePacks.downloadLanguage': 'Telechaje {language}',
+  'languagePacks.downloading': 'Ap telechaje…',
+  'languagePacks.downloadingPercent': 'Ap telechaje {percent}%',
+  'languagePacks.unavailable': 'Pa disponib sou aparèy sa a',
+  'languagePacks.failed': 'Li pa telechaje. Eseye ankò.',
+  'languagePacks.clickAgain': 'Chrome bezwen yon lòt klik',
   'voiceStorage.title': 'Vwa ki telechaje',
   'voiceStorage.description':
     'Vwa lekti ki sove sou aparèy sa a pou lekti awotvwa kòmanse vit epi mache san entènèt. Yon vwa ki efase ap telechaje ankò pwochen fwa li li awotvwa (ou bezwen konekte).',

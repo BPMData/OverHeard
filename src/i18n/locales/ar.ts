@@ -1044,6 +1044,17 @@ const strings: UiStrings = {
   'bergamotStorage.engine': 'محرك الترجمة (تشترك فيه كل اللغات ما عدا السواحيلية)',
   'bergamotStorage.emptyWithChrome':
     'لا حاجة لشيء هنا بعد: في هذا المتصفح تقوم حزم لغات Chrome أعلاه بالترجمة على الجهاز. لا يحفظ OverHeard نموذجًا هنا إلا للغة لا يستطيع Chrome ترجمتها، مثل الأردية أو السواحيلية، بعد أن تنقر زر تنزيلها.',
+  'languagePacks.title': 'حزم اللغات',
+  'languagePacks.description':
+    'نزّل لغة مسبقًا لتكون ترجمة «على هذا الجهاز فقط» جاهزة لحظة بدء الحصة، حتى دون إنترنت. ينزّل Chrome حزمته الخاصة لمعظم اللغات؛ وللغات الأخرى، وفي المتصفحات الأخرى، يحفظ OverHeard نموذجه الخاص (مع عرض الحجم).',
+  'languagePacks.installed': 'مثبّتة',
+  'languagePacks.download': 'تنزيل',
+  'languagePacks.downloadLanguage': 'تنزيل {language}',
+  'languagePacks.downloading': 'جارٍ التنزيل…',
+  'languagePacks.downloadingPercent': 'جارٍ التنزيل {percent}%',
+  'languagePacks.unavailable': 'غير متاحة على هذا الجهاز',
+  'languagePacks.failed': 'لم يكتمل التنزيل. حاول مرة أخرى.',
+  'languagePacks.clickAgain': 'يحتاج Chrome إلى نقرة أخرى',
   'voiceStorage.title': 'الأصوات المنزّلة',
   'voiceStorage.description':
     'أصوات قراءة محفوظة على هذا الجهاز لتبدأ القراءة بصوت عالٍ بسرعة وتعمل دون إنترنت. الصوت المحذوف يُنزَّل مرة أخرى في المرة القادمة التي يقرأ فيها (يجب أن تكون متصلًا بالإنترنت).',

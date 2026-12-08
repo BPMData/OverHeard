@@ -1168,6 +1168,17 @@ export const ENGLISH_UI = {
   'bergamotStorage.engine': 'Translation engine (shared by every language except Swahili)',
   'bergamotStorage.emptyWithChrome':
     'Nothing needed here yet: in this browser, Chrome’s language packs above do the on-device translating. OverHeard saves a model here only for a language Chrome can’t translate, such as Urdu or Swahili, after you click its download button.',
+  'languagePacks.title': 'Language packs',
+  'languagePacks.description':
+    'Download a language ahead of time so “Only on this device” translation is ready the moment class starts, even without internet. Chrome downloads its own pack for most languages; for the rest, and in other browsers, OverHeard saves its own model (size shown).',
+  'languagePacks.installed': 'Installed',
+  'languagePacks.download': 'Download',
+  'languagePacks.downloadLanguage': 'Download {language}',
+  'languagePacks.downloading': 'Downloading…',
+  'languagePacks.downloadingPercent': 'Downloading {percent}%',
+  'languagePacks.unavailable': 'Not available on this device',
+  'languagePacks.failed': 'Didn’t download. Try again.',
+  'languagePacks.clickAgain': 'Chrome needs one more click',
 
   // tts/voiceStorage.ts
   'voiceStorage.title': 'Downloaded voices',

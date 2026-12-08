@@ -30,6 +30,9 @@ beforeEach(() => {
   localStorage.clear();
 });
 
+/** Settings opens with its big sections closed */
+const openSection = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+
 afterEach(() => {
   cleanup();
 });
@@ -40,6 +43,7 @@ describe('VoiceSettingsModal', () => {
     const onClose = vi.fn();
 
     render(<VoiceSettingsModal isOpen onClose={onClose} isDark client={client} />);
+    openSection('Reader Voices');
 
     // Change English default voice -> saves and plays English preview immediately
     fireEvent.change(screen.getByLabelText('Default English voice'), {
@@ -73,6 +77,7 @@ describe('VoiceSettingsModal', () => {
     // Remounting preserves saved selections from localStorage
     cleanup();
     render(<VoiceSettingsModal isOpen onClose={onClose} client={client} />);
+    openSection('Reader Voices');
     expect((screen.getByLabelText('Default English voice') as HTMLSelectElement).value).toBe('en_US-kristin-medium');
     expect((screen.getByLabelText('Default Spanish voice') as HTMLSelectElement).value).toBe('es_MX-ald-medium');
 
@@ -100,6 +105,7 @@ describe('VoiceSettingsModal', () => {
     });
     const listSavedModels = vi.fn(async () => [...saved]);
     render(<VoiceSettingsModal isOpen onClose={vi.fn()} client={{ ...client, saveForOffline, listSavedModels }} />);
+    openSection('Reader Voices');
     const saveSpanish = await screen.findByRole('button', { name: 'Save Spanish voice for offline' });
     // Opening the settings downloads nothing
     expect(saveForOffline).not.toHaveBeenCalled();
@@ -126,6 +132,7 @@ describe('VoiceSettingsModal', () => {
         client={{ ...client, saveForOffline, listSavedModels: async () => [] }}
       />
     );
+    openSection('Reader Voices');
     fireEvent.click(await screen.findByRole('button', { name: 'Save English voice for offline' }));
     await screen.findByText(/Could not save this voice/);
   });
@@ -142,6 +149,7 @@ describe('VoiceSettingsModal download sizes', () => {
         storageCategories={[]}
       />
     );
+    openSection('Reader Voices');
     const save = await screen.findByRole('button', { name: 'Save Spanish voice for offline' });
     expect(save.textContent).toBe('Save offline (60 MB)');
     const spanish = screen.getByLabelText('Default Spanish voice') as HTMLSelectElement;
@@ -150,5 +158,28 @@ describe('VoiceSettingsModal download sizes', () => {
     const english = screen.getByLabelText('Default English voice') as HTMLSelectElement;
     expect([...english.options].map((o) => o.textContent)).toContain('HFC Female (Female · US) — saved');
     expect(screen.getByRole('heading', { name: 'Space used on this device' })).toBeTruthy();
+  });
+});
+
+describe('VoiceSettingsModal sections', () => {
+  it('opens with the big sections closed, and opens each from its heading', async () => {
+    const { client } = createMockClient();
+    render(<VoiceSettingsModal isOpen onClose={vi.fn()} client={client} storageCategories={[]} />);
+    for (const name of ['Reader Voices', 'Space used on this device']) {
+      const toggle = screen.getByRole('button', { name });
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    }
+    expect(screen.queryByLabelText('Default Spanish voice')).toBeNull();
+    expect(screen.queryByText('Nothing is downloaded yet.')).toBeNull();
+
+    openSection('Reader Voices');
+    expect(screen.getByRole('button', { name: 'Reader Voices' }).getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByLabelText('Default Spanish voice')).toBeTruthy();
+    openSection('Space used on this device');
+    expect(await screen.findByRole('region', { name: 'Space used on this device' })).toBeTruthy();
+
+    // Closing hides it again
+    openSection('Reader Voices');
+    expect(screen.queryByLabelText('Default Spanish voice')).toBeNull();
   });
 });
