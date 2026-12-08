@@ -58,8 +58,9 @@ Lecture summaries are built (`docs/SUMMARIES.md`, `server/summary.ts`); practice
       Gemini 3.5 Flash-Lite), or show "not available right now".
 - [x] `deploy.yml` attaches `OPENROUTER_API_KEY` once the secret exists; `SUMMARY_DAILY_LIMIT`
       caps summaries per day. Without a key, the app still starts and summaries are hidden.
-- [ ] Owner: create the secret `overheard-openrouter-api-key` and grant access
-      (`docs/SUMMARIES.md`).
+- [x] Owner: create the secret `overheard-openrouter-api-key` and grant access
+      (`docs/SUMMARIES.md`). Created 2026-12-08: `overheard-run` can read it, `github-deployer`
+      can see it. Summaries turn on at the next deploy.
 - [ ] Measure the cost per lecture once the prompts exist. AllHail's photo answers cost a fraction of
       a cent each; a full lecture transcript is a longer input.
 
