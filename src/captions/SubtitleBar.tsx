@@ -3,6 +3,7 @@ import { LANGUAGE_MAP } from '../constants';
 import { CaptionSwatch, CaptionText, EditedBadge, englishCaptionColor, languageCaptionColor } from '../captionColors';
 import { EditableCaption, ReadOnlyCaption } from '../components/EditableCaption';
 import { PictureInPicture2 } from 'lucide-react';
+import { useId } from 'react';
 import { ui, uiLanguage, uiRich } from '../i18n/ui';
 import { languageName, uiDirection } from '../i18n/uiLanguage';
 
@@ -52,6 +53,7 @@ export function SubtitleBar({
   const previousFontSize = Math.max(16, Math.round(fontSize * 0.68));
   const activeSubtitleLang = selectedLangs.includes(subtitleLang) ? subtitleLang : selectedLangs[0];
   const subtitleCaptionColor = languageCaptionColor(Math.max(0, selectedLangs.indexOf(activeSubtitleLang)));
+  const transcriptHeadingId = useId();
 
   return (
     <main className="flex-1 flex flex-col justify-between p-4 lg:p-8 pb-56">
@@ -86,8 +88,11 @@ export function SubtitleBar({
         </div>
 
         {segments.length > 0 && (
-          <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#1E293B] max-h-60 overflow-y-auto space-y-2">
-            <div className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
+          <section
+            aria-labelledby={transcriptHeadingId}
+            className="pt-3 border-t border-[#E2E8F0] dark:border-[#1E293B] max-h-60 overflow-y-auto space-y-2"
+          >
+            <div id={transcriptHeadingId} className="text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
               {uiRich('subtitleBar.recentTranscriptLengthPhrases', { length: segments.length })}
             </div>
             {segments.slice(-5).map((seg) => (
@@ -119,7 +124,7 @@ export function SubtitleBar({
                 </span>
               </div>
             ))}
-          </div>
+          </section>
         )}
       </div>
 
