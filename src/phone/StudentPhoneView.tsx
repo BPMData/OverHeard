@@ -70,6 +70,8 @@ interface StudentPhoneViewProps {
     themeButton: ReactNode;
     pipButton: ReactNode;
     exportButton: ReactNode;
+    /** Open a saved lecture file while the room is open */
+    openButton?: ReactNode;
     reportButton: ReactNode;
     translatedBy: ReactNode;
   };
@@ -247,6 +249,7 @@ export function StudentPhoneView({
           <span className="oh-room-code">{t('room', { code })}</span>
           {settings.pipButton}
           {settings.exportButton}
+          {settings.openButton}
           {settings.reportButton}
           <a href="/" className="oh-leave">
             <LogOut size={16} aria-hidden="true" /> {t('leaveRoom')}

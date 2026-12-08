@@ -77,22 +77,32 @@ export const PORTUGUESE_TEXT: PageStrings = {
   tourReplay: 'Ver o tour de novo',
   tourReplayHint: 'Veja de novo o tour rápido desta página.',
   tourWelcomeTitle: 'Olá!',
-  tourWelcomeBody: 'As palavras do seu professor aparecem nesta página, em inglês e no seu idioma.',
+  tourWelcomeBody: 'As palavras do seu professor aparecem nesta página, em inglês e no idioma que você escolher.',
   tourLanguageTitle: 'Seu idioma',
   tourLanguageBody: 'Escolha o idioma que você quer ler.',
   tourReadTitle: 'Ouvir',
-  tourReadBody: 'Ligue isto para ouvir as palavras em voz alta.',
+  tourReadBody:
+    'Ligue isto para ouvir o texto em voz alta, no idioma que você escolher (se o seu professor permitir) ou em inglês quando quiser.',
   tourAskAiTitle: 'Perguntar à IA',
-  tourAskAiBody: 'A IA do Google faz perguntas sobre a aula. Abre em uma nova aba.',
+  tourAskAiBody:
+    'A IA do Google faz perguntas de prática sobre a aula. Você decide se ela pergunta sobre o conteúdo ou sobre o idioma da aula.',
   tourPasteTitle: 'Colar texto',
-  tourPasteBody: 'Cole qualquer texto aqui para traduzir.',
-  tourPopOutTitle: 'Janela flutuante',
-  tourPopOutBody: 'Deixe as palavras sempre à vista enquanto trabalha em outras janelas.',
+  tourPasteBody:
+    'Cole texto (uma leitura, instruções etc.) de outras fontes direto no OverHeard. Receba na hora uma tradução no idioma que você escolher e ouça o texto em voz alta (se o seu professor ativou essa opção).',
+  tourPopOutTitle: 'Legendas flutuantes',
+  tourPopOutBody: 'Deixe o texto do OverHeard por cima da tela enquanto você trabalha em outras janelas.',
   tourSaveTitle: 'Salvar',
-  tourSaveBody: 'Salve a aula para ler de novo depois.',
+  tourSaveBody: 'Salve a aula como arquivo no seu dispositivo para poder ler de novo quando quiser.',
   tourSettingsTitle: 'Configurações',
-  tourSettingsBody: 'Aqui você muda a voz. Também pode ver este tour de novo aqui.',
+  tourSettingsBody:
+    'Escolha o idioma dos controles do OverHeard, as vozes de leitura de cada idioma, baixe pacotes de idioma com antecedência e controle como o OverHeard usa o armazenamento do seu dispositivo. Veja este tour de novo quando quiser, aqui mesmo!',
   tourPhoneSettingsBody: 'Seu idioma, o som, o tamanho do texto e este tour estão aqui.',
+  tourOpenBody:
+    'Abra o arquivo salvo de uma aula passada do seu professor para ler ou ouvir de novo, ou peça ajuda à IA com perguntas de prática sobre a aula.',
+  tourOpenTitle: 'Abrir arquivo / Abrir do Drive',
+  tourPageLanguageBody:
+    'Escolha o idioma dos controles desta página. O OverHeard tenta lembrar suas escolhas para a próxima vez.',
+  tourPageLanguageTitle: 'Idioma da página',
 
   help: 'Acompanhe as legendas do seu docente no seu idioma. Abra-as em uma janela flutuante para continuar lendo enquanto trabalha.',
   connecting: 'Conectando com o seu docente…',

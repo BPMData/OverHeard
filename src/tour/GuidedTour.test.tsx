@@ -193,14 +193,25 @@ describe('studentTourSteps', () => {
     expect(ids(false, false)).toEqual([
       'welcome',
       'language',
+      'page-language',
       'read',
       'ask-ai',
       'paste',
       'pop-out',
       'save',
       'settings',
+      'open',
     ]);
-    expect(ids(true, false)).toEqual(['welcome', 'read', 'ask-ai', 'pop-out', 'save', 'settings']);
+    expect(ids(true, false)).toEqual([
+      'welcome',
+      'page-language',
+      'read',
+      'ask-ai',
+      'pop-out',
+      'save',
+      'settings',
+      'open',
+    ]);
   });
 
   it('keeps the phone tour short', () => {

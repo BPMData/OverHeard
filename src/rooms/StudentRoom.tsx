@@ -274,6 +274,7 @@ export function StudentRoom({ code }: { code: string }) {
       type="button"
       lang={otherPageLanguage}
       className="inline-flex items-center gap-1.5"
+      data-tour="student-page-language"
       onClick={() => {
         // This is a saved choice too, even if a phone's caption language was still a guess
         languageChosen.current = true;
@@ -519,6 +520,12 @@ export function StudentRoom({ code }: { code: string }) {
       ⚠ {t('needsOnline', { language: page.languageName(captionLanguage) })}
     </p>
   );
+  const openSaved = (lecture: SavedLecture, name: string) =>
+    setSaved({ lecture, name, limit: savedLectureLimit(code, lecture) });
+  // Room not open: a banner with a hint. Room open: the same two buttons sit by Save, so a student
+  // can read or listen to a past lecture during class too.
+  const openerBanner = !saved && !live.snapshot && !live.connected && live.error !== 'connecting';
+  const openButton = !saved && !openerBanner && <SavedLectureOpener compact page={page} onOpen={openSaved} />;
   const savedLectureBanners = (
     <>
       {waiting && live.stoppedChecking && (
@@ -526,12 +533,7 @@ export function StudentRoom({ code }: { code: string }) {
           {t('stoppedChecking', { code })}
         </p>
       )}
-      {!saved && !live.snapshot && !live.connected && live.error !== 'connecting' && (
-        <SavedLectureOpener
-          page={page}
-          onOpen={(lecture, name) => setSaved({ lecture, name, limit: savedLectureLimit(code, lecture) })}
-        />
-      )}
+      {openerBanner && <SavedLectureOpener page={page} onOpen={openSaved} />}
       {saved && (
         <p className="room-saved-status">
           {liveNow && <strong>{t('classLiveNow')} </strong>}
@@ -632,6 +634,7 @@ export function StudentRoom({ code }: { code: string }) {
           themeButton,
           pipButton,
           exportButton,
+          openButton,
           reportButton,
           translatedBy: translations.translatedBy && captionLanguage !== 'en' && (
             <TranslatedByBadge provider={translations.translatedBy} page={page} />
@@ -667,6 +670,7 @@ export function StudentRoom({ code }: { code: string }) {
         {pasteButton}
         {pipButton}
         {exportButton}
+        {openButton}
         {fontButtons}
         {themeButton}
         {reportButton}

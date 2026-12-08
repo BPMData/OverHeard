@@ -591,6 +591,19 @@ describe('a student link whose room has ended', () => {
     }
   });
 
+  it('opens a past lecture during a live class, and goes back to the live class', async () => {
+    render(<StudentRoom code="murphy-p3" />);
+    await emit({ ...snapshot(), entries: [] });
+    // While the room is open there is no banner, just the two buttons by Save
+    expect(screen.queryByText(/Class over\? Open the lecture file/)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Open from Drive' })).toBeTruthy();
+    await openFile(savedFile());
+    expect(screen.getByText('Welcome to science')).toBeTruthy();
+    expect(screen.getByText('Your class is live now.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Go to the live class' }));
+    expect(screen.queryByText('Welcome to science')).toBeNull();
+  });
+
   it('says so when a file is not a lecture file', async () => {
     closedRoom();
     render(<StudentRoom code="murphy-p3" />);
