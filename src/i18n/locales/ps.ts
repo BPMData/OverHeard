@@ -844,7 +844,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'د لکچر پای',
   'summaryOffer.noThanks': 'نه، مننه',
   'summaryRow.writingASummaryOfThe': 'د لکچر لنډیز لیکل کېږي…',
-  'guidedTour.stepStepOfTotal': 'ګام {step} له {total}',
+  'guidedTour.stepNumber': 'ګام {step}',
   'guidedTour.next': 'بل',
   'guidedTour.back': 'شاته',
   'guidedTour.done': 'بشپړ',
@@ -852,55 +852,58 @@ const strings: UiStrings = {
   'guidedTour.overheardTour': 'د OverHeard سفر',
   'tourReplayButton.replayTour': 'سفر بیا وګورئ',
   'tourReplayButton.aShortWalkThroughThe': 'د اصلي تڼیو لنډ سفر، لکه ستاسو په لومړۍ لیدنه کې.',
-  'teacherSteps.welcomeTitle': 'OverHeard ته ښه راغلاست',
+  'teacherSteps.welcomeToOverheard': 'OverHeard ته ښه راغلاست!',
+  'teacherSteps.welcomeBody':
+    'OverHeard ستاسو خبرې په ژوندیو انګلیسي سرلیکونو بدلوي، او ستاسو زده کوونکو ته اتومات ژباړې هم ورکولی شي.',
+  'teacherSteps.welcomeTourNote': 'دا لنډه کتنه مهمې ځانګړتیاوې او د کارولو لار یې ښيي.',
+  'teacherSteps.clickThisButtonOrPress':
+    'دا تڼۍ کلیک کړئ، یا د تشې تڼۍ کېکاږئ، او خبرې پیل کړئ! ستاسو خبرې به په انګلیسي ولیکل شي او ژباړې به په خپله تر څنګ ښکاره شي.',
+  'teacherSteps.pickLanguagesForTranslation': 'د ژباړې ژبې وټاکئ',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'د یوځایي ژوندۍ ژباړې لپاره تر درېیو ژبو پورې وټاکئ. یوازې انګلیسي سرلیکونه هم ښودلی شئ.',
+  'teacherSteps.viewsColumns': '<0>ستنې:</0> ژبې یو بل ته څنګ په څنګ. د پروجکټر، هوښیارې تختې او نورو لپاره ښه.',
+  'teacherSteps.viewsLectureConversation':
+    '<0>لکچر/خبرې اترې:</0> د زده کوونکو له ژوندیو خونو سره د لکچر روانه لیکنه، د لرې زده کړې لپاره یا کله چې زده کوونکي خپل وسایل لري ډېره ښه ده، یا د دوو ژبو ترمنځ دوه کسیزې خبرې اترې.',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'تر درېیو ژبو پورې په یوه کړکۍ کې چې تل له نورو پورته پاتې کېږي، څو سلایډونه، ویډیوګانې، PDF او نور وښیئ او ژبنۍ لاسرسی هم برابر وساتئ.',
+  'teacherSteps.settingsTitle': 'تنظیمات',
+  'teacherSteps.settingsBody':
+    'د OverHeard د خپل انټرفیس ژبه او د هرې ملاتړ شوې ژبې لپاره د لوستلو اصلي غږونه وټاکئ، د ژبې کڅوړې مخکې نصب کړئ، او وټاکئ چې OverHeard ستاسو د وسیلې ذخیره او مایکروفونونه څنګه کاروي.',
+  'teacherSteps.pasteTextFromOtherSources':
+    'متن (لوستنه، لارښوونې او نور) له نورو ځایونو څخه نېغ په نېغه OverHeard ته ونښلوئ. سمدستي په خپله خوښه ژبه ژباړه ترلاسه کړئ، متن په لوړ غږ واورئ، او د متن په انګلیسي یا د ژباړې په ژبه لوستل شوی MP3 هم ښکته کړئ.',
+  'teacherSteps.saveAndOpen': 'خوندي کول او پرانیستل',
+  'teacherSteps.saveALectureTranscript':
+    'د لکچر لیکنه نېغ په نېغه په خپل Google Drive حساب کې خوندي کړئ، او پخوانی لکچر هم همداسې وارد کړئ. یا لکچرونه د JSON فایلونو په توګه صادر او وارد کړئ څو له هېڅ حساب پرته یوه سیمه‌ییزه کاپي ولرئ!',
+  'teacherSteps.createATimestampedTranscript':
+    'د یو بشپړ درس یا ټولګي ساعت د وخت نښو سره لیکنه جوړه کړئ، تر درېیو ژبو پورې د اتومات ژوندۍ ژباړې سره. د ناسمې اورېدل شوې خبرې سمولو لپاره په لیکل شوې کرښه کلیک وکړئ.',
+  'teacherSteps.studentRooms': 'د زده کوونکو خونې',
+  'teacherSteps.createARoomToAllow':
+    'یوه خونه جوړه کړئ څو زده کوونکي ستاسو لکچر په خپلو وسایلو او خپلو ژبو تعقیب کړي. د هر ټولګي لپاره یو ځانګړی او ثابت د خونې نوم وکاروئ څو زده کوونکو ته یوازې یو لینک خپور کړئ.',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'تاسو د ژبني ملاتړ له بېلابېلو کچو سره د زده کوونکو خونې هم جوړولی شئ. د خونې له جوړولو وروسته، په «<0/> د زده کوونکو لینکونه» کلیک د ملاتړ د دې کچو هرې یوې لپاره یو لینک جوړوي:',
+  'teacherSteps.whenALongLectureEnds':
+    'کله چې یو اوږد لکچر پای ته ورسېږي، OverHeard وړاندیز کوي چې د هغې ورځې د درس لنډه AI لنډیز د لیکنې سر ته ور زیات کړي او هغه لیکنه په Google Drive کې خوندي کړي. زده کوونکي وروسته هغه فایل پرانیستلی شي څو ستاسو لکچر بیا ولولي یا واوري.',
+  'teacherSteps.theModeToFacilitate':
+    'د دوه کسیزو خبرو لپاره حالت، لکه د مور و پلار او ښوونکي ناسته یا له یو زده کوونکي سره پوښتنه ګروېږنه. هر څوک په خپله ژبه خبرې کولی شي، او خبرې یې په خپله د بل کس ټاکل شوې ژبې ته ژباړل کېږي. وټاکئ چې ژباړې چوپې وښودل شي که په لوړ غږ ولوستل شي.',
+  'teacherSteps.faceToFaceView': 'مخامخ لید',
+  'teacherSteps.isThereATabletOrScreen':
+    'ستاسو دواړو ترمنځ په مېز باندې ټابلېټ یا سکرین پروت دی؟ دا لید فعال کړئ څو د سکرین لرې نیمایي سرچپه شي او هر څوک خبرې اترې سمې ولولي.',
+  'teacherSteps.helpIsAllYouNeed': 'مرسته بس ده',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'دا تڼۍ، چې په ټولو لیدونو کې شته، د OverHeard د ځانګړتیاوو بشپړ لارښود پرانیزي. دا کتنه هر وخت له لارښود یا تنظیماتو څخه بیا وګورئ!',
+  'teacherSteps.pickALanguageForTranslation': 'د ژباړې لپاره یوه ژبه وټاکئ',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'د ژوندۍ ژباړې لپاره یوه ژبه وټاکئ. د بلې ژبې ټاکلو لپاره پرې ټک وکړئ.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'دا تڼۍ ټک کړئ او خبرې پیل کړئ! ستاسو خبرې به په انګلیسي ولیکل شي او ژباړې به پخپله ښکاره شي. لکچر یا خبرو اترو ته د تللو لپاره یې ونیسئ.',
+  'teacherSteps.replayThisTourAnytime': 'دا لارښوونه هر وخت له لارښود یا د تنظیماتو له پاڼې بیا وګورئ!',
   'teacherSteps.listenTitle': 'اورېدل پیل کړئ',
-  'teacherSteps.listenBody':
-    'دا کلیک کړئ، یا Spacebar ووهئ، او خبرې وکړئ. ستاسو خبرې په انګلیسي ښکاري او ژباړې یې تر څنګ.',
-  'teacherSteps.languagesTitle': 'ژبې وټاکئ',
-  'teacherSteps.languagesBody': 'د ژباړې لپاره تر ۳ ژبو پورې وټاکئ. ستنې کولی شي یوازې انګلیسي هم وښيي.',
   'teacherSteps.viewsTitle': 'د سرلیکونو د ښودلو درې لارې',
   'teacherSteps.popOutTitle': 'سرلیکونه جلا کړئ',
-  'teacherSteps.popOutBody': 'یوه کوچنۍ سرلیک کړکۍ پرانیزي چې ستاسو د سلایډونو، PDFونو او نورو اپونو پر سر پاتې کېږي.',
   'teacherSteps.pasteTitle': 'متن ونښلوئ',
-  'teacherSteps.pasteBody':
-    'یوه لوستنه یا د کورني کار لارښوونې ونښلوئ. ژباړه یې تر څنګ ترلاسه کوئ، د لوړ غږ لوستلو یا کاپي کولو لپاره چمتو.',
-  'teacherSteps.fileTitle': 'خوندي کول او پرانیستل',
-  'teacherSteps.fileBody':
-    'لیکنه د JSON فایل په توګه صادره یا وارده کړئ، یا یې په Google Drive کې خوندي او له هغه ځایه پرانیزئ. د JSON فایلونو لپاره حساب ته اړتیا نشته.',
   'teacherSteps.lectureTitle': 'لکچر',
-  'teacherSteps.lectureBody':
-    'لکچر د ټول درس وخت لرونکې لیکنه ساتي. لکچر پیل کړئ اورېدل پیلوي. د غلط اورېدل شوې کلمې د سمولو لپاره یوه کرښه کلیک کړئ.',
-  'teacherSteps.studentRoomTitle': 'د زده کوونکو کوټه',
   'teacherSteps.lectureFileTitle': 'له ټولګي وروسته',
-  'teacherSteps.lectureFileBody':
-    'کله چې یو اوږد لکچر پای ته ورسېږي، OverHeard وړاندیز کوي چې په سر کې د AI لنډ لنډیز ورزیات او په Drive کې یې خوندي کړي. زده کوونکي وروسته کولی شي دا فایل له خپل لینک څخه پرانیزي.',
   'teacherSteps.conversationTitle': 'خبرې اترې',
-  'teacherSteps.conversationBody':
-    'د یو په یو خبرو لپاره، لکه د والدینو ناسته: هر څوک په خپله ژبه خبرې کوي او د بل خبرې ژباړل شوې لولي.',
-  'teacherSteps.faceToFaceTitle': 'مخامخ',
-  'teacherSteps.faceToFaceBody': 'ټابلېټ ستاسو ترمنځ پر مېز پروت دی؟ دا لرې نیمه سرچپه کوي ترڅو هر څوک خپل اړخ ولولي.',
-  'teacherSteps.helpTitle': 'مرسته تل دلته ده',
-  'teacherSteps.helpBody': 'دا تڼۍ بشپړ لارښود پرانیزي. دا سفر هر وخت له لارښود یا تنظیماتو بیا وګورئ.',
-  'teacherSteps.phoneWelcomeTitle': 'OverHeard ته ښه راغلاست',
-  'teacherSteps.phoneWelcomeBody': 'OverHeard ستاسو خبرې په بله ژبه ژوندیو سرلیکونو ته اړوي. دا ۴ شیان باید پوه شئ.',
-  'teacherSteps.phoneLanguageTitle': 'یوه ژبه وټاکئ',
-  'teacherSteps.phoneLanguageBody': 'ستاسو خبرې دې ژبې ته ژباړل کېږي. د بلې ټاکلو لپاره پرې ووهئ.',
-  'teacherSteps.phoneMicTitle': 'ووهئ او خبرې وکړئ',
-  'teacherSteps.phoneMicBody': 'د پیل یا درولو لپاره لویه تڼۍ ووهئ. لکچر یا Convo ته د تګ لپاره یې ونیسئ.',
-  'teacherSteps.phonePasteTitle': 'متن ونښلوئ',
-  'teacherSteps.phonePasteBody': 'هر متن ونښلوئ ترڅو وژباړل شي او په لوړ غږ ولوستل شي.',
-  'teacherSteps.phoneSettingsTitle': 'تنظیمات او نور',
-  'teacherSteps.phoneSettingsBody': 'د متن اندازه، تیاره حالت، خوندي کول، مرسته او سفر بیا وګورئ ټول دلته دي.',
-  'teacherSteps.overheardTurnsWhatYouSay':
-    'OverHeard ستاسو خبرې ژوندیو سرلیکونو ته اړوي، ستاسو د زده کوونکو لپاره ژباړل شوي.',
-  'teacherSteps.thisShortTourPointsOut': 'دا لنډ سفر اصلي تڼۍ ښیي. د چلېدو پر مهال هېڅ نه بدلېږي.',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>ستنې:</0> هره ژبه څنګ پر څنګ، د پروجیکټر لپاره.',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>لکچر/خبرې اترې:</0> روانه لیکنه او د زده کوونکو کوټې، یا یو په یو خبرې.',
-  'teacherSteps.openARoomAndStudents':
-    'یوه کوټه پرانیزئ او زده کوونکي په خپلو Chromebook یا ټیلیفونونو کې، په خپله ژبه، ملګري کېږي. په هر ټولګي کې د کوټې همغه نوم وکاروئ ترڅو هغه لینک چې مو ایښی کار وکړي.',
-  'teacherSteps.onceItOpenStudentLinks':
-    'کله چې پرانیستل شي، د زده کوونکو لینکونه د ملاتړ د هرې کچې لپاره یو لینک جوړوي:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> بشپړه غږیزه او لیکلې ژباړه',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> انګلیسي غږ له لیکلې ژباړې سره',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> یوازې انګلیسي',

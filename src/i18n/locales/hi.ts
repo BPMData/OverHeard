@@ -847,7 +847,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'लेक्चर का अंत',
   'summaryOffer.noThanks': 'नहीं, धन्यवाद',
   'summaryRow.writingASummaryOfThe': 'लेक्चर का सारांश लिखा जा रहा है…',
-  'guidedTour.stepStepOfTotal': '{total} में से चरण {step}',
+  'guidedTour.stepNumber': 'चरण {step}',
   'guidedTour.next': 'आगे',
   'guidedTour.back': 'वापस',
   'guidedTour.done': 'हो गया',
@@ -855,57 +855,58 @@ const strings: UiStrings = {
   'guidedTour.overheardTour': 'OverHeard टूर',
   'tourReplayButton.replayTour': 'टूर दोबारा देखें',
   'tourReplayButton.aShortWalkThroughThe': 'मुख्य बटनों का छोटा दौरा, जैसा आपकी पहली बार आने पर हुआ था।',
-  'teacherSteps.welcomeTitle': 'OverHeard में आपका स्वागत है',
+  'teacherSteps.welcomeToOverheard': 'OverHeard में आपका स्वागत है!',
+  'teacherSteps.welcomeBody':
+    'OverHeard आपकी बातों को लाइव अंग्रेज़ी कैप्शन में बदलता है, और आपके छात्रों के लिए अपने-आप अनुवाद भी दे सकता है।',
+  'teacherSteps.welcomeTourNote': 'यह छोटा टूर मुख्य सुविधाएँ और उनके इस्तेमाल का तरीका दिखाता है।',
+  'teacherSteps.clickThisButtonOrPress':
+    'यह बटन क्लिक करें, या स्पेस बार दबाएँ, और बोलना शुरू करें! आपके शब्द अंग्रेज़ी में लिखे जाएँगे और अनुवाद अपने-आप साथ-साथ दिखेंगे।',
+  'teacherSteps.pickLanguagesForTranslation': 'अनुवाद के लिए भाषाएँ चुनें',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'एक साथ लाइव अनुवाद के लिए तीन तक भाषाएँ चुनें। आप सिर्फ़ अंग्रेज़ी कैप्शन भी दिखा सकते हैं, सबटाइटल की तरह।',
+  'teacherSteps.viewsColumns': '<0>कॉलम:</0> भाषाएँ साथ-साथ। प्रोजेक्टर, स्मार्ट बोर्ड वगैरह के लिए बढ़िया।',
+  'teacherSteps.viewsLectureConversation':
+    '<0>लेक्चर/बातचीत:</0> लाइव छात्र रूम के साथ चलता हुआ लेक्चर ट्रांसक्रिप्ट, दूरस्थ पढ़ाई के लिए या जब छात्रों के पास अपने डिवाइस हों तब एकदम सही, या फिर अलग-अलग भाषाओं में आमने-सामने की बातचीत।',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'हमेशा सबसे ऊपर रहने वाली विंडो में तीन तक भाषाएँ, जिससे आप स्लाइड, वीडियो, PDF वगैरह दिखाते हुए भी भाषा की सुलभता देते रह सकते हैं।',
+  'teacherSteps.settingsTitle': 'सेटिंग्ज़',
+  'teacherSteps.settingsBody':
+    'OverHeard के अपने इंटरफ़ेस की भाषा और हर समर्थित भाषा के लिए डिफ़ॉल्ट पढ़ने वाली आवाज़ें चुनें, भाषा पैक पहले से इंस्टॉल करें, और तय करें कि OverHeard आपके डिवाइस की स्टोरेज और माइक्रोफ़ोन कैसे इस्तेमाल करे।',
+  'teacherSteps.pasteTextFromOtherSources':
+    'दूसरी जगहों से टेक्स्ट (कोई पाठ, निर्देश वगैरह) सीधे OverHeard में पेस्ट करें। अपनी चुनी भाषा में तुरंत अनुवाद पाएँ, टेक्स्ट को ज़ोर से पढ़ा हुआ सुनें, और अंग्रेज़ी या अनुवाद की भाषा में पढ़े गए टेक्स्ट का MP3 डाउनलोड भी करें।',
+  'teacherSteps.saveAndOpen': 'सहेजें और खोलें',
+  'teacherSteps.saveALectureTranscript':
+    'लेक्चर ट्रांसक्रिप्ट सीधे अपने Google Drive खाते में सहेजें, और पुराना लेक्चर भी इसी तरह इंपोर्ट करें। या लेक्चर को JSON फ़ाइल के रूप में एक्सपोर्ट और इंपोर्ट करें, ताकि बिना किसी खाते के आपके पास एक लोकल कॉपी रहे!',
+  'teacherSteps.createATimestampedTranscript':
+    'पूरे पाठ या क्लास पीरियड का टाइमस्टैंप वाला ट्रांसक्रिप्ट बनाएँ, तीन तक भाषाओं में अपने-आप लाइव अनुवाद के साथ। ग़लत सुनी गई बात ठीक करने के लिए लिखी गई लाइन पर क्लिक करें।',
+  'teacherSteps.studentRooms': 'छात्र रूम',
+  'teacherSteps.createARoomToAllow':
+    'एक रूम बनाएँ ताकि छात्र अपने डिवाइस पर, अपनी भाषा में आपका लेक्चर देख सकें। अपनी हर क्लास के लिए एक अनोखा, स्थायी रूम नाम रखें ताकि आप छात्रों के लिए एक ही लिंक पोस्ट कर सकें।',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'आप भाषा सहायता के अलग-अलग स्तरों वाले छात्र रूम भी बना सकते हैं। रूम बनाने के बाद “<0/> छात्र लिंक” पर क्लिक करने से नीचे दिए हर सहायता स्तर के लिए एक लिंक बनता है:',
+  'teacherSteps.whenALongLectureEnds':
+    'लंबा लेक्चर खत्म होने पर OverHeard उस दिन के पाठ का छोटा AI सारांश ट्रांसक्रिप्ट के सबसे ऊपर जोड़ने और उस ट्रांसक्रिप्ट को Google Drive में सहेजने की पेशकश करता है। छात्र बाद में वह फ़ाइल खोलकर आपका लेक्चर दोबारा पढ़ या सुन सकते हैं।',
+  'teacherSteps.theModeToFacilitate':
+    'आमने-सामने की बातचीत के लिए मोड, जैसे अभिभावक-शिक्षक बैठक या किसी छात्र से हाल-चाल। हर व्यक्ति अपनी भाषा में बोल सकता है, और उसकी बात अपने-आप सामने वाले की चुनी भाषा में अनुवादित होती है। चुनें कि अनुवाद चुपचाप दिखें या ज़ोर से पढ़े जाएँ।',
+  'teacherSteps.faceToFaceView': 'आमने-सामने व्यू',
+  'teacherSteps.isThereATabletOrScreen':
+    'क्या आप दोनों के बीच मेज़ पर टैबलेट या स्क्रीन सीधी रखी है? यह व्यू चालू करें ताकि स्क्रीन का दूर वाला आधा हिस्सा उलट जाए और हर व्यक्ति बातचीत सीधी पढ़ सके।',
+  'teacherSteps.helpIsAllYouNeed': 'मदद हमेशा हाज़िर है',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'यह बटन, जो हर व्यू में मौजूद है, OverHeard की सुविधाओं की पूरी गाइड खोलता है। यह टूर कभी भी गाइड से या सेटिंग्ज़ से दोबारा चलाएँ!',
+  'teacherSteps.pickALanguageForTranslation': 'अनुवाद के लिए एक भाषा चुनें',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'लाइव अनुवाद के लिए एक भाषा चुनें। दूसरी भाषा चुनने के लिए इस पर टैप करें।',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'इस बटन पर टैप करें और बोलना शुरू करें! आपके शब्द अंग्रेज़ी में लिखे जाएंगे और अनुवाद अपने आप दिखेंगे। लेक्चर या बातचीत पर जाने के लिए इसे दबाकर रखें।',
+  'teacherSteps.replayThisTourAnytime': 'यह टूर कभी भी गाइड से या सेटिंग्स पेज से फिर से देखें!',
   'teacherSteps.listenTitle': 'सुनना शुरू करें',
-  'teacherSteps.listenBody':
-    'इस पर क्लिक करें, या Space बार दबाएँ, और बोलें। आपके शब्द अंग्रेज़ी में दिखते हैं और उनके बगल में अनुवाद।',
-  'teacherSteps.languagesTitle': 'भाषाएँ चुनें',
-  'teacherSteps.languagesBody': 'अनुवाद के लिए 3 भाषाएँ तक चुनें। कॉलम सिर्फ़ अंग्रेज़ी भी दिखा सकता है।',
   'teacherSteps.viewsTitle': 'कैप्शन दिखाने के तीन तरीके',
   'teacherSteps.popOutTitle': 'कैप्शन अलग करें',
-  'teacherSteps.popOutBody': 'एक छोटी कैप्शन विंडो खोलता है जो आपकी स्लाइड, PDF और दूसरे ऐप के ऊपर रहती है।',
   'teacherSteps.pasteTitle': 'टेक्स्ट पेस्ट करें',
-  'teacherSteps.pasteBody':
-    'कोई पाठ या असाइनमेंट के निर्देश पेस्ट करें। उसके बगल में अनुवाद मिलता है, ज़ोर से पढ़ने या कॉपी करने के लिए तैयार।',
-  'teacherSteps.fileTitle': 'सेव करें और खोलें',
-  'teacherSteps.fileBody':
-    'ट्रांसक्रिप्ट को JSON फ़ाइल के रूप में एक्सपोर्ट या इंपोर्ट करें, या उसे Google Drive में सेव करें और वहाँ से खोलें। JSON फ़ाइलों के लिए अकाउंट की ज़रूरत नहीं।',
   'teacherSteps.lectureTitle': 'लेक्चर',
-  'teacherSteps.lectureBody':
-    'लेक्चर पूरे पाठ की समय के साथ ट्रांसक्रिप्ट रखता है। लेक्चर शुरू करें सुनना शुरू करता है। ग़लत सुना गया शब्द सुधारने के लिए किसी पंक्ति पर क्लिक करें।',
-  'teacherSteps.studentRoomTitle': 'छात्र रूम',
   'teacherSteps.lectureFileTitle': 'क्लास के बाद',
-  'teacherSteps.lectureFileBody':
-    'जब लंबा लेक्चर खत्म होता है, तो OverHeard ऊपर AI का छोटा सारांश जोड़कर उसे Drive में सेव करने की पेशकश करता है। छात्र बाद में अपने लिंक से वह फ़ाइल खोल सकते हैं।',
   'teacherSteps.conversationTitle': 'बातचीत',
-  'teacherSteps.conversationBody':
-    'आमने-सामने की बात के लिए, जैसे अभिभावक बैठक: हर व्यक्ति अपनी भाषा बोलता है और दूसरे के शब्द अनुवाद में पढ़ता है।',
-  'teacherSteps.faceToFaceTitle': 'आमने-सामने',
-  'teacherSteps.faceToFaceBody':
-    'टैबलेट आपके बीच मेज़ पर सपाट रखा है? यह दूर वाले आधे हिस्से को उल्टा कर देता है ताकि हर व्यक्ति अपनी ओर पढ़ सके।',
-  'teacherSteps.helpTitle': 'मदद हमेशा यहाँ है',
-  'teacherSteps.helpBody': 'यह बटन पूरी गाइड खोलता है। यह टूर कभी भी गाइड या सेटिंग्ज़ से दोबारा देखें।',
-  'teacherSteps.phoneWelcomeTitle': 'OverHeard में आपका स्वागत है',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard आपकी बात को दूसरी भाषा में लाइव कैप्शन में बदलता है। ये 4 बातें जानने लायक हैं।',
-  'teacherSteps.phoneLanguageTitle': 'भाषा चुनें',
-  'teacherSteps.phoneLanguageBody': 'आपके शब्दों का इस भाषा में अनुवाद होता है। दूसरी चुनने के लिए इस पर टैप करें।',
-  'teacherSteps.phoneMicTitle': 'बोलने के लिए टैप करें',
-  'teacherSteps.phoneMicBody':
-    'शुरू करने या रोकने के लिए बड़ा बटन टैप करें। लेक्चर या बात पर जाने के लिए इसे दबाकर रखें।',
-  'teacherSteps.phonePasteTitle': 'टेक्स्ट पेस्ट करें',
-  'teacherSteps.phonePasteBody': 'कोई भी टेक्स्ट पेस्ट करें ताकि उसका अनुवाद हो और वह ज़ोर से पढ़ा जाए।',
-  'teacherSteps.phoneSettingsTitle': 'सेटिंग्ज़ और ज़्यादा',
-  'teacherSteps.phoneSettingsBody': 'टेक्स्ट का आकार, डार्क मोड, सेव करना, मदद, और टूर दोबारा देखें, सब यहीं हैं।',
-  'teacherSteps.overheardTurnsWhatYouSay':
-    'OverHeard आपकी बात को लाइव कैप्शन में बदलता है, आपके छात्रों के लिए अनुवाद करके।',
-  'teacherSteps.thisShortTourPointsOut': 'यह छोटा टूर मुख्य बटन दिखाता है। इसके चलते समय कुछ नहीं बदलता।',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>कॉलम:</0> हर भाषा साथ-साथ, प्रोजेक्टर के लिए।',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>लेक्चर/बातचीत:</0> लगातार चलती ट्रांसक्रिप्ट और छात्र रूम, या आमने-सामने की बात।',
-  'teacherSteps.openARoomAndStudents':
-    'रूम खोलें और छात्र अपने Chromebook या फ़ोन पर, अपनी भाषा में साथ चलते हैं। हर क्लास में वही रूम नाम इस्तेमाल करें ताकि आपका डाला हुआ लिंक काम करता रहे।',
-  'teacherSteps.onceItOpenStudentLinks': 'खुलने के बाद, छात्र लिंक सहायता के हर स्तर के लिए एक लिंक बनाता है:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> पूरा ऑडियो और टेक्स्ट अनुवाद',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> टेक्स्ट अनुवाद के साथ अंग्रेज़ी ऑडियो',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> सिर्फ़ अंग्रेज़ी',

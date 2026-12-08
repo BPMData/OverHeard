@@ -6,22 +6,25 @@ import { MAX_ROOM_FILE_BYTES, parseRoomJson } from './protocol';
 import type { SavedLecture } from './offlineLecture';
 
 /**
- * On a student link whose room isn't open: open the lecture file the teacher shared (from this
- * device or Google Drive) to read it here, offline, with this link's limits.
+ * Open the lecture file the teacher shared (from this device or Google Drive) to read it here,
+ * offline, with this link's limits. A banner with a hint when the room isn't open; `compact`
+ * (just the two buttons) in the toolbar while the room is open, for reading a past lecture.
  */
 export function SavedLectureOpener({
   page: { t, lang },
   onOpen,
+  compact = false,
 }: {
   page: PageText;
   onOpen: (lecture: SavedLecture, name: string) => void;
+  compact?: boolean;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
   return (
-    <div className="room-saved-opener">
-      <p>{t('openSavedHint')}</p>
-      <div className="room-saved-actions">
+    <div className={compact ? 'room-saved-opener is-compact' : 'room-saved-opener'}>
+      {!compact && <p>{t('openSavedHint')}</p>}
+      <div className="room-saved-actions" data-tour="student-open">
         <button type="button" className="inline-flex items-center gap-1.5" onClick={() => input.current?.click()}>
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{t('openSavedFile')}</span>

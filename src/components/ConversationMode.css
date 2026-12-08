@@ -1018,6 +1018,14 @@
 .room-saved-opener p {
   margin: 0;
 }
+/* In the toolbar while the room is open: the two buttons look like the toolbar's own */
+.room-saved-opener.is-compact {
+  display: inline-flex;
+  margin: 0;
+}
+.room-saved-opener.is-compact [role='alert'] {
+  align-self: center;
+}
 .room-saved-actions,
 .room-saved-status {
   display: flex;
@@ -1025,13 +1033,13 @@
   align-items: center;
   gap: 8px;
 }
-.room-saved-opener button,
+.room-saved-opener:not(.is-compact) button,
 .room-saved-status button {
   border: 1px solid #cbd5e1;
   border-radius: 4px;
   padding: 6px 12px;
 }
-.conversation-dark .room-saved-opener button,
+.conversation-dark .room-saved-opener:not(.is-compact) button,
 .conversation-dark .room-saved-status button {
   border-color: #2b3952;
   background: #162033;

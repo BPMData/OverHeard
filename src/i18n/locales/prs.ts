@@ -846,7 +846,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'پایان لکچر',
   'summaryOffer.noThanks': 'نه، تشکر',
   'summaryRow.writingASummaryOfThe': 'در حال نوشتن خلاصهٔ لکچر…',
-  'guidedTour.stepStepOfTotal': 'قدم {step} از {total}',
+  'guidedTour.stepNumber': 'قدم {step}',
   'guidedTour.next': 'بعدی',
   'guidedTour.back': 'برگشت',
   'guidedTour.done': 'تمام',
@@ -854,57 +854,59 @@ const strings: UiStrings = {
   'guidedTour.overheardTour': 'گشت OverHeard',
   'tourReplayButton.replayTour': 'دیدن دوبارهٔ گشت',
   'tourReplayButton.aShortWalkThroughThe': 'گشت کوتاهی میان دکمه‌های اصلی، مثل اولین بازدید شما.',
-  'teacherSteps.welcomeTitle': 'به OverHeard خوش آمدید',
+  'teacherSteps.welcomeToOverheard': 'به OverHeard خوش آمدید!',
+  'teacherSteps.welcomeBody':
+    'OverHeard گفته‌های شما را به زیرنویس زندهٔ انگلیسی تبدیل می‌کند و می‌تواند برای شاگردان‌تان ترجمهٔ خودکار هم فراهم کند.',
+  'teacherSteps.welcomeTourNote': 'این معرفی کوتاه، ویژگی‌های اصلی و طرز استفاده از آن‌ها را نشان می‌دهد.',
+  'teacherSteps.clickThisButtonOrPress':
+    'روی این دکمه کلیک کنید، یا کلید فاصله را بزنید، و شروع به صحبت کنید! گفته‌های شما به انگلیسی نوشته می‌شود و ترجمه‌ها خودکار در کنار آن ظاهر می‌شوند.',
+  'teacherSteps.pickLanguagesForTranslation': 'زبان‌های ترجمه را انتخاب کنید',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'برای ترجمهٔ زندهٔ هم‌زمان تا سه زبان انتخاب کنید. می‌توانید فقط زیرنویس انگلیسی را هم نشان دهید.',
+  'teacherSteps.viewsColumns': '<0>ستون‌ها:</0> زبان‌ها کنار هم. عالی برای پروجکتور، تختهٔ هوشمند و غیره.',
+  'teacherSteps.viewsLectureConversation':
+    '<0>لکچر/گفتگو:</0> رونوشت پیوستهٔ لکچر با اتاق‌های زندهٔ شاگردان، عالی برای آموزش از راه دور یا وقتی شاگردان دستگاه خود را دارند، یا یک گفتگوی دونفره میان دو زبان.',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'تا سه زبان در پنجره‌ای که همیشه بالای پنجره‌های دیگر می‌ماند، تا بتوانید اسلاید، ویدیو، PDF و غیره را نشان دهید و هم‌زمان دسترسی زبانی را فراهم کنید.',
+  'teacherSteps.settingsTitle': 'تنظیمات',
+  'teacherSteps.settingsBody':
+    'زبان رابط خود OverHeard و صداهای پیش‌فرض خواندن را برای هر زبان پشتیبانی‌شده انتخاب کنید، بسته‌های زبان را از قبل نصب کنید، و تعیین کنید OverHeard چطور از حافظه و میکروفون‌های دستگاه شما استفاده کند.',
+  'teacherSteps.pasteTextFromOtherSources':
+    'متن (یک متن خواندنی، رهنمودها و غیره) را از جاهای دیگر مستقیم در OverHeard بچسپانید. فوراً ترجمه را به زبان دلخواه بگیرید، متن را با صدای بلند بشنوید، و فایل MP3 خواندن متن به انگلیسی یا به زبان ترجمه را هم دانلود کنید.',
+  'teacherSteps.saveAndOpen': 'ذخیره و باز کردن',
+  'teacherSteps.saveALectureTranscript':
+    'رونوشت لکچر را مستقیم در حساب Google Drive خود ذخیره کنید و لکچر قبلی را هم به همین شکل وارد کنید. یا لکچرها را به شکل فایل JSON صادر و وارد کنید تا بدون هیچ حسابی یک نسخهٔ محلی داشته باشید!',
+  'teacherSteps.createATimestampedTranscript':
+    'از یک درس یا ساعت درسی کامل رونوشتی با زمان‌نشان بسازید، با ترجمهٔ زندهٔ خودکار به حداکثر سه زبان. برای اصلاح گفته‌ای که اشتباه شنیده شده، روی سطر نوشته‌شده کلیک کنید.',
+  'teacherSteps.studentRooms': 'اتاق‌های شاگرد',
+  'teacherSteps.createARoomToAllow':
+    'یک اتاق بسازید تا شاگردان لکچر شما را روی دستگاه خود و به زبان خود دنبال کنند. برای هر صنف خود یک نام اتاق یکتا و ثابت به کار ببرید تا فقط یک لینک برای شاگردان بگذارید.',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'می‌توانید اتاق‌های شاگرد با سطح‌های مختلف پشتیبانی زبانی هم بسازید. پس از ساختن اتاق، کلیک روی «<0/> لینک‌های شاگرد» برای هر یک از این سطح‌های پشتیبانی یک لینک می‌سازد:',
+  'teacherSteps.whenALongLectureEnds':
+    'وقتی یک لکچر طولانی تمام می‌شود، OverHeard پیشنهاد می‌کند خلاصهٔ کوتاهی از درس آن روز با هوش مصنوعی به بالای رونوشت اضافه کند و آن رونوشت را در Google Drive ذخیره کند. شاگردان بعداً می‌توانند آن فایل را باز کنند و لکچر شما را دوباره بخوانند یا بشنوند.',
+  'teacherSteps.theModeToFacilitate':
+    'حالتی برای گفتگوی دونفره، مثل جلسهٔ والدین و معلم یا احوال‌پرسی با یک شاگرد. هر نفر می‌تواند به زبان خود صحبت کند و گفته‌اش خودکار به زبانی که طرف مقابل انتخاب کرده ترجمه می‌شود. انتخاب کنید ترجمه‌ها بی‌صدا نشان داده شوند یا با صدای بلند خوانده شوند.',
+  'teacherSteps.faceToFaceView': 'نمای رو در رو',
+  'teacherSteps.isThereATabletOrScreen':
+    'آیا تبلت یا صفحه‌ای روی میز میان شما دو نفر خوابیده است؟ این نما را روشن کنید تا نیمهٔ دور صفحه وارونه شود و هر کس گفتگو را درست بخواند.',
+  'teacherSteps.helpIsAllYouNeed': 'کمک، همهٔ چیزی است که لازم دارید',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'این دکمه که در همهٔ نماها هست، راهنمای کامل ویژگی‌های OverHeard را باز می‌کند. این معرفی را هر وقت خواستید از راهنما یا از تنظیمات دوباره ببینید!',
+  'teacherSteps.pickALanguageForTranslation': 'یک زبان را برای ترجمه انتخاب کنید',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'یک زبان را برای ترجمهٔ زنده انتخاب کنید. برای انتخاب زبان دیگر روی آن بزنید.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'این دکمه را بزنید و شروع به صحبت کنید! سخنان شما به انگلیسی نوشته می‌شود و ترجمه‌ها خودکار نمایش داده می‌شوند. برای رفتن به درس یا گفتگو آن را نگه دارید.',
+  'teacherSteps.replayThisTourAnytime':
+    'این راهنمای گام‌به‌گام را هر وقت خواستید از رهنما یا از صفحهٔ تنظیمات دوباره ببینید!',
   'teacherSteps.listenTitle': 'شروع شنیدن',
-  'teacherSteps.listenBody':
-    'این را کلیک کنید، یا Spacebar را فشار دهید، و صحبت کنید. گفته‌های شما به انگلیسی و ترجمه‌ها کنار آن دیده می‌شوند.',
-  'teacherSteps.languagesTitle': 'انتخاب زبان‌ها',
-  'teacherSteps.languagesBody': 'تا ۳ زبان برای ترجمه انتخاب کنید. ستون‌ها می‌توانند فقط انگلیسی هم نشان دهند.',
   'teacherSteps.viewsTitle': 'سه راه نشان دادن زیرنویس',
   'teacherSteps.popOutTitle': 'جدا کردن زیرنویس',
-  'teacherSteps.popOutBody': 'یک کلکین کوچک زیرنویس باز می‌کند که بالای سلایدها، PDFها و برنامه‌های دیگر شما می‌ماند.',
   'teacherSteps.pasteTitle': 'چسپاندن متن',
-  'teacherSteps.pasteBody':
-    'یک متن خواندنی یا رهنمایی یک کارخانگی را بچسپانید. ترجمه را کنار آن می‌گیرید، آماده برای بلند خواندن یا کاپی.',
-  'teacherSteps.fileTitle': 'ذخیره و باز کردن',
-  'teacherSteps.fileBody':
-    'رونوشت را به شکل فایل JSON صادر یا وارد کنید، یا آن را در Google Drive ذخیره و از آن باز کنید. برای فایل‌های JSON به حساب نیاز نیست.',
   'teacherSteps.lectureTitle': 'لکچر',
-  'teacherSteps.lectureBody':
-    'لکچر رونوشت زمان‌دار تمام درس را نگه می‌دارد. شروع لکچر شنیدن را شروع می‌کند. برای اصلاح یک کلمهٔ اشتباه شنیده‌شده روی سطر کلیک کنید.',
-  'teacherSteps.studentRoomTitle': 'اتاق شاگردان',
   'teacherSteps.lectureFileTitle': 'بعد از صنف',
-  'teacherSteps.lectureFileBody':
-    'وقتی یک لکچر طولانی تمام می‌شود، OverHeard پیشنهاد می‌کند یک خلاصهٔ کوتاه AI در بالا بیفزاید و آن را در Drive ذخیره کند. شاگردان بعداً می‌توانند آن فایل را از لینک خود باز کنند.',
   'teacherSteps.conversationTitle': 'گفتگو',
-  'teacherSteps.conversationBody':
-    'برای صحبت دو نفره، مثل جلسه با والدین: هر کس به زبان خود صحبت می‌کند و گفته‌های دیگری را ترجمه‌شده می‌خواند.',
-  'teacherSteps.faceToFaceTitle': 'رو به رو',
-  'teacherSteps.faceToFaceBody':
-    'تابلیت روی میز میان شما خوابیده است؟ این نیمهٔ دورتر را سرچپه می‌کند تا هر کس طرف خود را بخواند.',
-  'teacherSteps.helpTitle': 'کمک همیشه این‌جاست',
-  'teacherSteps.helpBody': 'این دکمه رهنمای کامل را باز می‌کند. این گشت را هر وقت از رهنما یا تنظیمات دوباره ببینید.',
-  'teacherSteps.phoneWelcomeTitle': 'به OverHeard خوش آمدید',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard گفته‌های شما را به زیرنویس زنده به زبان دیگر تبدیل می‌کند. این ۴ چیز را بدانید.',
-  'teacherSteps.phoneLanguageTitle': 'انتخاب زبان',
-  'teacherSteps.phoneLanguageBody': 'گفته‌های شما به این زبان ترجمه می‌شود. برای انتخاب زبان دیگر روی آن بزنید.',
-  'teacherSteps.phoneMicTitle': 'بزنید و صحبت کنید',
-  'teacherSteps.phoneMicBody': 'برای شروع یا توقف دکمهٔ بزرگ را بزنید. برای رفتن به لکچر یا گفتگو آن را نگه دارید.',
-  'teacherSteps.phonePasteTitle': 'چسپاندن متن',
-  'teacherSteps.phonePasteBody': 'هر متنی را بچسپانید تا ترجمه و بلند خوانده شود.',
-  'teacherSteps.phoneSettingsTitle': 'تنظیمات و بیشتر',
-  'teacherSteps.phoneSettingsBody': 'اندازهٔ متن، حالت تاریک، ذخیره، کمک و دیدن دوبارهٔ گشت همه این‌جا هستند.',
-  'teacherSteps.overheardTurnsWhatYouSay':
-    'OverHeard گفته‌های شما را به زیرنویس زنده، ترجمه‌شده برای شاگردان شما، تبدیل می‌کند.',
-  'teacherSteps.thisShortTourPointsOut':
-    'این گشت کوتاه دکمه‌های اصلی را نشان می‌دهد. تا وقتی اجرا می‌شود چیزی تغییر نمی‌کند.',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>ستون‌ها:</0> هر زبان پهلوی هم، برای پروجکتور.',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>لکچر/گفتگو:</0> رونوشت جاری و اتاق‌های شاگردان، یا صحبت دو نفره.',
-  'teacherSteps.openARoomAndStudents':
-    'یک اتاق باز کنید و شاگردان روی Chromebook یا تلفن خود، به زبان خود، همراهی می‌کنند. هر صنف از همان نام اتاق استفاده کنید تا لینکی که گذاشته‌اید کار کند.',
-  'teacherSteps.onceItOpenStudentLinks': 'وقتی باز شد، لینک‌های شاگرد برای هر سطح کمک یک لینک می‌سازد:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> ترجمهٔ کامل صوتی و متنی',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> صدای انگلیسی با ترجمهٔ متنی',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> فقط انگلیسی',

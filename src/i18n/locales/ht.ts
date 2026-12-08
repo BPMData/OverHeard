@@ -847,7 +847,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'Fen kou a',
   'summaryOffer.noThanks': 'Non mèsi',
   'summaryRow.writingASummaryOfThe': 'M ap ekri yon rezime kou a…',
-  'guidedTour.stepStepOfTotal': 'Etap {step} sou {total}',
+  'guidedTour.stepNumber': 'Etap {step}',
   'guidedTour.next': 'Pwochen',
   'guidedTour.back': 'Retounen',
   'guidedTour.done': 'Fini',
@@ -855,56 +855,58 @@ const strings: UiStrings = {
   'guidedTour.overheardTour': 'Vizit OverHeard',
   'tourReplayButton.replayTour': 'Refè vizit la',
   'tourReplayButton.aShortWalkThroughThe': 'Yon ti pase sou bouton prensipal yo, tankou nan premye vizit ou.',
-  'teacherSteps.welcomeTitle': 'Byenveni nan OverHeard',
+  'teacherSteps.welcomeToOverheard': 'Byenveni nan OverHeard!',
+  'teacherSteps.welcomeBody':
+    'OverHeard chanje sa w di an soutit an angle an dirèk, epi li ka bay tradiksyon otomatik pou elèv ou yo.',
+  'teacherSteps.welcomeTourNote': 'Ti vizit sa a montre fonksyon prensipal yo ak kijan pou w sèvi ak yo.',
+  'teacherSteps.clickThisButtonOrPress':
+    'Klike sou bouton sa a, oswa peze ba espas la, epi kòmanse pale! Pawòl ou yo ap ekri an angle pandan tradiksyon yo parèt otomatikman bò kote yo.',
+  'teacherSteps.pickLanguagesForTranslation': 'Chwazi lang pou tradiksyon',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'Chwazi jiska twa lang pou tradiksyon an dirèk an menm tan. Ou ka montre sèlman soutit an angle tou, tankou soutit fim.',
+  'teacherSteps.viewsColumns': '<0>Kolòn:</0> lang yo youn bò lòt. Bon pou pwojektè, tablo entèlijan, elatriye.',
+  'teacherSteps.viewsLectureConversation':
+    '<0>Kou/Konvèsasyon:</0> yon transkripsyon kou a k ap kontinye ak sal elèv an dirèk, pafè pou aprantisaj a distans oswa lè elèv yo gen pwòp aparèy yo, OSWA yon konvèsasyon youn-a-youn ant de lang.',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'Jiska twa lang nan yon fenèt ki toujou rete anwo, ki pèmèt ou montre prezantasyon, videyo, PDF, elatriye, pandan w ap kontinye bay aksè nan lang.',
+  'teacherSteps.settingsTitle': 'Paramèt',
+  'teacherSteps.settingsBody':
+    'Chwazi lang pwòp entèfas OverHeard la ak vwa lekti pa defo pou chak lang ki sipòte, enstale pake lang davans, epi kontwole kijan OverHeard sèvi ak depo ak mikwofòn aparèy ou.',
+  'teacherSteps.pasteTextFromOtherSources':
+    'Kole tèks (yon lekti, enstriksyon, elatriye) ki soti lòt kote dirèkteman nan OverHeard. Jwenn yon tradiksyon touswit nan lang ou chwazi, avèk posiblite pou tande tèks la li awotvwa, EPI opsyon pou telechaje yon MP3 tèks la li an angle oswa nan lang tradiksyon an.',
+  'teacherSteps.saveAndOpen': 'Anrejistre epi louvri',
+  'teacherSteps.saveALectureTranscript':
+    'Anrejistre transkripsyon yon kou dirèkteman nan kont Google Drive ou, epi enpòte yon ansyen kou menm jan an. Oswa ekspòte ak enpòte kou kòm fichye JSON pou kenbe yon kopi lokal san okenn kont!',
+  'teacherSteps.createATimestampedTranscript':
+    'Fè yon transkripsyon ak lè pou tout yon leson oswa yon peryòd klas, avèk tradiksyon otomatik an dirèk nan jiska twa lang. Klike sou yon liy ki transkri pou korije sa ki te mal tande.',
+  'teacherSteps.studentRooms': 'Sal elèv',
+  'teacherSteps.createARoomToAllow':
+    'Kreye yon sal pou elèv yo ka swiv kou w sou pwòp aparèy yo, nan pwòp lang yo. Sèvi ak yon non sal inik ki pa chanje pou chak klas ou, konsa ou ka poste yon sèl lyen pou elèv yo.',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'Ou ka kreye sal elèv ak plizyè nivo sipò nan lang tou. Apre w fin kreye yon sal, lè w klike sou “<0/> Lyen elèv” sa fè yon lyen pou chak nivo sipò sa yo:',
+  'teacherSteps.whenALongLectureEnds':
+    'Lè yon kou long fini, OverHeard ofri pou l mete yon ti rezime AI sou leson jounen an anlè transkripsyon an epi anrejistre transkripsyon sa a nan Google Drive. Elèv yo ka louvri fichye transkripsyon sa a pita pou yo reli oswa reekoute kou w la.',
+  'teacherSteps.theModeToFacilitate':
+    'Mòd pou fasilite yon konvèsasyon youn-a-youn, tankou yon reyinyon paran ak pwofesè oswa yon ti chita ak yon elèv. Chak moun ka pale nan pwòp lang yo, epi pawòl yo tradui otomatikman nan lang lòt moun nan chwazi. Chwazi si tradiksyon yo parèt an silans oswa si yo li awotvwa.',
+  'teacherSteps.faceToFaceView': 'Vi fas a fas',
+  'teacherSteps.isThereATabletOrScreen':
+    'Èske gen yon tablèt oswa yon ekran kouche sou tab la ant nou de a? Aktive vi sa a pou vire lòt mwatye ekran an tèt anba, konsa chak moun ka li konvèsasyon an nan bon sans.',
+  'teacherSteps.helpIsAllYouNeed': 'Èd se tout sa w bezwen',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'Bouton sa a, ki disponib nan tout vi yo, louvri gid konplè sou fonksyon OverHeard yo. Rejwe vizit sa a nenpòt ki lè depi nan gid la, oswa depi nan Paramèt!',
+  'teacherSteps.pickALanguageForTranslation': 'Chwazi yon lang pou tradiksyon',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Chwazi yon lang pou tradiksyon an dirèk. Tape sou li pou chwazi yon lòt.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Tape bouton sa a epi kòmanse pale! Pawòl ou yo ap ekri an anglè pandan tradiksyon yo parèt otomatikman. Kenbe l peze pou chanje pou Kou oswa Konvèsasyon.',
+  'teacherSteps.replayThisTourAnytime': 'Rejwe vizit sa a nenpòt lè nan gid la, oswa nan paj Paramèt yo!',
   'teacherSteps.listenTitle': 'Kòmanse koute',
-  'teacherSteps.listenBody':
-    'Klike sou sa a, oswa peze Espas, epi pale. Pawòl ou parèt an angle ak tradiksyon yo bò kote yo.',
-  'teacherSteps.languagesTitle': 'Chwazi lang',
-  'teacherSteps.languagesBody': 'Chwazi jiska 3 lang pou tradui. Kolòn ka montre angle sèlman tou.',
   'teacherSteps.viewsTitle': 'Twa fason pou montre soutit',
   'teacherSteps.popOutTitle': 'Detache soutit yo',
-  'teacherSteps.popOutBody': 'Louvri yon ti fenèt soutit ki rete anwo diapozitif, PDF ak lòt aplikasyon ou yo.',
   'teacherSteps.pasteTitle': 'Kole tèks',
-  'teacherSteps.pasteBody':
-    'Kole yon lekti oswa enstriksyon yon devwa. Ou jwenn tradiksyon an bò kote l, pare pou li awotvwa oswa kopye.',
-  'teacherSteps.fileTitle': 'Sove epi louvri',
-  'teacherSteps.fileBody':
-    'Ekspòte oswa enpòte yon transkripsyon kòm fichye JSON, oswa sove l nan Google Drive epi louvri l la. Ou pa bezwen kont pou fichye JSON.',
   'teacherSteps.lectureTitle': 'Kou',
-  'teacherSteps.lectureBody':
-    'Kou kenbe yon transkripsyon tout leson an ak lè chak liy. Kòmanse kou a kòmanse koute. Klike sou yon liy pou korije yon mo ki mal tande.',
-  'teacherSteps.studentRoomTitle': 'Sal elèv',
   'teacherSteps.lectureFileTitle': 'Apre klas la',
-  'teacherSteps.lectureFileBody':
-    'Lè yon kou ki long fini, OverHeard ofri pou ajoute yon ti rezime AI anwo epi sove l nan Drive. Elèv yo ka louvri fichye sa a pita nan lyen yo.',
   'teacherSteps.conversationTitle': 'Konvèsasyon',
-  'teacherSteps.conversationBody':
-    'Pou yon pale youn ak youn, tankou yon reyinyon ak paran: chak moun pale nan pwòp lang li epi li pawòl lòt la tradui.',
-  'teacherSteps.faceToFaceTitle': 'Fas a fas',
-  'teacherSteps.faceToFaceBody':
-    'Tablèt la kouche plat sou tab la ant nou de? Sa vire mwatye ki pi lwen an tèt anba pou chak moun li pwòp bò pa l.',
-  'teacherSteps.helpTitle': 'Èd toujou la',
-  'teacherSteps.helpBody': 'Bouton sa a louvri gid konplè a. Refè vizit sa a nenpòt ki lè nan gid la oswa nan Paramèt.',
-  'teacherSteps.phoneWelcomeTitle': 'Byenveni nan OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard fè sa ou di tounen soutit an dirèk nan yon lòt lang. Men 4 bagay pou konnen.',
-  'teacherSteps.phoneLanguageTitle': 'Chwazi yon lang',
-  'teacherSteps.phoneLanguageBody': 'Pawòl ou tradui nan lang sa a. Peze l pou chwazi yon lòt.',
-  'teacherSteps.phoneMicTitle': 'Peze pou pale',
-  'teacherSteps.phoneMicBody':
-    'Peze gwo bouton an pou kòmanse oswa sispann. Peze epi kenbe l pou pase nan Kou oswa Konvo.',
-  'teacherSteps.phonePasteTitle': 'Kole tèks',
-  'teacherSteps.phonePasteBody': 'Kole nenpòt tèks pou tradui l epi li l awotvwa.',
-  'teacherSteps.phoneSettingsTitle': 'Paramèt ak plis',
-  'teacherSteps.phoneSettingsBody': 'Gwosè tèks, mòd fonse, sovgad, èd ak Refè vizit la tout la a.',
-  'teacherSteps.overheardTurnsWhatYouSay': 'OverHeard fè sa ou di tounen soutit an dirèk, tradui pou elèv ou yo.',
-  'teacherSteps.thisShortTourPointsOut': 'Ti vizit sa a montre bouton prensipal yo. Anyen pa chanje pandan l ap fèt.',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>Kolòn:</0> chak lang bò kote youn lòt, pou pwojektè a.',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>Kou/Konvèsasyon:</0> yon transkripsyon k ap kontinye ak sal elèv, oswa yon pale youn ak youn.',
-  'teacherSteps.openARoomAndStudents':
-    'Louvri yon sal epi elèv yo swiv sou pwòp Chromebook oswa telefòn yo, nan pwòp lang yo. Sèvi ak menm non sal la chak klas pou lyen ou te poste a kontinye mache.',
-  'teacherSteps.onceItOpenStudentLinks': 'Lè li louvri, Lyen elèv fè yon lyen pou chak nivo sipò:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> odyo ak tradiksyon tèks konplè',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> odyo an angle ak tradiksyon tèks',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> angle sèlman',

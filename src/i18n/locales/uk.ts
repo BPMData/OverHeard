@@ -862,7 +862,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'Кінець лекції',
   'summaryOffer.noThanks': 'Ні, дякую',
   'summaryRow.writingASummaryOfThe': 'Пишу резюме лекції…',
-  'guidedTour.stepStepOfTotal': 'Крок {step} з {total}',
+  'guidedTour.stepNumber': 'Крок {step}',
   'guidedTour.next': 'Далі',
   'guidedTour.back': 'Назад',
   'guidedTour.done': 'Готово',
@@ -870,62 +870,59 @@ const strings: UiStrings = {
   'guidedTour.overheardTour': 'Огляд OverHeard',
   'tourReplayButton.replayTour': 'Показати огляд знову',
   'tourReplayButton.aShortWalkThroughThe': 'Коротка прогулянка головними кнопками, як під час першого відвідування.',
-  'teacherSteps.welcomeTitle': 'Ласкаво просимо до OverHeard',
+  'teacherSteps.welcomeToOverheard': 'Ласкаво просимо до OverHeard!',
+  'teacherSteps.welcomeBody':
+    'OverHeard перетворює ваше мовлення на англійські субтитри наживо й може автоматично перекладати їх для ваших учнів.',
+  'teacherSteps.welcomeTourNote': 'Цей короткий огляд покаже головні функції та як ними користуватися.',
+  'teacherSteps.clickThisButtonOrPress':
+    'Натисніть цю кнопку або пробіл і починайте говорити! Ваші слова записуватимуться англійською, а переклади автоматично з’являтимуться поруч.',
+  'teacherSteps.pickLanguagesForTranslation': 'Виберіть мови перекладу',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'Виберіть до трьох мов для одночасного живого перекладу. Можна також показувати лише англійські субтитри.',
+  'teacherSteps.viewsColumns':
+    '<0>Колонки:</0> мови поруч одна з одною. Чудово для проєкторів, інтерактивних дошок тощо.',
+  'teacherSteps.viewsLectureConversation':
+    '<0>Лекція/Розмова:</0> безперервна розшифровка лекції з живими кімнатами для учнів, ідеально для дистанційного навчання або коли учні мають власні пристрої, АБО розмова віч-на-віч різними мовами.',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'До трьох мов у вікні поверх інших вікон: можна показувати презентації, відео, PDF тощо й далі забезпечувати мовну доступність.',
+  'teacherSteps.settingsTitle': 'Налаштування',
+  'teacherSteps.settingsBody':
+    'Виберіть мову інтерфейсу OverHeard і типові голоси читання для кожної підтримуваної мови, заздалегідь установіть мовні пакети й керуйте тим, як OverHeard використовує пам’ять і мікрофони вашого пристрою.',
+  'teacherSteps.pasteTextFromOtherSources':
+    'Вставте текст (текст для читання, інструкції тощо) з інших джерел просто в OverHeard. Одразу отримайте переклад вибраною мовою, зможете прослухати текст уголос І завантажити MP3 з читанням тексту англійською чи мовою перекладу.',
+  'teacherSteps.saveAndOpen': 'Зберегти й відкрити',
+  'teacherSteps.saveALectureTranscript':
+    'Збережіть розшифровку лекції просто на свій Google Диск і так само відкрийте минулу лекцію. Або експортуйте й імпортуйте лекції як файли JSON, щоб мати копію на пристрої без жодних облікових записів!',
+  'teacherSteps.createATimestampedTranscript':
+    'Створіть розшифровку цілого уроку з позначками часу й автоматичним живим перекладом до трьох мов. Натисніть рядок розшифровки, щоб виправити неправильно почуте.',
+  'teacherSteps.studentRooms': 'Кімнати для учнів',
+  'teacherSteps.createARoomToAllow':
+    'Створіть кімнату, щоб учні стежили за лекцією на своїх пристроях, своїми мовами. Використовуйте унікальну постійну назву кімнати для кожного класу, щоб публікувати для учнів одне посилання.',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'Можна також створювати кімнати з різними рівнями мовної підтримки. Після створення кімнати натисніть «<0/> Посилання для учнів», і з’явиться посилання для кожного з цих рівнів підтримки:',
+  'teacherSteps.whenALongLectureEnds':
+    'Коли довга лекція закінчується, OverHeard пропонує додати на початок розшифровки короткий ШІ-підсумок уроку й зберегти цю розшифровку на Google Диск. Учні можуть потім відкрити цей файл, щоб перечитати чи переслухати лекцію.',
+  'teacherSteps.theModeToFacilitate':
+    'Режим для розмови віч-на-віч, наприклад зустрічі з батьками чи бесіди з учнем. Кожен говорить своєю мовою, і його мовлення автоматично перекладається мовою, яку вибрав співрозмовник. Переклади можна показувати мовчки або зачитувати вголос.',
+  'teacherSteps.faceToFaceView': 'Вигляд «Обличчям до обличчя»',
+  'teacherSteps.isThereATabletOrScreen':
+    'Планшет чи екран лежить на столі між вами? Увімкніть цей вигляд, і дальня половина екрана перевернеться, щоб кожен читав розмову правильно.',
+  'teacherSteps.helpIsAllYouNeed': 'Допомога — все, що треба',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'Ця кнопка є в усіх виглядах і відкриває повний посібник з функцій OverHeard. Повторити цей огляд можна будь-коли з посібника або з налаштувань!',
+  'teacherSteps.pickALanguageForTranslation': 'Виберіть мову перекладу',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Виберіть мову для перекладу наживо. Торкніться її, щоб вибрати іншу.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Торкніться цієї кнопки й почніть говорити! Ваші слова записуватимуться англійською, а переклади з’являтимуться автоматично. Натисніть і утримуйте, щоб перейти до лекції або розмови.',
+  'teacherSteps.replayThisTourAnytime': 'Пройдіть цей тур знову будь-коли з посібника або зі сторінки налаштувань!',
   'teacherSteps.listenTitle': 'Почати слухати',
-  'teacherSteps.listenBody':
-    'Натисніть тут або пробіл і говоріть. Ваші слова з’являться англійською, а переклади — поруч.',
-  'teacherSteps.languagesTitle': 'Виберіть мови',
-  'teacherSteps.languagesBody': 'Виберіть до 3 мов для перекладу. Колонки можуть показувати й лише англійську.',
   'teacherSteps.viewsTitle': 'Три способи показати субтитри',
   'teacherSteps.popOutTitle': 'Винести субтитри',
-  'teacherSteps.popOutBody':
-    'Відкриває невелике вікно субтитрів, яке лишається поверх слайдів, PDF та інших застосунків.',
   'teacherSteps.pasteTitle': 'Вставити текст',
-  'teacherSteps.pasteBody':
-    'Вставте текст для читання чи умови завдання. Поруч з’явиться переклад, готовий до читання вголос чи копіювання.',
-  'teacherSteps.fileTitle': 'Збереження й відкриття',
-  'teacherSteps.fileBody':
-    'Експортуйте чи імпортуйте розшифровку як файл JSON або зберігайте її на Google Диск і відкривайте звідти. Для файлів JSON обліковий запис не потрібен.',
   'teacherSteps.lectureTitle': 'Лекція',
-  'teacherSteps.lectureBody':
-    '«Лекція» веде розшифровку всього уроку з позначками часу. «Почати лекцію» вмикає прослуховування. Натисніть рядок, щоб виправити неправильно розпізнане слово.',
-  'teacherSteps.studentRoomTitle': 'Кімната для учнів',
   'teacherSteps.lectureFileTitle': 'Після уроку',
-  'teacherSteps.lectureFileBody':
-    'Коли довга лекція закінчується, OverHeard пропонує додати на початок коротке резюме від ШІ та зберегти її на Диск. Учні згодом можуть відкрити цей файл за своїм посиланням.',
   'teacherSteps.conversationTitle': 'Розмова',
-  'teacherSteps.conversationBody':
-    'Для бесіди віч-на-віч, наприклад з батьками: кожен говорить своєю мовою й читає слова іншого в перекладі.',
-  'teacherSteps.faceToFaceTitle': 'Обличчям до обличчя',
-  'teacherSteps.faceToFaceBody':
-    'Планшет лежить на столі між вами? Цей режим перевертає дальню половину, щоб кожен читав свою сторону.',
-  'teacherSteps.helpTitle': 'Довідка завжди тут',
-  'teacherSteps.helpBody':
-    'Ця кнопка відкриває повний посібник. Повторити цей огляд можна будь-коли з посібника чи налаштувань.',
-  'teacherSteps.phoneWelcomeTitle': 'Ласкаво просимо до OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard перетворює ваше мовлення на живі субтитри іншою мовою. Ось 4 речі, які варто знати.',
-  'teacherSteps.phoneLanguageTitle': 'Виберіть мову',
-  'teacherSteps.phoneLanguageBody': 'Ваші слова перекладаються цією мовою. Натисніть, щоб вибрати іншу.',
-  'teacherSteps.phoneMicTitle': 'Натисніть і говоріть',
-  'teacherSteps.phoneMicBody':
-    'Натисніть велику кнопку, щоб почати чи зупинити. Утримуйте її, щоб перейти до «Лекції» чи «Розмови».',
-  'teacherSteps.phonePasteTitle': 'Вставити текст',
-  'teacherSteps.phonePasteBody': 'Вставте будь-який текст, щоб перекласти його й прослухати.',
-  'teacherSteps.phoneSettingsTitle': 'Налаштування та інше',
-  'teacherSteps.phoneSettingsBody':
-    'Розмір тексту, темна тема, збереження, довідка й «Показати огляд знову» — усе тут.',
-  'teacherSteps.overheardTurnsWhatYouSay':
-    'OverHeard перетворює ваше мовлення на живі субтитри, перекладені для ваших учнів.',
-  'teacherSteps.thisShortTourPointsOut':
-    'Цей короткий огляд показує головні кнопки. Поки він триває, нічого не змінюється.',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>Колонки:</0> усі мови поруч, для проєктора.',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>Лекція/Розмова:</0> безперервна розшифровка й кімнати для учнів або бесіда віч-на-віч.',
-  'teacherSteps.openARoomAndStudents':
-    'Відкрийте кімнату, і учні стежать на своїх Chromebook чи телефонах, кожен своєю мовою. Використовуйте одну назву кімнати на кожному уроці, щоб опубліковане посилання й далі працювало.',
-  'teacherSteps.onceItOpenStudentLinks':
-    'Коли кімнату відкрито, «Посилання для учнів» створюють посилання для кожного рівня підтримки:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> повний звук і текстові переклади',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> англійський звук із текстовими перекладами',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> лише англійська',

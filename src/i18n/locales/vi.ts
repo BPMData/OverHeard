@@ -845,7 +845,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'Kết thúc bài giảng',
   'summaryOffer.noThanks': 'Không, cảm ơn',
   'summaryRow.writingASummaryOfThe': 'Đang viết tóm tắt bài giảng…',
-  'guidedTour.stepStepOfTotal': 'Bước {step}/{total}',
+  'guidedTour.stepNumber': 'Bước {step}',
   'guidedTour.next': 'Tiếp',
   'guidedTour.back': 'Quay lại',
   'guidedTour.done': 'Xong',
@@ -853,58 +853,59 @@ const strings: UiStrings = {
   'guidedTour.overheardTour': 'Giới thiệu OverHeard',
   'tourReplayButton.replayTour': 'Xem lại giới thiệu',
   'tourReplayButton.aShortWalkThroughThe': 'Đi nhanh qua các nút chính, như lần đầu bạn ghé thăm.',
-  'teacherSteps.welcomeTitle': 'Chào mừng đến với OverHeard',
+  'teacherSteps.welcomeToOverheard': 'Chào mừng đến với OverHeard!',
+  'teacherSteps.welcomeBody':
+    'OverHeard biến lời bạn nói thành phụ đề tiếng Anh trực tiếp và có thể dịch tự động cho học sinh của bạn.',
+  'teacherSteps.welcomeTourNote': 'Phần hướng dẫn ngắn này giới thiệu các tính năng chính và cách dùng chúng.',
+  'teacherSteps.clickThisButtonOrPress':
+    'Nhấn nút này, hoặc nhấn phím cách, rồi bắt đầu nói! Lời bạn sẽ được ghi lại bằng tiếng Anh, còn bản dịch tự động hiện ngay bên cạnh.',
+  'teacherSteps.pickLanguagesForTranslation': 'Chọn ngôn ngữ để dịch',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'Chọn tối đa ba ngôn ngữ để dịch trực tiếp cùng lúc. Bạn cũng có thể chỉ hiện phụ đề tiếng Anh.',
+  'teacherSteps.viewsColumns': '<0>Cột:</0> các ngôn ngữ nằm cạnh nhau. Rất hợp với máy chiếu, bảng thông minh, v.v.',
+  'teacherSteps.viewsLectureConversation':
+    '<0>Bài giảng/Hội thoại:</0> bản ghi bài giảng liên tục với phòng học sinh trực tiếp, rất hợp cho học từ xa hoặc khi học sinh có thiết bị riêng, HOẶC một cuộc trò chuyện 1-1 giữa hai ngôn ngữ.',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'Tối đa ba ngôn ngữ trong một cửa sổ luôn nằm trên cùng, cho phép bạn trình chiếu slide, video, PDF, v.v. mà vẫn hỗ trợ ngôn ngữ cho học sinh.',
+  'teacherSteps.settingsTitle': 'Cài đặt',
+  'teacherSteps.settingsBody':
+    'Chọn ngôn ngữ giao diện của chính OverHeard, giọng đọc mặc định cho mọi ngôn ngữ được hỗ trợ, cài sẵn gói ngôn ngữ từ trước, và kiểm soát cách OverHeard dùng bộ nhớ và micrô của thiết bị.',
+  'teacherSteps.pasteTextFromOtherSources':
+    'Dán văn bản (bài đọc, hướng dẫn, v.v.) từ nơi khác thẳng vào OverHeard. Nhận bản dịch ngay sang ngôn ngữ bạn chọn, có thể nghe đọc to VÀ tải về MP3 đọc văn bản bằng tiếng Anh hoặc ngôn ngữ đã dịch.',
+  'teacherSteps.saveAndOpen': 'Lưu và mở',
+  'teacherSteps.saveALectureTranscript':
+    'Lưu bản ghi bài giảng thẳng vào tài khoản Google Drive của bạn, và nhập bài giảng cũ theo cùng cách. Hoặc xuất, nhập bài giảng dưới dạng tệp JSON để giữ bản sao trên máy, không cần tài khoản!',
+  'teacherSteps.createATimestampedTranscript':
+    'Tạo bản ghi có mốc thời gian cho cả một bài học hay tiết học, kèm dịch trực tiếp tự động sang tối đa ba ngôn ngữ. Nhấn vào một dòng đã ghi để sửa chỗ nghe nhầm.',
+  'teacherSteps.studentRooms': 'Phòng học sinh',
+  'teacherSteps.createARoomToAllow':
+    'Tạo phòng để học sinh theo dõi bài giảng trên thiết bị của mình, bằng ngôn ngữ của mình. Dùng một tên phòng riêng và cố định cho mỗi lớp để bạn chỉ cần đăng một liên kết cho học sinh vào.',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'Bạn cũng có thể tạo phòng học sinh với các mức hỗ trợ ngôn ngữ khác nhau. Sau khi tạo phòng, nhấn “<0/> Liên kết học sinh” sẽ tạo một liên kết cho mỗi mức hỗ trợ sau:',
+  'teacherSteps.whenALongLectureEnds':
+    'Khi một bài giảng dài kết thúc, OverHeard đề nghị thêm một bản tóm tắt ngắn bằng AI về bài học hôm đó lên đầu bản ghi và lưu bản ghi đó vào Google Drive. Sau này học sinh có thể mở tệp đó để đọc lại hoặc nghe lại bài giảng của bạn.',
+  'teacherSteps.theModeToFacilitate':
+    'Chế độ cho cuộc trò chuyện 1-1, như họp phụ huynh với giáo viên hay buổi hỏi han học sinh. Mỗi người nói bằng ngôn ngữ của mình, và lời nói được tự động dịch sang ngôn ngữ người kia chọn. Bạn chọn hiện bản dịch im lặng hoặc đọc to.',
+  'teacherSteps.faceToFaceView': 'Chế độ mặt đối mặt',
+  'teacherSteps.isThereATabletOrScreen':
+    'Có máy tính bảng hay màn hình đặt nằm trên bàn giữa hai người? Bật chế độ này để lật ngược nửa màn hình phía xa, để mỗi người đều đọc được cuộc trò chuyện đúng chiều.',
+  'teacherSteps.helpIsAllYouNeed': 'Cần gì cứ hỏi Trợ giúp',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'Nút này có ở mọi chế độ xem và mở hướng dẫn đầy đủ về các tính năng của OverHeard. Bạn có thể xem lại phần hướng dẫn này bất cứ lúc nào từ hướng dẫn hoặc từ Cài đặt!',
+  'teacherSteps.pickALanguageForTranslation': 'Chọn một ngôn ngữ để dịch',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Chọn một ngôn ngữ để dịch trực tiếp. Chạm vào để chọn ngôn ngữ khác.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Chạm vào nút này và bắt đầu nói! Lời bạn nói sẽ được chép lại bằng tiếng Anh trong khi bản dịch tự động hiện ra. Nhấn giữ để chuyển sang Bài giảng hoặc Hội thoại.',
+  'teacherSteps.replayThisTourAnytime':
+    'Xem lại chuyến tham quan này bất cứ lúc nào từ hướng dẫn hoặc từ trang Cài đặt!',
   'teacherSteps.listenTitle': 'Bắt đầu nghe',
-  'teacherSteps.listenBody':
-    'Nhấp vào đây, hoặc nhấn phím cách, và nói. Lời bạn hiện bằng tiếng Anh với bản dịch bên cạnh.',
-  'teacherSteps.languagesTitle': 'Chọn ngôn ngữ',
-  'teacherSteps.languagesBody': 'Chọn tối đa 3 ngôn ngữ để dịch sang. Cột cũng có thể chỉ hiện tiếng Anh.',
   'teacherSteps.viewsTitle': 'Ba cách hiện phụ đề',
   'teacherSteps.popOutTitle': 'Phụ đề nổi',
-  'teacherSteps.popOutBody': 'Mở một cửa sổ phụ đề nhỏ luôn nằm trên trang chiếu, PDF và các ứng dụng khác.',
   'teacherSteps.pasteTitle': 'Dán văn bản',
-  'teacherSteps.pasteBody':
-    'Dán một bài đọc hoặc hướng dẫn bài tập. Bạn có bản dịch bên cạnh, sẵn sàng để đọc to hoặc sao chép.',
-  'teacherSteps.fileTitle': 'Lưu và mở',
-  'teacherSteps.fileBody':
-    'Xuất hoặc nhập bản ghi dưới dạng tệp JSON, hoặc lưu vào và mở từ Google Drive. Tệp JSON không cần tài khoản.',
   'teacherSteps.lectureTitle': 'Bài giảng',
-  'teacherSteps.lectureBody':
-    'Bài giảng giữ bản ghi có mốc thời gian của cả buổi học. Bắt đầu bài giảng sẽ bắt đầu nghe. Nhấp một dòng để sửa từ bị nghe nhầm.',
-  'teacherSteps.studentRoomTitle': 'Phòng học sinh',
   'teacherSteps.lectureFileTitle': 'Sau giờ học',
-  'teacherSteps.lectureFileBody':
-    'Khi một bài giảng dài kết thúc, OverHeard đề nghị thêm bản tóm tắt AI ngắn ở đầu và lưu vào Drive. Học sinh có thể mở tệp đó sau từ liên kết của mình.',
   'teacherSteps.conversationTitle': 'Hội thoại',
-  'teacherSteps.conversationBody':
-    'Cho cuộc nói chuyện riêng, như họp phụ huynh: mỗi người nói ngôn ngữ của mình và đọc lời người kia đã được dịch.',
-  'teacherSteps.faceToFaceTitle': 'Mặt đối mặt',
-  'teacherSteps.faceToFaceBody':
-    'Máy tính bảng đặt nằm trên bàn giữa hai người? Chế độ này lật ngược nửa phía xa để mỗi người đọc phía của mình.',
-  'teacherSteps.helpTitle': 'Trợ giúp luôn ở đây',
-  'teacherSteps.helpBody':
-    'Nút này mở hướng dẫn đầy đủ. Xem lại phần giới thiệu này bất cứ lúc nào từ hướng dẫn hoặc Cài đặt.',
-  'teacherSteps.phoneWelcomeTitle': 'Chào mừng đến với OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard biến lời bạn nói thành phụ đề trực tiếp bằng ngôn ngữ khác. Đây là 4 điều cần biết.',
-  'teacherSteps.phoneLanguageTitle': 'Chọn một ngôn ngữ',
-  'teacherSteps.phoneLanguageBody': 'Lời bạn được dịch sang ngôn ngữ này. Chạm vào để chọn ngôn ngữ khác.',
-  'teacherSteps.phoneMicTitle': 'Chạm để nói',
-  'teacherSteps.phoneMicBody': 'Chạm nút lớn để bắt đầu hoặc dừng. Nhấn giữ để chuyển sang Bài giảng hoặc Hội thoại.',
-  'teacherSteps.phonePasteTitle': 'Dán văn bản',
-  'teacherSteps.phonePasteBody': 'Dán bất kỳ văn bản nào để dịch và nghe đọc to.',
-  'teacherSteps.phoneSettingsTitle': 'Cài đặt và thêm',
-  'teacherSteps.phoneSettingsBody': 'Cỡ chữ, chế độ tối, lưu, trợ giúp và Xem lại giới thiệu đều ở đây.',
-  'teacherSteps.overheardTurnsWhatYouSay':
-    'OverHeard biến lời bạn nói thành phụ đề trực tiếp, được dịch cho học sinh của bạn.',
-  'teacherSteps.thisShortTourPointsOut':
-    'Phần giới thiệu ngắn này chỉ ra các nút chính. Không có gì thay đổi trong lúc nó chạy.',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>Cột:</0> từng ngôn ngữ cạnh nhau, dành cho máy chiếu.',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>Bài giảng/Hội thoại:</0> bản ghi liên tục và phòng học sinh, hoặc cuộc nói chuyện riêng.',
-  'teacherSteps.openARoomAndStudents':
-    'Mở một phòng và học sinh theo dõi trên Chromebook hoặc điện thoại của mình, bằng ngôn ngữ của mình. Dùng cùng tên phòng mỗi tiết để liên kết bạn đã đăng tiếp tục hoạt động.',
-  'teacherSteps.onceItOpenStudentLinks': 'Khi phòng đã mở, Liên kết học sinh tạo một liên kết cho mỗi mức hỗ trợ:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> âm thanh và bản dịch văn bản đầy đủ',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> âm thanh tiếng Anh kèm bản dịch văn bản',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> chỉ tiếng Anh',

@@ -847,7 +847,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'لیکچر کا اختتام',
   'summaryOffer.noThanks': 'نہیں، شکریہ',
   'summaryRow.writingASummaryOfThe': 'لیکچر کا خلاصہ لکھا جا رہا ہے…',
-  'guidedTour.stepStepOfTotal': '{total} میں سے مرحلہ {step}',
+  'guidedTour.stepNumber': 'مرحلہ {step}',
   'guidedTour.next': 'اگلا',
   'guidedTour.back': 'واپس',
   'guidedTour.done': 'ہو گیا',
@@ -855,57 +855,58 @@ const strings: UiStrings = {
   'guidedTour.overheardTour': 'OverHeard ٹور',
   'tourReplayButton.replayTour': 'ٹور دوبارہ دیکھیں',
   'tourReplayButton.aShortWalkThroughThe': 'اہم بٹنوں کا ایک مختصر دورہ، جیسا آپ کے پہلی بار آنے پر ہوا تھا۔',
-  'teacherSteps.welcomeTitle': 'OverHeard میں خوش آمدید',
+  'teacherSteps.welcomeToOverheard': 'OverHeard میں خوش آمدید!',
+  'teacherSteps.welcomeBody':
+    'OverHeard آپ کی باتوں کو براہِ راست انگریزی کیپشن میں بدلتا ہے، اور آپ کے طلبہ کے لیے خودکار ترجمے بھی دے سکتا ہے۔',
+  'teacherSteps.welcomeTourNote': 'یہ مختصر ٹور اہم خصوصیات اور ان کے استعمال کا طریقہ دکھاتا ہے۔',
+  'teacherSteps.clickThisButtonOrPress':
+    'یہ بٹن کلک کریں، یا اسپیس بار دبائیں، اور بولنا شروع کریں! آپ کے الفاظ انگریزی میں لکھے جائیں گے اور ترجمے خود بخود ساتھ ساتھ نظر آئیں گے۔',
+  'teacherSteps.pickLanguagesForTranslation': 'ترجمے کی زبانیں چنیں',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'ایک ساتھ براہِ راست ترجمے کے لیے زیادہ سے زیادہ تین زبانیں چنیں۔ آپ صرف انگریزی کیپشن بھی دکھا سکتے ہیں، سب ٹائٹل کی طرح۔',
+  'teacherSteps.viewsColumns': '<0>کالم:</0> زبانیں ساتھ ساتھ۔ پروجیکٹر، اسمارٹ بورڈ وغیرہ کے لیے بہترین۔',
+  'teacherSteps.viewsLectureConversation':
+    '<0>لیکچر/گفتگو:</0> براہِ راست طلبہ کے کمروں کے ساتھ جاری لیکچر ٹرانسکرپٹ، فاصلاتی تعلیم کے لیے یا جب طلبہ کے پاس اپنے آلات ہوں تو بہترین، یا پھر مختلف زبانوں میں آمنے سامنے کی گفتگو۔',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'ہمیشہ سب سے اوپر رہنے والی ونڈو میں زیادہ سے زیادہ تین زبانیں، تاکہ آپ سلائیڈز، ویڈیوز، PDF وغیرہ دکھاتے ہوئے بھی زبان کی رسائی فراہم کرتے رہیں۔',
+  'teacherSteps.settingsTitle': 'سیٹنگز',
+  'teacherSteps.settingsBody':
+    'OverHeard کے اپنے انٹرفیس کی زبان اور ہر معاون زبان کے لیے پہلے سے طے شدہ پڑھنے والی آوازیں چنیں، زبان کے پیک پہلے سے انسٹال کریں، اور طے کریں کہ OverHeard آپ کے آلے کی اسٹوریج اور مائیکروفون کیسے استعمال کرے۔',
+  'teacherSteps.pasteTextFromOtherSources':
+    'دوسری جگہوں سے متن (کوئی سبق، ہدایات وغیرہ) سیدھا OverHeard میں پیسٹ کریں۔ اپنی پسند کی زبان میں فوری ترجمہ پائیں، متن کو بلند آواز میں سنیں، اور انگریزی یا ترجمے کی زبان میں پڑھے گئے متن کا MP3 بھی ڈاؤن لوڈ کریں۔',
+  'teacherSteps.saveAndOpen': 'محفوظ کریں اور کھولیں',
+  'teacherSteps.saveALectureTranscript':
+    'لیکچر ٹرانسکرپٹ سیدھا اپنے Google Drive اکاؤنٹ میں محفوظ کریں، اور پرانا لیکچر بھی اسی طرح درآمد کریں۔ یا لیکچرز کو JSON فائلوں کے طور پر برآمد اور درآمد کریں، تاکہ کسی اکاؤنٹ کے بغیر ایک مقامی نقل رہے!',
+  'teacherSteps.createATimestampedTranscript':
+    'پورے سبق یا کلاس پیریڈ کا وقت کے نشانات والا ٹرانسکرپٹ بنائیں، زیادہ سے زیادہ تین زبانوں میں خودکار براہِ راست ترجمے کے ساتھ۔ غلط سنی گئی بات درست کرنے کے لیے لکھی ہوئی سطر پر کلک کریں۔',
+  'teacherSteps.studentRooms': 'طلبہ کے کمرے',
+  'teacherSteps.createARoomToAllow':
+    'ایک کمرہ بنائیں تاکہ طلبہ اپنے آلات پر، اپنی زبانوں میں آپ کا لیکچر دیکھ سکیں۔ اپنی ہر کلاس کے لیے ایک منفرد، مستقل کمرے کا نام رکھیں تاکہ آپ طلبہ کے لیے ایک ہی لنک پوسٹ کر سکیں۔',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'آپ زبان کی مدد کے درجوں والے طلبہ کے کمرے بھی بنا سکتے ہیں۔ کمرہ بنانے کے بعد “<0/> طلبہ کے لنک” پر کلک کرنے سے مدد کے ان درجوں میں سے ہر ایک کے لیے ایک لنک بنتا ہے:',
+  'teacherSteps.whenALongLectureEnds':
+    'جب کوئی لمبا لیکچر ختم ہوتا ہے تو OverHeard اُس دن کے سبق کا مختصر AI خلاصہ ٹرانسکرپٹ کے شروع میں شامل کرنے اور اس ٹرانسکرپٹ کو Google Drive میں محفوظ کرنے کی پیشکش کرتا ہے۔ طلبہ بعد میں وہ فائل کھول کر آپ کا لیکچر دوبارہ پڑھ یا سن سکتے ہیں۔',
+  'teacherSteps.theModeToFacilitate':
+    'آمنے سامنے کی گفتگو کے لیے موڈ، جیسے والدین اور استاد کی ملاقات یا کسی طالب علم کی خیریت پوچھنا۔ ہر بولنے والا اپنی زبان میں بات کر سکتا ہے، اور اس کی بات خود بخود دوسرے شخص کی چنی ہوئی زبان میں ترجمہ ہو جاتی ہے۔ چنیں کہ ترجمے خاموشی سے دکھائے جائیں یا بلند آواز میں پڑھے جائیں۔',
+  'teacherSteps.faceToFaceView': 'آمنے سامنے منظر',
+  'teacherSteps.isThereATabletOrScreen':
+    'کیا آپ دونوں کے درمیان میز پر ٹیبلٹ یا اسکرین سیدھی رکھی ہے؟ یہ منظر چالو کریں تاکہ اسکرین کا دور والا آدھا حصہ الٹ جائے اور ہر شخص گفتگو سیدھی پڑھ سکے۔',
+  'teacherSteps.helpIsAllYouNeed': 'مدد ہی کافی ہے',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'یہ بٹن، جو ہر منظر میں موجود ہے، OverHeard کی خصوصیات کی مکمل گائیڈ کھولتا ہے۔ یہ ٹور کبھی بھی گائیڈ یا سیٹنگز سے دوبارہ چلائیں!',
+  'teacherSteps.pickALanguageForTranslation': 'ترجمے کے لیے ایک زبان چنیں',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'براہِ راست ترجمے کے لیے ایک زبان چنیں۔ دوسری زبان چننے کے لیے اس پر ٹیپ کریں۔',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'یہ بٹن ٹیپ کریں اور بولنا شروع کریں! آپ کے الفاظ انگریزی میں لکھے جائیں گے اور ترجمے خود بخود نظر آئیں گے۔ لیکچر یا گفتگو پر جانے کے لیے اسے دبا کر رکھیں۔',
+  'teacherSteps.replayThisTourAnytime': 'یہ ٹور کسی بھی وقت گائیڈ سے یا سیٹنگز کے صفحے سے دوبارہ دیکھیں!',
   'teacherSteps.listenTitle': 'سننا شروع کریں',
-  'teacherSteps.listenBody':
-    'اس پر کلک کریں، یا Space بار دبائیں، اور بولیں۔ آپ کے الفاظ انگریزی میں دکھائی دیتے ہیں اور ساتھ ترجمے۔',
-  'teacherSteps.languagesTitle': 'زبانیں چنیں',
-  'teacherSteps.languagesBody': 'ترجمے کے لیے 3 تک زبانیں چنیں۔ کالم صرف انگریزی بھی دکھا سکتا ہے۔',
   'teacherSteps.viewsTitle': 'کیپشن دکھانے کے تین طریقے',
   'teacherSteps.popOutTitle': 'کیپشن الگ کریں',
-  'teacherSteps.popOutBody': 'ایک چھوٹی کیپشن ونڈو کھولتا ہے جو آپ کی سلائیڈز، PDF اور دوسری ایپس کے اوپر رہتی ہے۔',
   'teacherSteps.pasteTitle': 'متن پیسٹ کریں',
-  'teacherSteps.pasteBody':
-    'کوئی مطالعہ یا اسائنمنٹ کی ہدایات پیسٹ کریں۔ ساتھ میں ترجمہ ملتا ہے، بلند آواز سے پڑھنے یا کاپی کرنے کے لیے تیار۔',
-  'teacherSteps.fileTitle': 'محفوظ کریں اور کھولیں',
-  'teacherSteps.fileBody':
-    'ٹرانسکرپٹ کو JSON فائل کے طور پر برآمد یا درآمد کریں، یا اسے Google Drive میں محفوظ کریں اور وہاں سے کھولیں۔ JSON فائلوں کے لیے اکاؤنٹ درکار نہیں۔',
   'teacherSteps.lectureTitle': 'لیکچر',
-  'teacherSteps.lectureBody':
-    'لیکچر پورے سبق کا وقت کے ساتھ ٹرانسکرپٹ رکھتا ہے۔ لیکچر شروع کریں سننا شروع کرتا ہے۔ غلط سنا گیا لفظ درست کرنے کے لیے کسی سطر پر کلک کریں۔',
-  'teacherSteps.studentRoomTitle': 'طلبہ کا کمرہ',
   'teacherSteps.lectureFileTitle': 'کلاس کے بعد',
-  'teacherSteps.lectureFileBody':
-    'جب لمبا لیکچر ختم ہوتا ہے تو OverHeard اوپر AI کا مختصر خلاصہ شامل کر کے اسے Drive میں محفوظ کرنے کی پیشکش کرتا ہے۔ طلبہ بعد میں اپنے لنک سے وہ فائل کھول سکتے ہیں۔',
   'teacherSteps.conversationTitle': 'گفتگو',
-  'teacherSteps.conversationBody':
-    'آمنے سامنے کی بات کے لیے، جیسے والدین سے ملاقات: ہر شخص اپنی زبان بولتا ہے اور دوسرے کے الفاظ ترجمے میں پڑھتا ہے۔',
-  'teacherSteps.faceToFaceTitle': 'آمنے سامنے',
-  'teacherSteps.faceToFaceBody':
-    'ٹیبلٹ آپ کے درمیان میز پر سیدھا رکھا ہے؟ یہ دور والے آدھے حصے کو الٹا کر دیتا ہے تاکہ ہر شخص اپنی طرف پڑھ سکے۔',
-  'teacherSteps.helpTitle': 'مدد ہمیشہ یہاں ہے',
-  'teacherSteps.helpBody': 'یہ بٹن پوری گائیڈ کھولتا ہے۔ یہ ٹور کسی بھی وقت گائیڈ یا سیٹنگز سے دوبارہ دیکھیں۔',
-  'teacherSteps.phoneWelcomeTitle': 'OverHeard میں خوش آمدید',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard آپ کی بات کو دوسری زبان میں لائیو کیپشن میں بدلتا ہے۔ یہ 4 باتیں جاننے کے قابل ہیں۔',
-  'teacherSteps.phoneLanguageTitle': 'زبان چنیں',
-  'teacherSteps.phoneLanguageBody': 'آپ کے الفاظ کا اس زبان میں ترجمہ ہوتا ہے۔ دوسری چننے کے لیے اس پر ٹیپ کریں۔',
-  'teacherSteps.phoneMicTitle': 'بولنے کے لیے ٹیپ کریں',
-  'teacherSteps.phoneMicBody':
-    'شروع کرنے یا روکنے کے لیے بڑا بٹن ٹیپ کریں۔ لیکچر یا بات پر جانے کے لیے اسے دبا کر رکھیں۔',
-  'teacherSteps.phonePasteTitle': 'متن پیسٹ کریں',
-  'teacherSteps.phonePasteBody': 'کوئی بھی متن پیسٹ کریں تاکہ اس کا ترجمہ ہو اور وہ بلند آواز سے پڑھا جائے۔',
-  'teacherSteps.phoneSettingsTitle': 'سیٹنگز اور مزید',
-  'teacherSteps.phoneSettingsBody': 'متن کا سائز، ڈارک موڈ، محفوظ کرنا، مدد، اور ٹور دوبارہ دیکھیں، سب یہاں ہیں۔',
-  'teacherSteps.overheardTurnsWhatYouSay':
-    'OverHeard آپ کی بات کو لائیو کیپشن میں بدلتا ہے، آپ کے طلبہ کے لیے ترجمہ کر کے۔',
-  'teacherSteps.thisShortTourPointsOut': 'یہ مختصر ٹور اہم بٹن دکھاتا ہے۔ اس کے چلتے وقت کچھ نہیں بدلتا۔',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>کالم:</0> ہر زبان ساتھ ساتھ، پروجیکٹر کے لیے۔',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>لیکچر/گفتگو:</0> مسلسل ٹرانسکرپٹ اور طلبہ کے کمرے، یا آمنے سامنے کی بات۔',
-  'teacherSteps.openARoomAndStudents':
-    'کمرہ کھولیں اور طلبہ اپنی Chromebook یا فون پر، اپنی زبان میں ساتھ چلتے ہیں۔ ہر کلاس میں کمرے کا وہی نام استعمال کریں تاکہ آپ کا ڈالا ہوا لنک کام کرتا رہے۔',
-  'teacherSteps.onceItOpenStudentLinks': 'کھلنے کے بعد، طلبہ کے لنک مدد کی ہر سطح کے لیے ایک لنک بناتا ہے:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> مکمل آڈیو اور تحریری ترجمے',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> تحریری ترجموں کے ساتھ انگریزی آڈیو',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> صرف انگریزی',

@@ -843,7 +843,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': '講義の終わり',
   'summaryOffer.noThanks': 'いいえ',
   'summaryRow.writingASummaryOfThe': '講義の要約を作成中…',
-  'guidedTour.stepStepOfTotal': 'ステップ {step} / {total}',
+  'guidedTour.stepNumber': 'ステップ {step}',
   'guidedTour.next': '次へ',
   'guidedTour.back': '戻る',
   'guidedTour.done': '完了',
@@ -851,56 +851,57 @@ const strings: UiStrings = {
   'guidedTour.overheardTour': 'OverHeard ツアー',
   'tourReplayButton.replayTour': 'ツアーをもう一度',
   'tourReplayButton.aShortWalkThroughThe': '初回訪問時と同じように、主なボタンを手短に案内します。',
-  'teacherSteps.welcomeTitle': 'OverHeard へようこそ',
+  'teacherSteps.welcomeToOverheard': 'OverHeard へようこそ！',
+  'teacherSteps.welcomeBody':
+    'OverHeard は、話した言葉をリアルタイムの英語字幕にし、生徒向けに自動翻訳も表示できます。',
+  'teacherSteps.welcomeTourNote': 'この短いツアーでは、主な機能と使い方を紹介します。',
+  'teacherSteps.clickThisButtonOrPress':
+    'このボタンをクリックするか、スペースキーを押して話し始めましょう！話した言葉は英語で文字起こしされ、翻訳が自動で横に並んで表示されます。',
+  'teacherSteps.pickLanguagesForTranslation': '翻訳する言語を選ぶ',
+  'teacherSteps.chooseUpToThreeLanguages':
+    '最大 3 つの言語を選んで、同時にリアルタイム翻訳できます。英語の字幕だけを表示することもできます。',
+  'teacherSteps.viewsColumns': '<0>列:</0> 言語を横に並べて表示。プロジェクターや電子黒板などに最適です。',
+  'teacherSteps.viewsLectureConversation':
+    '<0>講義/会話:</0> 生徒ルームとつながる講義の文字起こし。遠隔授業や生徒が自分の端末を使う授業に最適です。または、言語をまたいだ 1 対 1 の会話にも使えます。',
+  'teacherSteps.popOutUpToThreeLanguages':
+    '最大 3 つの言語を常に最前面のウィンドウに表示。スライド、動画、PDF などを見せながら、言語面のサポートを続けられます。',
+  'teacherSteps.settingsTitle': '設定',
+  'teacherSteps.settingsBody':
+    'OverHeard 自体の表示言語、各対応言語の既定の読み上げ音声を選び、言語パックを事前にインストールし、端末のストレージとマイクの使い方を管理できます。',
+  'teacherSteps.pasteTextFromOtherSources':
+    '読み物や指示など、ほかの場所のテキストを OverHeard に直接貼り付けます。選んだ言語ですぐに翻訳され、読み上げを聞くことも、英語または訳文の読み上げを MP3 でダウンロードすることもできます。',
+  'teacherSteps.saveAndOpen': '保存と読み込み',
+  'teacherSteps.saveALectureTranscript':
+    '講義の文字起こしを Google Drive アカウントに直接保存し、過去の講義も同じ方法で読み込めます。または、講義を JSON ファイルとして書き出し・読み込みすれば、アカウントなしでローカルにコピーを残せます！',
+  'teacherSteps.createATimestampedTranscript':
+    '授業全体のタイムスタンプ付き文字起こしを作り、最大 3 つの言語へ自動でリアルタイム翻訳します。文字起こしの行をクリックすると、聞き間違いを直せます。',
+  'teacherSteps.studentRooms': '生徒ルーム',
+  'teacherSteps.createARoomToAllow':
+    'ルームを作ると、生徒は自分の端末で、自分の言語で講義についていけます。クラスごとに決まった固有のルーム名を使えば、生徒用のリンクを 1 つ掲示するだけで済みます。',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    '段階的な言語サポート付きの生徒ルームも作れます。ルームを作成したあと「<0/> 生徒用リンク」をクリックすると、次のサポートレベルごとにリンクが作られます:',
+  'teacherSteps.whenALongLectureEnds':
+    '長い講義が終わると、OverHeard はその日の授業の短い AI 要約を文字起こしの先頭に加え、その文字起こしを Google Drive に保存するよう提案します。生徒はあとでそのファイルを開いて、講義を読み直したり聞き直したりできます。',
+  'teacherSteps.theModeToFacilitate':
+    '保護者面談や生徒との個別面談など、1 対 1 の会話のためのモードです。それぞれが自分の言語で話すと、相手が選んだ言語に自動で翻訳されます。翻訳を無音で表示するか、読み上げるかを選べます。',
+  'teacherSteps.faceToFaceView': '対面ビュー',
+  'teacherSteps.isThereATabletOrScreen':
+    '2 人の間のテーブルにタブレットや画面を平らに置いていますか？このビューにすると画面の奥側の半分が逆さまになり、どちらも会話を正しい向きで読めます。',
+  'teacherSteps.helpIsAllYouNeed': '困ったらヘルプ',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'このボタンはどのビューにもあり、OverHeard の機能の詳しいガイドを開きます。このツアーはガイドや設定からいつでももう一度見られます！',
+  'teacherSteps.pickALanguageForTranslation': '翻訳する言語を選ぶ',
+  'teacherSteps.chooseALanguageForLiveTranslation': 'ライブ翻訳の言語を選びます。タップすると別の言語を選べます。',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'このボタンをタップして話し始めましょう！話した言葉は英語で文字起こしされ、翻訳が自動で表示されます。長押しすると講義または会話に切り替えられます。',
+  'teacherSteps.replayThisTourAnytime': 'このツアーはガイドや設定ページからいつでも見直せます！',
   'teacherSteps.listenTitle': '聞き取り開始',
-  'teacherSteps.listenBody':
-    'ここをクリックするかスペースキーを押して話してください。言葉が英語で表示され、横に訳が並びます。',
-  'teacherSteps.languagesTitle': '言語を選ぶ',
-  'teacherSteps.languagesBody': '翻訳する言語を最大 3 つ選べます。列表示は英語のみにもできます。',
   'teacherSteps.viewsTitle': '字幕を表示する 3 つの方法',
   'teacherSteps.popOutTitle': '字幕をポップアウト',
-  'teacherSteps.popOutBody': 'スライド、PDF、他のアプリの上に常に表示される小さな字幕ウィンドウを開きます。',
   'teacherSteps.pasteTitle': 'テキストを貼り付け',
-  'teacherSteps.pasteBody': '読み物や課題の指示を貼り付けます。横に訳が表示され、読み上げやコピーにすぐ使えます。',
-  'teacherSteps.fileTitle': '保存と読み込み',
-  'teacherSteps.fileBody':
-    '文字起こしを JSON ファイルとして書き出し・読み込みしたり、Google ドライブに保存・から開いたりできます。JSON ファイルにはアカウントは不要です。',
   'teacherSteps.lectureTitle': '講義',
-  'teacherSteps.lectureBody':
-    '講義では授業全体の文字起こしを時刻付きで残します。「講義を開始」で聞き取りが始まります。行をクリックすると聞き間違いを直せます。',
-  'teacherSteps.studentRoomTitle': '生徒用ルーム',
   'teacherSteps.lectureFileTitle': '授業の後',
-  'teacherSteps.lectureFileBody':
-    '長い講義が終わると、OverHeard が冒頭に短い AI 要約を付けてドライブに保存することを提案します。生徒は後でリンクからそのファイルを開けます。',
   'teacherSteps.conversationTitle': '会話',
-  'teacherSteps.conversationBody':
-    '保護者面談など 1 対 1 の話し合い向け: それぞれが自分の言語で話し、相手の言葉を訳で読みます。',
-  'teacherSteps.faceToFaceTitle': '対面',
-  'teacherSteps.faceToFaceBody':
-    'タブレットを 2 人の間のテーブルに置いていますか？奥側の半分を逆さまにして、それぞれが自分の側を読めるようにします。',
-  'teacherSteps.helpTitle': 'ヘルプはいつでもここに',
-  'teacherSteps.helpBody': 'このボタンでガイド全体が開きます。このツアーはガイドや設定からいつでも見直せます。',
-  'teacherSteps.phoneWelcomeTitle': 'OverHeard へようこそ',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard は話した言葉を別の言語のライブ字幕にします。知っておきたいことは次の 4 つです。',
-  'teacherSteps.phoneLanguageTitle': '言語を選ぶ',
-  'teacherSteps.phoneLanguageBody': '話した言葉はこの言語に翻訳されます。タップすると別の言語を選べます。',
-  'teacherSteps.phoneMicTitle': 'タップして話す',
-  'teacherSteps.phoneMicBody': '大きなボタンをタップして開始・停止します。長押しすると講義や会話に切り替えられます。',
-  'teacherSteps.phonePasteTitle': 'テキストを貼り付け',
-  'teacherSteps.phonePasteBody': 'どんなテキストでも貼り付けて翻訳し、読み上げられます。',
-  'teacherSteps.phoneSettingsTitle': '設定など',
-  'teacherSteps.phoneSettingsBody':
-    '文字の大きさ、ダークモード、保存、ヘルプ、「ツアーをもう一度」はすべてここにあります。',
-  'teacherSteps.overheardTurnsWhatYouSay': 'OverHeard は話した言葉を、生徒向けに翻訳されたライブ字幕にします。',
-  'teacherSteps.thisShortTourPointsOut':
-    'この短いツアーでは主なボタンを示します。ツアー中に何かが変わることはありません。',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>列:</0> 各言語を横に並べて表示。プロジェクター向け。',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>講義/会話:</0> 連続した文字起こしと生徒用ルーム、または 1 対 1 の話し合い。',
-  'teacherSteps.openARoomAndStudents':
-    'ルームを開くと、生徒は自分の Chromebook やスマートフォンで、自分の言語で授業を追えます。毎回同じルーム名を使えば、投稿したリンクがずっと使えます。',
-  'teacherSteps.onceItOpenStudentLinks': 'ルームを開いたら、「生徒用リンク」でサポートの段階ごとにリンクを作れます:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> 音声とテキスト訳をすべて',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> 英語の音声とテキスト訳',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> 英語のみ',

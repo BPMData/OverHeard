@@ -78,32 +78,43 @@ export const ENGLISH_TEXT = {
   showAskAi: 'Show Ask AI buttons',
   showAskAiTip: 'Buttons on each line that open Google AI to quiz you. Untick to hide them.',
 
-  // Guided tour: shown once on the first visit, again from Settings. Keep it short and simple.
+  // Guided tour: shown once on the first visit, again from Settings. The step text is Bryan's own
+  // wording; keep his voice.
   tourName: 'Page tour',
   tourNext: 'Next',
   tourBack: 'Back',
   tourDone: 'Done',
   tourSkip: 'Skip',
-  tourStepOf: '{step} of {total}',
+  tourStep: 'Step {step}',
   tourReplay: 'Replay tour',
   tourReplayHint: 'See the short tour of this page again.',
   tourWelcomeTitle: 'Welcome!',
-  tourWelcomeBody: 'Your teacher’s words show up on this page, in English and in your language.',
+  tourWelcomeBody: 'Your teacher’s words show up on this page, in English and in the language you select.',
   tourLanguageTitle: 'Your language',
   tourLanguageBody: 'Choose the language you want to read.',
   tourReadTitle: 'Listen',
-  tourReadBody: 'Turn this on to hear the words out loud.',
+  tourReadBody:
+    'Turn this on to hear the text read out loud, in your language of choice (if your teacher allows it), or in English any time.',
   tourAskAiTitle: 'Ask AI',
-  tourAskAiBody: 'Google AI asks you questions about the lesson. It opens a new tab.',
+  tourAskAiBody:
+    'Google AI asks you practice questions about the lesson. You decide if it asks you questions about the content itself or about the language of the lesson.',
   tourPasteTitle: 'Paste text',
-  tourPasteBody: 'Paste any text here to translate it.',
-  tourPopOutTitle: 'Pop out',
-  tourPopOutBody: 'Keep the words on top while you work in other windows.',
+  tourPasteBody:
+    'Paste text (a reading, directions, etc.) from other sources directly into OverHeard. Get an immediate translation in a language of your choice, with the ability to hear the text read aloud (if your teacher enabled that option).',
+  tourPopOutTitle: 'Pop-Out subtitles',
+  tourPopOutBody: 'Keep OverHeard’s text on top of your screen while you work in other windows.',
   tourSaveTitle: 'Save',
-  tourSaveBody: 'Save the lesson to read it again later.',
+  tourSaveBody: 'Save the lesson as a local file to always have it to read again later.',
   tourSettingsTitle: 'Settings',
-  tourSettingsBody: 'Change the voice here. You can see this tour again here too.',
+  tourSettingsBody:
+    'Choose the language of OverHeard’s own interface, default reader voices for every supported language, install language packs ahead of time, and control how OverHeard uses your device storage. Replay this very tour anytime from here!',
   tourPhoneSettingsBody: 'Your language, sound, text size and this tour are all in here.',
+  tourOpenBody:
+    'Load the save file of one of your teacher’s past lectures to read or listen to it again, or ask the AI for help with practice questions based on the lecture.',
+  tourOpenTitle: 'Open a past lecture',
+  tourPageLanguageBody:
+    'Choose the language for the user interface settings on this web page. OverHeard tries to remember your choices for next time.',
+  tourPageLanguageTitle: 'Page Interface Language',
 
   // Connection and lecture status
   help: 'Follow your teacher’s captions in your language. Pop them out to keep reading while you work.',

@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GuidedTour, placeCard, type TourStep } from './GuidedTour';
 import { studentTourSteps } from './studentSteps';
+import { phoneTeacherTourSteps, teacherTourSteps } from './teacherSteps';
 import { TOUR_STORAGE_KEYS, requestTourReplay } from './tourStorage';
 import { useTour } from './useTour';
 import { ENGLISH_PAGE } from '../rooms/pageText';
@@ -47,7 +48,7 @@ describe('GuidedTour', () => {
     const onClose = vi.fn();
     render(<Page onClose={onClose} />);
     expect(title()).toBe('Welcome');
-    expect(count()).toBe('Step 1 of 3');
+    expect(count()).toBe('Step 1');
     expect(screen.getByRole('dialog', { name: 'OverHeard tour' })).toBeTruthy();
     // Next has focus, so Enter or Space moves on
     expect(document.activeElement?.textContent).toBe('Next');
@@ -60,7 +61,7 @@ describe('GuidedTour', () => {
     expect(title()).toBeUndefined();
     wait(200);
     expect(title()).toBe('Languages');
-    expect(count()).toBe('Step 3 of 3');
+    expect(count()).toBe('Step 3');
     expect(screen.queryByRole('button', { name: 'Skip tour' })).toBeNull();
 
     // Back skips the missing step too
@@ -192,17 +193,66 @@ describe('studentTourSteps', () => {
     expect(ids(false, false)).toEqual([
       'welcome',
       'language',
+      'page-language',
       'read',
       'ask-ai',
       'paste',
       'pop-out',
       'save',
       'settings',
+      'open',
     ]);
-    expect(ids(true, false)).toEqual(['welcome', 'read', 'ask-ai', 'pop-out', 'save', 'settings']);
+    expect(ids(true, false)).toEqual([
+      'welcome',
+      'page-language',
+      'read',
+      'ask-ai',
+      'pop-out',
+      'save',
+      'settings',
+      'open',
+    ]);
   });
 
   it('keeps the phone tour short', () => {
     expect(ids(false, true)).toEqual(['welcome', 'ask-ai', 'paste', 'phone-settings']);
+  });
+});
+
+describe('teacherTourSteps', () => {
+  it('follows the order of the teacher tour, with Settings after Pop out', () => {
+    expect(teacherTourSteps().map((step) => step.id)).toEqual([
+      'welcome',
+      'listen',
+      'languages',
+      'views',
+      'pop-out',
+      'settings',
+      'paste',
+      'file',
+      'lecture',
+      'student-room',
+      'lecture-file',
+      'conversation',
+      'face-to-face',
+      'help',
+    ]);
+    expect(teacherTourSteps().find((step) => step.id === 'settings')?.target).toBe('settings');
+  });
+
+  it('shows the Student links icon inside the student room step', () => {
+    const step = teacherTourSteps().find((s) => s.id === 'student-room');
+    const { container } = render(<>{step?.body}</>);
+    expect(container.textContent).toContain('clicking “ Student links” makes a link');
+    expect(container.querySelector('svg.oh-tour-inline-icon')).toBeTruthy();
+  });
+
+  it('gives the phone tour the same words as the desktop tour where a phone works the same', () => {
+    const desktop = Object.fromEntries(teacherTourSteps().map((step) => [step.id, step.title]));
+    const phone = Object.fromEntries(phoneTeacherTourSteps().map((step) => [step.id, step.title]));
+    expect(phone.welcome).toBe(desktop.welcome);
+    expect(phone['phone-mic']).toBe(desktop.listen);
+    expect(phone['phone-paste']).toBe(desktop.paste);
+    expect(phone['phone-settings']).toBe(desktop.settings);
   });
 });

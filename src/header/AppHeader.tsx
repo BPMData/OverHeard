@@ -177,6 +177,7 @@ export function AppHeader({
             <button
               type="button"
               onClick={() => setIsVoiceSettingsOpen(true)}
+              data-tour="settings"
               className="oh-btn oh-settings-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] text-xs border transition-colors whitespace-nowrap"
               title={ui('appHeader.openVoiceAndPrivacySettings')}
               aria-label={ui('appHeader.settings')}

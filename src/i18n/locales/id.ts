@@ -860,7 +860,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'Akhir ceramah',
   'summaryOffer.noThanks': 'Tidak, terima kasih',
   'summaryRow.writingASummaryOfThe': 'Menulis ringkasan ceramah…',
-  'guidedTour.stepStepOfTotal': 'Langkah {step} dari {total}',
+  'guidedTour.stepNumber': 'Langkah {step}',
   'guidedTour.next': 'Berikutnya',
   'guidedTour.back': 'Kembali',
   'guidedTour.done': 'Selesai',
@@ -869,61 +869,59 @@ const strings: UiStrings = {
   'tourReplayButton.replayTour': 'Ulangi tur',
   'tourReplayButton.aShortWalkThroughThe':
     'Penjelasan singkat tentang tombol-tombol utama, seperti pada kunjungan pertama Anda.',
-  'teacherSteps.welcomeTitle': 'Selamat datang di OverHeard',
+  'teacherSteps.welcomeToOverheard': 'Selamat datang di OverHeard!',
+  'teacherSteps.welcomeBody':
+    'OverHeard mengubah ucapan Anda menjadi teks bahasa Inggris secara langsung, dan dapat memberikan terjemahan otomatis untuk siswa Anda.',
+  'teacherSteps.welcomeTourNote': 'Tur singkat ini menyoroti fitur-fitur utama dan cara menggunakannya.',
+  'teacherSteps.clickThisButtonOrPress':
+    'Klik tombol ini, atau tekan tombol spasi, lalu mulailah berbicara! Kata-kata Anda akan ditranskripsikan dalam bahasa Inggris dan terjemahannya otomatis muncul berdampingan.',
+  'teacherSteps.pickLanguagesForTranslation': 'Pilih bahasa terjemahan',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'Pilih hingga tiga bahasa untuk terjemahan langsung secara bersamaan. Anda juga bisa menampilkan teks bahasa Inggris saja, seperti subtitel.',
+  'teacherSteps.viewsColumns':
+    '<0>Kolom:</0> bahasa-bahasa berdampingan. Cocok untuk proyektor, papan pintar, dan sebagainya.',
+  'teacherSteps.viewsLectureConversation':
+    '<0>Ceramah/Percakapan:</0> transkrip ceramah yang terus berjalan dengan ruang siswa langsung, sempurna untuk pembelajaran jarak jauh atau saat siswa punya perangkat sendiri, ATAU percakapan empat mata lintas bahasa.',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'Hingga tiga bahasa di jendela yang selalu di atas, sehingga Anda bisa menampilkan slide, video, PDF, dan lainnya sambil tetap memberi aksesibilitas bahasa.',
+  'teacherSteps.settingsTitle': 'Pengaturan',
+  'teacherSteps.settingsBody':
+    'Pilih bahasa antarmuka OverHeard sendiri dan suara pembaca bawaan untuk setiap bahasa yang didukung, pasang paket bahasa lebih awal, dan atur cara OverHeard menggunakan penyimpanan dan mikrofon perangkat Anda.',
+  'teacherSteps.pasteTextFromOtherSources':
+    'Tempel teks (bacaan, petunjuk, dan sebagainya) dari sumber lain langsung ke OverHeard. Dapatkan terjemahan seketika dalam bahasa pilihan Anda, dengan kemampuan mendengarkan teks dibacakan, DAN pilihan mengunduh MP3 teks yang dibacakan dalam bahasa Inggris atau bahasa terjemahan.',
+  'teacherSteps.saveAndOpen': 'Simpan dan buka',
+  'teacherSteps.saveALectureTranscript':
+    'Simpan transkrip ceramah langsung ke akun Google Drive Anda, dan impor ceramah sebelumnya dengan cara yang sama. Atau ekspor dan impor ceramah sebagai file JSON untuk menyimpan salinan lokal tanpa perlu akun!',
+  'teacherSteps.createATimestampedTranscript':
+    'Buat transkrip bercap waktu untuk satu pelajaran atau jam pelajaran penuh, dengan terjemahan langsung otomatis ke hingga tiga bahasa. Klik baris transkrip untuk memperbaiki ucapan yang salah dengar.',
+  'teacherSteps.studentRooms': 'Ruang siswa',
+  'teacherSteps.createARoomToAllow':
+    'Buat ruang agar siswa dapat mengikuti ceramah Anda di perangkat mereka sendiri, dalam bahasa mereka sendiri. Gunakan nama ruang yang unik dan tetap untuk setiap kelas Anda sehingga Anda cukup membagikan satu tautan untuk siswa.',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'Anda juga dapat membuat ruang siswa dengan dukungan bahasa yang berjenjang. Setelah membuat ruang, mengeklik “<0/> Tautan siswa” akan membuat tautan untuk setiap tingkat dukungan berikut:',
+  'teacherSteps.whenALongLectureEnds':
+    'Saat ceramah panjang selesai, OverHeard menawarkan untuk menambahkan ringkasan AI singkat tentang pelajaran hari itu di bagian atas transkrip dan menyimpan transkrip itu ke Google Drive. Siswa dapat membuka file transkrip itu nanti untuk membaca ulang atau mendengarkan ulang ceramah Anda.',
+  'teacherSteps.theModeToFacilitate':
+    'Mode untuk memfasilitasi percakapan empat mata, seperti pertemuan orang tua dan guru atau obrolan dengan siswa. Setiap pembicara dapat berbicara dalam bahasanya sendiri, dan ucapannya otomatis diterjemahkan ke bahasa pilihan lawan bicara. Pilih apakah terjemahan ditampilkan tanpa suara atau dibacakan.',
+  'teacherSteps.faceToFaceView': 'Tampilan tatap muka',
+  'teacherSteps.isThereATabletOrScreen':
+    'Ada tablet atau layar yang diletakkan datar di meja di antara kalian berdua? Aktifkan tampilan ini untuk membalik separuh layar yang jauh, sehingga setiap orang dapat membaca percakapan dengan posisi tegak.',
+  'teacherSteps.helpIsAllYouNeed': 'Bantuan selalu ada',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'Tombol ini, tersedia di semua tampilan, membuka panduan lengkap tentang fitur dan fungsi OverHeard. Putar ulang tur ini kapan saja dari panduan atau dari Pengaturan!',
+  'teacherSteps.pickALanguageForTranslation': 'Pilih bahasa untuk terjemahan',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Pilih bahasa untuk terjemahan langsung. Ketuk untuk memilih bahasa lain.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Ketuk tombol ini dan mulai bicara! Kata-kata Anda akan ditranskripsikan dalam bahasa Inggris sementara terjemahan muncul secara otomatis. Tekan lama untuk beralih ke Kuliah atau Percakapan.',
+  'teacherSteps.replayThisTourAnytime': 'Putar ulang tur ini kapan saja dari panduan, atau dari halaman Pengaturan!',
   'teacherSteps.listenTitle': 'Mulai mendengarkan',
-  'teacherSteps.listenBody':
-    'Klik ini, atau tekan Spasi, lalu bicara. Kata-kata Anda muncul dalam bahasa Inggris dengan terjemahannya di sampingnya.',
-  'teacherSteps.languagesTitle': 'Pilih bahasa',
-  'teacherSteps.languagesBody': 'Pilih hingga 3 bahasa terjemahan. Kolom juga dapat menampilkan bahasa Inggris saja.',
   'teacherSteps.viewsTitle': 'Tiga cara menampilkan subtitel',
   'teacherSteps.popOutTitle': 'Pisahkan subtitel',
-  'teacherSteps.popOutBody': 'Membuka jendela subtitel kecil yang tetap di atas slide, PDF, dan aplikasi lain.',
   'teacherSteps.pasteTitle': 'Tempel teks',
-  'teacherSteps.pasteBody':
-    'Tempel bacaan atau petunjuk tugas. Anda mendapat terjemahannya di sampingnya, siap dibacakan atau disalin.',
-  'teacherSteps.fileTitle': 'Simpan dan buka',
-  'teacherSteps.fileBody':
-    'Ekspor atau impor transkrip sebagai berkas JSON, atau simpan ke dan buka dari Google Drive. Berkas JSON tidak memerlukan akun.',
   'teacherSteps.lectureTitle': 'Ceramah',
-  'teacherSteps.lectureBody':
-    'Ceramah menyimpan transkrip seluruh pelajaran beserta waktunya. Mulai ceramah memulai mendengarkan. Klik baris untuk memperbaiki kata yang salah dengar.',
-  'teacherSteps.studentRoomTitle': 'Ruang siswa',
   'teacherSteps.lectureFileTitle': 'Setelah kelas',
-  'teacherSteps.lectureFileBody':
-    'Saat ceramah panjang berakhir, OverHeard menawarkan untuk menambahkan ringkasan AI singkat di bagian atas dan menyimpannya ke Drive. Siswa dapat membuka berkas itu nanti dari tautan mereka.',
   'teacherSteps.conversationTitle': 'Percakapan',
-  'teacherSteps.conversationBody':
-    'Untuk pembicaraan empat mata, seperti pertemuan dengan orang tua: setiap orang berbicara dalam bahasanya sendiri dan membaca kata-kata lawan bicaranya yang sudah diterjemahkan.',
-  'teacherSteps.faceToFaceTitle': 'Tatap muka',
-  'teacherSteps.faceToFaceBody':
-    'Tablet diletakkan datar di meja di antara Anda? Ini membalik separuh yang jauh sehingga setiap orang membaca sisinya sendiri.',
-  'teacherSteps.helpTitle': 'Bantuan selalu ada di sini',
-  'teacherSteps.helpBody':
-    'Tombol ini membuka panduan lengkap. Ulangi tur ini kapan saja dari panduan atau dari Pengaturan.',
-  'teacherSteps.phoneWelcomeTitle': 'Selamat datang di OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard mengubah ucapan Anda menjadi subtitel langsung dalam bahasa lain. Ini 4 hal yang perlu Anda ketahui.',
-  'teacherSteps.phoneLanguageTitle': 'Pilih bahasa',
-  'teacherSteps.phoneLanguageBody': 'Kata-kata Anda diterjemahkan ke bahasa ini. Ketuk untuk memilih bahasa lain.',
-  'teacherSteps.phoneMicTitle': 'Ketuk untuk bicara',
-  'teacherSteps.phoneMicBody':
-    'Ketuk tombol besar untuk mulai atau berhenti. Tekan dan tahan untuk beralih ke Ceramah atau Obrolan.',
-  'teacherSteps.phonePasteTitle': 'Tempel teks',
-  'teacherSteps.phonePasteBody': 'Tempel teks apa pun untuk menerjemahkan dan membacakannya.',
-  'teacherSteps.phoneSettingsTitle': 'Pengaturan dan lainnya',
-  'teacherSteps.phoneSettingsBody':
-    'Ukuran teks, mode gelap, penyimpanan, bantuan, dan Ulangi tur semuanya ada di sini.',
-  'teacherSteps.overheardTurnsWhatYouSay':
-    'OverHeard mengubah ucapan Anda menjadi subtitel langsung yang diterjemahkan untuk siswa Anda.',
-  'teacherSteps.thisShortTourPointsOut':
-    'Tur singkat ini menunjukkan tombol-tombol utama. Tidak ada yang berubah selama tur berjalan.',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>Kolom:</0> setiap bahasa berdampingan, untuk proyektor.',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>Ceramah/Percakapan:</0> transkrip yang terus berjalan dan ruang siswa, atau pembicaraan empat mata.',
-  'teacherSteps.openARoomAndStudents':
-    'Buka ruang dan siswa mengikuti di Chromebook atau ponsel mereka sendiri, dalam bahasa mereka sendiri. Pakai nama ruang yang sama setiap kelas agar tautan yang Anda pasang tetap berfungsi.',
-  'teacherSteps.onceItOpenStudentLinks':
-    'Setelah ruang terbuka, Tautan siswa membuat tautan untuk setiap tingkat dukungan:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> audio dan terjemahan teks lengkap',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> audio bahasa Inggris dengan terjemahan teks',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> bahasa Inggris saja',

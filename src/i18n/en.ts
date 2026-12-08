@@ -935,7 +935,7 @@ export const ENGLISH_UI = {
   'summaryRow.writingASummaryOfThe': 'Writing a summary of the lecture…',
 
   // tour/GuidedTour.tsx
-  'guidedTour.stepStepOfTotal': 'Step {step} of {total}',
+  'guidedTour.stepNumber': 'Step {step}',
   'guidedTour.next': 'Next',
   'guidedTour.back': 'Back',
   'guidedTour.done': 'Done',
@@ -946,61 +946,62 @@ export const ENGLISH_UI = {
   'tourReplayButton.replayTour': 'Replay tour',
   'tourReplayButton.aShortWalkThroughThe': 'A short walk through the main buttons, like on your first visit.',
 
-  // tour/teacherSteps.tsx
-  'teacherSteps.welcomeTitle': 'Welcome to OverHeard',
+  // tour/teacherSteps.tsx (the desktop tour's words are Bryan's own; keep his voice)
+  'teacherSteps.welcomeToOverheard': 'Welcome to OverHeard!',
+  'teacherSteps.welcomeBody':
+    'OverHeard turns what you say into live English captions, and can provide automatic translations for your students.',
+  'teacherSteps.welcomeTourNote': 'This short tour highlights key features and how to use them.',
   'teacherSteps.listenTitle': 'Start listening',
-  'teacherSteps.listenBody':
-    'Click this, or press the Space bar, and talk. Your words appear in English with the translations beside them.',
-  'teacherSteps.languagesTitle': 'Pick languages',
-  'teacherSteps.languagesBody': 'Choose up to 3 languages to translate into. Columns can also show English only.',
+  'teacherSteps.clickThisButtonOrPress':
+    'Click this button, or press the Space bar, and start talking! Your words will be transcribed in English while translations appear side-by-side automatically.',
+  'teacherSteps.pickLanguagesForTranslation': 'Pick languages for translation',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'Choose up to three languages for simultaneous live translations. You can also just show the English captions, like subtitles.',
   'teacherSteps.viewsTitle': 'Three ways to show captions',
+  'teacherSteps.viewsColumns': '<0>Columns:</0> Languages side-by-side. Great for projectors, SmartBoards, etc.',
+  'teacherSteps.viewsLectureConversation':
+    '<0>Lecture/Conversation:</0> A running lecture transcript with live student rooms, perfect for distance learning or when students have their own devices, OR a 1-on-1 conversation across languages.',
   'teacherSteps.popOutTitle': 'Pop out captions',
-  'teacherSteps.popOutBody': 'Opens a small caption window that stays on top of your slides, PDFs and other apps.',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'Up to three languages in an always-on-top window that allows you to show slideshows, videos, PDFs, etc., while continuing to provide linguistic accessibility.',
+  'teacherSteps.settingsTitle': 'Settings',
+  'teacherSteps.settingsBody':
+    "Choose the language of OverHeard's own interface, default reader voices for every supported language, install language packs ahead of time, and control how OverHeard uses your device storage and microphone(s).",
   'teacherSteps.pasteTitle': 'Paste text',
-  'teacherSteps.pasteBody':
-    'Paste a reading or the directions for an assignment. You get the translation beside it, ready to read aloud or copy.',
-  'teacherSteps.fileTitle': 'Save and open',
-  'teacherSteps.fileBody':
-    'Export or import a transcript as a JSON file, or save it to and open it from Google Drive. No account is needed for JSON files.',
+  'teacherSteps.pasteTextFromOtherSources':
+    'Paste text (a reading, directions, etc.) from other sources directly into OverHeard. Get an immediate translation in a language of your choice, with the ability to hear the text read aloud, AND the option to download an MP3 of the text being read in English or the language of translation.',
+  'teacherSteps.saveAndOpen': 'Save and Open',
+  'teacherSteps.saveALectureTranscript':
+    'Save a lecture transcript directly to your Google Drive account, and import a past lecture the same way. Or, export or import lectures as JSON files to keep a local copy with no accounts needed!',
   'teacherSteps.lectureTitle': 'Lecture',
-  'teacherSteps.lectureBody':
-    'Lecture keeps a timestamped transcript of the whole lesson. Start lecture begins listening. Click a line to fix a misheard word.',
-  'teacherSteps.studentRoomTitle': 'Student room',
-  'teacherSteps.lectureFileTitle': 'After class',
-  'teacherSteps.lectureFileBody':
-    'When a long lecture ends, OverHeard offers to add a short AI summary at the top and save it to Drive. Students can open that file later from their link.',
-  'teacherSteps.conversationTitle': 'Conversation',
-  'teacherSteps.conversationBody':
-    'For a 1-on-1 talk, like a parent meeting: each person speaks their own language and reads the other’s words translated.',
-  'teacherSteps.faceToFaceTitle': 'Face to face',
-  'teacherSteps.faceToFaceBody':
-    'Tablet flat on the table between you? This turns the far half upside down so each person reads their own side.',
-  'teacherSteps.helpTitle': 'Help is always here',
-  'teacherSteps.helpBody':
-    'This button opens the full guide. Replay this tour anytime from the guide or from Settings.',
-  'teacherSteps.phoneWelcomeTitle': 'Welcome to OverHeard',
-  'teacherSteps.phoneWelcomeBody':
-    'OverHeard turns what you say into live captions in another language. Here are the 4 things to know.',
-  'teacherSteps.phoneLanguageTitle': 'Pick a language',
-  'teacherSteps.phoneLanguageBody': 'Your words are translated into this language. Tap it to pick another one.',
-  'teacherSteps.phoneMicTitle': 'Tap to talk',
-  'teacherSteps.phoneMicBody': 'Tap the big button to start or stop. Press and hold it to switch to Lecture or Convo.',
-  'teacherSteps.phonePasteTitle': 'Paste text',
-  'teacherSteps.phonePasteBody': 'Paste any text to translate it and read it aloud.',
-  'teacherSteps.phoneSettingsTitle': 'Settings and more',
-  'teacherSteps.phoneSettingsBody': 'Text size, dark mode, saving, help, and Replay tour are all in here.',
-  'teacherSteps.overheardTurnsWhatYouSay':
-    'OverHeard turns what you say into live captions, translated for your students.',
-  'teacherSteps.thisShortTourPointsOut': 'This short tour points out the main buttons. Nothing changes while it runs.',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>Columns:</0> each language side by side, for the projector.',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>Lecture/Conversation:</0> a running transcript and student rooms, or a 1-on-1 talk.',
-  'teacherSteps.openARoomAndStudents':
-    'Open a room and students follow along on their own Chromebooks or phones, in their own language. Use the same room name each class so the link you posted keeps working.',
-  'teacherSteps.onceItOpenStudentLinks': "Once it's open, Student links makes a link for each level of support:",
+  'teacherSteps.createATimestampedTranscript':
+    'Create a timestamped transcript of an entire lesson or class period with automatic live translation into up to three languages. Click a transcribed line to fix misheard speech.',
+  'teacherSteps.studentRooms': 'Student rooms',
+  'teacherSteps.createARoomToAllow':
+    'Create a room to allow students to follow along with your lecture on their own devices, in their own languages. Use a unique, consistent room name for each of your classes so you can post a single link for students to access.',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'You can also create student rooms with structured language supports. After creating a room, clicking “<0/> Student links” makes a link for each of the following levels of support:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> full audio and text translations',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> English audio with text translations',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> English only',
+  'teacherSteps.lectureFileTitle': 'After class',
+  'teacherSteps.whenALongLectureEnds':
+    "When a long lecture ends, OverHeard offers to add a short AI summary of the day's lesson to the top of its transcript and to save that transcript to Google Drive. Students can open that transcript file later to re-read or re-listen to your lecture.",
+  'teacherSteps.conversationTitle': 'Conversation',
+  'teacherSteps.theModeToFacilitate':
+    "The mode to facilitate a 1-on-1 talk, like a parent-teacher meeting or a student check-in. Each speaker can talk in their own language, and have their speech automatically translated into the other person's language of choice. Choose to have the translations presented silently or have them read out loud.",
+  'teacherSteps.faceToFaceView': 'Face-to-Face View',
+  'teacherSteps.isThereATabletOrScreen':
+    'Is there a tablet or screen flat on the table between you two? Activate this view to turn the far half of the screen upside down so each person can read the conversation right-side-up.',
+  'teacherSteps.helpIsAllYouNeed': 'Help is all you need',
+  'teacherSteps.thisButtonAvailableFromAll':
+    "This button, available from all views, opens the full guide to OverHeard's features and functionality. Replay this very tour anytime from the guide, or from the Settings page!",
+  'teacherSteps.pickALanguageForTranslation': 'Pick a language for translation',
+  'teacherSteps.chooseALanguageForLiveTranslation':
+    'Choose a language for live translation. Tap it to pick another one.',
+  'teacherSteps.tapThisButtonAndStartTalking':
+    'Tap this button and start talking! Your words will be transcribed in English while translations appear automatically. Press and hold it to switch to Lecture or Conversation.',
+  'teacherSteps.replayThisTourAnytime': 'Replay this very tour anytime from the guide, or from the Settings page!',
 
   // tts/VoiceSelect.tsx
   'voiceSelect.labelSaved': '{label} — saved',
