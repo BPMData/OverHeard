@@ -867,7 +867,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'نهاية المحاضرة',
   'summaryOffer.noThanks': 'لا، شكرًا',
   'summaryRow.writingASummaryOfThe': 'جارٍ كتابة ملخص للمحاضرة…',
-  'guidedTour.stepStepOfTotal': 'الخطوة {step} من {total}',
+  'guidedTour.stepNumber': 'الخطوة {step}',
   'guidedTour.next': 'التالي',
   'guidedTour.back': 'رجوع',
   'guidedTour.done': 'تم',
@@ -875,33 +875,52 @@ const strings: UiStrings = {
   'guidedTour.overheardTour': 'جولة في OverHeard',
   'tourReplayButton.replayTour': 'إعادة الجولة',
   'tourReplayButton.aShortWalkThroughThe': 'جولة قصيرة على الأزرار الرئيسية، كما في زيارتك الأولى.',
-  'teacherSteps.welcomeTitle': 'مرحبًا بك في OverHeard',
+  'teacherSteps.welcomeToOverheard': 'مرحبًا بك في OverHeard!',
+  'teacherSteps.welcomeBody':
+    'يحوّل OverHeard ما تقوله إلى ترجمة نصية إنجليزية مباشرة، ويمكنه تقديم ترجمات تلقائية لطلابك.',
+  'teacherSteps.welcomeTourNote': 'تعرض هذه الجولة القصيرة أهم الميزات وطريقة استخدامها.',
+  'teacherSteps.clickThisButtonOrPress':
+    'انقر هذا الزر، أو اضغط مفتاح المسافة، وابدأ الكلام! ستُكتب كلماتك بالإنجليزية وتظهر الترجمات بجانبها تلقائيًا.',
+  'teacherSteps.pickLanguagesForTranslation': 'اختر لغات الترجمة',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'اختر ما يصل إلى ثلاث لغات لترجمات مباشرة متزامنة. ويمكنك أيضًا عرض النص الإنجليزي فقط، مثل الترجمة على الشاشة.',
+  'teacherSteps.viewsColumns': '<0>الأعمدة:</0> اللغات جنبًا إلى جنب. رائعة لأجهزة العرض والسبورات الذكية وغيرها.',
+  'teacherSteps.viewsLectureConversation':
+    '<0>المحاضرة/المحادثة:</0> نص متواصل للمحاضرة مع غرف طلاب مباشرة، مثالي للتعلم عن بُعد أو عندما يكون لدى الطلاب أجهزتهم الخاصة، أو محادثة فردية بين لغتين.',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'ما يصل إلى ثلاث لغات في نافذة تبقى دائمًا في المقدمة، تتيح لك عرض الشرائح والفيديوهات وملفات PDF وغيرها مع الاستمرار في توفير الدعم اللغوي.',
+  'teacherSteps.settingsTitle': 'الإعدادات',
+  'teacherSteps.settingsBody':
+    'اختر لغة واجهة OverHeard نفسها والأصوات الافتراضية للقراءة في كل لغة مدعومة، وثبّت حزم اللغات مسبقًا، وتحكّم في طريقة استخدام OverHeard لمساحة تخزين جهازك والميكروفونات.',
+  'teacherSteps.pasteTextFromOtherSources':
+    'الصق نصًا (قراءة أو تعليمات وغيرها) من مصادر أخرى مباشرة في OverHeard. احصل على ترجمة فورية إلى اللغة التي تختارها، مع إمكانية الاستماع إلى النص بصوت عالٍ، وكذلك تنزيل ملف MP3 للنص مقروءًا بالإنجليزية أو بلغة الترجمة.',
+  'teacherSteps.saveAndOpen': 'الحفظ والفتح',
+  'teacherSteps.saveALectureTranscript':
+    'احفظ نص المحاضرة مباشرة في حسابك على Google Drive، واستورد محاضرة سابقة بالطريقة نفسها. أو صدّر المحاضرات واستوردها كملفات JSON للاحتفاظ بنسخة محلية دون الحاجة إلى أي حساب!',
+  'teacherSteps.createATimestampedTranscript':
+    'أنشئ نصًا مؤرّخًا بالوقت لدرس أو حصة كاملة مع ترجمة مباشرة تلقائية إلى ما يصل إلى ثلاث لغات. انقر سطرًا مكتوبًا لتصحيح كلام سُمع خطأً.',
+  'teacherSteps.studentRooms': 'غرف الطلاب',
+  'teacherSteps.createARoomToAllow':
+    'أنشئ غرفة ليتابع الطلاب محاضرتك على أجهزتهم وبلغاتهم. استخدم اسم غرفة فريدًا وثابتًا لكل صف من صفوفك حتى تنشر رابطًا واحدًا يدخل منه الطلاب.',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'يمكنك أيضًا إنشاء غرف طلاب بمستويات دعم لغوي متدرجة. بعد إنشاء الغرفة، يؤدي النقر على «<0/> روابط الطلاب» إلى إنشاء رابط لكل مستوى من مستويات الدعم التالية:',
+  'teacherSteps.whenALongLectureEnds':
+    'عند انتهاء محاضرة طويلة، يعرض OverHeard إضافة ملخص قصير بالذكاء الاصطناعي لدرس اليوم في أعلى النص وحفظ هذا النص في Google Drive. ويمكن للطلاب فتح ذلك الملف لاحقًا لإعادة قراءة محاضرتك أو الاستماع إليها مجددًا.',
+  'teacherSteps.theModeToFacilitate':
+    'الوضع المناسب لحديث فردي، مثل اجتماع بين ولي الأمر والمعلم أو جلسة متابعة مع طالب. يمكن لكل متحدث أن يتكلم بلغته، وتُترجم كلماته تلقائيًا إلى اللغة التي يختارها الطرف الآخر. اختر عرض الترجمات بصمت أو قراءتها بصوت عالٍ.',
+  'teacherSteps.faceToFaceView': 'عرض وجهًا لوجه',
+  'teacherSteps.isThereATabletOrScreen':
+    'هل يوجد جهاز لوحي أو شاشة موضوعة بشكل مسطح على الطاولة بينكما؟ فعّل هذا العرض لقلب النصف البعيد من الشاشة رأسًا على عقب، فيقرأ كل شخص المحادثة في الاتجاه الصحيح.',
+  'teacherSteps.helpIsAllYouNeed': 'المساعدة هي كل ما تحتاجه',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'هذا الزر، المتاح في كل طرق العرض، يفتح الدليل الكامل لميزات OverHeard. أعد تشغيل هذه الجولة متى شئت من الدليل أو من الإعدادات!',
   'teacherSteps.listenTitle': 'ابدأ الاستماع',
-  'teacherSteps.listenBody': 'انقر هنا، أو اضغط مفتاح المسافة، وتكلّم. تظهر كلماتك بالإنجليزية والترجمات بجانبها.',
-  'teacherSteps.languagesTitle': 'اختر اللغات',
-  'teacherSteps.languagesBody': 'اختر حتى 3 لغات للترجمة إليها. يمكن للأعمدة أيضًا عرض الإنجليزية فقط.',
   'teacherSteps.viewsTitle': 'ثلاث طرق لعرض الترجمة النصية',
   'teacherSteps.popOutTitle': 'الترجمة العائمة',
-  'teacherSteps.popOutBody': 'تفتح نافذة ترجمة صغيرة تبقى فوق شرائحك وملفات PDF والتطبيقات الأخرى.',
   'teacherSteps.pasteTitle': 'لصق نص',
-  'teacherSteps.pasteBody': 'الصق نص قراءة أو تعليمات واجب. تحصل على الترجمة بجانبه، جاهزة للقراءة بصوت عالٍ أو النسخ.',
-  'teacherSteps.fileTitle': 'الحفظ والفتح',
-  'teacherSteps.fileBody':
-    'صدّر نصًا أو استورده كملف JSON، أو احفظه في Google Drive وافتحه منه. ملفات JSON لا تحتاج إلى حساب.',
   'teacherSteps.lectureTitle': 'المحاضرة',
-  'teacherSteps.lectureBody':
-    'تحفظ المحاضرة نصًا مؤرّخًا بالوقت للدرس كله. ابدأ المحاضرة يبدأ الاستماع. انقر سطرًا لتصحيح كلمة أُسيء سماعها.',
-  'teacherSteps.studentRoomTitle': 'غرفة الطلاب',
   'teacherSteps.lectureFileTitle': 'بعد الحصة',
-  'teacherSteps.lectureFileBody':
-    'عندما تنتهي محاضرة طويلة، يعرض OverHeard إضافة ملخص قصير بالذكاء الاصطناعي في الأعلى وحفظه في Drive. يمكن للطلاب فتح ذلك الملف لاحقًا من رابطهم.',
   'teacherSteps.conversationTitle': 'المحادثة',
-  'teacherSteps.conversationBody': 'لحديث ثنائي، مثل اجتماع مع ولي الأمر: يتكلم كل شخص بلغته ويقرأ كلام الآخر مترجمًا.',
-  'teacherSteps.faceToFaceTitle': 'وجهًا لوجه',
-  'teacherSteps.faceToFaceBody':
-    'الجهاز اللوحي مسطّح على الطاولة بينكما؟ هذا يقلب النصف البعيد رأسًا على عقب ليقرأ كلٌّ منكما جهته.',
-  'teacherSteps.helpTitle': 'المساعدة هنا دائمًا',
-  'teacherSteps.helpBody': 'يفتح هذا الزر الدليل الكامل. أعد هذه الجولة في أي وقت من الدليل أو من الإعدادات.',
   'teacherSteps.phoneWelcomeTitle': 'مرحبًا بك في OverHeard',
   'teacherSteps.phoneWelcomeBody':
     'يحوّل OverHeard ما تقوله إلى ترجمة نصية مباشرة بلغة أخرى. إليك 4 أشياء يجب معرفتها.',
@@ -913,14 +932,6 @@ const strings: UiStrings = {
   'teacherSteps.phonePasteBody': 'الصق أي نص لترجمته وقراءته بصوت عالٍ.',
   'teacherSteps.phoneSettingsTitle': 'الإعدادات والمزيد',
   'teacherSteps.phoneSettingsBody': 'حجم النص، والوضع الداكن، والحفظ، والمساعدة، وإعادة الجولة، كلها هنا.',
-  'teacherSteps.overheardTurnsWhatYouSay': 'يحوّل OverHeard ما تقوله إلى ترجمة نصية مباشرة، مترجمة لطلابك.',
-  'teacherSteps.thisShortTourPointsOut': 'تشير هذه الجولة القصيرة إلى الأزرار الرئيسية. لا يتغير شيء أثناء تشغيلها.',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>الأعمدة:</0> كل لغة جنبًا إلى جنب، لجهاز العرض.',
-  'teacherSteps.subtitleOneLanguageInA': '<0>الشريط:</0> لغة واحدة في شريط أسفل الشاشة.',
-  'teacherSteps.lectureConversationARunningTranscript': '<0>المحاضرة/المحادثة:</0> نص متواصل وغرف طلاب، أو حديث ثنائي.',
-  'teacherSteps.openARoomAndStudents':
-    'افتح غرفة ليتابع الطلاب على أجهزة Chromebook أو هواتفهم، كلٌّ بلغته. استخدم اسم الغرفة نفسه في كل حصة ليبقى الرابط الذي نشرته يعمل.',
-  'teacherSteps.onceItOpenStudentLinks': 'بعد فتحها، تنشئ روابط الطلاب رابطًا لكل مستوى دعم:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> صوت كامل وترجمة نصية',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> صوت بالإنجليزية مع ترجمة نصية',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> الإنجليزية فقط',

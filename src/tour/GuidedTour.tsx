@@ -32,8 +32,8 @@ export interface TourLabels {
   back: string;
   done: string;
   skip: string;
-  /** Read out with each step, e.g. "Step 2 of 9" */
-  stepOf: (step: number, total: number) => string;
+  /** The step's number on the card, e.g. "Step 2" */
+  stepNumber: (step: number) => string;
   /** The tour card's name for screen readers */
   name: string;
 }
@@ -44,7 +44,7 @@ export const teacherTourLabels = (): TourLabels => ({
   back: ui('guidedTour.back'),
   done: ui('guidedTour.done'),
   skip: ui('guidedTour.skipTour'),
-  stepOf: (step, total) => ui('guidedTour.stepStepOfTotal', { step, total }),
+  stepNumber: (step) => ui('guidedTour.stepNumber', { step }),
   name: ui('guidedTour.overheardTour'),
 });
 
@@ -142,7 +142,7 @@ export function GuidedTour<View extends string>({
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState<{ index: number; rect: Rect | null } | null>(null);
   const directionRef = useRef<1 | -1>(1);
-  // Steps skipped because their control wasn't on screen; they don't count in "Step 2 of 9"
+  // Steps skipped because their control wasn't on screen; they don't count in the step numbers
   const skippedRef = useRef<Set<number>>(new Set());
   const cardRef = useRef<HTMLDivElement>(null);
   const primaryRef = useRef<HTMLButtonElement>(null);
@@ -323,7 +323,7 @@ export function GuidedTour<View extends string>({
   // Back goes to the step before that really showed, not one that was skipped
   let previous = shown.index - 1;
   while (previous >= 0 && skippedRef.current.has(previous)) previous -= 1;
-  const stepText = labels.stepOf(position, position + comingUp);
+  const stepText = labels.stepNumber(position);
 
   const onCardKeyDown = (event: ReactKeyboardEvent) => {
     if (event.key === 'ArrowRight') {

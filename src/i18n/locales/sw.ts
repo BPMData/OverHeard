@@ -877,7 +877,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'Mwisho wa mhadhara',
   'summaryOffer.noThanks': 'Hapana, asante',
   'summaryRow.writingASummaryOfThe': 'Inaandika muhtasari wa mhadhara…',
-  'guidedTour.stepStepOfTotal': 'Hatua {step} kati ya {total}',
+  'guidedTour.stepNumber': 'Hatua {step}',
   'guidedTour.next': 'Ifuatayo',
   'guidedTour.back': 'Rudi',
   'guidedTour.done': 'Imekamilika',
@@ -885,38 +885,52 @@ const strings: UiStrings = {
   'guidedTour.overheardTour': 'Ziara ya OverHeard',
   'tourReplayButton.replayTour': 'Rudia ziara',
   'tourReplayButton.aShortWalkThroughThe': 'Mpito mfupi wa vitufe vikuu, kama katika ziara yako ya kwanza.',
-  'teacherSteps.welcomeTitle': 'Karibu OverHeard',
+  'teacherSteps.welcomeToOverheard': 'Karibu OverHeard!',
+  'teacherSteps.welcomeBody':
+    'OverHeard hubadilisha unachosema kuwa manukuu ya Kiingereza ya moja kwa moja, na inaweza kutoa tafsiri za kiotomatiki kwa wanafunzi wako.',
+  'teacherSteps.welcomeTourNote': 'Ziara hii fupi inaonyesha vipengele vikuu na jinsi ya kuvitumia.',
+  'teacherSteps.clickThisButtonOrPress':
+    'Bofya kitufe hiki, au bonyeza kitufe cha nafasi, kisha anza kuzungumza! Maneno yako yataandikwa kwa Kiingereza huku tafsiri zikitokea kando kiotomatiki.',
+  'teacherSteps.pickLanguagesForTranslation': 'Chagua lugha za tafsiri',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'Chagua hadi lugha tatu kwa tafsiri za moja kwa moja kwa wakati mmoja. Unaweza pia kuonyesha manukuu ya Kiingereza peke yake.',
+  'teacherSteps.viewsColumns': '<0>Safu:</0> lugha kando kwa kando. Nzuri kwa projekta, ubao mahiri, n.k.',
+  'teacherSteps.viewsLectureConversation':
+    '<0>Mhadhara/Mazungumzo:</0> nukuu ya mhadhara inayoendelea pamoja na vyumba vya wanafunzi vya moja kwa moja, bora kwa masomo ya mbali au wanafunzi wanapokuwa na vifaa vyao, AU mazungumzo ya ana kwa ana kati ya lugha mbili.',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'Hadi lugha tatu katika dirisha linalobaki juu kila wakati, linalokuwezesha kuonyesha slaidi, video, PDF, n.k., huku ukiendelea kutoa ufikiaji wa lugha.',
+  'teacherSteps.settingsTitle': 'Mipangilio',
+  'teacherSteps.settingsBody':
+    'Chagua lugha ya kiolesura cha OverHeard yenyewe na sauti chaguomsingi za kusoma kwa kila lugha inayotumika, sakinisha vifurushi vya lugha mapema, na udhibiti jinsi OverHeard inavyotumia hifadhi na maikrofoni za kifaa chako.',
+  'teacherSteps.pasteTextFromOtherSources':
+    'Bandika maandishi (somo la kusoma, maelekezo, n.k.) kutoka vyanzo vingine moja kwa moja kwenye OverHeard. Pata tafsiri papo hapo kwa lugha unayochagua, uweze kusikiliza maandishi yakisomwa kwa sauti, NA uwe na chaguo la kupakua MP3 ya maandishi yakisomwa kwa Kiingereza au kwa lugha ya tafsiri.',
+  'teacherSteps.saveAndOpen': 'Hifadhi na fungua',
+  'teacherSteps.saveALectureTranscript':
+    'Hifadhi nukuu ya mhadhara moja kwa moja kwenye akaunti yako ya Google Drive, na uingize mhadhara wa zamani kwa njia hiyo hiyo. Au hamisha na uingize mihadhara kama faili za JSON ili kuweka nakala ya ndani bila kuhitaji akaunti!',
+  'teacherSteps.createATimestampedTranscript':
+    'Unda nukuu yenye nyakati ya somo zima au kipindi kizima cha darasa, pamoja na tafsiri ya moja kwa moja ya kiotomatiki kwa hadi lugha tatu. Bofya mstari ulioandikwa ili kurekebisha maneno yaliyosikika vibaya.',
+  'teacherSteps.studentRooms': 'Vyumba vya wanafunzi',
+  'teacherSteps.createARoomToAllow':
+    'Unda chumba ili wanafunzi wafuatilie mhadhara wako kwenye vifaa vyao, kwa lugha zao. Tumia jina la chumba la kipekee lisilobadilika kwa kila darasa lako ili uweze kuweka kiungo kimoja tu kwa wanafunzi.',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'Unaweza pia kuunda vyumba vya wanafunzi vyenye viwango vya msaada wa lugha. Baada ya kuunda chumba, kubofya “<0/> Viungo vya wanafunzi” kunaunda kiungo kwa kila kimoja cha viwango hivi vya msaada:',
+  'teacherSteps.whenALongLectureEnds':
+    'Mhadhara mrefu unapoisha, OverHeard inapendekeza kuongeza muhtasari mfupi wa AI wa somo la siku hiyo juu ya nukuu yake na kuhifadhi nukuu hiyo kwenye Google Drive. Wanafunzi wanaweza kufungua faili hiyo baadaye ili kusoma tena au kusikiliza tena mhadhara wako.',
+  'teacherSteps.theModeToFacilitate':
+    'Hali ya kuwezesha mazungumzo ya ana kwa ana, kama mkutano wa mzazi na mwalimu au kumjulia hali mwanafunzi. Kila mzungumzaji anaweza kuongea kwa lugha yake, na maneno yake yanatafsiriwa kiotomatiki kwa lugha aliyochagua mtu mwingine. Chagua tafsiri zionyeshwe kimya au zisomwe kwa sauti.',
+  'teacherSteps.faceToFaceView': 'Mwonekano wa ana kwa ana',
+  'teacherSteps.isThereATabletOrScreen':
+    'Je, kuna kompyuta kibao au skrini iliyolazwa mezani kati yenu wawili? Washa mwonekano huu ili nusu ya mbali ya skrini ipinduliwe juu chini, ili kila mtu asome mazungumzo yakiwa wima.',
+  'teacherSteps.helpIsAllYouNeed': 'Msaada ndio unachohitaji',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'Kitufe hiki, kinachopatikana kwenye kila mwonekano, hufungua mwongozo kamili wa vipengele vya OverHeard. Rudia ziara hii wakati wowote kutoka kwenye mwongozo, au kutoka kwenye Mipangilio!',
   'teacherSteps.listenTitle': 'Anza kusikiliza',
-  'teacherSteps.listenBody':
-    'Bofya hiki, au bonyeza Space, na uzungumze. Maneno yako yanaonekana kwa Kiingereza na tafsiri zake kando yake.',
-  'teacherSteps.languagesTitle': 'Chagua lugha',
-  'teacherSteps.languagesBody': 'Chagua hadi lugha 3 za kutafsiri. Safu pia zinaweza kuonyesha Kiingereza pekee.',
   'teacherSteps.viewsTitle': 'Njia tatu za kuonyesha manukuu',
   'teacherSteps.popOutTitle': 'Toa manukuu',
-  'teacherSteps.popOutBody':
-    'Hufungua dirisha dogo la manukuu linalobaki juu ya slaidi, PDF na programu zako nyingine.',
   'teacherSteps.pasteTitle': 'Bandika maandishi',
-  'teacherSteps.pasteBody':
-    'Bandika somo la kusoma au maelekezo ya kazi. Unapata tafsiri kando yake, tayari kusomwa kwa sauti au kunakiliwa.',
-  'teacherSteps.fileTitle': 'Hifadhi na fungua',
-  'teacherSteps.fileBody':
-    'Hamisha au leta nukuu kama faili la JSON, au uihifadhi kwenye Google Drive na uifungue kutoka huko. Faili za JSON hazihitaji akaunti.',
   'teacherSteps.lectureTitle': 'Mhadhara',
-  'teacherSteps.lectureBody':
-    'Mhadhara huhifadhi nukuu ya somo zima pamoja na nyakati. Anza mhadhara huanza kusikiliza. Bofya mstari ili kusahihisha neno lililosikika vibaya.',
-  'teacherSteps.studentRoomTitle': 'Chumba cha wanafunzi',
   'teacherSteps.lectureFileTitle': 'Baada ya darasa',
-  'teacherSteps.lectureFileBody':
-    'Mhadhara mrefu unapoisha, OverHeard hutoa kuongeza muhtasari mfupi wa AI juu na kuuhifadhi kwenye Drive. Wanafunzi wanaweza kufungua faili hilo baadaye kupitia kiungo chao.',
   'teacherSteps.conversationTitle': 'Mazungumzo',
-  'teacherSteps.conversationBody':
-    'Kwa mazungumzo ya watu wawili, kama mkutano na mzazi: kila mtu huzungumza lugha yake na kusoma maneno ya mwenzake yaliyotafsiriwa.',
-  'teacherSteps.faceToFaceTitle': 'Ana kwa ana',
-  'teacherSteps.faceToFaceBody':
-    'Kompyuta kibao iko bapa juu ya meza kati yenu? Hii hupindua nusu ya mbali ili kila mtu asome upande wake.',
-  'teacherSteps.helpTitle': 'Msaada uko hapa kila wakati',
-  'teacherSteps.helpBody':
-    'Kitufe hiki hufungua mwongozo kamili. Rudia ziara hii wakati wowote kutoka kwenye mwongozo au Mipangilio.',
   'teacherSteps.phoneWelcomeTitle': 'Karibu OverHeard',
   'teacherSteps.phoneWelcomeBody':
     'OverHeard hugeuza unachosema kuwa manukuu ya moja kwa moja katika lugha nyingine. Haya ni mambo 4 ya kujua.',
@@ -930,17 +944,6 @@ const strings: UiStrings = {
   'teacherSteps.phoneSettingsTitle': 'Mipangilio na zaidi',
   'teacherSteps.phoneSettingsBody':
     'Ukubwa wa maandishi, hali ya giza, kuhifadhi, msaada na Rudia ziara viko hapa vyote.',
-  'teacherSteps.overheardTurnsWhatYouSay':
-    'OverHeard hugeuza unachosema kuwa manukuu ya moja kwa moja, yaliyotafsiriwa kwa ajili ya wanafunzi wako.',
-  'teacherSteps.thisShortTourPointsOut': 'Ziara hii fupi inaonyesha vitufe vikuu. Hakuna kinachobadilika inapoendelea.',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>Safu:</0> kila lugha kando kwa kando, kwa ajili ya projekta.',
-  'teacherSteps.subtitleOneLanguageInA': '<0>Manukuu:</0> lugha moja katika ukanda wa chini.',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>Mhadhara/Mazungumzo:</0> nukuu inayoendelea na vyumba vya wanafunzi, au mazungumzo ya watu wawili.',
-  'teacherSteps.openARoomAndStudents':
-    'Fungua chumba na wanafunzi wafuatilie kwenye Chromebook au simu zao, kwa lugha zao. Tumia jina lilelile la chumba kila darasa ili kiungo ulichobandika kiendelee kufanya kazi.',
-  'teacherSteps.onceItOpenStudentLinks':
-    'Kikishafunguliwa, Viungo vya wanafunzi huunda kiungo kwa kila kiwango cha msaada:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> sauti na tafsiri kamili za maandishi',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> sauti ya Kiingereza pamoja na tafsiri za maandishi',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> Kiingereza pekee',

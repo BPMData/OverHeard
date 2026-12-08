@@ -868,7 +868,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'Ders sonu',
   'summaryOffer.noThanks': 'Hayır, teşekkürler',
   'summaryRow.writingASummaryOfThe': 'Dersin özeti yazılıyor…',
-  'guidedTour.stepStepOfTotal': 'Adım {step} / {total}',
+  'guidedTour.stepNumber': 'Adım {step}',
   'guidedTour.next': 'İleri',
   'guidedTour.back': 'Geri',
   'guidedTour.done': 'Bitti',
@@ -876,38 +876,53 @@ const strings: UiStrings = {
   'guidedTour.overheardTour': 'OverHeard turu',
   'tourReplayButton.replayTour': 'Turu tekrar göster',
   'tourReplayButton.aShortWalkThroughThe': 'İlk ziyaretinizdeki gibi ana düğmelerde kısa bir gezinti.',
-  'teacherSteps.welcomeTitle': "OverHeard'e hoş geldiniz",
+  'teacherSteps.welcomeToOverheard': "OverHeard'e hoş geldiniz!",
+  'teacherSteps.welcomeBody':
+    'OverHeard söylediklerinizi canlı İngilizce altyazıya dönüştürür ve öğrencileriniz için otomatik çeviri sağlayabilir.',
+  'teacherSteps.welcomeTourNote': 'Bu kısa tur, temel özellikleri ve nasıl kullanılacaklarını gösterir.',
+  'teacherSteps.clickThisButtonOrPress':
+    'Bu düğmeye tıklayın ya da boşluk tuşuna basın ve konuşmaya başlayın! Sözleriniz İngilizce yazıya dökülür, çeviriler de otomatik olarak yan yana görünür.',
+  'teacherSteps.pickLanguagesForTranslation': 'Çeviri dillerini seçin',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'Eş zamanlı canlı çeviri için en fazla üç dil seçin. Dilerseniz yalnızca İngilizce altyazıyı da gösterebilirsiniz.',
+  'teacherSteps.viewsColumns':
+    '<0>Sütunlar:</0> diller yan yana. Projeksiyon cihazları, akıllı tahtalar vb. için ideal.',
+  'teacherSteps.viewsLectureConversation':
+    '<0>Ders/Konuşma:</0> canlı öğrenci odalarıyla kesintisiz ders metni; uzaktan eğitim ya da öğrencilerin kendi cihazları olduğunda mükemmel, YA DA diller arası birebir bir konuşma.',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'En fazla üç dil, her zaman üstte duran bir pencerede; dil erişilebilirliğini sürdürürken slayt, video, PDF vb. göstermenizi sağlar.',
+  'teacherSteps.settingsTitle': 'Ayarlar',
+  'teacherSteps.settingsBody':
+    "OverHeard'ün kendi arayüz dilini ve desteklenen her dil için varsayılan okuma seslerini seçin, dil paketlerini önceden kurun ve OverHeard'ün cihazınızın depolama alanını ve mikrofonlarını nasıl kullanacağını belirleyin.",
+  'teacherSteps.pasteTextFromOtherSources':
+    "Başka kaynaklardan metni (bir okuma parçası, yönergeler vb.) doğrudan OverHeard'e yapıştırın. Seçtiğiniz dilde anında çeviri alın; metni sesli dinleyebilir VE metnin İngilizce ya da çeviri dilinde okunuşunu MP3 olarak indirebilirsiniz.",
+  'teacherSteps.saveAndOpen': 'Kaydet ve aç',
+  'teacherSteps.saveALectureTranscript':
+    'Ders metnini doğrudan Google Drive hesabınıza kaydedin, eski bir dersi de aynı şekilde içe aktarın. Ya da dersleri JSON dosyası olarak dışa ve içe aktarıp hiçbir hesap gerekmeden yerel bir kopya saklayın!',
+  'teacherSteps.createATimestampedTranscript':
+    'Bütün bir dersin zaman damgalı metnini oluşturun; en fazla üç dile otomatik canlı çeviri de cabası. Yanlış duyulan konuşmayı düzeltmek için yazıya dökülmüş bir satıra tıklayın.',
+  'teacherSteps.studentRooms': 'Öğrenci odaları',
+  'teacherSteps.createARoomToAllow':
+    'Öğrencilerin dersinizi kendi cihazlarında, kendi dillerinde takip etmesi için bir oda oluşturun. Her sınıfınız için benzersiz ve sabit bir oda adı kullanın; böylece öğrenciler için tek bir bağlantı paylaşırsınız.',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'Kademeli dil desteği olan öğrenci odaları da oluşturabilirsiniz. Oda oluşturduktan sonra “<0/> Öğrenci bağlantıları”na tıklamak, aşağıdaki destek düzeylerinin her biri için bir bağlantı oluşturur:',
+  'teacherSteps.whenALongLectureEnds':
+    "Uzun bir ders bittiğinde OverHeard, günün dersinin kısa bir yapay zekâ özetini metnin başına eklemeyi ve bu metni Google Drive'a kaydetmeyi önerir. Öğrenciler bu dosyayı sonra açıp dersinizi yeniden okuyabilir ya da dinleyebilir.",
+  'teacherSteps.theModeToFacilitate':
+    'Veli-öğretmen görüşmesi ya da bir öğrenciyle yapılan birebir görüşme gibi konuşmalar için mod. Her kişi kendi dilinde konuşabilir ve sözleri karşı tarafın seçtiği dile otomatik çevrilir. Çevirilerin sessizce gösterilmesini ya da sesli okunmasını seçin.',
+  'teacherSteps.faceToFaceView': 'Yüz yüze görünüm',
+  'teacherSteps.isThereATabletOrScreen':
+    'Aranızdaki masada düz duran bir tablet ya da ekran mı var? Bu görünümü açın, ekranın uzak yarısı ters dönsün; böylece herkes konuşmayı düz okuyabilsin.',
+  'teacherSteps.helpIsAllYouNeed': 'Tek ihtiyacınız yardım',
+  'teacherSteps.thisButtonAvailableFromAll':
+    "Her görünümde bulunan bu düğme, OverHeard'ün özelliklerine dair tam rehberi açar. Bu turu istediğiniz zaman rehberden ya da Ayarlar'dan yeniden başlatın!",
   'teacherSteps.listenTitle': 'Dinlemeye başla',
-  'teacherSteps.listenBody':
-    'Buna tıklayın veya Boşluk tuşuna basın ve konuşun. Sözleriniz İngilizce görünür, çevirileri yanında.',
-  'teacherSteps.languagesTitle': 'Dilleri seçin',
-  'teacherSteps.languagesBody': 'Çevrilecek en fazla 3 dil seçin. Sütunlar yalnızca İngilizce de gösterebilir.',
   'teacherSteps.viewsTitle': 'Altyazıları göstermenin üç yolu',
   'teacherSteps.popOutTitle': 'Altyazıyı ayır',
-  'teacherSteps.popOutBody':
-    "Slaytlarınızın, PDF'lerinizin ve diğer uygulamaların üstünde kalan küçük bir altyazı penceresi açar.",
   'teacherSteps.pasteTitle': 'Metin yapıştır',
-  'teacherSteps.pasteBody':
-    'Bir okuma metni veya ödev yönergelerini yapıştırın. Çeviri yanında, sesli okumaya veya kopyalamaya hazır görünür.',
-  'teacherSteps.fileTitle': 'Kaydet ve aç',
-  'teacherSteps.fileBody':
-    "Bir metni JSON dosyası olarak dışa veya içe aktarın ya da Google Drive'a kaydedip oradan açın. JSON dosyaları için hesap gerekmez.",
   'teacherSteps.lectureTitle': 'Ders',
-  'teacherSteps.lectureBody':
-    'Ders, tüm dersin zaman damgalı bir metnini tutar. Dersi başlat dinlemeyi başlatır. Yanlış duyulan bir kelimeyi düzeltmek için bir satıra tıklayın.',
-  'teacherSteps.studentRoomTitle': 'Öğrenci odası',
   'teacherSteps.lectureFileTitle': 'Dersten sonra',
-  'teacherSteps.lectureFileBody':
-    "Uzun bir ders bittiğinde OverHeard başa kısa bir yapay zekâ özeti eklemeyi ve Drive'a kaydetmeyi önerir. Öğrenciler o dosyayı daha sonra bağlantılarından açabilir.",
   'teacherSteps.conversationTitle': 'Konuşma',
-  'teacherSteps.conversationBody':
-    'Veli görüşmesi gibi birebir bir konuşma için: her kişi kendi dilinde konuşur ve diğerinin sözlerini çevrilmiş olarak okur.',
-  'teacherSteps.faceToFaceTitle': 'Yüz yüze',
-  'teacherSteps.faceToFaceBody':
-    'Tablet aranızda masada mı duruyor? Bu, uzak yarıyı ters çevirir; böylece herkes kendi tarafını okur.',
-  'teacherSteps.helpTitle': 'Yardım her zaman burada',
-  'teacherSteps.helpBody':
-    "Bu düğme tam kılavuzu açar. Bu turu kılavuzdan veya Ayarlar'dan istediğiniz zaman yeniden izleyin.",
   'teacherSteps.phoneWelcomeTitle': "OverHeard'e hoş geldiniz",
   'teacherSteps.phoneWelcomeBody':
     'OverHeard söylediklerinizi başka bir dilde canlı altyazıya dönüştürür. Bilmeniz gereken 4 şey şunlar.',
@@ -920,17 +935,6 @@ const strings: UiStrings = {
   'teacherSteps.phonePasteBody': 'Çevirmek ve sesli dinlemek için herhangi bir metni yapıştırın.',
   'teacherSteps.phoneSettingsTitle': 'Ayarlar ve daha fazlası',
   'teacherSteps.phoneSettingsBody': 'Yazı boyutu, koyu mod, kaydetme, yardım ve Turu tekrar göster hepsi burada.',
-  'teacherSteps.overheardTurnsWhatYouSay':
-    'OverHeard söylediklerinizi öğrencileriniz için çevrilmiş canlı altyazılara dönüştürür.',
-  'teacherSteps.thisShortTourPointsOut': 'Bu kısa tur ana düğmeleri gösterir. O sürerken hiçbir şey değişmez.',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>Sütunlar:</0> projeksiyon için her dil yan yana.',
-  'teacherSteps.subtitleOneLanguageInA': '<0>Altyazı:</0> altta bir şeritte tek dil.',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>Ders/Konuşma:</0> süren bir metin ve öğrenci odaları ya da birebir bir konuşma.',
-  'teacherSteps.openARoomAndStudents':
-    'Bir oda açın, öğrenciler kendi Chromebook veya telefonlarında, kendi dillerinde takip etsin. Paylaştığınız bağlantı çalışmaya devam etsin diye her derste aynı oda adını kullanın.',
-  'teacherSteps.onceItOpenStudentLinks':
-    'Oda açıldıktan sonra Öğrenci bağlantıları her destek düzeyi için bir bağlantı oluşturur:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> tam ses ve metin çevirileri',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> metin çevirileriyle İngilizce ses',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> yalnızca İngilizce',

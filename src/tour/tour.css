@@ -135,3 +135,11 @@
     transition: none;
   }
 }
+
+/* An icon inside a step's words, like the Student links button's */
+.oh-tour-inline-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+}

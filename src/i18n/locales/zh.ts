@@ -828,7 +828,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': '讲课结束',
   'summaryOffer.noThanks': '不用了',
   'summaryRow.writingASummaryOfThe': '正在撰写讲课摘要…',
-  'guidedTour.stepStepOfTotal': '第 {step} 步，共 {total} 步',
+  'guidedTour.stepNumber': '第 {step} 步',
   'guidedTour.next': '下一步',
   'guidedTour.back': '返回',
   'guidedTour.done': '完成',
@@ -836,30 +836,51 @@ const strings: UiStrings = {
   'guidedTour.overheardTour': 'OverHeard 导览',
   'tourReplayButton.replayTour': '重新导览',
   'tourReplayButton.aShortWalkThroughThe': '快速浏览主要按钮，就像第一次访问时一样。',
-  'teacherSteps.welcomeTitle': '欢迎使用 OverHeard',
+  'teacherSteps.welcomeToOverheard': '欢迎使用 OverHeard！',
+  'teacherSteps.welcomeBody': 'OverHeard 会把你说的话变成实时英文字幕，还能为你的学生提供自动翻译。',
+  'teacherSteps.welcomeTourNote': '这个简短的导览会介绍主要功能和使用方法。',
+  'teacherSteps.clickThisButtonOrPress':
+    '点击这个按钮，或按空格键，然后开始说话！你的话会被转写成英文，翻译会自动并排显示。',
+  'teacherSteps.pickLanguagesForTranslation': '选择翻译语言',
+  'teacherSteps.chooseUpToThreeLanguages':
+    '最多选择三种语言进行同步实时翻译。你也可以只显示英文字幕，就像普通字幕一样。',
+  'teacherSteps.viewsColumns': '<0>分栏：</0>各语言并排显示。很适合投影仪、智能白板等。',
+  'teacherSteps.viewsLectureConversation':
+    '<0>讲课/对话：</0>带实时学生房间的连续讲课记录，非常适合远程教学或学生有自己设备的课堂；或者是一场跨语言的一对一对话。',
+  'teacherSteps.popOutUpToThreeLanguages':
+    '最多三种语言显示在一个始终置顶的窗口中，你可以同时展示幻灯片、视频、PDF 等，并继续提供语言无障碍支持。',
+  'teacherSteps.settingsTitle': '设置',
+  'teacherSteps.settingsBody':
+    '选择 OverHeard 自身界面的语言、每种支持语言的默认朗读声音，提前安装语言包，并控制 OverHeard 如何使用设备存储空间和麦克风。',
+  'teacherSteps.pasteTextFromOtherSources':
+    '把其他来源的文字（阅读材料、说明等）直接粘贴到 OverHeard。立即得到你所选语言的翻译，可以听文字朗读，还可以下载英文或译文朗读的 MP3。',
+  'teacherSteps.saveAndOpen': '保存和打开',
+  'teacherSteps.saveALectureTranscript':
+    '把讲课记录直接保存到你的 Google Drive 账号，也可以用同样方式导入以前的讲课。或者把讲课导出、导入为 JSON 文件，在本地保留一份副本，无需任何账号！',
+  'teacherSteps.createATimestampedTranscript':
+    '为整节课生成带时间戳的记录，并自动实时翻译成最多三种语言。点击某一行转写内容，可以更正听错的话。',
+  'teacherSteps.studentRooms': '学生房间',
+  'teacherSteps.createARoomToAllow':
+    '创建一个房间，让学生在自己的设备上、用自己的语言跟上你的讲课。为每个班级使用一个独特且固定的房间名，这样你只需发布一个链接让学生进入。',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    '你还可以创建带有分级语言支持的学生房间。创建房间后，点击“<0/> 学生链接”，就会为以下每个支持等级各生成一个链接：',
+  'teacherSteps.whenALongLectureEnds':
+    '较长的讲课结束时，OverHeard 会提议在记录开头加上一段当天课程的简短 AI 摘要，并把这份记录保存到 Google Drive。学生之后可以打开这个记录文件，重新阅读或重听你的讲课。',
+  'teacherSteps.theModeToFacilitate':
+    '用于一对一交谈的模式，比如家长会或与学生的个别谈话。每个人都可以说自己的语言，所说的话会自动翻译成对方选择的语言。你可以选择让翻译静默显示，或者朗读出来。',
+  'teacherSteps.faceToFaceView': '面对面视图',
+  'teacherSteps.isThereATabletOrScreen':
+    '你们两人之间的桌上平放着平板或屏幕吗？打开这个视图，屏幕远端的一半会倒转过来，让每个人都能正着读对话。',
+  'teacherSteps.helpIsAllYouNeed': '有帮助就够了',
+  'teacherSteps.thisButtonAvailableFromAll':
+    '这个按钮在所有视图中都有，可打开 OverHeard 功能的完整指南。随时可以从指南或设置中重新播放这个导览！',
   'teacherSteps.listenTitle': '开始聆听',
-  'teacherSteps.listenBody': '点击这里或按空格键，然后说话。你的话会以英语显示，旁边是翻译。',
-  'teacherSteps.languagesTitle': '选择语言',
-  'teacherSteps.languagesBody': '最多选择 3 种要翻译成的语言。分栏也可以只显示英语。',
   'teacherSteps.viewsTitle': '三种显示字幕的方式',
   'teacherSteps.popOutTitle': '浮动字幕',
-  'teacherSteps.popOutBody': '打开一个小字幕窗口，始终显示在幻灯片、PDF 和其他应用上方。',
   'teacherSteps.pasteTitle': '粘贴文本',
-  'teacherSteps.pasteBody': '粘贴一篇阅读材料或作业说明，旁边就会出现翻译，可以朗读或复制。',
-  'teacherSteps.fileTitle': '保存与打开',
-  'teacherSteps.fileBody': '将记录导出或导入为 JSON 文件，或保存到 Google Drive 并从中打开。JSON 文件不需要账号。',
   'teacherSteps.lectureTitle': '讲课',
-  'teacherSteps.lectureBody': '讲课会为整节课保留带时间戳的记录。“开始讲课”会开始聆听。点击某一行可更正听错的词。',
-  'teacherSteps.studentRoomTitle': '学生房间',
   'teacherSteps.lectureFileTitle': '课后',
-  'teacherSteps.lectureFileBody':
-    '长时间的讲课结束时，OverHeard 会提供在顶部加一段 AI 简短摘要并保存到 Drive。学生之后可以从自己的链接打开这个文件。',
   'teacherSteps.conversationTitle': '对话',
-  'teacherSteps.conversationBody': '适合一对一交谈，比如家长会：每个人说自己的语言，并阅读对方被翻译过来的话。',
-  'teacherSteps.faceToFaceTitle': '面对面',
-  'teacherSteps.faceToFaceBody': '平板平放在你们之间的桌上？这会把远端的一半倒转过来，让每个人读自己那一侧。',
-  'teacherSteps.helpTitle': '帮助随时都在',
-  'teacherSteps.helpBody': '这个按钮会打开完整指南。随时可以从指南或设置中重新导览。',
   'teacherSteps.phoneWelcomeTitle': '欢迎使用 OverHeard',
   'teacherSteps.phoneWelcomeBody': 'OverHeard 把你说的话变成另一种语言的实时字幕。以下是需要知道的 4 件事。',
   'teacherSteps.phoneLanguageTitle': '选择语言',
@@ -870,14 +891,6 @@ const strings: UiStrings = {
   'teacherSteps.phonePasteBody': '粘贴任意文本即可翻译并朗读。',
   'teacherSteps.phoneSettingsTitle': '设置及更多',
   'teacherSteps.phoneSettingsBody': '文字大小、深色模式、保存、帮助和重新导览都在这里。',
-  'teacherSteps.overheardTurnsWhatYouSay': 'OverHeard 把你说的话变成实时字幕，并为你的学生翻译。',
-  'teacherSteps.thisShortTourPointsOut': '这个简短导览会指出主要按钮。导览期间不会更改任何内容。',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>分栏：</0>各语言并排显示，适合投影。',
-  'teacherSteps.subtitleOneLanguageInA': '<0>字幕条：</0>一种语言显示在底部的字幕条中。',
-  'teacherSteps.lectureConversationARunningTranscript': '<0>讲课/对话：</0>连续的记录和学生房间，或一对一交谈。',
-  'teacherSteps.openARoomAndStudents':
-    '开设房间后，学生可在自己的 Chromebook 或手机上用自己的语言跟看。每节课都使用同一个房间名，这样你发布的链接就一直有效。',
-  'teacherSteps.onceItOpenStudentLinks': '房间打开后，“学生链接”可以为每个支持级别生成一个链接：',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1：</0>完整语音与文字翻译',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2：</0>英语语音加文字翻译',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3：</0>仅英语',

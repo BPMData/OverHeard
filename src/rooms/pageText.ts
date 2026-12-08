@@ -84,7 +84,7 @@ export const ENGLISH_TEXT = {
   tourBack: 'Back',
   tourDone: 'Done',
   tourSkip: 'Skip',
-  tourStepOf: '{step} of {total}',
+  tourStep: 'Step {step}',
   tourReplay: 'Replay tour',
   tourReplayHint: 'See the short tour of this page again.',
   tourWelcomeTitle: 'Welcome!',

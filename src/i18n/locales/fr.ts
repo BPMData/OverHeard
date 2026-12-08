@@ -891,7 +891,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'Fin du cours',
   'summaryOffer.noThanks': 'Non merci',
   'summaryRow.writingASummaryOfThe': 'Rédaction d’un résumé du cours…',
-  'guidedTour.stepStepOfTotal': 'Étape {step} sur {total}',
+  'guidedTour.stepNumber': 'Étape {step}',
   'guidedTour.next': 'Suivant',
   'guidedTour.back': 'Retour',
   'guidedTour.done': 'Terminé',
@@ -900,39 +900,53 @@ const strings: UiStrings = {
   'tourReplayButton.replayTour': 'Revoir la visite',
   'tourReplayButton.aShortWalkThroughThe':
     'Un rapide tour des boutons principaux, comme lors de votre première visite.',
-  'teacherSteps.welcomeTitle': 'Bienvenue dans OverHeard',
+  'teacherSteps.welcomeToOverheard': 'Bienvenue dans OverHeard !',
+  'teacherSteps.welcomeBody':
+    'OverHeard transforme ce que vous dites en sous-titres anglais en direct et peut fournir des traductions automatiques à vos élèves.',
+  'teacherSteps.welcomeTourNote': 'Cette courte visite présente les fonctions clés et comment les utiliser.',
+  'teacherSteps.clickThisButtonOrPress':
+    'Cliquez sur ce bouton, ou appuyez sur la barre d’espace, et commencez à parler ! Vos paroles sont transcrites en anglais pendant que les traductions s’affichent automatiquement à côté.',
+  'teacherSteps.pickLanguagesForTranslation': 'Choisir les langues de traduction',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'Choisissez jusqu’à trois langues pour des traductions simultanées en direct. Vous pouvez aussi afficher seulement les sous-titres en anglais.',
+  'teacherSteps.viewsColumns':
+    '<0>Colonnes :</0> les langues côte à côte. Idéal pour les projecteurs, les tableaux interactifs, etc.',
+  'teacherSteps.viewsLectureConversation':
+    '<0>Cours/Conversation :</0> une transcription continue du cours avec des salles élèves en direct, parfaite pour l’enseignement à distance ou quand les élèves ont leur propre appareil, OU une conversation en tête-à-tête entre deux langues.',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'Jusqu’à trois langues dans une fenêtre toujours au premier plan, qui vous permet de montrer des diaporamas, des vidéos, des PDF, etc., tout en gardant l’accessibilité linguistique.',
+  'teacherSteps.settingsTitle': 'Paramètres',
+  'teacherSteps.settingsBody':
+    'Choisissez la langue de l’interface d’OverHeard et les voix de lecture par défaut pour chaque langue prise en charge, installez des packs de langue à l’avance et réglez la façon dont OverHeard utilise le stockage et les micros de votre appareil.',
+  'teacherSteps.pasteTextFromOtherSources':
+    'Collez du texte (une lecture, des consignes, etc.) d’autres sources directement dans OverHeard. Obtenez une traduction immédiate dans la langue de votre choix, avec la possibilité d’écouter le texte lu à voix haute ET de télécharger un MP3 du texte lu en anglais ou dans la langue de traduction.',
+  'teacherSteps.saveAndOpen': 'Enregistrer et ouvrir',
+  'teacherSteps.saveALectureTranscript':
+    'Enregistrez la transcription d’un cours directement dans votre compte Google Drive, et importez un ancien cours de la même façon. Ou exportez et importez des cours en fichiers JSON pour garder une copie locale, sans aucun compte !',
+  'teacherSteps.createATimestampedTranscript':
+    'Créez une transcription horodatée de toute une leçon ou d’une heure de cours, avec traduction automatique en direct dans jusqu’à trois langues. Cliquez sur une ligne transcrite pour corriger un mot mal entendu.',
+  'teacherSteps.studentRooms': 'Salles élèves',
+  'teacherSteps.createARoomToAllow':
+    'Créez une salle pour que les élèves suivent votre cours sur leur propre appareil, dans leur propre langue. Utilisez un nom de salle unique et fixe pour chacune de vos classes : vous publiez ainsi un seul lien pour les élèves.',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'Vous pouvez aussi créer des salles élèves avec des aides linguistiques graduées. Une fois la salle créée, cliquer sur « <0/> Liens élèves » crée un lien pour chacun de ces niveaux d’aide :',
+  'teacherSteps.whenALongLectureEnds':
+    'À la fin d’un long cours, OverHeard propose d’ajouter un court résumé par IA de la leçon du jour en haut de la transcription et d’enregistrer cette transcription dans Google Drive. Les élèves peuvent ouvrir ce fichier plus tard pour relire ou réécouter votre cours.',
+  'teacherSteps.theModeToFacilitate':
+    'Le mode pour faciliter un échange en tête-à-tête, comme une réunion parents-professeur ou un point avec un élève. Chacun peut parler dans sa langue, et ses paroles sont traduites automatiquement dans la langue choisie par l’autre. Choisissez d’afficher les traductions en silence ou de les faire lire à voix haute.',
+  'teacherSteps.faceToFaceView': 'Vue face à face',
+  'teacherSteps.isThereATabletOrScreen':
+    'Une tablette ou un écran est posé à plat sur la table entre vous deux ? Activez cette vue pour retourner la moitié la plus éloignée de l’écran, afin que chacun lise la conversation à l’endroit.',
+  'teacherSteps.helpIsAllYouNeed': 'L’aide, c’est tout ce qu’il vous faut',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'Ce bouton, présent dans toutes les vues, ouvre le guide complet des fonctions d’OverHeard. Relancez cette visite quand vous voulez depuis le guide ou depuis les Paramètres !',
   'teacherSteps.listenTitle': 'Commencer l’écoute',
-  'teacherSteps.listenBody':
-    'Cliquez ici, ou appuyez sur la barre d’espace, et parlez. Vos paroles s’affichent en anglais avec les traductions à côté.',
-  'teacherSteps.languagesTitle': 'Choisir les langues',
-  'teacherSteps.languagesBody':
-    'Choisissez jusqu’à 3 langues de traduction. Colonnes peut aussi afficher l’anglais seul.',
   'teacherSteps.viewsTitle': 'Trois façons d’afficher les sous-titres',
   'teacherSteps.popOutTitle': 'Sous-titres flottants',
-  'teacherSteps.popOutBody':
-    'Ouvre une petite fenêtre de sous-titres qui reste au-dessus de vos diapositives, PDF et autres applications.',
   'teacherSteps.pasteTitle': 'Coller du texte',
-  'teacherSteps.pasteBody':
-    'Collez une lecture ou les consignes d’un devoir. Vous obtenez la traduction à côté, prête à lire à voix haute ou à copier.',
-  'teacherSteps.fileTitle': 'Enregistrer et ouvrir',
-  'teacherSteps.fileBody':
-    'Exportez ou importez une transcription en fichier JSON, ou enregistrez-la dans Google Drive et ouvrez-la depuis Drive. Les fichiers JSON ne demandent aucun compte.',
   'teacherSteps.lectureTitle': 'Cours',
-  'teacherSteps.lectureBody':
-    'Cours garde une transcription horodatée de toute la leçon. Commencer le cours lance l’écoute. Cliquez sur une ligne pour corriger un mot mal entendu.',
-  'teacherSteps.studentRoomTitle': 'Salle des élèves',
   'teacherSteps.lectureFileTitle': 'Après le cours',
-  'teacherSteps.lectureFileBody':
-    'À la fin d’un long cours, OverHeard propose d’ajouter en haut un court résumé rédigé par l’IA et de l’enregistrer dans Drive. Les élèves peuvent ouvrir ce fichier plus tard depuis leur lien.',
   'teacherSteps.conversationTitle': 'Conversation',
-  'teacherSteps.conversationBody':
-    'Pour un échange en tête-à-tête, comme une réunion avec des parents : chacun parle sa langue et lit les paroles de l’autre traduites.',
-  'teacherSteps.faceToFaceTitle': 'Face à face',
-  'teacherSteps.faceToFaceBody':
-    'Tablette posée à plat sur la table entre vous ? Ceci retourne la moitié éloignée pour que chacun lise son côté.',
-  'teacherSteps.helpTitle': 'L’aide est toujours là',
-  'teacherSteps.helpBody':
-    'Ce bouton ouvre le guide complet. Revoyez cette visite à tout moment depuis le guide ou les paramètres.',
   'teacherSteps.phoneWelcomeTitle': 'Bienvenue dans OverHeard',
   'teacherSteps.phoneWelcomeBody':
     'OverHeard transforme ce que vous dites en sous-titres en direct dans une autre langue. Voici les 4 choses à savoir.',
@@ -947,18 +961,6 @@ const strings: UiStrings = {
   'teacherSteps.phoneSettingsTitle': 'Paramètres et plus',
   'teacherSteps.phoneSettingsBody':
     'Taille du texte, mode sombre, enregistrement, aide et Revoir la visite se trouvent ici.',
-  'teacherSteps.overheardTurnsWhatYouSay':
-    'OverHeard transforme ce que vous dites en sous-titres en direct, traduits pour vos élèves.',
-  'teacherSteps.thisShortTourPointsOut':
-    'Cette courte visite montre les boutons principaux. Rien ne change pendant qu’elle se déroule.',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>Colonnes :</0> chaque langue côte à côte, pour le projecteur.',
-  'teacherSteps.subtitleOneLanguageInA': '<0>Sous-titres :</0> une seule langue dans une bande en bas.',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>Cours/Conversation :</0> une transcription continue et des salles des élèves, ou un échange en tête-à-tête.',
-  'teacherSteps.openARoomAndStudents':
-    'Ouvrez une salle et les élèves suivent sur leur Chromebook ou leur téléphone, dans leur langue. Utilisez le même nom de salle à chaque cours pour que le lien publié continue de fonctionner.',
-  'teacherSteps.onceItOpenStudentLinks':
-    'Une fois la salle ouverte, Liens élèves crée un lien pour chaque niveau d’aide :',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1 :</0> audio et traduction écrite complets',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2 :</0> audio en anglais avec traduction écrite',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3 :</0> anglais uniquement',

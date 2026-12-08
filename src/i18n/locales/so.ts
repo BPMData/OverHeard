@@ -883,7 +883,7 @@ const strings: UiStrings = {
   'summaryOffer.endOfLecture': 'Dhammaadka muxaadarada',
   'summaryOffer.noThanks': 'Maya, mahadsanid',
   'summaryRow.writingASummaryOfThe': 'Waxaa la qorayaa soo koobidda muxaadarada…',
-  'guidedTour.stepStepOfTotal': 'Tallaabada {step} ee {total}',
+  'guidedTour.stepNumber': 'Tallaabada {step}',
   'guidedTour.next': 'Xiga',
   'guidedTour.back': 'Dib u noqo',
   'guidedTour.done': 'Dhammaad',
@@ -892,39 +892,54 @@ const strings: UiStrings = {
   'tourReplayButton.replayTour': 'Dib u qaado socdaalka',
   'tourReplayButton.aShortWalkThroughThe':
     'Socdaal kooban oo badhamada muhiimka ah, sidii booqashadaadii ugu horreysay.',
-  'teacherSteps.welcomeTitle': 'Ku soo dhowow OverHeard',
+  'teacherSteps.welcomeToOverheard': 'Ku soo dhowow OverHeard!',
+  'teacherSteps.welcomeBody':
+    'OverHeard waxa uu waxa aad sheegto u beddelaa qoraal hoosaad Ingiriisi ah oo toos ah, waxana uu ardaydaada siin karaa turjumaad iskeed ah.',
+  'teacherSteps.welcomeTourNote':
+    'Socdaalkan gaaban waxa uu iftiiminayaa astaamaha muhiimka ah iyo sida loo isticmaalo.',
+  'teacherSteps.clickThisButtonOrPress':
+    'Guji badhankan, ama riix badhanka meesha bannaan, oo bilow hadalka! Erayadaada waxa lagu qori doonaa Ingiriisi, turjumaaduhuna waxay si iskeed ah uga soo muuqan doonaan dhinac.',
+  'teacherSteps.pickLanguagesForTranslation': 'Dooro luqadaha turjumaadda',
+  'teacherSteps.chooseUpToThreeLanguages':
+    'Dooro ilaa saddex luqadood oo loogu turjumo si toos ah isla mar. Waxa kale oo aad tusi kartaa qoraal hoosaadka Ingiriisiga oo keliya.',
+  'teacherSteps.viewsColumns':
+    '<0>Tiirar:</0> luqadaha dhinac ka dhinac. Aad ugu fiican borojektarada, sabuuradaha casriga ah iwm.',
+  'teacherSteps.viewsLectureConversation':
+    '<0>Muxaadaro/Wadahadal:</0> qoraal muxaadaro oo socda oo leh qolal arday oo toos ah, ku habboon waxbarashada fog ama marka ardaydu leeyihiin qalabkooda, AMA wadahadal hal-ka-hal ah oo luqado kala duwan ah.',
+  'teacherSteps.popOutUpToThreeLanguages':
+    'Ilaa saddex luqadood oo ku jira daaqad had iyo jeer kor ku jirta, taas oo kuu oggolaanaysa inaad muujiso bandhigyo, muuqaallo, PDF iwm, adiga oo sii wada helitaanka luqadda.',
+  'teacherSteps.settingsTitle': 'Dejinta',
+  'teacherSteps.settingsBody':
+    'Dooro luqadda shaashadda OverHeard laftiisa iyo codadka akhriska ee caadiga u ah luqad kasta oo la taageero, hore u rakib xirmooyinka luqadda, oo maamul sida OverHeard u isticmaalo kaydka iyo makarafoonnada qalabkaaga.',
+  'teacherSteps.pasteTextFromOtherSources':
+    'Si toos ah ugu dhaji OverHeard qoraal (akhris, tilmaamo iwm) meelo kale ka yimid. Hel turjumaad degdeg ah oo ah luqadda aad doorato, adiga oo awood u leh inaad maqasho qoraalka oo cod dheer loo akhriyo, IYO doorasho aad ku soo dejiso MP3 ah qoraalka oo lagu akhriyay Ingiriisi ama luqadda turjumaadda.',
+  'teacherSteps.saveAndOpen': 'Kaydi oo fur',
+  'teacherSteps.saveALectureTranscript':
+    'Si toos ah ugu kaydi qoraalka muxaadarada akoonkaaga Google Drive, oo sidaas oo kale u soo geli muxaadaro hore. Ama u dhoofi oo u soo geli muxaadarooyinka sida faylal JSON si aad u haysato koobi maxalli ah adiga oo aan akoon u baahnayn!',
+  'teacherSteps.createATimestampedTranscript':
+    'Samee qoraal leh waqtiyada oo ah cashar dhan ama xiisad fasal oo dhan, oo leh turjumaad toos ah oo iskeed ah ilaa saddex luqadood. Guji sadar la qoray si aad u saxdo hadal si khaldan loo maqlay.',
+  'teacherSteps.studentRooms': 'Qolalka ardayda',
+  'teacherSteps.createARoomToAllow':
+    'Samee qol si ay ardaydu ula socdaan muxaadaradaada qalabkooda, luqadahooda. U isticmaal magac qol oo gaar ah oo aan isbeddelin fasal kasta oo aad leedahay si aad ardayda ugu dhejiso hal xiriiriye oo keliya.',
+  'teacherSteps.youCanAlsoCreateStudentRooms':
+    'Waxa kale oo aad samayn kartaa qolal arday oo leh heerar taageero luqadeed. Kadib markaad qol samayso, gujinta “<0/> Xiriiriyeyaasha ardayda” waxay xiriiriye u samaysaa heer kasta oo ka mid ah heerarkan taageerada:',
+  'teacherSteps.whenALongLectureEnds':
+    'Marka muxaadaro dheer dhammaato, OverHeard waxa uu soo jeediyaa inuu ku daro koobitaan gaaban oo AI ah oo casharka maalintaas ah xagga sare ee qoraalka, oo uu qoraalkaas ku kaydiyo Google Drive. Ardaydu goor dambe way furi karaan faylkaas si ay dib ugu akhriyaan ama dib ugu dhegaystaan muxaadaradaada.',
+  'teacherSteps.theModeToFacilitate':
+    'Habka loogu talagalay wadahadal hal-ka-hal ah, sida kulan waalid iyo macallin ama la socodka arday. Qof kasta wuxuu ku hadli karaa luqaddiisa, hadalkiisana si iskeed ah ayaa loogu turjumaa luqadda uu qofka kale doortay. Dooro in turjumaadaha si aamusan loo muujiyo ama cod dheer loo akhriyo.',
+  'teacherSteps.faceToFaceView': 'Muuqaalka waji ka waji',
+  'teacherSteps.isThereATabletOrScreen':
+    'Ma jiraa tablet ama shaashad miiska dul fidsan oo idinka labadiinaba dhexdiinna ah? Daar muuqaalkan si nuska fog ee shaashadda loo rogo, si qof kastaa u akhriyo wadahadalka si toos ah.',
+  'teacherSteps.helpIsAllYouNeed': 'Caawimaad ayaa ku filan',
+  'teacherSteps.thisButtonAvailableFromAll':
+    'Badhankan, oo laga helo muuqaal kasta, waxa uu furaa hagaha buuxa ee astaamaha OverHeard. Dib u daar socdaalkan goor kasta hagaha ama Dejinta!',
   'teacherSteps.listenTitle': 'Bilow dhegeysiga',
-  'teacherSteps.listenBody':
-    'Guji tan, ama riix Space, oo hadal. Ereyadaadu waxay ka muuqdaan Ingiriisi iyadoo turjumaaduhu agtooda yaalaan.',
-  'teacherSteps.languagesTitle': 'Dooro luqadaha',
-  'teacherSteps.languagesBody':
-    'Dooro ilaa 3 luqadood oo loo turjumo. Tiiraradu waxay sidoo kale muujin karaan Ingiriisi kaliya.',
   'teacherSteps.viewsTitle': 'Saddex hab oo qoraal hoosaadka loo muujiyo',
   'teacherSteps.popOutTitle': 'Kala saar qoraal hoosaadka',
-  'teacherSteps.popOutBody':
-    'Wuxuu furaa daaqad qoraal hoosaad oo yar oo dusha ka saaran sawir-bandhigyadaada, PDF-yadaada iyo abka kale.',
   'teacherSteps.pasteTitle': 'Dhaji qoraal',
-  'teacherSteps.pasteBody':
-    'Dhaji akhris ama tilmaamaha hawl. Turjumaadda ayaad agteeda ka helaysaa, diyaar u ah in cod dheer loo akhriyo ama la koobiyeeyo.',
-  'teacherSteps.fileTitle': 'Kaydi oo fur',
-  'teacherSteps.fileBody':
-    'Dhoofi ama soo geli qoraal fayl JSON ah, ama ku kaydi oo ka fur Google Drive. Faylasha JSON uma baahna akoon.',
   'teacherSteps.lectureTitle': 'Muxaadaro',
-  'teacherSteps.lectureBody':
-    'Muxaadaradu waxay haysaa qoraalka casharka oo dhan oo wakhti leh. Bilow muxaadarada wuxuu bilaabaa dhegeysiga. Guji sadar si aad u saxdo eray si khalad ah loo maqlay.',
-  'teacherSteps.studentRoomTitle': 'Qol arday',
   'teacherSteps.lectureFileTitle': 'Fasalka kadib',
-  'teacherSteps.lectureFileBody':
-    'Marka muxaadaro dheer dhammaato, OverHeard wuxuu bixiyaa inuu dusha ku daro soo koobid AI oo gaaban oo ku kaydiyo Drive. Ardaydu faylkaas way ka furi karaan xiriiriyahooda mar dambe.',
   'teacherSteps.conversationTitle': 'Wadahadal',
-  'teacherSteps.conversationBody':
-    'Hadal laba qof ah, sida kulanka waalidka: qof walba luqaddiisa ayuu ku hadlaa wuxuuna akhriyaa ereyada qofka kale oo la turjumay.',
-  'teacherSteps.faceToFaceTitle': 'Waji ka waji',
-  'teacherSteps.faceToFaceBody':
-    'Tablet-ku miiska ayuu idinka dhexeeyaa? Tani waxay foorarsisaa qaybta fog si qof walba u akhriyo dhinaciisa.',
-  'teacherSteps.helpTitle': 'Caawimadu had iyo jeer waa halkan',
-  'teacherSteps.helpBody':
-    'Badhankan wuxuu furaa hagaha oo dhan. Dib u qaado socdaalkan wakhti kasta hagaha ama Dejinta.',
   'teacherSteps.phoneWelcomeTitle': 'Ku soo dhowow OverHeard',
   'teacherSteps.phoneWelcomeBody':
     'OverHeard wuxuu waxa aad tiraahdo u beddelaa qoraal hoosaad toos ah oo luqad kale ah. Waa kuwan 4 waxyaabood oo la ogaado.',
@@ -938,18 +953,6 @@ const strings: UiStrings = {
   'teacherSteps.phoneSettingsTitle': 'Dejinta iyo wax kale',
   'teacherSteps.phoneSettingsBody':
     'Cabbirka qoraalka, habka madow, kaydinta, caawimada iyo Dib u qaado socdaalka dhammaan halkan ayay ku jiraan.',
-  'teacherSteps.overheardTurnsWhatYouSay':
-    'OverHeard wuxuu waxa aad tiraahdo u beddelaa qoraal hoosaad toos ah, oo loo turjumay ardaydaada.',
-  'teacherSteps.thisShortTourPointsOut':
-    'Socdaalkan gaaban wuxuu tilmaamayaa badhamada muhiimka ah. Waxba isma beddelaan inta uu socdo.',
-  'teacherSteps.columnsEachLanguageSideBy': '<0>Tiirar:</0> luqad kasta dhinac ka dhinac, mashiinka soo-bandhigga.',
-  'teacherSteps.subtitleOneLanguageInA': '<0>Qoraal hoosaad:</0> hal luqad oo xariijin hoose ku jirta.',
-  'teacherSteps.lectureConversationARunningTranscript':
-    '<0>Muxaadaro/Wadahadal:</0> qoraal socda iyo qolalka ardayda, ama hadal laba qof ah.',
-  'teacherSteps.openARoomAndStudents':
-    'Fur qol ardayduna waxay ku raacaan Chromebook-yadooda ama telefoonadooda, luqaddooda. Fasal kasta isticmaal isla magaca qolka si xiriiriyaha aad dhigtay u sii shaqeeyo.',
-  'teacherSteps.onceItOpenStudentLinks':
-    'Marka uu furmo, Xiriiriyeyaasha ardayda waxay sameeyaan xiriiriye heer taageero kasta:',
   'teacherSteps.esl1FullAudioAndText': '<0>-esl1:</0> cod iyo turjumaad qoraal oo buuxa',
   'teacherSteps.esl2EnglishAudioWithText': '<0>-esl2:</0> cod Ingiriisi ah oo leh turjumaad qoraal',
   'teacherSteps.esl3EnglishOnly': '<0>-esl3:</0> Ingiriisi kaliya',

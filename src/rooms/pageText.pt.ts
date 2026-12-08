@@ -73,7 +73,7 @@ export const PORTUGUESE_TEXT: PageStrings = {
   tourBack: 'Voltar',
   tourDone: 'Pronto',
   tourSkip: 'Pular',
-  tourStepOf: '{step} de {total}',
+  tourStep: 'Passo {step}',
   tourReplay: 'Ver o tour de novo',
   tourReplayHint: 'Veja de novo o tour rápido desta página.',
   tourWelcomeTitle: 'Olá!',

@@ -96,6 +96,7 @@ export function ConversationToolbar({
       type="button"
       className="conversation-settings-btn oh-settings-btn"
       onClick={() => setIsVoiceSettingsOpen(true)}
+      data-tour="settings"
       title={ui('conversationToolbar.openSettingsControlsReaderVoices')}
     >
       <SettingsIcon className="w-3.5 h-3.5" aria-hidden="true" />

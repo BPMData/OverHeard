@@ -40,7 +40,7 @@ export function studentTourLabels(page: PageText): TourLabels {
     back: t('tourBack'),
     done: t('tourDone'),
     skip: t('tourSkip'),
-    stepOf: (step, total) => t('tourStepOf', { step, total }),
+    stepNumber: (step) => t('tourStep', { step }),
     name: t('tourName'),
   };
 }

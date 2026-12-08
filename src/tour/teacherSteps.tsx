@@ -1,3 +1,4 @@
+import { Link2 } from 'lucide-react';
 import type { TourStep } from './GuidedTour';
 import { ui, uiRich } from '../i18n/ui';
 
@@ -14,11 +15,11 @@ export const teacherTourSteps = (): TourStep<TeacherTourView>[] => [
   {
     id: 'welcome',
     view: 'columns',
-    title: ui('teacherSteps.welcomeTitle'),
+    title: ui('teacherSteps.welcomeToOverheard'),
     body: (
       <>
-        <p>{ui('teacherSteps.overheardTurnsWhatYouSay')}</p>
-        <p>{ui('teacherSteps.thisShortTourPointsOut')}</p>
+        <p>{ui('teacherSteps.welcomeBody')}</p>
+        <p>{ui('teacherSteps.welcomeTourNote')}</p>
       </>
     ),
   },
@@ -27,14 +28,14 @@ export const teacherTourSteps = (): TourStep<TeacherTourView>[] => [
     view: 'columns',
     target: 'listen',
     title: ui('teacherSteps.listenTitle'),
-    body: where(ui('teacherSteps.listenBody')),
+    body: where(ui('teacherSteps.clickThisButtonOrPress')),
   },
   {
     id: 'languages',
     view: 'columns',
     target: 'languages',
-    title: ui('teacherSteps.languagesTitle'),
-    body: where(ui('teacherSteps.languagesBody')),
+    title: ui('teacherSteps.pickLanguagesForTranslation'),
+    body: where(ui('teacherSteps.chooseUpToThreeLanguages')),
   },
   {
     id: 'views',
@@ -43,9 +44,8 @@ export const teacherTourSteps = (): TourStep<TeacherTourView>[] => [
     title: ui('teacherSteps.viewsTitle'),
     body: (
       <ul>
-        <li>{uiRich('teacherSteps.columnsEachLanguageSideBy', {}, [<strong>{null}</strong>])}</li>
-        <li>{uiRich('teacherSteps.subtitleOneLanguageInA', {}, [<strong>{null}</strong>])}</li>
-        <li>{uiRich('teacherSteps.lectureConversationARunningTranscript', {}, [<strong>{null}</strong>])}</li>
+        <li>{uiRich('teacherSteps.viewsColumns', {}, [<strong>{null}</strong>])}</li>
+        <li>{uiRich('teacherSteps.viewsLectureConversation', {}, [<strong>{null}</strong>])}</li>
       </ul>
     ),
   },
@@ -54,38 +54,49 @@ export const teacherTourSteps = (): TourStep<TeacherTourView>[] => [
     view: 'columns',
     target: 'pop-out',
     title: ui('teacherSteps.popOutTitle'),
-    body: where(ui('teacherSteps.popOutBody')),
+    body: where(ui('teacherSteps.popOutUpToThreeLanguages')),
+  },
+  {
+    id: 'settings',
+    view: 'columns',
+    target: 'settings',
+    title: ui('teacherSteps.settingsTitle'),
+    body: where(ui('teacherSteps.settingsBody')),
   },
   {
     id: 'paste',
     view: 'columns',
     target: 'paste',
     title: ui('teacherSteps.pasteTitle'),
-    body: where(ui('teacherSteps.pasteBody')),
+    body: where(ui('teacherSteps.pasteTextFromOtherSources')),
   },
   {
     id: 'file',
     view: 'columns',
     target: 'file',
-    title: ui('teacherSteps.fileTitle'),
-    body: where(ui('teacherSteps.fileBody')),
+    title: ui('teacherSteps.saveAndOpen'),
+    body: where(ui('teacherSteps.saveALectureTranscript')),
   },
   {
     id: 'lecture',
     view: 'lecture',
     target: 'start-lecture',
     title: ui('teacherSteps.lectureTitle'),
-    body: where(ui('teacherSteps.lectureBody')),
+    body: where(ui('teacherSteps.createATimestampedTranscript')),
   },
   {
     id: 'student-room',
     view: 'lecture',
     target: ['create-room', 'room-controls'],
-    title: ui('teacherSteps.studentRoomTitle'),
+    title: ui('teacherSteps.studentRooms'),
     body: (
       <>
-        <p>{ui('teacherSteps.openARoomAndStudents')}</p>
-        <p>{ui('teacherSteps.onceItOpenStudentLinks')}</p>
+        <p>{ui('teacherSteps.createARoomToAllow')}</p>
+        <p>
+          {uiRich('teacherSteps.youCanAlsoCreateStudentRooms', {}, [
+            <Link2 className="oh-tour-inline-icon" aria-hidden="true" />,
+          ])}
+        </p>
         <ul>
           <li>{uiRich('teacherSteps.esl1FullAudioAndText', {}, [<strong>{null}</strong>])}</li>
           <li>{uiRich('teacherSteps.esl2EnglishAudioWithText', {}, [<strong>{null}</strong>])}</li>
@@ -98,28 +109,28 @@ export const teacherTourSteps = (): TourStep<TeacherTourView>[] => [
     id: 'lecture-file',
     view: 'lecture',
     title: ui('teacherSteps.lectureFileTitle'),
-    body: where(ui('teacherSteps.lectureFileBody')),
+    body: where(ui('teacherSteps.whenALongLectureEnds')),
   },
   {
     id: 'conversation',
     view: 'conversation',
     target: 'conversation-mode',
     title: ui('teacherSteps.conversationTitle'),
-    body: where(ui('teacherSteps.conversationBody')),
+    body: where(ui('teacherSteps.theModeToFacilitate')),
   },
   {
     id: 'face-to-face',
     view: 'conversation',
     target: 'face-to-face',
-    title: ui('teacherSteps.faceToFaceTitle'),
-    body: where(ui('teacherSteps.faceToFaceBody')),
+    title: ui('teacherSteps.faceToFaceView'),
+    body: where(ui('teacherSteps.isThereATabletOrScreen')),
   },
   {
     id: 'help',
     view: 'conversation',
     target: 'help',
-    title: ui('teacherSteps.helpTitle'),
-    body: where(ui('teacherSteps.helpBody')),
+    title: ui('teacherSteps.helpIsAllYouNeed'),
+    body: where(ui('teacherSteps.thisButtonAvailableFromAll')),
   },
 ];
 
