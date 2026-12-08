@@ -2,7 +2,6 @@ import { type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { BookOpen, FolderOpen, Sparkles } from 'lucide-react';
 import { MIN_SUMMARY_LINES } from '../summary/protocol';
 import type { useLectureSummary } from '../summary/useLectureSummary';
-import { LANGUAGE_MAP } from '../constants';
 import { DropdownMenu } from './DropdownMenu';
 import type { useLectureMode } from '../conversation/useLectureMode';
 import { LectureFiles } from '../rooms/LectureFiles';
@@ -17,6 +16,7 @@ import type { ConversationLanguage, LanguageCode } from '../types';
 import type { ConversationSettings } from './conversationSettings';
 import { LectureTranscript } from './LectureTranscript';
 import { ui, uiRich } from '../i18n/ui';
+import { languageName } from '../i18n/uiLanguage';
 
 type Lecture = ReturnType<typeof useLectureMode>;
 type Playback = ReturnType<typeof useLecturePlayback>;
@@ -211,7 +211,7 @@ export function LectureTools({
               >
                 {lectureLangs.map((code) => (
                   <option key={code} value={code}>
-                    {code === 'en' ? ui('lectureView.english') : LANGUAGE_MAP[code].name}
+                    {code === 'en' ? ui('lectureView.english') : languageName(code, { label: true })}
                   </option>
                 ))}
               </select>

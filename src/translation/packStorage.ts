@@ -9,6 +9,7 @@ import { SUPPORTED_LANGUAGES } from '../constants';
 import { getChromeAvailability, hasChromeTranslator } from '../onDevice';
 import type { StorageCategory } from '../storage/registry';
 import { ui } from '../i18n/ui';
+import { languageName } from '../i18n/uiLanguage';
 
 /** Chrome's page with an Uninstall button for each translation pack. */
 export const CHROME_PACKS_PAGE = 'chrome://on-device-translation-internals';
@@ -51,7 +52,7 @@ export function createChromePackStorageCategory(
       );
       return SUPPORTED_LANGUAGES.filter((_, index) => statuses[index] === 'available').map((lang) => ({
         id: lang.code,
-        label: ui('packStorage.englishName', { name: lang.name }),
+        label: ui('packStorage.englishName', { name: languageName(lang.code) }),
         bytes: null,
         removable: false,
       }));

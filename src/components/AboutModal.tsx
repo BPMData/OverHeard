@@ -209,7 +209,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isEmbed
               <li>{uiRich('aboutModal.reuseTheRoomNameEvery', {}, [<B>{null}</B>, <B>{null}</B>])}</li>
               <li>
                 {uiRich('aboutModal.studentLinksForEachLevel', {}, [<B>{null}</B>, <B>{null}</B>])}
-                <ul className="mt-1 ml-4 list-disc space-y-0.5">
+                <ul className="mt-1 ms-4 list-disc space-y-0.5">
                   <li>{uiRich('aboutModal.esl1FullAudioAndText', {}, [<K>{null}</K>])}</li>
                   <li>{uiRich('aboutModal.esl2EnglishAudioWithText', {}, [<K>{null}</K>])}</li>
                   <li>{uiRich('aboutModal.esl3EnglishOnlyNoTranslations', {}, [<K>{null}</K>])}</li>

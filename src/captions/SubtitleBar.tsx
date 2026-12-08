@@ -3,7 +3,8 @@ import { LANGUAGE_MAP } from '../constants';
 import { CaptionSwatch, CaptionText, EditedBadge, englishCaptionColor, languageCaptionColor } from '../captionColors';
 import { EditableCaption, ReadOnlyCaption } from '../components/EditableCaption';
 import { PictureInPicture2 } from 'lucide-react';
-import { ui, uiRich } from '../i18n/ui';
+import { ui, uiLanguage, uiRich } from '../i18n/ui';
+import { languageName, uiDirection } from '../i18n/uiLanguage';
 
 interface SubtitleBarProps {
   selectedLangs: LanguageCode[];
@@ -96,6 +97,7 @@ export function SubtitleBar({
               >
                 <span className="font-mono text-[#64748B] dark:text-[#94A3B8] shrink-0">[{seg.timestamp}]</span>
                 <span
+                  lang="en"
                   className={`flex-1 min-w-0 font-medium ${
                     seg.edited ? 'text-amber-700 dark:text-orange-300' : 'text-[#0F172A] dark:text-[#F8FAFC]'
                   }`}
@@ -132,6 +134,7 @@ export function SubtitleBar({
             <div className="flex-1 min-w-0">
               {showPreviousLine && previousSegment && (
                 <p
+                  lang="en"
                   style={{ fontSize: `${Math.max(15, Math.round(previousFontSize * 0.85))}px` }}
                   className="text-[#64748B] dark:text-[#94A3B8] truncate mb-0.5"
                 >
@@ -184,7 +187,7 @@ export function SubtitleBar({
                       }`}
                     >
                       <CaptionSwatch color={languageCaptionColor(langIndex)} />
-                      {cfg.name}
+                      {languageName(cfg.code, { label: true })}
                     </button>
                   );
                 })}
@@ -218,7 +221,11 @@ export function SubtitleBar({
                   {ui('subtitleBar.translating')}
                 </p>
               ) : currentSegment.translations[activeSubtitleLang] === 'translation unavailable' ? (
-                <p dir="ltr" className="text-base font-medium text-amber-600 dark:text-amber-400 italic">
+                <p
+                  dir={uiDirection()}
+                  lang={uiLanguage()}
+                  className="text-base font-medium text-amber-600 dark:text-amber-400 italic"
+                >
                   {ui('subtitleBar.translationUnavailable')}
                 </p>
               ) : (
@@ -236,8 +243,8 @@ export function SubtitleBar({
                 </p>
               )
             ) : (
-              <p dir="ltr" className="text-sm text-[#64748B] dark:text-[#94A3B8]">
-                {uiRich('subtitleBar.nameSubtitleLine', { name: LANGUAGE_MAP[activeSubtitleLang].name })}
+              <p dir={uiDirection()} lang={uiLanguage()} className="text-sm text-[#64748B] dark:text-[#94A3B8]">
+                {uiRich('subtitleBar.nameSubtitleLine', { name: languageName(activeSubtitleLang) })}
               </p>
             )}
           </div>

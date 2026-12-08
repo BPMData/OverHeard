@@ -11,7 +11,8 @@ import {
 } from '../captionColors';
 import { EditableCaption, ReadOnlyCaption } from '../components/EditableCaption';
 import { History, Square, Volume2 } from 'lucide-react';
-import { ui, uiRich } from '../i18n/ui';
+import { ui, uiLanguage, uiRich } from '../i18n/ui';
+import { languageName, uiDirection } from '../i18n/uiLanguage';
 
 interface ColumnsViewProps {
   selectedLangs: LanguageCode[];
@@ -78,7 +79,7 @@ export function ColumnsView({
               </span>
             </div>
             {currentSegment && (
-              <span className="flex items-center gap-2 ml-auto text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
+              <span className="flex items-center gap-2 ms-auto text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
                 {currentSegment.edited && <EditedBadge />}#{currentSegment.id} · {currentSegment.timestamp}
               </span>
             )}
@@ -180,21 +181,21 @@ export function ColumnsView({
           return (
             <section
               key={code}
-              aria-label={ui('columnsView.nameTranslation', { name: lang.name })}
+              aria-label={ui('columnsView.nameTranslation', { name: languageName(lang.code) })}
               className="flex flex-col rounded-[3px] border border-[#CBD5E1] dark:border-[#243044] bg-white dark:bg-[#111827] overflow-hidden"
             >
               <div className="oh-panel-header flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-5 py-3 border-b border-[#CBD5E1] dark:border-[#243044] bg-[#F1F5F9] dark:bg-[#162033]">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
                   <CaptionSwatch color={captionColor} />
                   <span className="text-base font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
-                    {lang.name}
+                    {languageName(lang.code, { label: true })}
                   </span>
                   <span dir={lang.dir} lang={lang.code} className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                     {lang.nativeName}
                     {isRtl ? ` · ${ui('columnsView.rtl')}` : ''}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 ml-auto shrink-0">
+                <div className="flex items-center gap-2 ms-auto shrink-0">
                   <button
                     type="button"
                     disabled={!canPlay && !isThisColActive}
@@ -204,14 +205,14 @@ export function ColumnsView({
                     }}
                     aria-label={
                       isThisColActive
-                        ? ui('columnsView.stopReadingNameTranslation', { name: lang.name })
-                        : ui('columnsView.readNameTranslationAloud', { name: lang.name })
+                        ? ui('columnsView.stopReadingNameTranslation', { name: languageName(lang.code) })
+                        : ui('columnsView.readNameTranslationAloud', { name: languageName(lang.code) })
                     }
                     title={
                       isThisColActive
                         ? ui('columnsView.stopReading')
                         : canPlay
-                          ? ui('columnsView.readNameTranslationAloud', { name: lang.name })
+                          ? ui('columnsView.readNameTranslationAloud', { name: languageName(lang.code) })
                           : ui('columnsView.translationAppearsHereAfterA')
                     }
                     className={`inline-flex items-center gap-1 px-2 py-1 rounded-[2px] text-xs font-semibold whitespace-nowrap border transition-colors ${
@@ -243,7 +244,8 @@ export function ColumnsView({
                 {showPreviousLine && (
                   <div className="border-b border-[#E2E8F0] dark:border-[#1E293B] pb-5 min-h-[4.5rem] flex flex-col justify-end">
                     <div
-                      dir="ltr"
+                      dir={uiDirection()}
+                      lang={uiLanguage()}
                       className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#64748B] dark:text-[#94A3B8] mb-1.5"
                     >
                       {ui('columnsView.previousLine')}
@@ -259,7 +261,11 @@ export function ColumnsView({
                           (previousSegment.status === 'translating' ? '…' : ui('columnsView.translationUnavailable'))}
                       </p>
                     ) : (
-                      <p dir="ltr" className="text-sm text-slate-400 dark:text-slate-600 italic">
+                      <p
+                        dir={uiDirection()}
+                        lang={uiLanguage()}
+                        className="text-sm text-slate-400 dark:text-slate-600 italic"
+                      >
                         {ui('columnsView.noPrecedingSentenceYet')}
                       </p>
                     )}
@@ -277,7 +283,11 @@ export function ColumnsView({
                         {ui('columnsView.translating')}
                       </p>
                     ) : isUnavailable ? (
-                      <p dir="ltr" className="text-lg font-medium text-amber-600 dark:text-amber-400 italic">
+                      <p
+                        dir={uiDirection()}
+                        lang={uiLanguage()}
+                        className="text-lg font-medium text-amber-600 dark:text-amber-400 italic"
+                      >
                         {ui('columnsView.translationUnavailable')}
                       </p>
                     ) : (
@@ -293,8 +303,8 @@ export function ColumnsView({
                       </p>
                     )
                   ) : (
-                    <p dir="ltr" className="text-base text-slate-400 dark:text-slate-600">
-                      {uiRich('columnsView.nameTranslationWillAppearHere', { name: lang.name })}
+                    <p dir={uiDirection()} lang={uiLanguage()} className="text-base text-slate-400 dark:text-slate-600">
+                      {uiRich('columnsView.nameTranslationWillAppearHere', { name: languageName(lang.code) })}
                     </p>
                   )}
 

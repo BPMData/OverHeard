@@ -73,7 +73,7 @@
   border: 1px solid #cbd5e1;
   border-radius: 2px;
   background: #f8fafc;
-  padding-right: 2px;
+  padding-inline-end: 2px;
 }
 .conversation-dark .room-pin-field {
   border-color: #2b3952;
@@ -126,7 +126,7 @@
 .room-history-menu {
   position: absolute;
   top: calc(100% + 4px);
-  left: 0;
+  inset-inline-start: 0;
   z-index: 30;
   width: min(360px, calc(100vw - 32px));
   background: #ffffff;
@@ -205,7 +205,7 @@
   gap: 8px;
   padding: 7px 9px !important;
   border-radius: 2px !important;
-  text-align: left;
+  text-align: start;
   font-size: 12px;
   transition:
     background-color 0.12s ease,
@@ -267,7 +267,7 @@
   color: #94a3b8;
 }
 .room-history-status {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
@@ -444,12 +444,12 @@
   font-weight: 800;
   font-size: 14px;
   letter-spacing: -0.01em;
-  margin-right: 4px;
+  margin-inline-end: 4px;
   white-space: nowrap;
   border: none;
   border-radius: 2px;
   padding: 2px 4px;
-  margin-left: -4px;
+  margin-inline-start: -4px;
   background: transparent;
   color: inherit;
   text-decoration: none;
@@ -526,11 +526,11 @@
 }
 .conversation-bubble.side-a {
   align-self: flex-start;
-  border-left: 4px solid #38bdf8;
+  border-inline-start: 4px solid #38bdf8;
 }
 .conversation-bubble.side-b {
   align-self: flex-end;
-  border-right: 4px solid #fde047;
+  border-inline-end: 4px solid #fde047;
 }
 .conversation-meta {
   display: flex;
@@ -653,7 +653,7 @@
   user-select: none;
 }
 .conversation-next-speaker kbd {
-  margin-left: 0.5rem;
+  margin-inline-start: 0.5rem;
   border: 1px solid currentColor;
   border-radius: 2px;
   padding: 0.1rem 0.35rem;
@@ -741,14 +741,14 @@
   padding: 12px 16px;
   background: #f1f5f9;
   border-bottom: 1px solid #cbd5e1;
-  border-right: 1px solid #e2e8f0;
+  border-inline-end: 1px solid #e2e8f0;
   font-size: 14px;
   font-weight: 700;
 }
 .conversation-dark .lecture-col-header {
   background: #162033;
   border-bottom-color: #243044;
-  border-right-color: #243044;
+  border-inline-end-color: #243044;
   color: #f8fafc;
 }
 .lecture-col-title {
@@ -782,7 +782,7 @@
   gap: 4px 16px;
 }
 .lecture-grid.is-stacked .lecture-cell {
-  border-right: 0;
+  border-inline-end: 0;
 }
 .lecture-grid.is-stacked .lecture-cell:not(.lecture-cell-last) {
   border-bottom: 0;
@@ -805,12 +805,12 @@
 .lecture-cell {
   padding: 14px 16px;
   border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-  border-right: 1px solid rgba(148, 163, 184, 0.18);
+  border-inline-end: 1px solid rgba(148, 163, 184, 0.18);
   overflow-wrap: anywhere;
 }
 .conversation-dark .lecture-cell {
   border-bottom-color: rgba(148, 163, 184, 0.14);
-  border-right-color: rgba(148, 163, 184, 0.14);
+  border-inline-end-color: rgba(148, 163, 184, 0.14);
 }
 .lecture-cell-live {
   background: rgba(88, 67, 165, 0.06);
@@ -837,7 +837,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .lecture-play-btn,
 .conversation-play-btn {
@@ -855,11 +855,11 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 4px;
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: var(--font-sans, inherit);
 }
 .ask-ai-actions + .lecture-play-actions {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 /* A narrow column puts the buttons on a second row instead of squeezing the line number */
 .lecture-meta:has(.ask-ai-actions) {
@@ -892,10 +892,10 @@
 }
 /* Without play buttons beside it, the trash button still sits at the right edge */
 .lecture-delete-btn {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .lecture-play-actions + .lecture-delete-btn {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 .lecture-delete-btn:hover {
   border-color: #dc2626 !important;
@@ -962,7 +962,7 @@
 .room-join-card-close {
   position: absolute;
   top: 1rem;
-  right: 1rem;
+  inset-inline-end: 1rem;
   background: none;
   border: 0;
   color: inherit;
@@ -1046,7 +1046,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .student-reading-bar button {
   display: inline-flex;
@@ -1263,7 +1263,7 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 .oh-menu-panel {
   position: absolute;
   top: calc(100% + 4px);
-  left: 0;
+  inset-inline-start: 0;
   z-index: 50;
   min-width: 220px;
   padding: 4px;
@@ -1279,8 +1279,8 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
   display: none;
 }
 .oh-menu-panel.is-right {
-  left: auto;
-  right: 0;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
 }
 .conversation-dark .oh-menu-panel {
   border-color: #2b3952;
@@ -1299,7 +1299,7 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
   box-shadow: none;
   border-radius: 2px;
   font-weight: 600;
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
 }
 .conversation-mode .oh-menu-panel .oh-menu-item:hover:not(:disabled) {
@@ -1353,8 +1353,8 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
   background: #2e2356;
 }
 .oh-info-panel {
-  left: auto;
-  right: 0;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
   width: 320px;
   padding: 10px 12px;
   font-size: 12px;
@@ -1393,7 +1393,7 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
   }
 }
 .conversation-lang-chip {
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 1px 6px;
   border-radius: 2px;
   background: #eaeff6;
@@ -1409,7 +1409,7 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 
 /* Read ▾ menu: state chip on the trigger, radio dots in the panel */
 .oh-read-chip {
-  margin-left: 2px;
+  margin-inline-start: 2px;
   padding: 0 5px;
   border-radius: 2px;
   font-size: 10.5px;
@@ -1461,7 +1461,7 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 .room-setup-panel {
   position: absolute;
   top: calc(100% + 6px);
-  left: 0;
+  inset-inline-start: 0;
   z-index: 50;
   display: flex;
   flex-direction: column;
@@ -1482,7 +1482,7 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 .conversation-mode button.room-setup-close {
   position: absolute;
   top: 6px;
-  right: 6px;
+  inset-inline-end: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1497,7 +1497,7 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
   opacity: 1;
 }
 .room-setup-panel > .room-setup-field:first-of-type {
-  padding-right: 22px;
+  padding-inline-end: 22px;
 }
 .room-setup-field {
   display: flex;
@@ -1625,7 +1625,7 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 /* Your own words are a quiet echo; what the other person said is the big text */
 .f2f-message.is-own {
   align-self: flex-end;
-  text-align: right;
+  text-align: end;
   max-width: 85%;
   opacity: 0.7;
 }
@@ -1686,7 +1686,7 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 }
 .f2f-divider [role='status'] {
   font-weight: 700;
-  margin-right: 4px;
+  margin-inline-end: 4px;
 }
 .conversation-mode .f2f-divider button {
   min-height: 40px;
@@ -1742,12 +1742,12 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 }
 .room-links-hint {
   margin: 0;
-  padding-right: 22px;
+  padding-inline-end: 22px;
   font-size: 12px;
   opacity: 0.85;
 }
 .room-links-add .room-links-hint {
-  padding-right: 0;
+  padding-inline-end: 0;
 }
 .room-links-list {
   display: flex;

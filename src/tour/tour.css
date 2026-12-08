@@ -58,7 +58,7 @@
   background: var(--tour-bg);
   color: var(--tour-text);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  text-align: left;
+  text-align: start;
 }
 .oh-tour-count {
   margin: 0 0 4px;
@@ -82,7 +82,7 @@
 }
 .oh-tour-body ul {
   margin: 4px 0 6px;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   list-style: disc;
 }
 .oh-tour-body li {
@@ -116,8 +116,8 @@
   border-color: transparent;
   color: var(--tour-muted);
   text-decoration: underline;
-  padding-left: 2px;
-  padding-right: 2px;
+  padding-inline-start: 2px;
+  padding-inline-end: 2px;
 }
 .oh-tour-actions .oh-tour-next {
   border-color: var(--tour-accent-border);

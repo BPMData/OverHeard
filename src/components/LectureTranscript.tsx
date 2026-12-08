@@ -20,6 +20,7 @@ import { SummaryRow } from '../summary/SummaryRow';
 import type { ActivePlayback } from '../tts/useSpeechPlayback';
 import type { ConversationLanguage, LanguageCode } from '../types';
 import { ui } from '../i18n/ui';
+import { languageName } from '../i18n/uiLanguage';
 
 interface LectureTranscriptProps {
   entries: LectureEntry[];
@@ -186,7 +187,7 @@ export function LectureTranscript({
         <CaptionSwatch color={languageCaptionColor(langIndex)} />
         {page.lang === 'en' ? (
           <>
-            <span>{lang.name}</span>
+            <span>{languageName(lang.code, { label: true })}</span>
             <span dir={lang.dir} lang={lang.code} className="lecture-col-sub">
               {lang.nativeName}
               {lang.dir === 'rtl' ? ` · ${ui('lectureTranscript.rtl')}` : ''}

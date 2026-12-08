@@ -94,7 +94,7 @@
   color: var(--oh-phone-fg);
 }
 .oh-phone button.oh-gear {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* Banners: only what needs a tap or a read (a download, a warning, joining) */
@@ -182,16 +182,16 @@
   color: inherit;
   background: none;
   border: 0;
-  border-left: 3px solid transparent;
+  border-inline-start: 3px solid transparent;
   border-radius: 0;
   overflow-wrap: anywhere;
   cursor: pointer;
 }
 .oh-phone .oh-stream-line > div[dir='rtl'] {
-  text-align: right;
+  text-align: end;
 }
 .oh-phone .oh-stream-line.is-reading {
-  border-left-color: var(--oh-phone-accent);
+  border-inline-start-color: var(--oh-phone-accent);
   background: rgba(124, 102, 204, 0.12);
 }
 .oh-phone .oh-stream-line.is-live {
@@ -261,7 +261,7 @@
   text-align: start;
 }
 .oh-phone .oh-tip-ok {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-weight: 800;
   color: var(--oh-phone-accent);
 }

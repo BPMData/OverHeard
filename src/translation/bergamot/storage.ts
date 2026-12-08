@@ -1,13 +1,12 @@
 // "On-device translation models" in Settings → Space used on this device: the Bergamot models
 // saved in Cache Storage, plus the translation engine (WebAssembly) the service worker keeps.
-import { LANGUAGE_MAP } from '../../constants';
 import { formatBytes, type StorageCategory, type StoredItem } from '../../storage/registry';
-import type { LanguageCode } from '../../types';
 import { RUNTIME_CACHE_NAME } from '../../tts/voiceStorage';
 import { deleteAllBergamotModels, deleteBergamotModel } from './engine';
 import { BERGAMOT_APPROXIMATE, BERGAMOT_ATTRIBUTION, modelBytes, ON_DEVICE_MODELS, OPUS_ATTRIBUTION } from './models';
 import { BERGAMOT_LEFTOVERS_ID, savedModelSizes } from './store';
 import { ui } from '../../i18n/ui';
+import { languageName as nameOf } from '../../i18n/uiLanguage';
 
 export const BERGAMOT_ENGINE_ITEM_ID = 'engine';
 const isEnginePath = (pathname: string) => pathname.startsWith('/bergamot/');
@@ -15,8 +14,7 @@ const isEnginePath = (pathname: string) => pathname.startsWith('/bergamot/');
 type CacheLike = Pick<CacheStorage, 'open' | 'has'>;
 const getCaches = (): CacheLike | null => (typeof caches === 'undefined' ? null : (caches as CacheLike));
 
-const languageName = (code: string): string =>
-  code === 'en' ? 'English' : (LANGUAGE_MAP[code as LanguageCode]?.name ?? code);
+const languageName = (code: string): string => nameOf(code);
 
 /**
  * "English → Urdu" for a model key ('ur', or 'ur>en' for Urdu → English; see pairKey), with a

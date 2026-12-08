@@ -170,7 +170,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
               aria-pressed={layout === 'columns'}
               aria-label={layout === 'columns' ? t('sideBySideOn') : t('sideBySideOff')}
               title={layout === 'columns' ? t('stackLinesTip') : t('sideBySideTip')}
-              className={`inline-flex items-center gap-1 px-2 py-0.5 mr-1 rounded-[2px] text-xs font-semibold transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-1 px-2 py-0.5 me-1 rounded-[2px] text-xs font-semibold transition-colors whitespace-nowrap ${
                 layout === 'columns'
                   ? 'oh-btn-primary bg-[#5843A5] dark:bg-[#6D56C6] text-white'
                   : 'hover:bg-slate-200 dark:hover:bg-slate-800'
@@ -201,7 +201,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
           <button
             type="button"
             onClick={onClosePip}
-            className="p-1 ml-1 rounded-[2px] hover:bg-slate-200 dark:hover:bg-slate-800"
+            className="p-1 ms-1 rounded-[2px] hover:bg-slate-200 dark:hover:bg-slate-800"
             title={t('returnToPage')}
           >
             <X className="w-3.5 h-3.5" />
@@ -218,7 +218,7 @@ export const PipSubtitlePortal: React.FC<PipSubtitlePortalProps> = ({
         className={`flex-1 min-h-0 px-4 py-2 ${isSideBySide ? 'grid gap-3 items-stretch' : 'flex flex-col gap-2'}`}
       >
         {visibleLines.map((line, index) => {
-          const columnDivider = isSideBySide && index > 0 ? 'border-l border-slate-200 dark:border-slate-800 pl-3' : '';
+          const columnDivider = isSideBySide && index > 0 ? 'border-s border-slate-200 dark:border-slate-800 ps-3' : '';
           if (line === 'en') {
             return (
               <div

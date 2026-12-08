@@ -11,7 +11,8 @@ import { BROWSER_VOICE_ID, resolveVoiceId, type VoicePreferences } from '../tts/
 import { VoiceSelect } from '../tts/VoiceSelect';
 import type { ConversationLanguage } from '../types';
 import type { ConversationSettings } from './conversationSettings';
-import { ui, uiRich } from '../i18n/ui';
+import { ui, uiRich, useUiLanguage } from '../i18n/ui';
+import { languageName } from '../i18n/uiLanguage';
 
 type SettingsSetter = Dispatch<SetStateAction<ConversationSettings>>;
 type Speech = ReturnType<typeof useConversationSpeech>;
@@ -74,7 +75,7 @@ export function TwoWaySettings({
               <option value="en">{ui('twoWayView.english')}</option>
               {SUPPORTED_LANGUAGES.map((l) => (
                 <option key={l.code} value={l.code}>
-                  {l.name}
+                  {languageName(l.code, { label: true })}
                 </option>
               ))}
             </select>
@@ -267,6 +268,8 @@ const MessageHistory = memo(function MessageHistory({
   Pick<Playback, 'playingMessageId' | 'downloadingMessageId' | 'togglePlayMessage'> & {
     placement: ConversationSettings['placement'];
   }) {
+  // Re-render when the page's language changes
+  useUiLanguage();
   return messages.map((message) => {
     const placedSide = placement === 'speaker' ? message.side : otherSide(message.side);
     const done = message.status === 'done';

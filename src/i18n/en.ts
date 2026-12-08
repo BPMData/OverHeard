@@ -1203,4 +1203,10 @@ export const ENGLISH_UI = {
   'summaryApi.noLesson': 'The AI didn’t find a lesson to summarize in this transcript.',
   'summaryApi.failed': 'Couldn’t make the summary just now. Try again in a moment.',
   'summaryApi.offline': 'You’re offline. Summaries need the internet.',
+
+  // uiLanguagePicker
+  'uiLanguagePicker.pageLanguage': 'Page language',
+  'uiLanguagePicker.hint': 'Menus, buttons and help. Captions keep the languages you chose for them.',
+  'uiLanguagePicker.drafted':
+    'This translation was drafted by machine, so some wording may be off. You can switch back to English here at any time.',
 };

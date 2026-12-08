@@ -7,6 +7,7 @@ import { useModalDismiss } from './useModalDismiss';
 import { langsParam } from '../app/settings';
 import { fromEnglish, needOnlineText, useLanguagesNeedingOnline } from '../translation/useLanguagesNeedingOnline';
 import { ui, uiPlural, uiRich } from '../i18n/ui';
+import { languageName } from '../i18n/uiLanguage';
 
 interface LanguageModalProps {
   isOpen: boolean;
@@ -135,7 +136,7 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
                       <span className="font-semibold text-sm text-slate-900 dark:text-[#F8FAFC] truncate">
-                        {lang.name}
+                        {languageName(lang.code, { label: true })}
                       </span>
                       <span className="text-xs font-mono text-slate-400 dark:text-slate-500">{lang.code}</span>
                     </div>

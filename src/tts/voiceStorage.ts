@@ -1,12 +1,11 @@
 // "Downloaded voices" in Settings → Space used on this device: the Piper voice models saved in
 // OPFS by the voice worker, plus the shared voice runtime the service worker keeps. Meta MMS
 // voices (a second engine in the same worker) are their own category, "Downloaded Meta MMS voices".
-import { LANGUAGE_MAP } from '../constants';
-import type { LanguageCode } from '../types';
 import type { StorageCategory, StoredItem } from '../storage/registry';
 import type { SpeechClient } from './piperClient';
 import { PIPER_VOICES, voiceDownloadLabel, type PiperLanguage } from './voices';
 import { ui } from '../i18n/ui';
+import { languageName as nameOf } from '../i18n/uiLanguage';
 
 /** Cache the service worker keeps the voice runtime in (see public/sw.js). */
 export const RUNTIME_CACHE_NAME = 'overheard-runtime-v1';
@@ -15,8 +14,7 @@ export const LEFTOVERS_ITEM_ID = 'leftovers';
 const isRuntimePath = (pathname: string) => pathname.startsWith('/ort/') || pathname.startsWith('/piper/');
 
 function languageName(lang: PiperLanguage): string {
-  if (lang === 'en') return 'English';
-  return LANGUAGE_MAP[lang as LanguageCode]?.name ?? lang;
+  return nameOf(lang);
 }
 
 /** "Spanish · Claude (Female · MX)". One model can hold several voices; they're all named. */

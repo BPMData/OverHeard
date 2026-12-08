@@ -7,7 +7,7 @@ import { correctMessage, otherSide, type Message, type Side } from '../conversat
 import type { useConversationSpeech } from '../conversation/useConversationSpeech';
 import type { ConversationLanguage } from '../types';
 import type { ConversationSettings } from './conversationSettings';
-import { ui, uiRich } from '../i18n/ui';
+import { ui, uiRich, useUiLanguage } from '../i18n/ui';
 
 type Speech = ReturnType<typeof useConversationSpeech>;
 
@@ -46,6 +46,8 @@ const ReaderHistory = memo(function ReaderHistory({
   isDark,
   onCorrectMessage,
 }: Pick<FaceToFaceViewProps, 'messages' | 'fontSize' | 'isDark' | 'onCorrectMessage'> & { reader: Side }) {
+  // Re-render when the page's language changes
+  useUiLanguage();
   return messages.map((message) => {
     const own = message.side === reader;
     const done = message.status === 'done';
