@@ -13,6 +13,7 @@ import type { useTwoWayWorkspace } from '../conversation/useTwoWayWorkspace';
 import type { VoicePreferences } from '../tts/voices';
 import type { ConversationLanguage, LanguageCode } from '../types';
 import { ui } from '../i18n/ui';
+import { driveSavedMessage } from '../lib/googleDrive';
 
 type Common = {
   settings: ConversationSettings;
@@ -217,7 +218,7 @@ export function ConversationToolbar({
                 onSaved={(result) => {
                   setUiError('');
                   setDriveStatus({
-                    message: `${result.updatedExisting ? 'Updated' : 'Saved'} "${result.file.name}" in Google Drive (${result.folder.name}).`,
+                    message: driveSavedMessage(result),
                     link: result.file.webViewLink,
                   });
                 }}

@@ -9,6 +9,7 @@ import type { useLectureWorkspace } from '../conversation/useLectureWorkspace';
 import type { VoicePreferences } from '../tts/voices';
 import type { ConversationLanguage } from '../types';
 import { ui } from '../i18n/ui';
+import { driveSavedMessage } from '../lib/googleDrive';
 
 type Common = {
   settings: ConversationSettings;
@@ -73,7 +74,7 @@ export function LectureToolbar({
           setUiError('');
           summaryTools.markSaved(lecture.entries.length);
           setDriveStatus({
-            message: `${result.updatedExisting ? 'Updated' : 'Saved'} "${result.file.name}" in Google Drive (${result.folder.name}).`,
+            message: driveSavedMessage(result),
             link: result.file.webViewLink,
           });
         }}

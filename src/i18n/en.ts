@@ -193,16 +193,12 @@ export const ENGLISH_UI = {
   'aboutModal.close': 'Close',
 
   // components/ConversationMode.tsx
-  'conversationMode.valueNameInGoogleDrive': '{value} "{name}" in Google Drive ({name2}).',
   'conversationMode.lecture': 'Lecture',
   'conversationMode.conversation': 'Conversation',
   'conversationMode.fullScreenIsUnavailableIn': 'Full screen is unavailable in this browser.',
   'conversationMode.subtitle': 'Subtitle',
   'conversationMode.columns': 'Columns',
-  'conversationMode.namesOnlyOnThisDevice':
-    '⚠ {names}: “Only on this device” can’t translate {value}, so {value2} untranslated on this screen{value3}.{value4}',
-  'conversationMode.onDeviceTranslationFailedOnly':
-    'On-device translation failed. “Only on this device” never uses online translators, so these lines stay untranslated.{value}',
+  'conversationMode.onDeviceTranslationFailedOnly': 'On-device translation failed. “Only on this device” never uses online translators, so these lines stay untranslated.',
   'conversationMode.lectureSettingsAndRoom': 'Lecture settings and room',
   'conversationMode.conversationSettings': 'Conversation settings',
   'conversationMode.speechRecognitionIsUnavailableOpen':
@@ -351,8 +347,6 @@ export const ENGLISH_UI = {
     'Select up to {MAX_LANGUAGES} languages to translate simultaneously alongside English. Right-to-left scripts (Arabic, Dari, Pashto, Urdu) render automatically in RTL layout.{value}',
   'languageModal.choosingALanguageStartsDownloading':
     "Choosing a language starts downloading its on-device translation pack (first time only, usually about a minute). Pick your languages before class so captions translate on this device, for free, from the first sentence. Each pack takes space on this device ({CHROME_PACK_SIZE_HINT}; Chrome doesn't say exactly). Settings lists the packs you have.",
-  'languageModal.namesOnlyOnThisDevice':
-    '⚠ {names}: “Only on this device” can’t translate {value}, so {value2} untranslated on this screen. Choose <0>On-device first</0> or an online translator in the Translator menu. {STUDENTS_STILL_TRANSLATE}',
   'languageModal.rtl': ' · RTL',
   'languageModal.needsOnlineTranslation': 'Needs online translation',
   'languageModal.bookmarkableClassroomSetupUrl': 'Bookmarkable Classroom Setup URL',
@@ -984,6 +978,8 @@ export const ENGLISH_UI = {
   'useConversationSpeech.reconnectingSpeechService': 'Reconnecting speech service…',
 
   // lib/googleDrive.ts
+  'googleDrive.savedInDrive': 'Saved "{name}" in Google Drive ({folder}).',
+  'googleDrive.updatedInDrive': 'Updated "{name}" in Google Drive ({folder}).',
   'googleDrive.googleDriveRequestFailed': 'Google Drive request failed.',
   'googleDrive.googleSignInWasCancelled': 'Google sign-in was cancelled before finishing.',
   'googleDrive.yourBrowserBlockedTheGoogle':
@@ -1008,5 +1004,19 @@ export const ENGLISH_UI = {
   'packStorage.englishName': 'English ↔ {name}',
 
   // translation/useLanguagesNeedingOnline.ts
-  'useLanguagesNeedingOnline.namesValueOnlineTranslation': '⚠ {names}: {value} online translation',
+
+  // translation/useLanguagesNeedingOnline.ts
+  'needOnline.label.one': '⚠ {names}: needs online translation',
+  'needOnline.label.other': '⚠ {names}: need online translation',
+  'needOnline.cantTranslateHere.one': '{names} can’t be translated on this device alone, so it stays untranslated on this screen. Choose On-device first or an online translator to translate it.',
+  'needOnline.cantTranslateHere.other': '{names} can’t be translated on this device alone, so they stay untranslated on this screen. Choose On-device first or an online translator to translate them.',
+  'needOnline.studentsStillTranslate': 'Students in a live room still get these translations on their own devices, online, unless they chose Only on this device.',
+  'needOnline.onlyDeviceCantTranslate.one': '⚠ {names}: “Only on this device” can’t translate this language, so it stays untranslated on this screen.',
+  'needOnline.onlyDeviceCantTranslate.other': '⚠ {names}: “Only on this device” can’t translate these languages, so they stay untranslated on this screen.',
+  'needOnline.onlyDeviceCantTranslateLecture.one': '⚠ {names}: “Only on this device” can’t translate this language, so it stays untranslated on this screen (students in a live room still get it online).',
+  'needOnline.onlyDeviceCantTranslateLecture.other': '⚠ {names}: “Only on this device” can’t translate these languages, so they stay untranslated on this screen (students in a live room still get them online).',
+  'needOnline.chooseTranslator': 'Choose On-device first or an online translator.',
+  'needOnline.openAllControlsAndChoose': 'Open all controls and choose On-device first or an online translator.',
+  'needOnline.openAllControlsToChoose': 'Open all controls to choose another translator.',
+  'needOnline.chooseInTranslatorMenu': 'Choose <0>On-device first</0> or an online translator in the Translator menu.',
 };

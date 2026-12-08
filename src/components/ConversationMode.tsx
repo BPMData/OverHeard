@@ -37,7 +37,8 @@ import { PhoneSheet } from '../phone/PhoneSheet';
 import { PhoneLecture } from '../phone/PhoneLecture';
 import { TypeLineForm } from '../phone/TypeLineForm';
 import { setReportContext } from '../report/diagnostics';
-import { ui, uiRich } from '../i18n/ui';
+import { ui, uiPlural, uiRich } from '../i18n/ui';
+import { driveSavedMessage } from '../lib/googleDrive';
 
 export interface ConversationModeProps {
   active: boolean;
@@ -162,11 +163,7 @@ export function ConversationMode({
       setUiError('');
       summaryTools.markSaved(lecture.entries.length);
       setDriveStatus({
-        message: ui('conversationMode.valueNameInGoogleDrive', {
-          value: result.updatedExisting ? 'Updated' : 'Saved',
-          name: result.file.name,
-          name2: result.folder.name,
-        }),
+        message: driveSavedMessage(result),
         link: result.file.webViewLink,
       });
     },
@@ -302,29 +299,19 @@ export function ConversationMode({
   const translatorWarning =
     needOnline.length > 0 ? (
       <p className="lecture-translator-warning" role="alert" title={needOnlineNotice.title}>
-        {uiRich('conversationMode.namesOnlyOnThisDevice', {
-          names: needOnlineNotice.names,
-          value: needOnline.length > 1 ? 'these languages' : 'this language',
-          value2: needOnline.length > 1 ? 'they stay' : 'it stays',
-          value3: isLecture
-            ? ` (students in a live room still get ${needOnline.length > 1 ? 'them' : 'it'} online)`
-            : '',
-          value4:
-            isLecture && !showAllControls
-              ? ' Open all controls and choose On-device first or an online translator.'
-              : ' Choose On-device first or an online translator.',
-        })}
+        {uiPlural(
+          isLecture ? 'needOnline.onlyDeviceCantTranslateLecture' : 'needOnline.onlyDeviceCantTranslate',
+          needOnline.length,
+          { names: needOnlineNotice.names }
+        )}{' '}
+        {isLecture && !showAllControls ? ui('needOnline.openAllControlsAndChoose') : ui('needOnline.chooseTranslator')}
       </p>
     ) : (
       mtPreference === 'on-device' &&
       onDeviceTranslationFailing && (
         <p className="lecture-translator-warning" role="alert">
-          {uiRich('conversationMode.onDeviceTranslationFailedOnly', {
-            value:
-              isLecture && !showAllControls
-                ? ' Open all controls to choose another translator.'
-                : ' Choose On-device first or an online translator.',
-          })}
+          {ui('conversationMode.onDeviceTranslationFailedOnly')}{' '}
+          {isLecture && !showAllControls ? ui('needOnline.openAllControlsToChoose') : ui('needOnline.chooseTranslator')}
         </p>
       )
     );

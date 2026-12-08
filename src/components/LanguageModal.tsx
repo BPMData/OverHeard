@@ -6,12 +6,11 @@ import { CHROME_PACK_SIZE_HINT } from '../translation/packStorage';
 import { useModalDismiss } from './useModalDismiss';
 import { langsParam } from '../app/settings';
 import {
-  STUDENTS_STILL_TRANSLATE,
   fromEnglish,
   needOnlineText,
   useLanguagesNeedingOnline,
 } from '../translation/useLanguagesNeedingOnline';
-import { ui, uiRich } from '../i18n/ui';
+import { ui, uiPlural, uiRich } from '../i18n/ui';
 
 interface LanguageModalProps {
   isOpen: boolean;
@@ -109,16 +108,9 @@ export const LanguageModal: React.FC<LanguageModalProps> = ({
               role="alert"
               className="text-sm font-semibold px-3 py-2 rounded-[2px] border border-red-600/60 bg-red-600/10 text-red-800 dark:text-red-200"
             >
-              {uiRich(
-                'languageModal.namesOnlyOnThisDevice',
-                {
-                  names: needOnlineNotice.names,
-                  value: needOnline.length > 1 ? 'these languages' : 'this language',
-                  value2: needOnline.length > 1 ? 'they stay' : 'it stays',
-                  STUDENTS_STILL_TRANSLATE,
-                },
-                [<strong>{null}</strong>]
-              )}
+              {uiPlural('needOnline.onlyDeviceCantTranslate', needOnline.length, { names: needOnlineNotice.names })}{' '}
+              {uiRich('needOnline.chooseInTranslatorMenu', {}, [<strong>{null}</strong>])}{' '}
+              {ui('needOnline.studentsStillTranslate')}
             </p>
           )}
 

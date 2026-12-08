@@ -51,6 +51,7 @@ import { GuidedTour, type TourStep } from './tour/GuidedTour';
 import { useTour } from './tour/useTour';
 import { PHONE_TEACHER_TOUR_STEPS, TEACHER_TOUR_STEPS, type TeacherTourView } from './tour/teacherSteps';
 import { TourReplayButton } from './tour/TourReplayButton';
+import { driveSavedMessage } from './lib/googleDrive';
 
 export default function App() {
   const phone = usePhoneLayout();
@@ -347,7 +348,7 @@ export default function App() {
       handleExportJson={handleExportJson}
       onDriveSaved={(result) =>
         setDriveNotice({
-          message: `${result.updatedExisting ? 'Updated' : 'Saved'} "${result.file.name}" in Google Drive (${result.folder.name}).`,
+          message: driveSavedMessage(result),
           link: result.file.webViewLink,
         })
       }

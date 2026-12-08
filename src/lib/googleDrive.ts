@@ -56,6 +56,12 @@ export interface SaveLectureToDriveResult {
   updatedExisting: boolean;
 }
 
+/** 'Saved "Biology.json" in Google Drive (OverHeard Saves).' after a save. */
+export function driveSavedMessage(result: SaveLectureToDriveResult): string {
+  const values = { name: result.file.name, folder: result.folder.name };
+  return result.updatedExisting ? ui('googleDrive.updatedInDrive', values) : ui('googleDrive.savedInDrive', values);
+}
+
 interface TokenState {
   token: string;
   expiresAt: number;
