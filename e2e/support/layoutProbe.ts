@@ -159,9 +159,14 @@ export function layoutProbe(action: ProbeAction): LayoutFinding[] | null {
       return (text.match(/^\s*/)?.[0] ?? '') + out + (text.match(/\s*$/)?.[0] ?? '');
     };
     const change = action === 'pseudo-long' ? long : short;
+    // Language names in their own language (lang="pt") and translate="no" text stay as they are
+    const keep = (node: Text) => {
+      const own = node.parentElement?.closest('[lang]')?.getAttribute('lang') ?? 'en';
+      return !own.toLowerCase().startsWith('en') || !!node.parentElement?.closest('[translate="no"]');
+    };
     for (const node of textNodes(document.body)) {
       const original = englishOf(node);
-      if (!/[A-Za-z]/.test(original)) continue;
+      if (!/[A-Za-z]/.test(original) || keep(node)) continue;
       const written = change(original);
       S.written.set(node, { original, written });
       node.nodeValue = written;
@@ -221,10 +226,11 @@ export function layoutProbe(action: ProbeAction): LayoutFinding[] | null {
       .slice(0, 50);
     return name ? `${role} "${name}"` : role;
   };
-  const rectsOf = (el: Element) => {
+  const rectsOf = (el: Element, include: (node: Text) => boolean = () => true) => {
     const rects: DOMRect[] = [];
     const range = document.createRange();
     for (const node of textNodes(el)) {
+      if (!include(node)) continue;
       range.selectNodeContents(node);
       for (const r of range.getClientRects()) if (r.width > 0.5 && r.height > 0.5) rects.push(r);
     }
@@ -327,6 +333,15 @@ export function layoutProbe(action: ProbeAction): LayoutFinding[] | null {
     const r = el.getBoundingClientRect();
     const rects = rectsOf(el);
     const lines = lineCount(rects);
+    // Text a box inside the control cuts off is reported as clipped or truncated, not as spilling
+    const unclipped = rectsOf(el, (node) => {
+      for (let a = node.parentElement; a; a = a.parentElement) {
+        const style = getComputedStyle(a);
+        if (style.overflowX !== 'visible' || style.overflowY !== 'visible') return false;
+        if (a === el) break;
+      }
+      return true;
+    });
     const text = englishText(el);
     const base = S.base.get(el);
     if (isBaseline) S.base.set(el, { w: r.width, h: r.height, lines, text });
@@ -334,11 +349,11 @@ export function layoutProbe(action: ProbeAction): LayoutFinding[] | null {
     if ((r.right > vw + 1 || r.left < -1) && !scrollsSideways(el)) {
       flag(el, 'offscreen', 'error', `${Math.round(Math.max(r.right - vw, -r.left))}px off the screen`);
     }
-    if (el.matches(PILL) && rects.length > 0) {
-      const tl = Math.min(...rects.map((x) => x.left));
-      const tr = Math.max(...rects.map((x) => x.right));
-      const tt = Math.min(...rects.map((x) => x.top));
-      const tb = Math.max(...rects.map((x) => x.bottom));
+    if (el.matches(PILL) && unclipped.length > 0) {
+      const tl = Math.min(...unclipped.map((x) => x.left));
+      const tr = Math.max(...unclipped.map((x) => x.right));
+      const tt = Math.min(...unclipped.map((x) => x.top));
+      const tb = Math.max(...unclipped.map((x) => x.bottom));
       const out = Math.max(tr - r.right, r.left - tl, tb - r.bottom, r.top - tt);
       if (out > 1) flag(el, 'spills', 'error', `text sticks out ${Math.round(out)}px`);
     }
@@ -363,11 +378,22 @@ export function layoutProbe(action: ProbeAction): LayoutFinding[] | null {
   }
 
   // Controls on top of each other that weren't in English
-  const layerOf = (el: Element) => el.parentElement?.closest(LAYER) ?? null;
-  for (let i = 0; i < controls.length; i++) {
-    for (let j = i + 1; j < controls.length; j++) {
-      const a = controls[i];
-      const b = controls[j];
+  // A popup, sheet, sticky bar or anything else drawn on its own layer may cover the page on purpose
+  const layerOf = (el: Element) => {
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      if (a.matches(LAYER)) return a;
+      const style = getComputedStyle(a);
+      if (style.position === 'fixed' || style.position === 'sticky') return a;
+      if (style.position === 'absolute' && style.zIndex !== 'auto') return a;
+    }
+    return null;
+  };
+  // Inline links in a paragraph wrap across lines, so their boxes cross their neighbours'
+  const boxed = controls.filter((el) => getComputedStyle(el).display !== 'inline');
+  for (let i = 0; i < boxed.length; i++) {
+    for (let j = i + 1; j < boxed.length; j++) {
+      const a = boxed[i];
+      const b = boxed[j];
       if (a.contains(b) || b.contains(a) || layerOf(a) !== layerOf(b)) continue;
       const ra = a.getBoundingClientRect();
       const rb = b.getBoundingClientRect();

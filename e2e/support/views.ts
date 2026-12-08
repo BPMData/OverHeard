@@ -212,7 +212,11 @@ export const desktopViews: Record<string, (page: Page) => Promise<void>> = {
   languages: (page) => openDialog(page, /^Languages \(/, 'Target Classroom Languages'),
   settings: (page) => openDialog(page, 'Settings', 'Settings'),
   guide: (page) => openDialog(page, 'How to use OverHeard: Guide, FAQ, and Privacy', /guide|OverHeard/i),
-  'report-problem': (page) => openDialog(page, 'Something not working? Report a problem', /problem/i),
+  'report-problem': async (page) => {
+    await openDesktop(page);
+    await page.getByRole('button', { name: 'Something not working? Report a problem', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Close problem report' })).toBeVisible();
+  },
   'paste-text': async (page) => {
     await openDesktop(page);
     await page.getByRole('button', { name: 'Paste text', exact: true }).first().click();
