@@ -89,7 +89,7 @@ export function LectureToolbar({
         hasExistingEntries={() => lecture.entries.length > 0}
         onImport={(imported, file) => {
           setUiError('');
-          lecture.replace(imported.entries, { summary: imported.summary });
+          lecture.replace(imported.entries, { summary: imported.summary, opened: true });
           onSetLanguages?.(imported.selectedLangs);
           adoptFileLinks(imported.studentLinks);
           setDriveStatus({

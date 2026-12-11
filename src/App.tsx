@@ -12,7 +12,7 @@ import { MAX_LANGUAGES } from './constants';
 import { prepareOnDeviceTranslators } from './onDevice';
 import type { ConversationLanguage, LanguageCode } from './types';
 import { translateConversationMessage } from './conversation/translateMessage';
-import { saveLectureEntries, saveLectureSummary, type LectureEntry } from './conversation/lectureState';
+import type { LectureEntry } from './conversation/lectureState';
 import { ConversationMode } from './components/ConversationMode';
 import { updateConversationSettings, useConversationSettings } from './components/useConversationSettings';
 import { LectureControlsSetting } from './components/LectureControlsSetting';
@@ -92,6 +92,8 @@ export default function App() {
     seq: number;
     entries: LectureEntry[];
     summary?: LectureSummary | null;
+    /** Opened from a file, so the lecture doesn't come back on the next visit */
+    opened?: boolean;
   } | null>(null);
   const importSeqRef = useRef<number>(0);
 
@@ -221,8 +223,6 @@ export default function App() {
   const applyImportedLecture = useCallback(
     (imported: { entries: LectureEntry[]; selectedLangs: LanguageCode[]; summary: LectureSummary | null }) => {
       setImportError('');
-      saveLectureEntries(imported.entries);
-      saveLectureSummary(imported.summary);
       updateConversationSettings(
         (current) => (current.mode === 'lecture' ? current : { ...current, mode: 'lecture' }),
         languagesOrLast[0]
@@ -233,7 +233,12 @@ export default function App() {
       stopListening();
       closePipForConversation();
       setMicPermissionDenied(false);
-      setImportedLecture({ seq: ++importSeqRef.current, entries: imported.entries, summary: imported.summary });
+      setImportedLecture({
+        seq: ++importSeqRef.current,
+        entries: imported.entries,
+        summary: imported.summary,
+        opened: true,
+      });
       setConversationVisited(true);
       setDisplayMode('conversation');
     },

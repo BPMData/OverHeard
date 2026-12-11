@@ -158,7 +158,11 @@ export function useLectureWorkspace({
     if (!importedLecture || importedLecture.seq === lastImportedSeq.current) return;
     lastImportedSeq.current = importedLecture.seq;
     setSettings((s) => (s.mode === 'lecture' ? s : { ...s, mode: 'lecture' }));
-    lecture.replace(importedLecture.entries, { preserveIds: true, summary: importedLecture.summary });
+    lecture.replace(importedLecture.entries, {
+      preserveIds: true,
+      summary: importedLecture.summary,
+      opened: importedLecture.opened,
+    });
   }, [importedLecture, lecture.replace]);
   /** Returns 'needs-room' when it opened the room setup instead of starting */
   const startLecture = (): 'started' | 'needs-room' => {

@@ -165,3 +165,43 @@ export function saveLectureSummary(summary: LectureSummary | null): void {
     /* Storage quota or private mode: the summary still shows until the page closes. */
   }
 }
+
+export const LECTURE_ORIGIN_STORAGE_KEY = 'overheard.lectureOrigin';
+
+/**
+ * Where the lecture on screen came from. `opened`: a lecture file the teacher opened (JSON, Drive).
+ * `recorded`: one made here (spoken, typed, brought over from Columns, or a room's own copy).
+ */
+export type LectureOrigin = 'recorded' | 'opened';
+
+export function saveLectureOrigin(origin: LectureOrigin): void {
+  try {
+    if (origin === 'opened') localStorage.setItem(LECTURE_ORIGIN_STORAGE_KEY, 'opened');
+    else localStorage.removeItem(LECTURE_ORIGIN_STORAGE_KEY);
+  } catch {
+    /* Storage quota or private mode */
+  }
+}
+
+export function loadLectureOrigin(): LectureOrigin {
+  try {
+    return localStorage.getItem(LECTURE_ORIGIN_STORAGE_KEY) === 'opened' ? 'opened' : 'recorded';
+  } catch {
+    return 'recorded';
+  }
+}
+
+/**
+ * Runs once as Lecture starts, before the saved lecture is read. A recorded lecture comes back
+ * after a refresh or crash; an opened file does not, so the next visit starts blank. The one
+ * exception is a tab that still has its live room (`keepForLiveRoom`): a refresh mid-class keeps
+ * the opened file, or the next room update would empty the students' screens.
+ */
+export function dropOpenedLectureOnStart(keepForLiveRoom: boolean): LectureOrigin {
+  const origin = loadLectureOrigin();
+  if (origin !== 'opened' || keepForLiveRoom) return origin;
+  saveLectureEntries([]);
+  saveLectureSummary(null);
+  saveLectureOrigin('recorded');
+  return 'recorded';
+}
