@@ -153,6 +153,7 @@ export function useLectureWorkspace({
     isListening: lecture.speech.isListening,
     roomJustEnded,
     inLecture: active && isLecture,
+    applyCleanup: lecture.applyCleanup,
   });
   useEffect(() => {
     if (!importedLecture || importedLecture.seq === lastImportedSeq.current) return;

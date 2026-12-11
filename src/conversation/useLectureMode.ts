@@ -8,8 +8,9 @@ import {
 } from '../onDevice';
 import { speechLocality } from '../offline';
 import type { ConversationLanguage, LanguageCode } from '../types';
-import type { LectureEntry, LineHints, MicOffMarker } from './lectureState';
+import type { CleanupPlan, LectureEntry, LineHints, MicOffMarker } from './lectureState';
 import {
+  cleanupEffects,
   createLectureEntry,
   dropOpenedLectureOnStart,
   lectureReducer,
@@ -22,6 +23,14 @@ import {
 } from './lectureState';
 import { hasTeacherRoomInThisTab } from '../rooms/useTeacherRoom';
 import { joinSummaryPoints, summaryPoints, type LectureSummary } from '../summary/protocol';
+import {
+  addCleanupRun,
+  cleanupRun,
+  loadCleanupLog,
+  markRestored,
+  saveCleanupLog,
+  type CleanupRun,
+} from '../summary/cleanupLog';
 import { useLectureSpeech } from './useLectureSpeech';
 import { useLiveTranslations } from '../useLiveTranslations';
 import { ui } from '../i18n/ui';
@@ -61,6 +70,11 @@ export function useLectureMode({
     setSummaryState(next);
     setSummaryFailedLangs({});
   }, []);
+
+  // What the end-of-lecture cleanup changed, so the teacher can undo it (this computer only)
+  const [cleanupLog, setCleanupLog] = useState<CleanupRun[]>(loadCleanupLog);
+  const entriesRef = useRef(entries);
+  entriesRef.current = entries;
 
   const inFlightRef = useRef<Set<string>>(new Set());
   const generation = useRef(0);
@@ -105,6 +119,9 @@ export function useLectureMode({
   useEffect(() => {
     saveLectureSummary(summary);
   }, [summary]);
+  useEffect(() => {
+    saveCleanupLog(cleanupLog);
+  }, [cleanupLog]);
 
   // Stop active lecture microphone if user leaves Lecture mode or closes Conversation view
   useEffect(() => {
@@ -236,8 +253,58 @@ export function useLectureMode({
       pausesRef.current = [];
       setOrigin('recorded');
       setSummary(null);
+      setCleanupLog([]);
     }
   }, [setSummary]);
+
+  /**
+   * Applies the end-of-lecture cleanup that came back with the summary. Corrected lines are
+   * translated first, so a save straight after has them in every language. Resolves to how many
+   * lines it removed.
+   */
+  const applyCleanup = useCallback(
+    async (plan: CleanupPlan): Promise<number> => {
+      const startedGeneration = generation.current;
+      const fixes = await Promise.all(
+        plan.fixes.map(async (fix) => {
+          const results = await Promise.allSettled(selectedLangs.map((code) => translate(fix.text, code, 'en')));
+          const translations: Partial<Record<LanguageCode, string>> = {};
+          results.forEach((result, i) => {
+            if (result.status === 'fulfilled' && result.value.trim()) translations[selectedLangs[i]] = result.value;
+          });
+          return { ...fix, translations };
+        })
+      );
+      // The lecture was cleared or replaced meanwhile
+      if (generation.current !== startedGeneration) return 0;
+      const full = { ...plan, fixes };
+      const applied = cleanupEffects(entriesRef.current, full);
+      dispatch({ type: 'cleanup', plan: full });
+      setCleanupLog((runs) => addCleanupRun(runs, cleanupRun(applied)));
+      return applied.dropped.length;
+    },
+    [selectedLangs, translate]
+  );
+
+  /** Undoes one logged cleanup change */
+  const restoreCleanup = useCallback(
+    (runIndex: number, changeIndex: number) => {
+      const change = cleanupLog[runIndex]?.changes[changeIndex];
+      if (!change || change.restored) return;
+      if (change.kind === 'drop') dispatch({ type: 'restore-line', entry: change.entry });
+      else if (change.kind === 'fix')
+        dispatch({
+          type: 'restore-fix',
+          id: change.id,
+          english: change.before,
+          translations: change.translations,
+          edited: change.edited,
+        });
+      else dispatch({ type: 'remove-aside', ids: change.ids, label: change.label });
+      setCleanupLog((runs) => markRestored(runs, runIndex, changeIndex));
+    },
+    [cleanupLog]
+  );
 
   /**
    * `summary`: the new lecture's summary (null for none); leave it out to keep the current one.
@@ -254,6 +321,7 @@ export function useLectureMode({
       setOrigin(options?.opened ? 'opened' : 'recorded');
       generation.current++;
       inFlightRef.current.clear();
+      setCleanupLog([]);
       if (options?.summary !== undefined) setSummary(options.summary);
       // A summary still translating starts over (the generation changed)
       else setSummaryFailedLangs({});
@@ -288,5 +356,8 @@ export function useLectureMode({
     stop,
     clear,
     replace,
+    cleanupLog,
+    applyCleanup,
+    restoreCleanup,
   };
 }

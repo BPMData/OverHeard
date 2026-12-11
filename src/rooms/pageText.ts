@@ -184,6 +184,10 @@ export const ENGLISH_TEXT = {
   translationUnavailable: 'translation unavailable',
   summaryLabel: 'Lecture summary',
   summaryNotSaid: 'Written by AI from the transcript. Not said in class.',
+  aside: 'Aside: {label}',
+  asideLines: '{count} lines, not part of the lesson',
+  showAside: 'Show the aside about {label}',
+  hideAside: 'Hide the aside about {label}',
   jumpToLatest: 'Jump to latest',
 
   // Pop-out window

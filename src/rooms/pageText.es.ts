@@ -168,6 +168,10 @@ export const SPANISH_TEXT: PageStrings = {
   translationUnavailable: 'traducción no disponible',
   summaryLabel: 'Resumen de la clase',
   summaryNotSaid: 'Escrito por IA a partir de la transcripción. No se dijo en clase.',
+  aside: 'Paréntesis: {label}',
+  asideLines: '{count} líneas que no son parte de la clase',
+  showAside: 'Mostrar el paréntesis sobre {label}',
+  hideAside: 'Ocultar el paréntesis sobre {label}',
   jumpToLatest: 'Ir a lo más reciente',
 
   popOut: 'Abrir en ventana flotante',

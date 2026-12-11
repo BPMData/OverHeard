@@ -1911,3 +1911,71 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
   text-decoration: underline;
   font-weight: 600;
 }
+
+/* An aside the end-of-lecture cleanup folded away: one row that opens it */
+.lecture-aside-row {
+  grid-column: 1 / -1;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(148, 163, 184, 0.08);
+}
+.conversation-dark .lecture-aside-row {
+  background: rgba(148, 163, 184, 0.1);
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+.lecture-aside-row button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  width: 100%;
+  padding: 8px 16px;
+  font-size: 13px;
+  text-align: start;
+  color: #475569;
+}
+.conversation-dark .lecture-aside-row button {
+  color: #cbd5e1;
+}
+.lecture-aside-row button:hover strong {
+  text-decoration: underline;
+}
+.lecture-aside-count {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.lecture-aside-row.is-open {
+  box-shadow: inset 4px 0 0 rgba(148, 163, 184, 0.6);
+}
+
+/* Teacher only: what the cleanup changed, with undo buttons */
+.lecture-cleanup-review {
+  flex-basis: 100%;
+  margin-top: 4px;
+}
+.lecture-cleanup-review summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.lecture-cleanup-review p {
+  margin: 6px 0;
+}
+.lecture-cleanup-review ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 16rem;
+  overflow-y: auto;
+}
+.lecture-cleanup-review li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  padding: 4px 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+}
+.lecture-cleanup-review li.is-undone span {
+  text-decoration: line-through;
+  opacity: 0.7;
+}

@@ -366,6 +366,16 @@ const strings: UiStrings = {
   'lectureView.writing': 'Menulis…',
   'lectureView.makeAgain': 'Buat lagi',
   'lectureView.remove': 'Hapus',
+  'cleanupReview.title': 'Pembersihan transkrip: dihapus {removed}, dikoreksi {corrected}, selingan {asides}',
+  'cleanupReview.intro':
+    'AI membuat perubahan ini saat menulis ringkasan. Siswa, file kuliah, dan salinan Drive mendapat baris yang sudah dibersihkan. Hanya komputer ini yang menyimpan daftar ini.',
+  'cleanupReview.removed': 'Menghapus “{text}”',
+  'cleanupReview.corrected': 'Mengubah “{before}” menjadi “{after}”',
+  'cleanupReview.aside': 'Dilipat sebagai selingan: {label}',
+  'cleanupReview.putBack': 'Kembalikan',
+  'cleanupReview.undo': 'Urungkan',
+  'cleanupReview.unfold': 'Buka',
+  'cleanupReview.undone': 'Diurungkan',
   'lectureView.openInDrive': 'Buka di Drive',
   'lectureView.dismiss': 'Tutup',
   'lectureView.speechRecognitionIsUnavailableYou':

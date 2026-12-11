@@ -4,6 +4,14 @@ import { createDailyBudget } from './budget.ts';
 import { intFromEnv } from './config.ts';
 import { createRateLimiter } from './rateLimit.ts';
 import {
+  CLEANUP_SYSTEM_PROMPT,
+  cleanupSummaryText,
+  cleanupUserPrompt,
+  NO_LESSON,
+  parseCleanupReply,
+  readHints,
+} from './summaryCleanup.ts';
+import {
   cleanSummaryText,
   MAX_SUMMARY_INPUT_CHARS,
   MIN_SUMMARY_LINES,
@@ -14,16 +22,16 @@ import {
 } from '../src/summary/protocol.ts';
 
 // Lecture summaries: the teacher asks for one at the end of a long lecture and the server has
-// Claude Haiku 5.5 (through OpenRouter, the same setup as AllHail) write it. Without
-// OPENROUTER_API_KEY the app still starts and the summary button stays hidden.
+// Claude Haiku 5.5 (through OpenRouter, the same setup as AllHail) write it. Pages that ask for it
+// also get the transcript tidied in the same request (summaryCleanup.ts): one AI call per summary,
+// never one per line. Without OPENROUTER_API_KEY the app still starts and the summary button stays hidden.
 
 export const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 export const DEFAULT_SUMMARY_MODEL = 'anthropic/claude-haiku-5.5';
 const REQUESTS_PER_IP = 20;
 const WINDOW_MS = 10 * 60_000;
 const TIMEOUT_MS = 60_000;
-/** What the model answers when the transcript has no lesson in it */
-export const NO_LESSON = 'NO_LESSON';
+export { NO_LESSON };
 
 export interface SummaryRouteOptions {
   /** OPENROUTER_API_KEY; without it summaries are off */
@@ -87,12 +95,15 @@ function contentText(content: unknown): string {
   return '';
 }
 
-/** The transcript's lines, or the reason they can't be summed up */
+/**
+ * The transcript's lines with their spaces tidied, or the reason they can't be summed up. Lines
+ * keep their places (an empty one stays empty) so the cleanup's line numbers match the request.
+ */
 export function readSummaryLines(body: unknown): string[] | SummaryFailureReason {
   const lines = (body as { lines?: unknown } | null)?.lines;
   if (!Array.isArray(lines) || lines.some((line) => typeof line !== 'string')) return 'invalid';
-  const clean = (lines as string[]).map((line) => line.replace(/\s+/g, ' ').trim()).filter(Boolean);
-  if (clean.length < MIN_SUMMARY_LINES) return 'too-short';
+  const clean = (lines as string[]).map((line) => line.replace(/\s+/g, ' ').trim());
+  if (clean.filter(Boolean).length < MIN_SUMMARY_LINES) return 'too-short';
   if (clean.reduce((total, line) => total + line.length + 1, 0) > MAX_SUMMARY_INPUT_CHARS) return 'too-long';
   return clean;
 }
@@ -122,10 +133,14 @@ export function registerSummaryRoutes(app: Express, options: SummaryRouteOptions
     }
     const lines = readSummaryLines(req.body);
     if (typeof lines === 'string') return fail(res, lines === 'too-long' ? 413 : 400, lines);
+    const cleanup = (req.body as { cleanup?: unknown }).cleanup === true;
+    const hints = cleanup ? readHints((req.body as { hints?: unknown }).hints, lines.length) : null;
     if (!budget.tryUse(1)) return fail(res, 429, 'daily-limit');
 
     const started = Date.now();
     let outcome = 'failed';
+    // How many lines the cleanup changed (counts only, never the words)
+    let changes: { drops: number; fixes: number; asides: number } | undefined;
     try {
       const response = await fetchImpl(OPENROUTER_URL, {
         method: 'POST',
@@ -137,15 +152,21 @@ export function registerSummaryRoutes(app: Express, options: SummaryRouteOptions
         },
         body: JSON.stringify({
           model: options.model,
-          max_tokens: 1200,
+          // The cleanup's changed lines come before the summary, so they need room too
+          max_tokens: cleanup ? 4000 : 1200,
           temperature: 0.2,
           // With thinking on, Haiku can think until it runs out of room and return nothing (AllHail)
           reasoning: { enabled: false },
           provider: { data_collection: 'deny' },
-          messages: [
-            { role: 'system', content: SUMMARY_SYSTEM_PROMPT },
-            { role: 'user', content: summaryUserPrompt(lines) },
-          ],
+          messages: cleanup
+            ? [
+                { role: 'system', content: CLEANUP_SYSTEM_PROMPT },
+                { role: 'user', content: cleanupUserPrompt(lines, hints) },
+              ]
+            : [
+                { role: 'system', content: SUMMARY_SYSTEM_PROMPT },
+                { role: 'user', content: summaryUserPrompt(lines.filter(Boolean)) },
+              ],
         }),
       });
       const data = (await response.json().catch(() => null)) as OpenRouterResponse | null;
@@ -155,17 +176,27 @@ export function registerSummaryRoutes(app: Express, options: SummaryRouteOptions
         outcome = `provider_error_${response.status}`;
         return fail(res, 502, 'failed');
       }
-      if (text.trim() === NO_LESSON) {
+      const reply = cleanup ? parseCleanupReply(text, lines) : null;
+      const summaryText = reply ? cleanupSummaryText(reply.summary) : text.trim();
+      if (summaryText === NO_LESSON) {
         outcome = 'no_lesson';
         return fail(res, 422, 'no-lesson');
       }
-      const english = cleanSummaryText(text);
+      const english = cleanSummaryText(summaryText);
       if (!english || choice?.finish_reason === 'length') {
         outcome = english ? 'truncated' : 'empty';
         return fail(res, 502, 'failed');
       }
       outcome = 'ok';
-      res.json({ ok: true, english } satisfies SummarySuccessResponse);
+      if (reply) {
+        const { drops, fixes, asides } = reply.cleanup;
+        changes = { drops: drops.length, fixes: fixes.length, asides: asides.length };
+      }
+      res.json({
+        ok: true,
+        english,
+        ...(reply ? { cleanup: reply.cleanup } : {}),
+      } satisfies SummarySuccessResponse);
     } catch (error) {
       outcome = error instanceof Error && error.name === 'TimeoutError' ? 'timeout' : 'network_error';
       return fail(res, 502, 'failed');
@@ -176,6 +207,7 @@ export function registerSummaryRoutes(app: Express, options: SummaryRouteOptions
         JSON.stringify({
           outcome,
           lines: lines.length,
+          ...(cleanup ? { cleanup: changes ?? null } : {}),
           ms: Date.now() - started,
           today: `${budget.used()}/${budget.limit || 'unlimited'}`,
         })

@@ -1,6 +1,6 @@
 import { SUPPORTED_LANGUAGES } from '../constants';
 import type { LanguageCode } from '../types';
-import { parseLineHints, parseSummary } from '../rooms/protocol';
+import { parseAside, parseLineHints, parseSummary } from '../rooms/protocol';
 import type { LectureSummary } from '../summary/protocol';
 
 export const LECTURE_STORAGE_KEY = 'overheard.lecture';
@@ -22,6 +22,11 @@ export interface LectureEntry {
    * the chosen mic sent only silence, e.g. a wireless transmitter switched off ('silent').
    */
   micOffBefore?: MicOffMarker[];
+  /**
+   * The name of the aside this line is part of: a stretch where the teacher left the lesson for a
+   * while, marked by the end-of-lecture cleanup. The lines stay, folded under one row.
+   */
+  aside?: string;
 }
 
 export interface MicOffMarker {
@@ -49,6 +54,17 @@ export function createLectureEntry(english: string, timestamp = Date.now(), hint
   };
 }
 
+/**
+ * The end-of-lecture cleanup, matched to lines by id. Each change also names the English it was
+ * made for, so a line the teacher changed meanwhile is left alone.
+ */
+export interface CleanupPlan {
+  drops: { id: string; english: string }[];
+  /** `translations`: the corrected line already translated; missing languages translate after */
+  fixes: { id: string; english: string; text: string; translations: Partial<Record<LanguageCode, string>> }[];
+  asides: { ids: string[]; label: string }[];
+}
+
 export type LectureAction =
   | { type: 'replace'; entries: LectureEntry[] }
   | { type: 'add'; entry: LectureEntry }
@@ -57,7 +73,43 @@ export type LectureAction =
   | { type: 'remove'; id: string }
   /** `english` is the text that was translated: a result for text since edited is dropped */
   | { type: 'resolve'; id: string; lang: LanguageCode; english?: string; translation: string | null }
-  | { type: 'clear' };
+  | { type: 'clear' }
+  | { type: 'cleanup'; plan: CleanupPlan }
+  /** Puts back a line the cleanup dropped, in time order */
+  | { type: 'restore-line'; entry: LectureEntry }
+  /** Puts a line the cleanup corrected back to what was heard (the teacher asked, so even if edited since) */
+  | {
+      type: 'restore-fix';
+      id: string;
+      english: string;
+      translations: Partial<Record<LanguageCode, string>>;
+      edited?: boolean;
+    }
+  /** Unfolds an aside for good: its lines become ordinary lines */
+  | { type: 'remove-aside'; ids: string[]; label: string };
+
+/** Changes `cleanup` actually made, for the teacher's log */
+export interface AppliedCleanup {
+  dropped: LectureEntry[];
+  fixed: { before: LectureEntry; after: string }[];
+  asides: { ids: string[]; label: string }[];
+}
+
+/** What applying the plan to these lines would change (only lines still as the plan saw them) */
+export function cleanupEffects(entries: LectureEntry[], plan: CleanupPlan): AppliedCleanup {
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
+  const matches = (id: string, english: string) => byId.get(id)?.english === english;
+  const dropped = plan.drops.filter((d) => matches(d.id, d.english)).map((d) => byId.get(d.id)!);
+  const droppedIds = new Set(dropped.map((entry) => entry.id));
+  const fixed = plan.fixes
+    .filter((f) => !droppedIds.has(f.id) && matches(f.id, f.english))
+    .map((f) => ({ before: byId.get(f.id)!, after: f.text.trim().slice(0, 500) }))
+    .filter((f) => f.after && f.after !== f.before.english);
+  const asides = plan.asides
+    .map((a) => ({ ids: a.ids.filter((id) => byId.has(id) && !droppedIds.has(id)), label: a.label }))
+    .filter((a) => a.ids.length > 0 && a.label);
+  return { dropped, fixed, asides };
+}
 
 export function lectureReducer(entries: LectureEntry[], action: LectureAction): LectureEntry[] {
   switch (action.type) {
@@ -80,6 +132,64 @@ export function lectureReducer(entries: LectureEntry[], action: LectureAction): 
         changed = true;
         // Clearing the translations makes the lecture translate the corrected line again
         return { ...entry, english, translations: {}, failedLangs: {}, edited: true };
+      });
+      return changed ? next : entries;
+    }
+    case 'cleanup': {
+      const effects = cleanupEffects(entries, action.plan);
+      if (!effects.dropped.length && !effects.fixed.length && !effects.asides.length) return entries;
+      const dropped = new Set(effects.dropped.map((entry) => entry.id));
+      const fixes = new Map(action.plan.fixes.map((f) => [f.id, f]));
+      const fixed = new Map(effects.fixed.map((f) => [f.before.id, f.after]));
+      const asides = new Map(effects.asides.flatMap((a) => a.ids.map((id) => [id, a.label] as const)));
+      return entries
+        .filter((entry) => !dropped.has(entry.id))
+        .map((entry) => {
+          const text = fixed.get(entry.id);
+          const label = asides.get(entry.id);
+          if (text === undefined && label === undefined) return entry;
+          const next: LectureEntry = { ...entry };
+          if (text !== undefined) {
+            next.english = text;
+            next.translations = { ...fixes.get(entry.id)?.translations };
+            next.failedLangs = {};
+          }
+          if (label !== undefined) next.aside = label;
+          return next;
+        });
+    }
+    case 'restore-line': {
+      if (entries.some((entry) => entry.id === action.entry.id)) return entries;
+      const at = entries.findIndex((entry) => entry.timestamp > action.entry.timestamp);
+      const next = [...entries];
+      next.splice(at < 0 ? next.length : at, 0, { ...action.entry, failedLangs: {} });
+      return next;
+    }
+    case 'restore-fix': {
+      let changed = false;
+      const next = entries.map((entry) => {
+        if (entry.id !== action.id) return entry;
+        changed = true;
+        const restored: LectureEntry = {
+          ...entry,
+          english: action.english,
+          translations: { ...action.translations },
+          failedLangs: {},
+        };
+        if (action.edited) restored.edited = true;
+        else delete restored.edited;
+        return restored;
+      });
+      return changed ? next : entries;
+    }
+    case 'remove-aside': {
+      const ids = new Set(action.ids);
+      let changed = false;
+      const next = entries.map((entry) => {
+        if (!ids.has(entry.id) || entry.aside !== action.label) return entry;
+        changed = true;
+        const { aside: _, ...rest } = entry;
+        return rest;
       });
       return changed ? next : entries;
     }
@@ -146,6 +256,7 @@ export function loadLectureEntries(): LectureEntry[] {
         failedLangs,
         ...(item.edited === true ? { edited: true } : {}),
         ...parseLineHints(item),
+        ...parseAside(item),
       });
     }
     return valid;

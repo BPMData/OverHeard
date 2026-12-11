@@ -267,7 +267,59 @@ export function SummaryTeacherNote({ lecture, summaryTools }: { lecture: Lecture
       <button type="button" onClick={summaryTools.remove}>
         {ui('lectureView.remove')}
       </button>
+      <CleanupReview lecture={lecture} />
     </div>
+  );
+}
+
+const quote = (text: string) => (text.length > 120 ? `${text.slice(0, 120)}…` : text);
+
+/**
+ * Teacher only: what the end-of-lecture cleanup changed, newest first, with a way to undo each
+ * change. Students and saved lecture files only ever get the cleaned lines.
+ */
+export function CleanupReview({ lecture }: { lecture: Pick<Lecture, 'cleanupLog' | 'restoreCleanup'> }) {
+  const { cleanupLog, restoreCleanup } = lecture;
+  if (!cleanupLog.length) return null;
+  const live = cleanupLog.flatMap((run) => run.changes.filter((change) => !change.restored));
+  const count = (kind: string) => live.filter((change) => change.kind === kind).length;
+  return (
+    <details className="lecture-cleanup-review">
+      <summary>
+        {ui('cleanupReview.title', { removed: count('drop'), corrected: count('fix'), asides: count('aside') })}
+      </summary>
+      <p>{ui('cleanupReview.intro')}</p>
+      <ul>
+        {cleanupLog.flatMap((run, runIndex) =>
+          run.changes.map((change, changeIndex) => {
+            const text =
+              change.kind === 'drop'
+                ? ui('cleanupReview.removed', { text: quote(change.entry.english) })
+                : change.kind === 'fix'
+                  ? ui('cleanupReview.corrected', { before: quote(change.before), after: quote(change.after) })
+                  : ui('cleanupReview.aside', { label: change.label });
+            const action =
+              change.kind === 'drop'
+                ? ui('cleanupReview.putBack')
+                : change.kind === 'fix'
+                  ? ui('cleanupReview.undo')
+                  : ui('cleanupReview.unfold');
+            return (
+              <li key={`${run.createdAt}-${changeIndex}`} className={change.restored ? 'is-undone' : undefined}>
+                <span>{text}</span>
+                {change.restored ? (
+                  <small>{ui('cleanupReview.undone')}</small>
+                ) : (
+                  <button type="button" onClick={() => restoreCleanup(runIndex, changeIndex)}>
+                    {action}
+                  </button>
+                )}
+              </li>
+            );
+          })
+        )}
+      </ul>
+    </details>
   );
 }
 

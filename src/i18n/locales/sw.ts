@@ -367,6 +367,17 @@ const strings: UiStrings = {
   'lectureView.writing': 'Inaandika…',
   'lectureView.makeAgain': 'Tengeneza tena',
   'lectureView.remove': 'Ondoa',
+  'cleanupReview.title':
+    'Usafishaji wa nakala: zimeondolewa {removed}, zimesahihishwa {corrected}, maneno ya pembeni {asides}',
+  'cleanupReview.intro':
+    'AI ilifanya mabadiliko haya ilipoandika muhtasari. Wanafunzi, faili za somo na nakala za Drive hupata mistari iliyosafishwa. Kompyuta hii pekee ndiyo inahifadhi orodha hii.',
+  'cleanupReview.removed': 'Iliondoa “{text}”',
+  'cleanupReview.corrected': 'Ilibadilisha “{before}” kuwa “{after}”',
+  'cleanupReview.aside': 'Imekunjwa kama maneno ya pembeni: {label}',
+  'cleanupReview.putBack': 'Rudisha',
+  'cleanupReview.undo': 'Tendua',
+  'cleanupReview.unfold': 'Fungua',
+  'cleanupReview.undone': 'Imetenduliwa',
   'lectureView.openInDrive': 'Fungua katika Drive',
   'lectureView.dismiss': 'Funga',
   'lectureView.speechRecognitionIsUnavailableYou': 'Utambuzi wa sauti haupatikani. Unaweza kuandika mstari hapa chini.',

@@ -26,14 +26,46 @@ export interface LectureSummary {
   translations: Partial<Record<LanguageCode, string>>;
 }
 
+/** Longest name the cleanup gives an aside (a stretch where the teacher left the lesson) */
+export const MAX_ASIDE_LABEL_CHARS = 80;
+
+/** What the browser knows about a line besides its words; the server turns it into short tags */
+export interface SummaryLineHint {
+  /** Speech recognition's confidence, 0 to 1 */
+  confidence?: number;
+  /** Loudness on the chosen mic in dBFS (0 = loudest) */
+  volumeDb?: number;
+  /** How long the mic was off just before the line, in seconds */
+  micOffSeconds?: number;
+}
+
 export interface SummaryRequestBody {
   /** The transcript's English lines, in order */
   lines: string[];
+  /** One entry per line (null where there is nothing to say); left out by older pages */
+  hints?: (SummaryLineHint | null)[];
+  /** Also tidy the transcript in the same request. Older pages leave it out and get a summary only. */
+  cleanup?: boolean;
+}
+
+/**
+ * The transcript tidy-up that comes back with the summary, from the same AI request. Line numbers
+ * count from 1 and refer to the request's `lines`; lines it leaves out stay as they are.
+ */
+export interface TranscriptCleanup {
+  /** Students' side talk and other chatter that is not the lesson */
+  drops: number[];
+  /** Clear speech recognition mistakes, with the whole corrected line */
+  fixes: { line: number; text: string }[];
+  /** Stretches where the teacher left the lesson for a while: kept, but folded away */
+  asides: { from: number; to: number; label: string }[];
 }
 
 export interface SummarySuccessResponse {
   ok: true;
   english: string;
+  /** Only when the request asked for it */
+  cleanup?: TranscriptCleanup;
 }
 
 export type SummaryFailureReason =
