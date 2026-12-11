@@ -62,8 +62,6 @@ export const BLOCKED_WORDS: readonly string[] = [
   'badass',
   'arse',
   'arsehole',
-  'dick',
-  'dicks',
   'dickhead',
   'dickheads',
   'cock',

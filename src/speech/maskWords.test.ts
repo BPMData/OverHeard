@@ -19,6 +19,11 @@ describe('maskBlockedWords', () => {
     expect(maskBlockedWords('motherfucker')).toBe('m***********');
   });
 
+  it('leaves "dick" alone (the owner asked to keep it) but still masks "dickhead"', () => {
+    expect(maskBlockedWords('Moby Dick, you dick, dicks')).toBe('Moby Dick, you dick, dicks');
+    expect(maskBlockedWords('what a dickhead')).toBe('what a d*******');
+  });
+
   it('masks words next to punctuation, quotes and hyphens', () => {
     expect(maskBlockedWords('"shit!" he said, kick-ass.')).toBe('"s***!" he said, kick-a**.');
   });
