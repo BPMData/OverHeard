@@ -29,6 +29,20 @@ describe('maskBlockedWords', () => {
     expect(maskBlockedWords('Egypt, Egyptian, gypsum, Jewel')).toBe('Egypt, Egyptian, gypsum, Jewel');
   });
 
+  it('masks Spanish and Portuguese swears and slurs, with or without accents', () => {
+    expect(maskBlockedWords('¡Qué pendejo, cabrón!')).toBe('¡Qué p******, c*****!');
+    expect(maskBlockedWords('no seas maricon, wey')).toBe('no seas m******, wey');
+    expect(maskBlockedWords('Caralho, que porra é essa, viado?')).toBe('C******, que p**** é essa, v****?');
+    expect(maskBlockedWords('foda-se, sapatão')).toBe('f***-se, s******');
+  });
+
+  it('leaves everyday Spanish and Portuguese words alone', () => {
+    const innocent =
+      'cono concha pico bicho pinche coger jota mariquita veado macaco polla computadora ' +
+      'computador disputa reputación escuta cuidado naco zorra perra huevos chino negro preto pau';
+    expect(maskBlockedWords(innocent)).toBe(innocent);
+  });
+
   it('masks words next to punctuation, quotes and hyphens', () => {
     expect(maskBlockedWords('"shit!" he said, kick-ass.')).toBe('"s***!" he said, kick-a**.');
   });
