@@ -34,12 +34,14 @@ describe('maskBlockedWords', () => {
     expect(maskBlockedWords('no seas maricon, wey')).toBe('no seas m******, wey');
     expect(maskBlockedWords('Caralho, que porra é essa, viado?')).toBe('C******, que p**** é essa, v****?');
     expect(maskBlockedWords('foda-se, sapatão')).toBe('f***-se, s******');
+    expect(maskBlockedWords('qué marica')).toBe('qué m*****');
   });
 
   it('leaves everyday Spanish and Portuguese words alone', () => {
     const innocent =
       'cono concha pico bicho pinche coger jota mariquita veado macaco polla computadora ' +
-      'computador disputa reputación escuta cuidado naco zorra perra huevos chino negro preto pau';
+      'computador disputa reputación escuta cuidado naco zorra perra huevos chino negro preto pau ' +
+      'boludo boluda';
     expect(maskBlockedWords(innocent)).toBe(innocent);
   });
 
