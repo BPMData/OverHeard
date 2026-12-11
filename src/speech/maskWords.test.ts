@@ -24,6 +24,11 @@ describe('maskBlockedWords', () => {
     expect(maskBlockedWords('what a dickhead')).toBe('what a d*******');
   });
 
+  it('masks "jewed" and "gypped" but not Egypt or gypsum', () => {
+    expect(maskBlockedWords('he jewed me, I got gypped, total gyp')).toBe('he j**** me, I got g*****, total g**');
+    expect(maskBlockedWords('Egypt, Egyptian, gypsum, Jewel')).toBe('Egypt, Egyptian, gypsum, Jewel');
+  });
+
   it('masks words next to punctuation, quotes and hyphens', () => {
     expect(maskBlockedWords('"shit!" he said, kick-ass.')).toBe('"s***!" he said, kick-a**.');
   });
