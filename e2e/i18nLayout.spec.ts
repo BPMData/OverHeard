@@ -17,6 +17,10 @@ import { desktopViews, openStudentRoom, phoneViews } from './support/views';
 //
 // Run with: npm run test:layout
 
+// Every test here stands alone, so they can share out across workers (Playwright otherwise keeps
+// one file's tests on one worker, one after another)
+test.describe.configure({ mode: 'parallel' });
+
 const OUT = 'i18n-layout';
 const KNOWN = new Set(
   readFileSync('e2e/i18n-layout-known.txt', 'utf8')
