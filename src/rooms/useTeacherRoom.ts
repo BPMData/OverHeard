@@ -36,6 +36,11 @@ function loadCredential(): Credential | null {
   }
 }
 
+/** This tab still holds a teacher room (it survives a refresh, not a closed tab) */
+export function hasTeacherRoomInThisTab(): boolean {
+  return loadCredential() !== null;
+}
+
 function createRequestSignal(timeoutMs: number): { signal: AbortSignal; cleanup: () => void } {
   if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
     return { signal: AbortSignal.timeout(timeoutMs), cleanup: () => {} };

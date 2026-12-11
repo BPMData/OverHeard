@@ -11,12 +11,16 @@ import type { ConversationLanguage, LanguageCode } from '../types';
 import type { LectureEntry } from './lectureState';
 import {
   createLectureEntry,
+  dropOpenedLectureOnStart,
   lectureReducer,
   loadLectureEntries,
   loadLectureSummary,
   saveLectureEntries,
+  saveLectureOrigin,
   saveLectureSummary,
+  type LectureOrigin,
 } from './lectureState';
+import { hasTeacherRoomInThisTab } from '../rooms/useTeacherRoom';
 import { joinSummaryPoints, summaryPoints, type LectureSummary } from '../summary/protocol';
 import { useLectureSpeech } from './useLectureSpeech';
 import { useLiveTranslations } from '../useLiveTranslations';
@@ -46,6 +50,8 @@ export function useLectureMode({
   onPermissionDenied,
   onPackProgress,
 }: UseLectureModeOptions) {
+  // Before the saved lecture is read: an opened lecture file is not put back on the next visit
+  const [origin, setOrigin] = useState<LectureOrigin>(() => dropOpenedLectureOnStart(hasTeacherRoomInThisTab()));
   const [entries, dispatch] = useReducer(lectureReducer, undefined, loadLectureEntries);
   const [uiError, setUiError] = useState('');
   // The lecture's AI summary, shown above its first line; it travels with exports and rooms
@@ -62,6 +68,8 @@ export function useLectureMode({
   const addLine = useCallback((rawText: string) => {
     const phrase = rawText.trim().slice(0, 500);
     if (!phrase) return;
+    // New lines spoken or typed on top of an opened file make it this class's lecture, kept like any other
+    setOrigin('recorded');
     dispatch({ type: 'add', entry: createLectureEntry(phrase) });
   }, []);
 
@@ -76,10 +84,13 @@ export function useLectureMode({
   const lastEntryId = entries.length ? entries[entries.length - 1].id : '';
   const liveTranslations = useLiveTranslations(active ? speech.interim : '', selectedLangs, translateLive, lastEntryId);
 
-  // Persist finalized lecture entries locally in the browser until explicitly cleared
+  // Persist finalized lecture entries locally in the browser until explicitly cleared. An opened
+  // file is saved too, marked as opened, so a refresh during a live room keeps it; the next
+  // visit drops it (dropOpenedLectureOnStart).
   useEffect(() => {
     saveLectureEntries(entries);
-  }, [entries]);
+    saveLectureOrigin(entries.length ? origin : 'recorded');
+  }, [entries, origin]);
   useEffect(() => {
     saveLectureSummary(summary);
   }, [summary]);
@@ -202,14 +213,22 @@ export function useLectureMode({
       generation.current++;
       inFlightRef.current.clear();
       dispatch({ type: 'clear' });
+      setOrigin('recorded');
       setSummary(null);
     }
   }, [setSummary]);
 
-  /** `summary`: the new lecture's summary (null for none); leave it out to keep the current one */
+  /**
+   * `summary`: the new lecture's summary (null for none); leave it out to keep the current one.
+   * `opened`: the lines come from a lecture file, so they don't come back on the next visit.
+   */
   const replace = useCallback(
-    (nextEntries: LectureEntry[], options?: { preserveIds?: boolean; summary?: LectureSummary | null }) => {
+    (
+      nextEntries: LectureEntry[],
+      options?: { preserveIds?: boolean; summary?: LectureSummary | null; opened?: boolean }
+    ) => {
       speech.stop();
+      setOrigin(options?.opened ? 'opened' : 'recorded');
       generation.current++;
       inFlightRef.current.clear();
       if (options?.summary !== undefined) setSummary(options.summary);

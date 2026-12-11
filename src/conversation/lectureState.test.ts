@@ -112,3 +112,20 @@ describe('lectureState', () => {
     expect(lectureReducer(two, { type: 'remove', id: entry.id })).toEqual([other]);
   });
 });
+
+describe('opened lecture files', () => {
+  it('drops an opened lecture on start, but keeps a recorded one', async () => {
+    const { dropOpenedLectureOnStart, saveLectureOrigin, loadLectureOrigin } = await import('./lectureState');
+    saveLectureEntries([createLectureEntry('Recorded line')]);
+    expect(dropOpenedLectureOnStart(false)).toBe('recorded');
+    expect(loadLectureEntries()).toHaveLength(1);
+
+    saveLectureOrigin('opened');
+    expect(dropOpenedLectureOnStart(true)).toBe('opened');
+    expect(loadLectureEntries()).toHaveLength(1);
+
+    expect(dropOpenedLectureOnStart(false)).toBe('recorded');
+    expect(loadLectureEntries()).toHaveLength(0);
+    expect(loadLectureOrigin()).toBe('recorded');
+  });
+});

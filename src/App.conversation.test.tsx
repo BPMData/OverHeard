@@ -14,14 +14,21 @@ vi.mock('./components/ConversationMode', () => ({
     onExit,
     onHome,
     translate,
+    importedLecture,
   }: {
     active: boolean;
     onExit: () => void;
     onHome?: () => void;
     translate: (text: string, target: ConversationLanguage, source?: ConversationLanguage) => Promise<string>;
+    importedLecture?: { entries: unknown[]; opened?: boolean } | null;
   }) =>
     active ? (
       <section aria-label="Conversation test surface">
+        {importedLecture && (
+          <output aria-label="Imported lecture">
+            {`${importedLecture.entries.length} lines${importedLecture.opened ? ', opened from a file' : ''}`}
+          </output>
+        )}
         <button onClick={onHome ?? onExit}>OverHeard — Go to Columns view</button>
         <button onClick={onExit}>Exit conversation</button>
         <button
@@ -182,7 +189,8 @@ describe('App conversation integration', () => {
     });
 
     await screen.findByRole('region', { name: 'Conversation test surface' });
-    expect(JSON.parse(localStorage.getItem('overheard.lecture')!)).toHaveLength(1);
+    // Lecture shows it, marked as opened so it doesn't come back on the next visit
+    expect(screen.getByLabelText('Imported lecture').textContent).toBe('1 lines, opened from a file');
     expect(JSON.parse(localStorage.getItem('overheard.conversation')!).mode).toBe('lecture');
   });
 

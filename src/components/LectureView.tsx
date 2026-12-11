@@ -125,7 +125,7 @@ export function LectureTools({
             roomCode={activeRoomCode}
             itemClassName="oh-menu-item"
             onImport={(value) => {
-              lecture.replace(value.entries, { summary: value.summary });
+              lecture.replace(value.entries, { summary: value.summary, opened: true });
               onSetLanguages?.(value.selectedLangs);
               onImportLinks?.(value.studentLinks);
             }}

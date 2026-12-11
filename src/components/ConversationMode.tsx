@@ -71,7 +71,13 @@ export interface ConversationModeProps {
   packPanel?: React.ReactNode;
   /** Lecture imported from the base web-page */
   /** `summary` undefined keeps the lecture's current summary; null removes it */
-  importedLecture?: { seq: number; entries: LectureEntry[]; summary?: LectureSummary | null } | null;
+  importedLecture?: {
+    seq: number;
+    entries: LectureEntry[];
+    summary?: LectureSummary | null;
+    /** Opened from a file: not put back on the next visit */
+    opened?: boolean;
+  } | null;
 }
 export function ConversationMode({
   active,
