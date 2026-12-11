@@ -1,0 +1,26 @@
+{
+  "note": "Excerpt from a real Computer Science lecture (Dec 11), scrubbed: student names removed and student side talk shortened. Used to test the end-of-lecture cleanup.",
+  "lines": [
+    "Okay so today we are working on the digital doodle tutorial in MIT App Inventor",
+    "No I just want to see if they've already done this or not okay cool so it looks like they already did this",
+    "Ace is pretty cool um Ace the building is actually pretty old",
+    "This building is like some hundred year old like I think it was a dormitory or something",
+    "No reach is the one that is for kids that got sent there Ace is pretty nice",
+    "It is really small it has like 20 or 30 students",
+    "bro wait you're so shady",
+    "Aces voluntary by default if you don't want to go to Ace they won't send you there",
+    "Wesleyan University has less students than Danbury High School does",
+    "Okay but what was I saying that was not what I meant",
+    "Yeah oh wow okay so um a couple of things",
+    "For today basically you should be working on the digital doodle",
+    "Bro I saw a video someone commented on",
+    "And like they said they thought DNA was a staircase",
+    "So we have a new project it's totally blank we have screen one",
+    "We need previous X previous Y and current X current Y because that will tell us where our finger was",
+    "I'm gonna put get previous X under X1 and get previous y under y1 then I'm going to put get",
+    "Get cunt",
+    "Under X2 and get cunt y under Y2",
+    "If you double click one of these blocks it minimizes it which can be pretty helpful"
+  ],
+  "reply": "CHANGES\n7 drop\n13 drop\n14 drop\n18 fix Get current\n19 fix Under X2 and get current Y under Y2\n\nASIDES\n3-10 The ACE and REACH schools\n\nSUMMARY\n- You started the digital doodle tutorial in MIT App Inventor.\n- The canvas Dragged block gives you previous X and Y and current X and Y.\n- Put get previous X under X1, previous Y under Y1, current X under X2 and current Y under Y2.\n- Double click a block to make it smaller."
+}

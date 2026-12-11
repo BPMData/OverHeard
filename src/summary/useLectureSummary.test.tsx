@@ -5,7 +5,7 @@ import type { LectureEntry } from '../conversation/lectureState';
 import { MIN_SUMMARY_LINES, type LectureSummary } from './protocol';
 import { resetSummaryStatus } from './summaryApi';
 import { SummaryRow } from './SummaryRow';
-import { useLectureSummary } from './useLectureSummary';
+import { cleanupPlan, summaryHints, useLectureSummary } from './useLectureSummary';
 
 const lines = (count: number): LectureEntry[] =>
   Array.from({ length: count }, (_, i) => ({
@@ -78,6 +78,59 @@ describe('useLectureSummary', () => {
     expect(setSummary).toHaveBeenCalledWith(
       expect.objectContaining({ english: '- Plants make food from light.', lineCount: MIN_SUMMARY_LINES })
     );
+  });
+
+  it('asks for the cleanup in the same request and applies it before saving the summary', async () => {
+    const fetchMock = vi.fn(async (url: string, _init?: RequestInit) =>
+      url.endsWith('/status')
+        ? new Response(JSON.stringify({ available: true }))
+        : new Response(
+            JSON.stringify({
+              ok: true,
+              english: '- Loops repeat code.',
+              cleanup: {
+                drops: [2],
+                fixes: [{ line: 3, text: 'Fixed line' }],
+                asides: [{ from: 4, to: 5, label: 'A tangent' }],
+              },
+            })
+          )
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const setSummary = vi.fn();
+    const applyCleanup = vi.fn(async () => 1);
+    const entries = lines(MIN_SUMMARY_LINES);
+    entries[0] = { ...entries[0], confidence: 0.4 };
+    const { result } = renderHook(() =>
+      useLectureSummary({
+        entries,
+        summary: null,
+        setSummary,
+        isListening: false,
+        roomJustEnded: false,
+        inLecture: true,
+        applyCleanup,
+      })
+    );
+    await waitFor(() => expect(result.current.canMake).toBe(true));
+    await act(() => result.current.make());
+    expect(fetchMock.mock.calls.filter(([url]) => !String(url).endsWith('/status'))).toHaveLength(1);
+    const body = JSON.parse(String(fetchMock.mock.calls.at(-1)![1]!.body));
+    expect(body.cleanup).toBe(true);
+    expect(body.hints[0]).toEqual({ confidence: 0.4 });
+    expect(applyCleanup).toHaveBeenCalledWith({
+      drops: [{ id: 'l1', english: 'Line 1' }],
+      fixes: [{ id: 'l2', english: 'Line 2', text: 'Fixed line', translations: {} }],
+      asides: [{ ids: ['l3', 'l4'], label: 'A tangent' }],
+    });
+    // One line was dropped, so the summary covers one line fewer
+    expect(setSummary).toHaveBeenCalledWith(expect.objectContaining({ lineCount: MIN_SUMMARY_LINES - 1 }));
+  });
+
+  it('sends no hints when no line has any, and maps line numbers to ids', () => {
+    expect(summaryHints(lines(3))).toBeUndefined();
+    const plan = cleanupPlan(lines(3), { drops: [9], fixes: [], asides: [{ from: 2, to: 3, label: 'x' }] });
+    expect(plan).toEqual({ drops: [], fixes: [], asides: [{ ids: ['l1', 'l2'], label: 'x' }] });
   });
 
   it('marks a summary out of date when lines were added after it', () => {

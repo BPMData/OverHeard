@@ -364,6 +364,16 @@ const strings: UiStrings = {
   'lectureView.writing': 'Escrevendo…',
   'lectureView.makeAgain': 'Fazer de novo',
   'lectureView.remove': 'Remover',
+  'cleanupReview.title': 'Limpeza da transcrição: {removed} removidas, {corrected} corrigidas, {asides} parênteses',
+  'cleanupReview.intro':
+    'A IA fez estas mudanças ao escrever o resumo. Os alunos, os arquivos da aula e as cópias no Drive recebem as linhas limpas. Só este computador guarda esta lista.',
+  'cleanupReview.removed': 'Removeu “{text}”',
+  'cleanupReview.corrected': 'Mudou “{before}” para “{after}”',
+  'cleanupReview.aside': 'Recolhido como parêntese: {label}',
+  'cleanupReview.putBack': 'Devolver',
+  'cleanupReview.undo': 'Desfazer',
+  'cleanupReview.unfold': 'Expandir',
+  'cleanupReview.undone': 'Desfeito',
   'lectureView.openInDrive': 'Abrir no Drive',
   'lectureView.dismiss': 'Dispensar',
   'lectureView.speechRecognitionIsUnavailableYou':

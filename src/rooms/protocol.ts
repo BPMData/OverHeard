@@ -1,6 +1,6 @@
 import type { LectureEntry, MicOffMarker } from '../conversation/lectureState.ts';
 import type { LanguageCode } from '../types.ts';
-import { MAX_SUMMARY_CHARS, type LectureSummary } from '../summary/protocol.ts';
+import { MAX_ASIDE_LABEL_CHARS, MAX_SUMMARY_CHARS, type LectureSummary } from '../summary/protocol.ts';
 
 export const ROOM_LANGUAGES = [
   'es',
@@ -254,8 +254,18 @@ export function parseEntries(value: unknown, source: 'live' | 'file' = 'live'): 
       failedLangs,
       ...(item.edited === true ? { edited: true } : {}),
       ...parseLineHints(item),
+      ...parseAside(item),
     };
   });
+}
+
+/** The name of the aside a line belongs to (folded away on screen), if any */
+export function parseAside(value: unknown): Pick<LectureEntry, 'aside'> {
+  if (!value || typeof value !== 'object') return {};
+  const aside = (value as Record<string, unknown>).aside;
+  if (typeof aside !== 'string') return {};
+  const label = aside.replace(/\s+/g, ' ').trim().slice(0, MAX_ASIDE_LABEL_CHARS);
+  return label ? { aside: label } : {};
 }
 
 const MAX_MIC_OFF_MARKERS = 20;

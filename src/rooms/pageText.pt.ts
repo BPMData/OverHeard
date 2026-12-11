@@ -168,6 +168,10 @@ export const PORTUGUESE_TEXT: PageStrings = {
   translationUnavailable: 'tradução indisponível',
   summaryLabel: 'Resumo da aula',
   summaryNotSaid: 'Escrito por IA a partir da transcrição. Não foi dito em aula.',
+  aside: 'Parêntese: {label}',
+  asideLines: '{count} linhas que não fazem parte da aula',
+  showAside: 'Mostrar o parêntese sobre {label}',
+  hideAside: 'Ocultar o parêntese sobre {label}',
   jumpToLatest: 'Ir para o mais recente',
 
   popOut: 'Abrir em janela flutuante',

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, type ReactNode } from 'react';
+import React, { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Trash2 } from 'lucide-react';
 import {
   CaptionSwatch,
@@ -158,6 +158,30 @@ export function LectureTranscript({
     }
   }, [entries, interim, liveTranslations]);
 
+  // Asides (stretches the end-of-lecture cleanup marked as off the lesson) start folded: one row
+  // with their name that opens them, like a collapsed notebook cell
+  const asides = useMemo(() => {
+    const groupOf = new Map<string, string>();
+    const size = new Map<string, number>();
+    let group = '';
+    entries.forEach((entry, i) => {
+      if (!entry.aside) group = '';
+      else if (!group || entries[i - 1]?.aside !== entry.aside) group = entry.id;
+      if (!group) return;
+      groupOf.set(entry.id, group);
+      size.set(group, (size.get(group) ?? 0) + 1);
+    });
+    return { groupOf, size };
+  }, [entries]);
+  const [openAsides, setOpenAsides] = useState<ReadonlySet<string>>(() => new Set());
+  const toggleAside = (group: string) =>
+    setOpenAsides((open) => {
+      const next = new Set(open);
+      if (next.has(group)) next.delete(group);
+      else next.add(group);
+      return next;
+    });
+
   const narrow = useNarrowScreen();
   const stacked = stackWhenNarrow && narrow && selectedLangs.length > 0;
   const gridTemplateColumns = stacked ? 'minmax(0, 1fr)' : `repeat(${1 + selectedLangs.length}, minmax(210px, 1fr))`;
@@ -270,86 +294,106 @@ export function LectureTranscript({
                 #{idx + 1} · {formatLectureTime(entry.timestamp)}
               </span>
             );
+            const asideGroup = asides.groupOf.get(entry.id);
+            const asideOpen = !asideGroup || openAsides.has(asideGroup);
+            const asideRow = asideGroup === entry.id && entry.aside && (
+              <div className={`lecture-aside-row${asideOpen ? ' is-open' : ''}`} dir="ltr" lang={page.lang}>
+                <button
+                  type="button"
+                  aria-expanded={asideOpen}
+                  aria-label={t(asideOpen ? 'hideAside' : 'showAside', { label: entry.aside })}
+                  onClick={() => toggleAside(asideGroup)}
+                >
+                  <span aria-hidden="true">{asideOpen ? '▾' : '▸'}</span>
+                  <strong>{t('aside', { label: entry.aside })}</strong>
+                  <span className="lecture-aside-count">
+                    #{idx + 1} · {t('asideLines', { count: asides.size.get(asideGroup) ?? 1 })}
+                  </span>
+                </button>
+              </div>
+            );
             return (
               <React.Fragment key={entry.id}>
-                {inOrder(
-                  <div
-                    className={`lecture-cell lecture-cell-en lecture-cell-last ${isEnActive ? 'lecture-cell-speaking' : ''}`}
-                  >
-                    <div className="lecture-meta">
-                      {/* The label starts the pair, so when stacked it goes with the translation */}
-                      {stacked ? <span /> : lineLabel}
-                      {entry.edited && <EditedBadge label={t('edited')} title={t('editedTip')} />}
-                      {onAskAi && <AskAiButtons page={page} onAsk={(kind) => onAskAi(entry.id, kind)} />}
-                      {renderCellActions(entry.id, idx + 1, 'en', t('english'))}
-                      {deleteLine && (
-                        <button
-                          type="button"
-                          className="lecture-play-btn lecture-delete-btn"
-                          aria-label={ui('lectureTranscript.deleteLineNumber', { line: idx + 1 })}
-                          title={ui('lectureTranscript.deleteThisLineAndIts')}
-                          onClick={() => deleteLine(entry.id, idx + 1, entry.english)}
-                        >
-                          <Trash2 size={12} aria-hidden="true" />
-                        </button>
-                      )}
-                    </div>
-                    <div lang="en" style={{ fontSize }} className="caption-text-ltr font-semibold">
-                      <EditableCaption
-                        text={entry.english}
-                        onSave={onEditLine && ((text) => onEditLine(entry.id, text))}
-                        onDelete={deleteLine && (() => deleteLine(entry.id, idx + 1, entry.english))}
-                        onEditingChange={onEditingChange}
-                      >
-                        <CaptionText color={englishCaptionColor(entry.edited)} isDark={isDark}>
-                          {entry.english}
-                        </CaptionText>
-                      </EditableCaption>
-                    </div>
-                  </div>,
-                  selectedLangs.map((code, langIndex) => {
-                    const lang = LANGUAGE_MAP[code];
-                    const color = languageCaptionColor(langIndex);
-                    const translated = entry.translations[code];
-                    const failed = entry.failedLangs[code];
-                    const isCellActive = activePlayback?.entryId === entry.id && activePlayback.lang === code;
-                    return (
-                      <div
-                        key={`${entry.id}-${code}`}
-                        className={`lecture-cell ${isCellActive ? 'lecture-cell-speaking' : ''}`}
-                        dir={lang.dir}
-                        lang={code}
-                      >
-                        {(stacked || (translated && onPlayFrom && !englishAudioOnly)) && (
-                          <div className="lecture-meta" dir="ltr">
-                            {stacked && langIndex === 0 ? lineLabel : <span />}
-                            {translated && renderCellActions(entry.id, idx + 1, code, page.languageName(code))}
-                          </div>
-                        )}
-                        {translated ? (
-                          <div
-                            style={{ fontSize }}
-                            className={`font-semibold ${lang.dir === 'rtl' ? 'caption-text-rtl' : 'caption-text-ltr'}`}
+                {asideRow}
+                {asideOpen &&
+                  inOrder(
+                    <div
+                      className={`lecture-cell lecture-cell-en lecture-cell-last ${isEnActive ? 'lecture-cell-speaking' : ''}`}
+                    >
+                      <div className="lecture-meta">
+                        {/* The label starts the pair, so when stacked it goes with the translation */}
+                        {stacked ? <span /> : lineLabel}
+                        {entry.edited && <EditedBadge label={t('edited')} title={t('editedTip')} />}
+                        {onAskAi && <AskAiButtons page={page} onAsk={(kind) => onAskAi(entry.id, kind)} />}
+                        {renderCellActions(entry.id, idx + 1, 'en', t('english'))}
+                        {deleteLine && (
+                          <button
+                            type="button"
+                            className="lecture-play-btn lecture-delete-btn"
+                            aria-label={ui('lectureTranscript.deleteLineNumber', { line: idx + 1 })}
+                            title={ui('lectureTranscript.deleteThisLineAndIts')}
+                            onClick={() => deleteLine(entry.id, idx + 1, entry.english)}
                           >
-                            <ReadOnlyCaption active={Boolean(onEditLine)}>
-                              <CaptionText color={color} isDark={isDark}>
-                                {translated}
-                              </CaptionText>
-                            </ReadOnlyCaption>
-                          </div>
-                        ) : failed ? (
-                          <small dir="ltr" lang={page.lang} className="conversation-error">
-                            {t('translationUnavailable')}
-                          </small>
-                        ) : (
-                          <small dir="ltr" lang={page.lang} className="conversation-pulse">
-                            {t('translating')}
-                          </small>
+                            <Trash2 size={12} aria-hidden="true" />
+                          </button>
                         )}
                       </div>
-                    );
-                  })
-                )}
+                      <div lang="en" style={{ fontSize }} className="caption-text-ltr font-semibold">
+                        <EditableCaption
+                          text={entry.english}
+                          onSave={onEditLine && ((text) => onEditLine(entry.id, text))}
+                          onDelete={deleteLine && (() => deleteLine(entry.id, idx + 1, entry.english))}
+                          onEditingChange={onEditingChange}
+                        >
+                          <CaptionText color={englishCaptionColor(entry.edited)} isDark={isDark}>
+                            {entry.english}
+                          </CaptionText>
+                        </EditableCaption>
+                      </div>
+                    </div>,
+                    selectedLangs.map((code, langIndex) => {
+                      const lang = LANGUAGE_MAP[code];
+                      const color = languageCaptionColor(langIndex);
+                      const translated = entry.translations[code];
+                      const failed = entry.failedLangs[code];
+                      const isCellActive = activePlayback?.entryId === entry.id && activePlayback.lang === code;
+                      return (
+                        <div
+                          key={`${entry.id}-${code}`}
+                          className={`lecture-cell ${isCellActive ? 'lecture-cell-speaking' : ''}`}
+                          dir={lang.dir}
+                          lang={code}
+                        >
+                          {(stacked || (translated && onPlayFrom && !englishAudioOnly)) && (
+                            <div className="lecture-meta" dir="ltr">
+                              {stacked && langIndex === 0 ? lineLabel : <span />}
+                              {translated && renderCellActions(entry.id, idx + 1, code, page.languageName(code))}
+                            </div>
+                          )}
+                          {translated ? (
+                            <div
+                              style={{ fontSize }}
+                              className={`font-semibold ${lang.dir === 'rtl' ? 'caption-text-rtl' : 'caption-text-ltr'}`}
+                            >
+                              <ReadOnlyCaption active={Boolean(onEditLine)}>
+                                <CaptionText color={color} isDark={isDark}>
+                                  {translated}
+                                </CaptionText>
+                              </ReadOnlyCaption>
+                            </div>
+                          ) : failed ? (
+                            <small dir="ltr" lang={page.lang} className="conversation-error">
+                              {t('translationUnavailable')}
+                            </small>
+                          ) : (
+                            <small dir="ltr" lang={page.lang} className="conversation-pulse">
+                              {t('translating')}
+                            </small>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
               </React.Fragment>
             );
           })}

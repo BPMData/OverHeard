@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { LectureEntry } from '../conversation/lectureState';
-import { MIN_SUMMARY_LINES, type LectureSummary } from './protocol';
+import type { CleanupPlan, LectureEntry } from '../conversation/lectureState';
+import { MIN_SUMMARY_LINES, type LectureSummary, type SummaryLineHint, type TranscriptCleanup } from './protocol';
 import { requestSummary, summariesAvailable } from './summaryApi';
 import { isGoogleDriveConfigured } from '../lib/googleConfig';
 import { ui } from '../i18n/ui';
@@ -17,6 +17,41 @@ interface Options {
   inLecture: boolean;
   /** Drive saves are set up on this site (tests turn it off) */
   driveAvailable?: boolean;
+  /**
+   * Applies the transcript cleanup that comes back with the summary; resolves to how many lines
+   * it removed. Without it the summary request asks for no cleanup.
+   */
+  applyCleanup?: (plan: CleanupPlan) => Promise<number>;
+}
+
+/** What the server can use to spot side talk and misheard words; undefined when no line has any */
+export function summaryHints(entries: LectureEntry[]): (SummaryLineHint | null)[] | undefined {
+  let any = false;
+  const hints = entries.map((entry) => {
+    const hint: SummaryLineHint = {};
+    if (entry.confidence !== undefined) hint.confidence = entry.confidence;
+    if (entry.volumeDb !== undefined) hint.volumeDb = entry.volumeDb;
+    const offMs = (entry.micOffBefore ?? []).reduce((total, marker) => total + (marker.to - marker.from), 0);
+    if (offMs >= 1000) hint.micOffSeconds = Math.round(offMs / 1000);
+    if (!Object.keys(hint).length) return null;
+    any = true;
+    return hint;
+  });
+  return any ? hints : undefined;
+}
+
+/** The server's line numbers turned into the lines (by id) they were about */
+export function cleanupPlan(entries: LectureEntry[], cleanup: TranscriptCleanup): CleanupPlan {
+  const at = (line: number) => entries[line - 1];
+  return {
+    drops: cleanup.drops.flatMap((line) => (at(line) ? [{ id: at(line).id, english: at(line).english }] : [])),
+    fixes: cleanup.fixes.flatMap(({ line, text }) =>
+      at(line) ? [{ id: at(line).id, english: at(line).english, text, translations: {} }] : []
+    ),
+    asides: cleanup.asides
+      .map(({ from, to, label }) => ({ ids: entries.slice(from - 1, to).map((entry) => entry.id), label }))
+      .filter((aside) => aside.ids.length > 0),
+  };
 }
 
 /**
@@ -31,6 +66,7 @@ export function useLectureSummary({
   roomJustEnded,
   inLecture,
   driveAvailable = isGoogleDriveConfigured(),
+  applyCleanup,
 }: Options) {
   const [available, setAvailable] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -78,10 +114,17 @@ export function useLectureSummary({
     setOfferArmed(false);
     setBusy(true);
     setError('');
-    const lineCount = entries.length;
+    // The lines as sent: the cleanup's line numbers refer to these
+    const sent = entries;
     try {
-      const english = await requestSummary(entries.map((entry) => entry.english));
-      if (mounted.current) setSummary({ english, createdAt: Date.now(), lineCount, translations: {} });
+      const { english, cleanup } = await requestSummary(
+        sent.map((entry) => entry.english),
+        applyCleanup ? { cleanup: true, hints: summaryHints(sent) } : {}
+      );
+      // Cleaned before the summary goes up, so it never counts as out of date
+      const dropped = cleanup && applyCleanup ? await applyCleanup(cleanupPlan(sent, cleanup)) : 0;
+      if (mounted.current)
+        setSummary({ english, createdAt: Date.now(), lineCount: sent.length - dropped, translations: {} });
       return true;
     } catch (err) {
       if (mounted.current) setError(err instanceof Error ? err.message : ui('useLectureSummary.couldntMakeTheSummary'));
@@ -89,7 +132,7 @@ export function useLectureSummary({
     } finally {
       if (mounted.current) setBusy(false);
     }
-  }, [busy, entries, setSummary]);
+  }, [busy, entries, setSummary, applyCleanup]);
 
   const remove = useCallback(() => {
     if (window.confirm(ui('useLectureSummary.removeTheLectureSummary'))) {
