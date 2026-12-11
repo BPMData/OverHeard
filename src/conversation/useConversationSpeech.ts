@@ -1,6 +1,7 @@
 import { createRecognition, detachRecognition, recognitionConstructor } from '../speech/recognition';
 import { chosenMicNeedsOpening, ensureChosenMic, releaseChosenMic, startRecognition } from '../speech/micSource';
 import { cleanTranscript } from '../speech/transcript';
+import { maskBlockedWords } from '../speech/maskWords';
 import type { SpeechRecognitionInstance } from '../speech/types';
 import { appendDistinct, createFinalDeduper, dropLastWords, mergeInterim, stripEcho } from '../speechDedupe';
 import { logSpeechEvent, logSpeechNote } from '../speechDebug';
@@ -196,7 +197,7 @@ export function useConversationSpeech(options: ConversationSpeechOptions) {
       const parts: string[] = [];
       for (let index = 0; index < event.results.length; index++) {
         const result = event.results[index];
-        const text = cleanTranscript(result[0].transcript).trim();
+        const text = maskBlockedWords(cleanTranscript(result[0].transcript)).trim();
         if (result.isFinal) {
           if (!finals.has(index)) {
             finals.add(index);

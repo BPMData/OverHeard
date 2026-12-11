@@ -178,3 +178,70 @@ describe('room codes', () => {
     expect(roomCodeProblem('OverHeard')).toEqual({ kind: 'reserved', code: 'overheard' });
   });
 });
+
+describe('line confidence and volume in lecture files', () => {
+  const base = { timestamp: 1, english: 'hello', translations: {}, failedLangs: {} };
+
+  it('round-trips through a lecture file', () => {
+    const entry = { ...base, id: 'a', confidence: 0.87, volumeDb: -24 };
+    expect(parseRoomJson(roomJson({ entries: [entry], selectedLangs: [] })).entries[0]).toEqual(entry);
+  });
+
+  it('opens files without them, and drops values that make no sense', () => {
+    const file = {
+      format: 'overheard-lecture',
+      version: 1,
+      selectedLangs: [],
+      entries: [
+        { ...base, id: 'old' },
+        { ...base, id: 'bad', confidence: 7, volumeDb: 12 },
+        { ...base, id: 'junk', confidence: 'high', volumeDb: null },
+      ],
+    };
+    for (const entry of parseRoomJson(JSON.stringify(file)).entries) {
+      expect('confidence' in entry).toBe(false);
+      expect('volumeDb' in entry).toBe(false);
+    }
+  });
+});
+
+describe('mic-off markers in lecture files', () => {
+  const base = { timestamp: 1, english: 'hello', translations: {}, failedLangs: {} };
+
+  it('round-trips through a lecture file', () => {
+    const entry = {
+      ...base,
+      id: 'a',
+      micOffBefore: [
+        { kind: 'paused' as const, from: 10, to: 20 },
+        { kind: 'silent' as const, from: 30, to: 400 },
+      ],
+    };
+    expect(parseRoomJson(roomJson({ entries: [entry], selectedLangs: [] })).entries[0]).toEqual(entry);
+  });
+
+  it('drops malformed markers and keeps the line', () => {
+    const file = {
+      format: 'overheard-lecture',
+      version: 1,
+      selectedLangs: [],
+      entries: [
+        {
+          ...base,
+          id: 'a',
+          micOffBefore: [
+            { kind: 'nap', from: 1, to: 2 },
+            { kind: 'paused', from: 5, to: 1 },
+            { kind: 'silent', from: 'x', to: 2 },
+            null,
+            { kind: 'silent', from: 3, to: 9 },
+          ],
+        },
+        { ...base, id: 'b', micOffBefore: 'none' },
+      ],
+    };
+    const [a, b] = parseRoomJson(JSON.stringify(file)).entries;
+    expect(a.micOffBefore).toEqual([{ kind: 'silent', from: 3, to: 9 }]);
+    expect('micOffBefore' in b).toBe(false);
+  });
+});

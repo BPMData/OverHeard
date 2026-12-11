@@ -1,5 +1,6 @@
 import type { ConversationLanguage } from '../types';
 import { BROWSER_VOICE_ID, findPiperVoice, hasPiperVoices, resolveVoiceId, type VoiceEngine } from './voices';
+import { withoutMaskedWords } from '../speech/maskWords';
 
 export interface PiperModelStatus {
   modelId: string | null;
@@ -353,12 +354,12 @@ export class PiperPlaybackClient implements SpeechClient {
           if (st.modelId === voice.modelId && st.status === 'downloading') onDownloading(st.progress);
         })
       : () => undefined;
-    const { promise } = this.synthesize(text.trim(), voice.modelId, voice.speakerId);
+    const { promise } = this.synthesize(withoutMaskedWords(text).trim(), voice.modelId, voice.speakerId);
     return promise.finally(unsubscribe);
   };
 
   prefetch = (text: string, voiceId: string): void => {
-    const trimmed = text.trim();
+    const trimmed = withoutMaskedWords(text).trim();
     if (!trimmed || !this.isPiperSupported() || voiceId === BROWSER_VOICE_ID) return;
     const voice = findPiperVoice(voiceId);
     if (!voice) return;
@@ -388,7 +389,8 @@ export class PiperPlaybackClient implements SpeechClient {
   }
 
   speak = (text: string, options: SpeakOptions): PlaybackHandle => {
-    const trimmed = text.trim();
+    // A masked swear ("f***") is left out rather than read as letters and stars
+    const trimmed = withoutMaskedWords(text).trim();
     if (!trimmed) {
       queueMicrotask(() => options.onEnd?.());
       return { pause: () => undefined, resume: () => undefined, stop: () => undefined };

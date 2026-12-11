@@ -15,6 +15,7 @@ import type { LanguageCode } from '../types';
 import { createRecognition, detachRecognition, recognitionConstructor } from './recognition';
 import { chosenMicNeedsOpening, ensureChosenMic, releaseChosenMic, startRecognition } from './micSource';
 import { cleanTranscript } from './transcript';
+import { maskBlockedWords } from './maskWords';
 import type { SpeechRecognitionInstance } from './types';
 import { ui } from '../i18n/ui';
 
@@ -94,7 +95,7 @@ export function useCaptionSpeech({
         let interim = '';
         for (let i = event.resultIndex; i < event.results.length; i += 1) {
           const result = event.results[i];
-          const transcriptText = cleanTranscript(result[0]?.transcript || '');
+          const transcriptText = maskBlockedWords(cleanTranscript(result[0]?.transcript || ''));
           if (result.isFinal) {
             onInterim('');
             clearLiveTranslation();

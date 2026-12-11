@@ -129,3 +129,34 @@ describe('opened lecture files', () => {
     expect(loadLectureOrigin()).toBe('recorded');
   });
 });
+
+describe('line confidence and volume', () => {
+  it('keeps real values on a new line and drops ones the browser left empty', () => {
+    expect(createLectureEntry('hello', 1, { confidence: 0.9123, volumeDb: -23.4 })).toMatchObject({
+      confidence: 0.912,
+      volumeDb: -23,
+    });
+    const empty = createLectureEntry('hello', 1, { confidence: 0, volumeDb: undefined });
+    expect('confidence' in empty).toBe(false);
+    expect('volumeDb' in empty).toBe(false);
+  });
+
+  it('survives a save and reload, and older saves without them still load', () => {
+    const spoken = createLectureEntry('spoken', 1, { confidence: 0.5, volumeDb: -40 });
+    saveLectureEntries([spoken]);
+    expect(loadLectureEntries()[0]).toMatchObject({ confidence: 0.5, volumeDb: -40 });
+    localStorage.setItem(
+      LECTURE_STORAGE_KEY,
+      JSON.stringify([{ id: 'a', timestamp: 1, english: 'old line', translations: {}, failedLangs: {} }])
+    );
+    const [old] = loadLectureEntries();
+    expect(old.english).toBe('old line');
+    expect('confidence' in old).toBe(false);
+  });
+
+  it('keeps them when the teacher corrects the line', () => {
+    const spoken = createLectureEntry('get cunt X', 1, { confidence: 0.4, volumeDb: -30 });
+    const [edited] = lectureReducer([spoken], { type: 'edit', id: spoken.id, english: 'get current X' });
+    expect(edited).toMatchObject({ english: 'get current X', edited: true, confidence: 0.4, volumeDb: -30 });
+  });
+});

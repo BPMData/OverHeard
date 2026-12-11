@@ -197,6 +197,15 @@ export function startRecognition(recognition: SpeechRecognitionInstance, who: Mi
   }
 }
 
+/**
+ * The open track of the chosen mic, the same one speech recognition listens to, or null when
+ * recognition is on the browser's default mic. Used to measure how loud each line was.
+ */
+export function chosenMicTrack(): MediaStreamTrack | null {
+  const id = usingChosenMic();
+  return id ? liveTrack(id) : null;
+}
+
 /** Closes the chosen mic if `who` is using it. Call when the teacher stops the mic. */
 export function releaseChosenMic(who: MicOwner) {
   if (owner !== who) return;

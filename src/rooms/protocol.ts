@@ -1,4 +1,4 @@
-import type { LectureEntry } from '../conversation/lectureState.ts';
+import type { LectureEntry, MicOffMarker } from '../conversation/lectureState.ts';
 import type { LanguageCode } from '../types.ts';
 import { MAX_SUMMARY_CHARS, type LectureSummary } from '../summary/protocol.ts';
 
@@ -253,8 +253,41 @@ export function parseEntries(value: unknown, source: 'live' | 'file' = 'live'): 
       translations: parseTranslations(item.translations ?? {}),
       failedLangs,
       ...(item.edited === true ? { edited: true } : {}),
+      ...parseLineHints(item),
     };
   });
+}
+
+const MAX_MIC_OFF_MARKERS = 20;
+
+function isTime(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && Math.abs(value) <= 8.64e15;
+}
+
+/**
+ * A spoken line's optional confidence (0 to 1), volume (dBFS, -100 to 0) and mic-off markers.
+ * Anything missing or malformed is left out, so older files without them still open.
+ */
+export function parseLineHints(value: unknown): Pick<LectureEntry, 'confidence' | 'volumeDb' | 'micOffBefore'> {
+  if (!value || typeof value !== 'object') return {};
+  const input = value as Record<string, unknown>;
+  const hints: Pick<LectureEntry, 'confidence' | 'volumeDb' | 'micOffBefore'> = {};
+  const { confidence, volumeDb, micOffBefore } = input;
+  if (Array.isArray(micOffBefore)) {
+    const markers: MicOffMarker[] = [];
+    for (const raw of micOffBefore.slice(0, MAX_MIC_OFF_MARKERS)) {
+      if (!raw || typeof raw !== 'object') continue;
+      const { kind, from, to } = raw as Record<string, unknown>;
+      if ((kind === 'paused' || kind === 'silent') && isTime(from) && isTime(to) && to >= from)
+        markers.push({ kind, from, to });
+    }
+    if (markers.length) hints.micOffBefore = markers;
+  }
+  if (typeof confidence === 'number' && Number.isFinite(confidence) && confidence > 0 && confidence <= 1)
+    hints.confidence = Math.round(confidence * 1000) / 1000;
+  if (typeof volumeDb === 'number' && Number.isFinite(volumeDb) && volumeDb >= -100 && volumeDb <= 0)
+    hints.volumeDb = Math.round(volumeDb);
+  return hints;
 }
 
 /** A lecture summary from a room update or a file; anything malformed is an error. */
