@@ -917,7 +917,12 @@ const strings: UiStrings = {
   'useTeacherRoom.theServerTookTooLong': 'سرور خیلی دیر جواب داد. لطفاً اتصال خود را بررسی کنید و دوباره کوشش کنید.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'به سرور OverHeard نرسید. اتصال انترنت را بررسی کنید یا صفحه را تازه کنید، بعد دوباره کوشش کنید.',
-  'useTeacherRoom.use340LettersNumbersOr': 'برای کد لینک ۳ تا ۴۰ حرف، عدد یا خط تیره استفاده کنید.',
+  'roomCode.notAllowed':
+    'کدها نمی‌توانند {characters} داشته باشند. فقط از حروف (a–z)، اعداد، خط تیره (-) و زیرخط (_) استفاده کنید.',
+  'roomCode.spaces': 'فاصله',
+  'roomCode.length': 'کد باید ۳ تا ۴۰ کاراکتر باشد. این کد {length} کاراکتر دارد.',
+  'roomCode.start': 'کد باید با حرف یا عدد شروع شود، نه با خط تیره یا زیرخط.',
+  'roomCode.reserved': '«{code}» قبلاً توسط صفحهٔ دیگری استفاده شده است. کد دیگری انتخاب کنید.',
   'useTeacherRoom.couldNotAddTheStudent': 'لینک شاگرد افزوده نشد.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'لینک شاگرد برداشته نشد.',
   'useTeacherRoom.sharingLive': 'شریک کردن زنده',

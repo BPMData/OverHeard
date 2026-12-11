@@ -916,7 +916,12 @@ const strings: UiStrings = {
   'useTeacherRoom.theServerTookTooLong': 'Máy chủ phản hồi quá lâu. Hãy kiểm tra kết nối và thử lại.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'Không kết nối được máy chủ OverHeard. Hãy kiểm tra internet hoặc tải lại trang, rồi thử lại.',
-  'useTeacherRoom.use340LettersNumbersOr': 'Dùng 3–40 chữ cái, chữ số hoặc dấu gạch ngang cho mã liên kết.',
+  'roomCode.notAllowed':
+    'Mã không được chứa {characters}. Chỉ dùng chữ cái (a–z), chữ số, dấu gạch ngang (-) và dấu gạch dưới (_).',
+  'roomCode.spaces': 'dấu cách',
+  'roomCode.length': 'Mã cần có 3–40 ký tự. Mã này có {length}.',
+  'roomCode.start': 'Mã phải bắt đầu bằng chữ cái hoặc chữ số, không phải dấu gạch ngang hay dấu gạch dưới.',
+  'roomCode.reserved': '“{code}” đã được một trang khác dùng. Hãy chọn mã khác.',
   'useTeacherRoom.couldNotAddTheStudent': 'Không thêm được liên kết học sinh.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'Không gỡ được liên kết học sinh.',
   'useTeacherRoom.sharingLive': 'Đang chia sẻ trực tiếp',

@@ -933,7 +933,12 @@ const strings: UiStrings = {
   'useTeacherRoom.theServerTookTooLong': 'Server terlalu lama merespons. Periksa koneksi Anda lalu coba lagi.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'Tidak dapat menghubungi server OverHeard. Periksa koneksi internet Anda atau muat ulang halaman, lalu coba lagi.',
-  'useTeacherRoom.use340LettersNumbersOr': 'Gunakan 3–40 huruf, angka, atau tanda hubung untuk kode tautan.',
+  'roomCode.notAllowed':
+    'Kode tidak boleh berisi {characters}. Gunakan hanya huruf (a–z), angka, tanda hubung (-), dan garis bawah (_).',
+  'roomCode.spaces': 'spasi',
+  'roomCode.length': 'Kode perlu 3–40 karakter. Kode ini berisi {length}.',
+  'roomCode.start': 'Kode harus diawali huruf atau angka, bukan tanda hubung atau garis bawah.',
+  'roomCode.reserved': '“{code}” sudah dipakai halaman lain. Pilih kode lain.',
   'useTeacherRoom.couldNotAddTheStudent': 'Tidak dapat menambahkan tautan siswa.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'Tidak dapat menghapus tautan siswa.',
   'useTeacherRoom.sharingLive': 'Berbagi langsung',

@@ -940,7 +940,12 @@ const strings: UiStrings = {
     'Server-ku wuu ku raagay jawaabta. Fadlan hubi xiriirkaaga oo mar kale isku day.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'Server-ka OverHeard lama gaari karin. Hubi xiriirka internetkaaga ama dib u soo deji bogga, kadib mar kale isku day.',
-  'useTeacherRoom.use340LettersNumbersOr': 'Koodhka xiriiriyaha u isticmaal 3–40 xaraf, lambar ama jiitin.',
+  'roomCode.notAllowed':
+    'Koodhadhku ma yeelan karaan {characters}. Isticmaal xarfo (a–z), lambarro, jiitin (-) iyo jiitin hoose (_) oo keliya.',
+  'roomCode.spaces': 'meelo bannaan',
+  'roomCode.length': 'Koodhku waa inuu yeeshaa 3–40 xaraf. Kani wuxuu leeyahay {length}.',
+  'roomCode.start': 'Koodhku waa inuu ku bilaabmaa xaraf ama lambar, ma aha jiitin ama jiitin hoose.',
+  'roomCode.reserved': '“{code}” bog kale ayaa horey u isticmaalay. Dooro kood kale.',
   'useTeacherRoom.couldNotAddTheStudent': 'Xiriiriyaha ardayda lama dari karin.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'Xiriiriyaha ardayda lama saari karin.',
   'useTeacherRoom.sharingLive': 'Toos baa loo wadaagayaa',

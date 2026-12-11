@@ -166,6 +166,11 @@ export const ENGLISH_TEXT = {
   roomCodeLabel: 'Room code to join',
   roomCodePlaceholder: 'Student room code',
   joinRoom: 'Join room',
+  roomCodeNotAllowed: 'Room codes can’t have {characters}. Use only letters, numbers, - and _.',
+  roomCodeSpaces: 'spaces',
+  roomCodeLength: 'Room codes have 3 to 40 characters. This one has {length}.',
+  roomCodeStart: 'Room codes start with a letter or a number.',
+  roomCodeReserved: '“{code}” is not a room code. Check the code your teacher gave you.',
 
   // Transcript
   transcript: 'Lecture transcript',

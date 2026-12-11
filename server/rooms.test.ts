@@ -131,6 +131,12 @@ describe('live classroom rooms', () => {
     expect((await request('', 'POST', { code: 'science-101', pin: '12' })).status).toBe(400);
     // Names used by the app or the GitHub Pages short-link site cannot become rooms
     expect((await request('', 'POST', { code: 'OverHeard', pin: '1234' })).status).toBe(400);
+    // Letters, numbers, hyphens and underscores; capitals become lowercase
+    expect((await request('', 'POST', { code: 'murphy cse 4a', pin: '1234' })).status).toBe(400);
+    expect((await request('', 'POST', { code: '_murphy', pin: '1234' })).status).toBe(400);
+    const underscored = await request('', 'POST', { code: 'MURPHY_CSE_4A', pin: '1234' });
+    expect(underscored.status).toBe(201);
+    expect((await underscored.json()).code).toBe('murphy_cse_4a');
     const { code, token } = await create();
     expect(token).toHaveLength(64);
     expect((await request('', 'POST', { code, pin: '1234' })).status).toBe(409);
@@ -412,6 +418,8 @@ describe('extra student links (aliases)', () => {
     expect((await addAlias(code, 'wrong', 'murphy-p3-esl3')).status).toBe(403);
     expect((await addAlias(code, token, 'x')).status).toBe(400);
     expect((await addAlias(code, token, 'bad code!')).status).toBe(400);
+    expect((await addAlias(other.code, other.token, 'JONES_P1_ESL2', 'listen-english')).status).toBe(201);
+    expect((await addAlias(other.code, other.token, '_jones-p1')).status).toBe(400);
     expect((await addAlias(code, token, 'overheard')).status).toBe(400);
     expect((await addAlias(code, token, 'murphy-p3-esl3', 'everything')).status).toBe(400);
     expect((await addAlias(code, token, code)).status).toBe(409);

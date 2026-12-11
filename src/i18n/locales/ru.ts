@@ -935,7 +935,12 @@ const strings: UiStrings = {
   'useTeacherRoom.theServerTookTooLong': 'Сервер слишком долго не отвечал. Проверьте подключение и попробуйте снова.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'Не удалось связаться с сервером OverHeard. Проверьте интернет или обновите страницу и попробуйте снова.',
-  'useTeacherRoom.use340LettersNumbersOr': 'Для кода ссылки используйте 3–40 букв, цифр или дефисов.',
+  'roomCode.notAllowed':
+    'Коды не могут содержать {characters}. Используйте только буквы (a–z), цифры, дефисы (-) и подчёркивания (_).',
+  'roomCode.spaces': 'пробелы',
+  'roomCode.length': 'Код должен содержать 3–40 символов. В этом {length}.',
+  'roomCode.start': 'Код должен начинаться с буквы или цифры, а не с дефиса или подчёркивания.',
+  'roomCode.reserved': '«{code}» уже использует другая страница. Выберите другой код.',
   'useTeacherRoom.couldNotAddTheStudent': 'Не удалось добавить ссылку для учеников.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'Не удалось удалить ссылку для учеников.',
   'useTeacherRoom.sharingLive': 'Идёт трансляция',

@@ -209,7 +209,10 @@ export function createRoomRouter({
     }
     const code = normalizeRoomCode(req.body?.code || randomBytes(4).toString('hex'));
     if (!validRoomCode(code)) {
-      res.status(400).json({ error: 'Use 3–40 letters, numbers, or hyphens for the room code.' });
+      res.status(400).json({
+        error:
+          'Use 3–40 letters, numbers, hyphens (-) or underscores (_) for the room code, starting with a letter or number.',
+      });
       return;
     }
     if (isReservedRoomCode(code)) {
@@ -389,7 +392,10 @@ export function createRoomRouter({
     }
     const alias = normalizeRoomCode(req.body.code);
     if (!validRoomCode(alias)) {
-      res.status(400).json({ error: 'Use 3–40 letters, numbers, or hyphens for the link code.' });
+      res.status(400).json({
+        error:
+          'Use 3–40 letters, numbers, hyphens (-) or underscores (_) for the link code, starting with a letter or number.',
+      });
       return;
     }
     if (isReservedRoomCode(alias)) {

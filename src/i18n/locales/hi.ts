@@ -918,7 +918,12 @@ const strings: UiStrings = {
     'सर्वर ने जवाब देने में बहुत देर लगाई। कृपया अपना कनेक्शन जाँचें और फिर कोशिश करें।',
   'useTeacherRoom.couldNotReachTheOverheard':
     'OverHeard सर्वर तक नहीं पहुँच सके। अपना इंटरनेट कनेक्शन जाँचें या पेज ताज़ा करें, फिर कोशिश करें।',
-  'useTeacherRoom.use340LettersNumbersOr': 'लिंक कोड के लिए 3–40 अक्षर, अंक या हाइफ़न इस्तेमाल करें।',
+  'roomCode.notAllowed':
+    'कोड में {characters} नहीं हो सकते। सिर्फ़ अक्षर (a–z), अंक, हाइफ़न (-) और अंडरस्कोर (_) इस्तेमाल करें।',
+  'roomCode.spaces': 'स्पेस',
+  'roomCode.length': 'कोड में 3–40 अक्षर होने चाहिए। इसमें {length} हैं।',
+  'roomCode.start': 'कोड अक्षर या अंक से शुरू होना चाहिए, हाइफ़न या अंडरस्कोर से नहीं।',
+  'roomCode.reserved': '“{code}” पहले से किसी दूसरे पेज पर इस्तेमाल हो रहा है। कोई दूसरा कोड चुनें।',
   'useTeacherRoom.couldNotAddTheStudent': 'छात्र लिंक नहीं जोड़ा जा सका।',
   'useTeacherRoom.couldNotRemoveTheStudent': 'छात्र लिंक नहीं हटाया जा सका।',
   'useTeacherRoom.sharingLive': 'लाइव साझा हो रहा है',

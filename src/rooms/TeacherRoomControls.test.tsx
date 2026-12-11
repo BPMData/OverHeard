@@ -226,6 +226,46 @@ describe('TeacherRoomControls', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it('says which characters a room code cannot have instead of doing nothing', () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    render(<TeacherRoomControls state={{ ...emptyLecture() }} visible />);
+    fireEvent.click(screen.getByRole('button', { name: 'Create room' }));
+    const codeBox = screen.getByLabelText('Room code (blank picks a random one)');
+    fireEvent.change(codeBox, { target: { value: 'Murphy CSE.4A' } });
+    fireEvent.change(screen.getByLabelText('Room PIN'), { target: { value: '1234' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+    const alert = screen.getByRole('alert');
+    expect(alert.textContent).toBe(
+      'Codes can’t have spaces, “.”. Use only letters (a–z), numbers, hyphens (-) and underscores (_).'
+    );
+    expect(codeBox.getAttribute('aria-invalid')).toBe('true');
+    expect(fetchMock).not.toHaveBeenCalled();
+    // The message follows the typing and goes away once the code is fine
+    fireEvent.change(codeBox, { target: { value: '_murphy' } });
+    expect(screen.getByRole('alert').textContent).toMatch(/start with a letter or number/);
+    fireEvent.change(codeBox, { target: { value: 'MURPHY_CSE_4A' } });
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('accepts underscores in a room code', async () => {
+    const fetchMock = vi.fn(
+      async () => new Response(JSON.stringify({ code: 'murphy_cse_4a', token: 't' }), { status: 201 })
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    render(<TeacherRoomControls state={{ ...emptyLecture() }} visible />);
+    fireEvent.click(screen.getByRole('button', { name: 'Create room' }));
+    fireEvent.change(screen.getByLabelText('Room code (blank picks a random one)'), {
+      target: { value: 'MURPHY_CSE_4A' },
+    });
+    fireEvent.change(screen.getByLabelText('Room PIN'), { target: { value: '1234' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('/api/rooms');
+    expect(JSON.parse(String(init.body))).toMatchObject({ code: 'MURPHY_CSE_4A' });
+  });
+
   it('retries transient room creation errors automatically and offers a manual Retry button if all attempts fail', async () => {
     let createAttempts = 0;
     let shouldFail = true;

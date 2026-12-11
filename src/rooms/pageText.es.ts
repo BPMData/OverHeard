@@ -151,6 +151,11 @@ export const SPANISH_TEXT: PageStrings = {
   roomCodeLabel: 'Código de la sala',
   roomCodePlaceholder: 'Código de la sala',
   joinRoom: 'Entrar en la sala',
+  roomCodeNotAllowed: 'Los códigos de sala no pueden tener {characters}. Usa solo letras, números, - y _.',
+  roomCodeSpaces: 'espacios',
+  roomCodeLength: 'Los códigos de sala tienen de 3 a 40 caracteres. Este tiene {length}.',
+  roomCodeStart: 'Los códigos de sala empiezan con una letra o un número.',
+  roomCodeReserved: '“{code}” no es un código de sala. Revisa el código que te dio tu profesor.',
 
   transcript: 'Transcripción de la clase',
   english: 'Inglés',

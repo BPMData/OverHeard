@@ -933,7 +933,12 @@ const strings: UiStrings = {
   'useTeacherRoom.theServerTookTooLong': 'Сервер надто довго не відповідав. Перевірте з’єднання й спробуйте знову.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'Не вдалося зв’язатися із сервером OverHeard. Перевірте інтернет або оновіть сторінку й спробуйте знову.',
-  'useTeacherRoom.use340LettersNumbersOr': 'Для коду посилання використовуйте 3–40 літер, цифр або дефісів.',
+  'roomCode.notAllowed':
+    'Коди не можуть містити {characters}. Використовуйте лише літери (a–z), цифри, дефіси (-) і підкреслення (_).',
+  'roomCode.spaces': 'пробіли',
+  'roomCode.length': 'Код має містити 3–40 символів. У цьому {length}.',
+  'roomCode.start': 'Код має починатися з літери або цифри, а не з дефіса чи підкреслення.',
+  'roomCode.reserved': '«{code}» уже використовує інша сторінка. Виберіть інший код.',
   'useTeacherRoom.couldNotAddTheStudent': 'Не вдалося додати посилання для учнів.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'Не вдалося видалити посилання для учнів.',
   'useTeacherRoom.sharingLive': 'Триває трансляція',

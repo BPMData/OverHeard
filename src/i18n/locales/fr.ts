@@ -948,7 +948,12 @@ const strings: UiStrings = {
     'Le serveur a mis trop de temps à répondre. Vérifiez votre connexion et réessayez.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'Impossible de joindre le serveur OverHeard. Vérifiez votre connexion Internet ou rechargez la page, puis réessayez.',
-  'useTeacherRoom.use340LettersNumbersOr': 'Utilisez de 3 à 40 lettres, chiffres ou tirets pour le code du lien.',
+  'roomCode.notAllowed':
+    'Les codes ne peuvent pas contenir {characters}. Utilisez uniquement des lettres (a–z), des chiffres, des tirets (-) et des tirets bas (_).',
+  'roomCode.spaces': 'des espaces',
+  'roomCode.length': 'Les codes doivent compter de 3 à 40 caractères. Celui-ci en a {length}.',
+  'roomCode.start': 'Les codes doivent commencer par une lettre ou un chiffre, pas par un tiret ni un tiret bas.',
+  'roomCode.reserved': '« {code} » est déjà utilisé par une autre page. Choisissez un autre code.',
   'useTeacherRoom.couldNotAddTheStudent': 'Impossible d’ajouter le lien élève.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'Impossible de supprimer le lien élève.',
   'useTeacherRoom.sharingLive': 'Partage en direct',

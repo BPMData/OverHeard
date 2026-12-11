@@ -932,7 +932,12 @@ const strings: UiStrings = {
     'Seva ilichukua muda mrefu mno kujibu. Tafadhali angalia muunganisho wako na ujaribu tena.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'Haikuweza kufikia seva ya OverHeard. Angalia muunganisho wako wa intaneti au pakia upya ukurasa, kisha ujaribu tena.',
-  'useTeacherRoom.use340LettersNumbersOr': 'Tumia herufi, namba au vistari 3–40 kwa msimbo wa kiungo.',
+  'roomCode.notAllowed':
+    'Misimbo haiwezi kuwa na {characters}. Tumia herufi (a–z), namba, vistari (-) na vistari vya chini (_) tu.',
+  'roomCode.spaces': 'nafasi',
+  'roomCode.length': 'Msimbo unahitaji herufi 3–40. Huu una {length}.',
+  'roomCode.start': 'Msimbo lazima uanze na herufi au namba, si kistari wala kistari cha chini.',
+  'roomCode.reserved': '“{code}” tayari inatumiwa na ukurasa mwingine. Chagua msimbo mwingine.',
   'useTeacherRoom.couldNotAddTheStudent': 'Haikuweza kuongeza kiungo cha wanafunzi.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'Haikuweza kuondoa kiungo cha wanafunzi.',
   'useTeacherRoom.sharingLive': 'Inashiriki moja kwa moja',

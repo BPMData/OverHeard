@@ -41,7 +41,7 @@ export function suggestAliasCode(roomCode: string, taken: readonly string[], lim
   const base = LIMIT_SUFFIX[limit];
   const suffixes = [base, ...Array.from({ length: 9 }, (_, i) => `${base}-${i + 2}`)];
   for (const suffix of suffixes) {
-    const candidate = `${roomCode.slice(0, 39 - suffix.length).replace(/-+$/, '')}-${suffix}`;
+    const candidate = `${roomCode.slice(0, 39 - suffix.length).replace(/[-_]+$/, '')}-${suffix}`;
     if (candidate !== roomCode && !taken.includes(candidate)) return candidate;
   }
   return '';
