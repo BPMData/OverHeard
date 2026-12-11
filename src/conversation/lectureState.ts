@@ -1,6 +1,6 @@
 import { SUPPORTED_LANGUAGES } from '../constants';
 import type { LanguageCode } from '../types';
-import { parseSummary } from '../rooms/protocol';
+import { parseLineHints, parseSummary } from '../rooms/protocol';
 import type { LectureSummary } from '../summary/protocol';
 
 export const LECTURE_STORAGE_KEY = 'overheard.lecture';
@@ -13,19 +13,27 @@ export interface LectureEntry {
   failedLangs: Partial<Record<LanguageCode, boolean>>;
   /** The teacher corrected the English after it was spoken */
   edited?: boolean;
+  /** Speech recognition's confidence in the line, 0 to 1 (spoken lines only, when the browser gives one) */
+  confidence?: number;
+  /** How loud the line was on the chosen mic, in dBFS (0 = loudest; room voices come out lower) */
+  volumeDb?: number;
 }
+
+/** What the speech hook knows about a spoken line besides its words */
+export type LineHints = Pick<LectureEntry, 'confidence' | 'volumeDb'>;
 
 const VALID_CODES = new Set<string>(SUPPORTED_LANGUAGES.map((l) => l.code));
 
 let nextLectureId = 0;
 
-export function createLectureEntry(english: string, timestamp = Date.now()): LectureEntry {
+export function createLectureEntry(english: string, timestamp = Date.now(), hints?: LineHints): LectureEntry {
   return {
     id: `lec-${timestamp}-${++nextLectureId}`,
     timestamp,
     english: english.trim(),
     translations: {},
     failedLangs: {},
+    ...parseLineHints(hints),
   };
 }
 
@@ -125,6 +133,7 @@ export function loadLectureEntries(): LectureEntry[] {
         translations,
         failedLangs,
         ...(item.edited === true ? { edited: true } : {}),
+        ...parseLineHints(item),
       });
     }
     return valid;

@@ -8,7 +8,7 @@ import {
 } from '../onDevice';
 import { speechLocality } from '../offline';
 import type { ConversationLanguage, LanguageCode } from '../types';
-import type { LectureEntry } from './lectureState';
+import type { LectureEntry, LineHints } from './lectureState';
 import {
   createLectureEntry,
   dropOpenedLectureOnStart,
@@ -65,12 +65,12 @@ export function useLectureMode({
   const inFlightRef = useRef<Set<string>>(new Set());
   const generation = useRef(0);
 
-  const addLine = useCallback((rawText: string) => {
+  const addLine = useCallback((rawText: string, hints?: LineHints) => {
     const phrase = rawText.trim().slice(0, 500);
     if (!phrase) return;
     // New lines spoken or typed on top of an opened file make it this class's lecture, kept like any other
     setOrigin('recorded');
-    dispatch({ type: 'add', entry: createLectureEntry(phrase) });
+    dispatch({ type: 'add', entry: createLectureEntry(phrase, Date.now(), hints) });
   }, []);
 
   const speech = useLectureSpeech({

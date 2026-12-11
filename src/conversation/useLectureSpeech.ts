@@ -1,5 +1,13 @@
 import { createRecognition, detachRecognition, recognitionConstructor } from '../speech/recognition';
-import { chosenMicNeedsOpening, ensureChosenMic, releaseChosenMic, startRecognition } from '../speech/micSource';
+import {
+  chosenMicNeedsOpening,
+  chosenMicTrack,
+  ensureChosenMic,
+  releaseChosenMic,
+  startRecognition,
+} from '../speech/micSource';
+import { createMicLevelMeter } from '../speech/micLevel';
+import { maskBlockedWords } from '../speech/maskWords';
 import { cleanTranscript } from '../speech/transcript';
 import type { SpeechRecognitionInstance } from '../speech/types';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -10,9 +18,11 @@ import { logSpeechEvent, logSpeechNote } from '../speechDebug';
 import { createFinalDeduper } from '../speechDedupe';
 import { isFailedSession, restartDelay } from '../speechRestart';
 import { ui } from '../i18n/ui';
+import type { LineHints } from './lectureState';
 
 export interface LectureSpeechOptions {
-  onFinal: (text: string) => void;
+  /** A finished line, its blocked words already masked, with its confidence and volume when known */
+  onFinal: (text: string, hints?: LineHints) => void;
   onPermissionDenied?: (reason?: MicBlock) => void;
 }
 
@@ -38,7 +48,19 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
     startedAt: 0,
     lastError: null as string | null,
     interim: '',
+    /** When the line being heard began (its first result), 0 between lines */
+    lineStartedAt: 0,
   });
+  const meter = useRef<ReturnType<typeof createMicLevelMeter> | null>(null);
+  if (!meter.current) meter.current = createMicLevelMeter();
+
+  /** Volume of the line that started at `lineStartedAt` and ends now */
+  function lineVolume(): number | undefined {
+    const end = Date.now();
+    const begun = session.current.lineStartedAt;
+    // The first result comes a moment after the voice starts; without one, look back 3 s
+    return meter.current?.level(begun ? begun - 500 : end - 3000, end);
+  }
   const recognizer = useRef<SpeechRecognitionInstance | null>(null);
   const restartTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const deduperRef = useRef(createFinalDeduper());
@@ -55,8 +77,10 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
     session.current.suspended = false;
     session.current.generation++;
     session.current.interim = '';
+    session.current.lineStartedAt = 0;
     clearTimer();
     detachRecognition(recognizer);
+    meter.current?.stop();
     setInterim('');
     setListening(false);
   }
@@ -118,19 +142,23 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
       current.failures = 0;
       setError(null);
       if (isOffline()) setLocal(true); // heard while offline, so it runs on this device
+      meter.current?.follow(chosenMicTrack());
+      if (!current.lineStartedAt) current.lineStartedAt = Date.now();
       let live = '';
       for (let i = event.resultIndex; i < event.results.length; i += 1) {
         const result = event.results[i];
-        const transcript = cleanTranscript(result[0]?.transcript || '');
+        const transcript = maskBlockedWords(cleanTranscript(result[0]?.transcript || ''));
         if (result.isFinal) {
           current.interim = '';
           setInterim('');
           const fresh = deduperRef.current(transcript);
-          if (fresh) opts.current.onFinal(fresh);
+          if (fresh) opts.current.onFinal(fresh, { confidence: result[0]?.confidence, volumeDb: lineVolume() });
+          current.lineStartedAt = 0;
         } else {
           live += transcript;
         }
       }
+      if (live && !current.lineStartedAt) current.lineStartedAt = Date.now();
       current.interim = live;
       setInterim(live);
     };
@@ -154,9 +182,11 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
       const leftover = current.interim.trim();
       if (leftover && current.lastError === null) {
         const fresh = deduperRef.current(leftover);
-        if (fresh) opts.current.onFinal(fresh);
+        // Never finalized by the browser, so it has no confidence
+        if (fresh) opts.current.onFinal(fresh, { volumeDb: lineVolume() });
       }
       current.interim = '';
+      current.lineStartedAt = 0;
       setInterim('');
       detachRecognition(recognizer);
 
@@ -180,6 +210,7 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
 
     try {
       startRecognition(rec, session);
+      meter.current?.follow(chosenMicTrack());
     } catch {
       current.lastError = 'network';
       scheduleRestart();

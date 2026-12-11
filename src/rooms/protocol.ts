@@ -253,8 +253,25 @@ export function parseEntries(value: unknown, source: 'live' | 'file' = 'live'): 
       translations: parseTranslations(item.translations ?? {}),
       failedLangs,
       ...(item.edited === true ? { edited: true } : {}),
+      ...parseLineHints(item),
     };
   });
+}
+
+/**
+ * A spoken line's optional confidence (0 to 1) and volume (dBFS, -100 to 0). Anything missing
+ * or out of range is left out, so older files without them still open.
+ */
+export function parseLineHints(value: unknown): { confidence?: number; volumeDb?: number } {
+  if (!value || typeof value !== 'object') return {};
+  const input = value as Record<string, unknown>;
+  const hints: { confidence?: number; volumeDb?: number } = {};
+  const { confidence, volumeDb } = input;
+  if (typeof confidence === 'number' && Number.isFinite(confidence) && confidence > 0 && confidence <= 1)
+    hints.confidence = Math.round(confidence * 1000) / 1000;
+  if (typeof volumeDb === 'number' && Number.isFinite(volumeDb) && volumeDb >= -100 && volumeDb <= 0)
+    hints.volumeDb = Math.round(volumeDb);
+  return hints;
 }
 
 /** A lecture summary from a room update or a file; anything malformed is an error. */

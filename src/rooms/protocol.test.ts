@@ -178,3 +178,29 @@ describe('room codes', () => {
     expect(roomCodeProblem('OverHeard')).toEqual({ kind: 'reserved', code: 'overheard' });
   });
 });
+
+describe('line confidence and volume in lecture files', () => {
+  const base = { timestamp: 1, english: 'hello', translations: {}, failedLangs: {} };
+
+  it('round-trips through a lecture file', () => {
+    const entry = { ...base, id: 'a', confidence: 0.87, volumeDb: -24 };
+    expect(parseRoomJson(roomJson({ entries: [entry], selectedLangs: [] })).entries[0]).toEqual(entry);
+  });
+
+  it('opens files without them, and drops values that make no sense', () => {
+    const file = {
+      format: 'overheard-lecture',
+      version: 1,
+      selectedLangs: [],
+      entries: [
+        { ...base, id: 'old' },
+        { ...base, id: 'bad', confidence: 7, volumeDb: 12 },
+        { ...base, id: 'junk', confidence: 'high', volumeDb: null },
+      ],
+    };
+    for (const entry of parseRoomJson(JSON.stringify(file)).entries) {
+      expect('confidence' in entry).toBe(false);
+      expect('volumeDb' in entry).toBe(false);
+    }
+  });
+});
