@@ -99,3 +99,33 @@ describe('createMicLevelMeter', () => {
     }
   });
 });
+
+describe('createQuietTracker', () => {
+  it('reports a long stretch of near-silence once the sound comes back', async () => {
+    const { createQuietTracker } = await import('./micLevel');
+    const quiet = createQuietTracker(-80, 15_000);
+    quiet.add({ at: 0, db: -30 });
+    for (let at = 1000; at <= 21_000; at += 100) quiet.add({ at, db: -100 });
+    expect(quiet.take()).toEqual([]); // still going on
+    quiet.add({ at: 21_100, db: -35 });
+    expect(quiet.take()).toEqual([{ from: 1000, to: 21_000 }]);
+    expect(quiet.take()).toEqual([]);
+  });
+
+  it('ignores short pauses and ordinary room noise', async () => {
+    const { createQuietTracker } = await import('./micLevel');
+    const quiet = createQuietTracker(-80, 15_000);
+    for (let at = 0; at < 5000; at += 100) quiet.add({ at, db: -100 }); // 5 s gap
+    quiet.add({ at: 5000, db: -30 });
+    for (let at = 6000; at < 60_000; at += 100) quiet.add({ at, db: -62 }); // quiet room
+    quiet.add({ at: 60_000, db: -30 });
+    expect(quiet.take()).toEqual([]);
+  });
+
+  it('ends a stretch still going on when the mic closes', async () => {
+    const { createQuietTracker } = await import('./micLevel');
+    const quiet = createQuietTracker(-80, 15_000);
+    for (let at = 0; at <= 20_000; at += 100) quiet.add({ at, db: -95 });
+    expect(quiet.flush()).toEqual([{ from: 0, to: 20_000 }]);
+  });
+});

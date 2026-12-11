@@ -6,7 +6,7 @@ import {
   releaseChosenMic,
   startRecognition,
 } from '../speech/micSource';
-import { createMicLevelMeter } from '../speech/micLevel';
+import { createMicLevelMeter, type QuietStretch } from '../speech/micLevel';
 import { maskBlockedWords } from '../speech/maskWords';
 import { cleanTranscript } from '../speech/transcript';
 import type { SpeechRecognitionInstance } from '../speech/types';
@@ -18,7 +18,7 @@ import { logSpeechEvent, logSpeechNote } from '../speechDebug';
 import { createFinalDeduper } from '../speechDedupe';
 import { isFailedSession, restartDelay } from '../speechRestart';
 import { ui } from '../i18n/ui';
-import type { LineHints } from './lectureState';
+import type { LineHints, MicOffMarker } from './lectureState';
 
 export interface LectureSpeechOptions {
   /** A finished line, its blocked words already masked, with its confidence and volume when known */
@@ -54,6 +54,16 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
   const meter = useRef<ReturnType<typeof createMicLevelMeter> | null>(null);
   if (!meter.current) meter.current = createMicLevelMeter();
 
+  // Mic-off stretches found before the mic was stopped, waiting for the next line
+  const pendingQuiet = useRef<QuietStretch[]>([]);
+
+  /** Stretches where the chosen mic sent only silence, since the last line */
+  function quietMarkers(): MicOffMarker[] | undefined {
+    const stretches = [...pendingQuiet.current, ...(meter.current?.takeQuiet() ?? [])];
+    pendingQuiet.current = [];
+    return stretches.length ? stretches.map(({ from, to }) => ({ kind: 'silent', from, to })) : undefined;
+  }
+
   /** Volume of the line that started at `lineStartedAt` and ends now */
   function lineVolume(): number | undefined {
     const end = Date.now();
@@ -80,7 +90,7 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
     session.current.lineStartedAt = 0;
     clearTimer();
     detachRecognition(recognizer);
-    meter.current?.stop();
+    pendingQuiet.current.push(...(meter.current?.stop() ?? []));
     setInterim('');
     setListening(false);
   }
@@ -152,7 +162,12 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
           current.interim = '';
           setInterim('');
           const fresh = deduperRef.current(transcript);
-          if (fresh) opts.current.onFinal(fresh, { confidence: result[0]?.confidence, volumeDb: lineVolume() });
+          if (fresh)
+            opts.current.onFinal(fresh, {
+              confidence: result[0]?.confidence,
+              volumeDb: lineVolume(),
+              micOffBefore: quietMarkers(),
+            });
           current.lineStartedAt = 0;
         } else {
           live += transcript;
@@ -183,7 +198,7 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
       if (leftover && current.lastError === null) {
         const fresh = deduperRef.current(leftover);
         // Never finalized by the browser, so it has no confidence
-        if (fresh) opts.current.onFinal(fresh, { volumeDb: lineVolume() });
+        if (fresh) opts.current.onFinal(fresh, { volumeDb: lineVolume(), micOffBefore: quietMarkers() });
       }
       current.interim = '';
       current.lineStartedAt = 0;

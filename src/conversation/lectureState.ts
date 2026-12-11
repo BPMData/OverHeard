@@ -17,10 +17,22 @@ export interface LectureEntry {
   confidence?: number;
   /** How loud the line was on the chosen mic, in dBFS (0 = loudest; room voices come out lower) */
   volumeDb?: number;
+  /**
+   * Times the mic was off since the line before: the teacher paused it in the app ('paused'), or
+   * the chosen mic sent only silence, e.g. a wireless transmitter switched off ('silent').
+   */
+  micOffBefore?: MicOffMarker[];
+}
+
+export interface MicOffMarker {
+  kind: 'paused' | 'silent';
+  /** Epoch milliseconds, like a line's timestamp */
+  from: number;
+  to: number;
 }
 
 /** What the speech hook knows about a spoken line besides its words */
-export type LineHints = Pick<LectureEntry, 'confidence' | 'volumeDb'>;
+export type LineHints = Pick<LectureEntry, 'confidence' | 'volumeDb' | 'micOffBefore'>;
 
 const VALID_CODES = new Set<string>(SUPPORTED_LANGUAGES.map((l) => l.code));
 

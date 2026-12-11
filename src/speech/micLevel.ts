@@ -18,6 +18,54 @@ export interface LevelSample {
 export const SILENCE_DB = -100;
 const KEEP_MS = 120_000;
 
+/**
+ * "Mic off": a wireless transmitter switched off while its receiver stays plugged in sends next to
+ * nothing, far quieter than any classroom (a quiet room on a lapel mic is around -60 dBFS or
+ * louder). Readings below MIC_OFF_DB for at least MIC_OFF_MIN_MS in a row count as the mic being
+ * off. Both are guesses until a real class shows what the receiver sends; change them here.
+ */
+export const MIC_OFF_DB = -80;
+export const MIC_OFF_MIN_MS = 15_000;
+
+/** A stretch of time with no sound from the mic */
+export interface QuietStretch {
+  from: number;
+  to: number;
+}
+
+/**
+ * Follows readings one at a time and collects the stretches that stayed below MIC_OFF_DB long
+ * enough. It keeps no readings, so a stretch can last as long as a class.
+ */
+export function createQuietTracker(thresholdDb = MIC_OFF_DB, minMs = MIC_OFF_MIN_MS) {
+  let quietSince: number | null = null;
+  let lastQuietAt = 0;
+  let done: QuietStretch[] = [];
+  const close = () => {
+    if (quietSince !== null && lastQuietAt - quietSince >= minMs) done.push({ from: quietSince, to: lastQuietAt });
+    quietSince = null;
+  };
+  return {
+    add(sample: LevelSample) {
+      if (sample.db < thresholdDb) {
+        if (quietSince === null) quietSince = sample.at;
+        lastQuietAt = sample.at;
+      } else close();
+    },
+    /** Finished stretches since the last call (a stretch still going on is kept until it ends) */
+    take(): QuietStretch[] {
+      const out = done;
+      done = [];
+      return out;
+    },
+    /** Ends a stretch now (the mic is being closed) and returns everything finished */
+    flush(): QuietStretch[] {
+      close();
+      return this.take();
+    },
+  };
+}
+
 export function rmsToDb(rms: number): number {
   if (!(rms > 0)) return SILENCE_DB;
   return Math.max(SILENCE_DB, 20 * Math.log10(rms));
@@ -69,7 +117,10 @@ export interface MicLevelMeter {
   follow: (track: MediaStreamTrack | null) => void;
   /** The volume of a line spoken between these times, if it was measured */
   level: (from: number, to: number) => number | undefined;
-  stop: () => void;
+  /** Mic-off stretches that have ended since the last call */
+  takeQuiet: () => QuietStretch[];
+  /** Closes the mic's audio and returns any mic-off stretches, including one still going on */
+  stop: () => QuietStretch[];
 }
 
 type AudioContextCtor = new () => AudioContext;
@@ -86,10 +137,13 @@ export function createMicLevelMeter(now: () => number = Date.now): MicLevelMeter
   let followed: MediaStreamTrack | null = null;
   let detach: (() => void) | null = null;
   let broken = false;
+  let quiet = createQuietTracker();
 
   const record = (rms: number) => {
     const at = now();
-    samples.push({ at, db: rmsToDb(rms) });
+    const sample = { at, db: rmsToDb(rms) };
+    samples.push(sample);
+    quiet.add(sample);
     if (samples.length > 1 && samples[0].at < at - KEEP_MS) samples = samples.filter((s) => s.at >= at - KEEP_MS);
   };
 
@@ -152,13 +206,17 @@ export function createMicLevelMeter(now: () => number = Date.now): MicLevelMeter
       if (live) attach(live);
     },
     level: (from, to) => lineLevel(samples, from, to),
+    takeQuiet: () => quiet.take(),
     stop() {
       unhook();
+      const stretches = quiet.flush();
+      quiet = createQuietTracker();
       samples = [];
       const ctx = context;
       context = null;
       moduleReady = null;
       if (ctx) void ctx.close().catch(() => undefined);
+      return stretches;
     },
   };
 }

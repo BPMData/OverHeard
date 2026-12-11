@@ -8,7 +8,7 @@ import {
 } from '../onDevice';
 import { speechLocality } from '../offline';
 import type { ConversationLanguage, LanguageCode } from '../types';
-import type { LectureEntry, LineHints } from './lectureState';
+import type { LectureEntry, LineHints, MicOffMarker } from './lectureState';
 import {
   createLectureEntry,
   dropOpenedLectureOnStart,
@@ -64,13 +64,24 @@ export function useLectureMode({
 
   const inFlightRef = useRef<Set<string>>(new Set());
   const generation = useRef(0);
+  // When the teacher paused the mic, and pauses since the last line, which the next line records
+  const pausedAtRef = useRef(0);
+  const pausesRef = useRef<MicOffMarker[]>([]);
 
   const addLine = useCallback((rawText: string, hints?: LineHints) => {
     const phrase = rawText.trim().slice(0, 500);
     if (!phrase) return;
     // New lines spoken or typed on top of an opened file make it this class's lecture, kept like any other
     setOrigin('recorded');
-    dispatch({ type: 'add', entry: createLectureEntry(phrase, Date.now(), hints) });
+    const micOffBefore = [...pausesRef.current, ...(hints?.micOffBefore ?? [])].sort((a, b) => a.from - b.from);
+    pausesRef.current = [];
+    dispatch({
+      type: 'add',
+      entry: createLectureEntry(phrase, Date.now(), {
+        ...hints,
+        micOffBefore: micOffBefore.length ? micOffBefore : undefined,
+      }),
+    });
   }, []);
 
   const speech = useLectureSpeech({
@@ -177,12 +188,20 @@ export function useLectureMode({
       );
     }
     withMicAccess(
-      () => speech.start(speechLocality(mtPreference)),
+      () => {
+        // Back from a pause: the next line records how long the mic was off
+        if (pausedAtRef.current) {
+          pausesRef.current.push({ kind: 'paused', from: pausedAtRef.current, to: Date.now() });
+          pausedAtRef.current = 0;
+        }
+        speech.start(speechLocality(mtPreference));
+      },
       (reason) => onPermissionDenied(reason)
     );
   }, [mtPreference, selectedLangs, onPackProgress, onStartAttempt, onPermissionDenied, speech]);
 
   const stop = useCallback(() => {
+    if (speech.isListening && !pausedAtRef.current) pausedAtRef.current = Date.now();
     speech.stop();
   }, [speech]);
 
@@ -213,6 +232,8 @@ export function useLectureMode({
       generation.current++;
       inFlightRef.current.clear();
       dispatch({ type: 'clear' });
+      pausedAtRef.current = 0;
+      pausesRef.current = [];
       setOrigin('recorded');
       setSummary(null);
     }
@@ -228,6 +249,8 @@ export function useLectureMode({
       options?: { preserveIds?: boolean; summary?: LectureSummary | null; opened?: boolean }
     ) => {
       speech.stop();
+      pausedAtRef.current = 0;
+      pausesRef.current = [];
       setOrigin(options?.opened ? 'opened' : 'recorded');
       generation.current++;
       inFlightRef.current.clear();
