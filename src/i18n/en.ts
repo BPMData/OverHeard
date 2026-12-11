@@ -1005,6 +1005,14 @@ export const ENGLISH_UI = {
 
   // tts/VoiceSelect.tsx
   'voiceSelect.labelSaved': '{label} — saved',
+  // rooms/roomCodeText.ts (a room or student link code that can't be used)
+  'roomCode.notAllowed':
+    'Codes can’t have {characters}. Use only letters (a–z), numbers, hyphens (-) and underscores (_).',
+  'roomCode.spaces': 'spaces',
+  'roomCode.length': 'Codes need 3–40 characters. This one has {length}.',
+  'roomCode.start': 'Codes must start with a letter or number, not a hyphen or underscore.',
+  'roomCode.reserved': '“{code}” is already used by another page. Choose another code.',
+
   // rooms/useTeacherRoom.ts
   'useTeacherRoom.theOverheardServerIsTemporarily':
     'The OverHeard server is temporarily busy or restarting. Please try again in a moment.',
@@ -1013,7 +1021,6 @@ export const ENGLISH_UI = {
     'The server took too long to respond. Please check your connection and try again.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'Could not reach the OverHeard server. Check your internet connection or refresh the page, then try again.',
-  'useTeacherRoom.use340LettersNumbersOr': 'Use 3–40 letters, numbers, or hyphens for the link code.',
   'useTeacherRoom.couldNotAddTheStudent': 'Could not add the student link.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'Could not remove the student link.',
   'useTeacherRoom.sharingLive': 'Sharing live',

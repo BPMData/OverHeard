@@ -915,7 +915,12 @@ const strings: UiStrings = {
     'سرور ځواب ورکولو ته ډېر وخت ونیو. مهرباني وکړئ خپله اړیکه وګورئ او بیا هڅه وکړئ.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'د OverHeard سرور ته ونه رسېدل شو. خپله انټرنیټ اړیکه وګورئ یا پاڼه بیا راپورته کړئ، بیا هڅه وکړئ.',
-  'useTeacherRoom.use340LettersNumbersOr': 'د لینک کوډ لپاره ۳–۴۰ توري، شمېرې یا لنډې کرښې وکاروئ.',
+  'roomCode.notAllowed':
+    'کوډونه نشي کولی {characters} ولري. یوازې توري (a–z)، شمېرې، لنډې کرښې (-) او لاندې کرښې (_) وکاروئ.',
+  'roomCode.spaces': 'تشې ځایونه',
+  'roomCode.length': 'کوډ باید ۳–۴۰ توري ولري. دا {length} لري.',
+  'roomCode.start': 'کوډ باید په توري یا شمېره پیل شي، نه په لنډې کرښې یا لاندې کرښې.',
+  'roomCode.reserved': '«{code}» مخکې بل پاڼې کارولی دی. بل کوډ وټاکئ.',
   'useTeacherRoom.couldNotAddTheStudent': 'د زده کوونکي لینک ورزیات نشو.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'د زده کوونکي لینک لرې نشو.',
   'useTeacherRoom.sharingLive': 'ژوندی شریکول',

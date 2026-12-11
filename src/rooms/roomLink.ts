@@ -8,7 +8,7 @@ import type { ServerConfigResponse } from '../translation/protocol';
 export function roomCodeFromLocation(location: Pick<Location, 'pathname' | 'search'>): string | null {
   const query = new URLSearchParams(location.search).get('room');
   if (query !== null) return normalizeRoomCode(query);
-  const match = /^\/([A-Za-z0-9][A-Za-z0-9-]{2,39})\/?$/.exec(location.pathname);
+  const match = /^\/([A-Za-z0-9][A-Za-z0-9_-]{2,39})\/?$/.exec(location.pathname);
   if (!match) return null;
   const code = normalizeRoomCode(match[1]);
   return validRoomCode(code) && !isReservedRoomCode(code) ? code : null;

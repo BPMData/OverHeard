@@ -9,6 +9,8 @@ describe('room links', () => {
     expect(at('/', '?room=Science-101')).toBe('science-101');
     expect(at('/Murphy-P3')).toBe('murphy-p3');
     expect(at('/murphy-p3/')).toBe('murphy-p3');
+    expect(at('/MURPHY_CSE_4A')).toBe('murphy_cse_4a');
+    expect(at('/', '?room=MURPHY_CSE_4A')).toBe('murphy_cse_4a');
   });
 
   it('ignores the home page, files, nested paths and reserved names', () => {
@@ -23,6 +25,7 @@ describe('room links', () => {
       '/a/b/c',
       '/overheard',
       '/AllAboard',
+      '/_murphy',
     ]) {
       expect(at(path)).toBeNull();
     }
@@ -31,6 +34,9 @@ describe('room links', () => {
   it('builds a short, typeable student address', () => {
     expect(studentRoomUrl('Murphy-P3', 'https://bpmdata.github.io')).toBe('https://bpmdata.github.io/murphy-p3');
     expect(studentRoomUrl('murphy-p3')).toBe(`${window.location.origin}/murphy-p3`);
+    expect(studentRoomUrl('MURPHY_CSE_4A', 'https://bpmdata.github.io')).toBe(
+      'https://bpmdata.github.io/murphy_cse_4a'
+    );
     expect(displayRoomUrl('murphy-p3', 'https://overheard.example')).toBe('overheard.example/murphy-p3');
   });
 });

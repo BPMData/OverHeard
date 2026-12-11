@@ -26,7 +26,32 @@ export const ROOM_LANGUAGES = [
 export const MAX_ROOM_ENTRIES = 2000;
 export const MAX_ROOM_FILE_BYTES = 8 * 1024 * 1024;
 export const normalizeRoomCode = (value: string) => value.trim().toLowerCase();
-export const validRoomCode = (value: string) => /^[a-z0-9][a-z0-9-]{2,39}$/.test(value);
+export const ROOM_CODE_MIN_LENGTH = 3;
+export const ROOM_CODE_MAX_LENGTH = 40;
+/** 3–40 lowercase letters, numbers, hyphens and underscores, starting with a letter or number */
+export const validRoomCode = (value: string) => /^[a-z0-9][a-z0-9_-]{2,39}$/.test(value);
+
+/** Why a typed room or link code can't be used, so the page can say so instead of doing nothing */
+export type RoomCodeProblem =
+  | { kind: 'characters'; characters: string[] }
+  | { kind: 'length'; length: number }
+  | { kind: 'start' }
+  | { kind: 'reserved'; code: string };
+
+/** The first problem with a typed code (before normalizing), or null when it can be used. */
+export function roomCodeProblem(raw: string): RoomCodeProblem | null {
+  const code = normalizeRoomCode(raw);
+  const characters: string[] = [];
+  for (const character of code) {
+    if (!/[a-z0-9_-]/.test(character) && !characters.includes(character)) characters.push(character);
+  }
+  if (characters.length > 0) return { kind: 'characters', characters };
+  const length = [...code].length;
+  if (length < ROOM_CODE_MIN_LENGTH || length > ROOM_CODE_MAX_LENGTH) return { kind: 'length', length };
+  if (!/^[a-z0-9]/.test(code)) return { kind: 'start' };
+  if (isReservedRoomCode(code)) return { kind: 'reserved', code };
+  return null;
+}
 // Room codes double as top-level paths here and on the GitHub Pages short-link site
 // (bpmdata.github.io/<code>), so never hand out a name either site already uses.
 export const RESERVED_ROOM_CODES: ReadonlySet<string> = new Set([

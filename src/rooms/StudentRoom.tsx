@@ -36,7 +36,8 @@ import { useStudentRoom } from './useStudentRoom';
 import { savedLectureLimit, savedLectureSnapshot, type SavedLecture } from './offlineLecture';
 import { SavedLectureOpener } from './SavedLectureOpener';
 import { useStudentTranslations } from './useStudentTranslations';
-import { emptyLecture, normalizeRoomCode, validRoomCode, type StudentLimit } from './protocol';
+import { emptyLecture, normalizeRoomCode, roomCodeProblem, type RoomCodeProblem, type StudentLimit } from './protocol';
+import { roomCodeProblemPageText, roomCodeProblemText } from './roomCodeText';
 import { ENGLISH_PAGE, isPageLanguageOffered, pageTextFor, type PageText } from './pageText';
 import { studentRoomUrl } from './roomLink';
 import {
@@ -54,16 +55,25 @@ import { PhoneLayoutReturn } from '../phone/PhoneLayoutReturn';
 import { aiModeUrlForLine, openAiMode, type AskAiKind } from './askAiMode';
 import '../components/ConversationMode.css';
 
-export function JoinRoomForm({ page: { t } = ENGLISH_PAGE }: { page?: PageText }) {
+/**
+ * Join a room by its code. On the student page its words come from `page`; elsewhere (the teacher
+ * page's header) a code that can't be used is explained in the teacher page's language.
+ */
+export function JoinRoomForm({ page }: { page?: PageText }) {
+  const { t } = page ?? ENGLISH_PAGE;
   const [code, setCode] = useState('');
+  // Why the typed code can't be used, shown after Join instead of doing nothing
+  const [problem, setProblem] = useState<RoomCodeProblem | null>(null);
+  const message = problem && (page ? roomCodeProblemPageText(problem, page) : roomCodeProblemText(problem));
   return (
     <form
       className="room-join"
       onSubmit={(event) => {
         event.preventDefault();
-        const normalized = normalizeRoomCode(code);
-        if (!validRoomCode(normalized)) return;
-        window.location.assign(studentRoomUrl(normalized));
+        const found = roomCodeProblem(code);
+        setProblem(found);
+        if (found) return;
+        window.location.assign(studentRoomUrl(normalizeRoomCode(code)));
       }}
     >
       <input
@@ -71,11 +81,22 @@ export function JoinRoomForm({ page: { t } = ENGLISH_PAGE }: { page?: PageText }
         placeholder={t('roomCodePlaceholder')}
         value={code}
         maxLength={40}
-        onChange={(event) => setCode(event.target.value)}
+        aria-invalid={problem ? true : undefined}
+        onChange={(event) => {
+          const value = event.target.value;
+          setCode(value);
+          // Once shown, the message follows the typing and goes away when the code is fine
+          if (problem) setProblem(value.trim() ? roomCodeProblem(value) : null);
+        }}
       />
-      <button type="submit" disabled={!validRoomCode(normalizeRoomCode(code))}>
+      <button type="submit" disabled={!code.trim()}>
         {t('joinRoom')}
       </button>
+      {message && (
+        <p className="room-code-problem" role="alert">
+          {message}
+        </p>
+      )}
     </form>
   );
 }

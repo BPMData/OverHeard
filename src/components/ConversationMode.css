@@ -1582,6 +1582,39 @@ button.lecture-pip-btn.lecture-pip-btn:not(.is-open) {
 .room-controls form.room-setup-panel .room-setup-submit {
   align-self: flex-start;
 }
+/* A room or link code that can't be used: says why, next to the code box */
+.room-code-problem {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #b91c1c;
+  border-inline-start-width: 4px;
+  border-radius: 3px;
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: start;
+}
+.dark .room-code-problem,
+.conversation-dark .room-code-problem {
+  border-color: #f87171;
+  background: #2a1215;
+  color: #fecaca;
+}
+.room-join {
+  position: relative;
+}
+/* In the one-line join form it pops up under the box instead of pushing the row apart */
+.room-join .room-code-problem {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  z-index: 60;
+  width: max-content;
+  max-width: min(320px, 90vw);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+}
 
 /* Face to face: a tablet lying flat between two people. The far half is turned upside
    down so each person reads their half the right way up, with their button at their edge. */

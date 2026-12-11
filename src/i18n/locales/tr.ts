@@ -923,7 +923,12 @@ const strings: UiStrings = {
     'Sunucunun yanıt vermesi çok uzun sürdü. Lütfen bağlantınızı denetleyip tekrar deneyin.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'OverHeard sunucusuna ulaşılamadı. İnternet bağlantınızı denetleyin veya sayfayı yenileyin, sonra tekrar deneyin.',
-  'useTeacherRoom.use340LettersNumbersOr': 'Bağlantı kodu için 3–40 harf, rakam veya kısa çizgi kullanın.',
+  'roomCode.notAllowed':
+    'Kodlarda {characters} olamaz. Yalnızca harf (a–z), rakam, kısa çizgi (-) ve alt çizgi (_) kullanın.',
+  'roomCode.spaces': 'boşluk',
+  'roomCode.length': 'Kodlar 3–40 karakter olmalı. Bunda {length} var.',
+  'roomCode.start': 'Kodlar kısa çizgi ya da alt çizgiyle değil, harf ya da rakamla başlamalı.',
+  'roomCode.reserved': '“{code}” zaten başka bir sayfada kullanılıyor. Başka bir kod seçin.',
   'useTeacherRoom.couldNotAddTheStudent': 'Öğrenci bağlantısı eklenemedi.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'Öğrenci bağlantısı kaldırılamadı.',
   'useTeacherRoom.sharingLive': 'Canlı paylaşılıyor',

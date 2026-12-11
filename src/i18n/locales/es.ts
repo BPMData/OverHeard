@@ -940,7 +940,12 @@ const strings: UiStrings = {
     'El servidor tardó demasiado en responder. Revisa tu conexión y vuelve a intentarlo.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'No se pudo contactar con el servidor de OverHeard. Revisa tu conexión a internet o recarga la página, y vuelve a intentarlo.',
-  'useTeacherRoom.use340LettersNumbersOr': 'Usa de 3 a 40 letras, números o guiones para el código del enlace.',
+  'roomCode.notAllowed':
+    'Los códigos no pueden tener {characters}. Usa solo letras (a–z), números, guiones (-) y guiones bajos (_).',
+  'roomCode.spaces': 'espacios',
+  'roomCode.length': 'Los códigos necesitan de 3 a 40 caracteres. Este tiene {length}.',
+  'roomCode.start': 'Los códigos deben empezar con una letra o un número, no con un guion ni un guion bajo.',
+  'roomCode.reserved': '“{code}” ya lo usa otra página. Elige otro código.',
   'useTeacherRoom.couldNotAddTheStudent': 'No se pudo añadir el enlace de estudiantes.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'No se pudo quitar el enlace de estudiantes.',
   'useTeacherRoom.sharingLive': 'Compartiendo en vivo',

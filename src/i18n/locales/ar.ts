@@ -920,7 +920,12 @@ const strings: UiStrings = {
   'useTeacherRoom.theServerTookTooLong': 'استغرق الخادم وقتًا طويلًا للرد. تحقق من اتصالك وحاول مرة أخرى.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'تعذّر الوصول إلى خادم OverHeard. تحقق من اتصالك بالإنترنت أو أعد تحميل الصفحة، ثم حاول مرة أخرى.',
-  'useTeacherRoom.use340LettersNumbersOr': 'استخدم من 3 إلى 40 حرفًا أو رقمًا أو شرطة لرمز الرابط.',
+  'roomCode.notAllowed':
+    'لا يمكن أن تحتوي الرموز على {characters}. استخدم الحروف (a–z) والأرقام والشرطات (-) والشرطات السفلية (_) فقط.',
+  'roomCode.spaces': 'مسافات',
+  'roomCode.length': 'يجب أن يتكون الرمز من 3 إلى 40 حرفًا. هذا الرمز فيه {length}.',
+  'roomCode.start': 'يجب أن يبدأ الرمز بحرف أو رقم، وليس بشرطة أو شرطة سفلية.',
+  'roomCode.reserved': '“{code}” مستخدم بالفعل في صفحة أخرى. اختر رمزًا آخر.',
   'useTeacherRoom.couldNotAddTheStudent': 'تعذّرت إضافة رابط الطلاب.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'تعذّرت إزالة رابط الطلاب.',
   'useTeacherRoom.sharingLive': 'مشاركة مباشرة',

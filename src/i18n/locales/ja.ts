@@ -913,7 +913,12 @@ const strings: UiStrings = {
     'サーバーの応答に時間がかかりすぎました。接続を確認してもう一度お試しください。',
   'useTeacherRoom.couldNotReachTheOverheard':
     'OverHeard のサーバーに接続できませんでした。インターネット接続を確認するかページを再読み込みしてから、もう一度お試しください。',
-  'useTeacherRoom.use340LettersNumbersOr': 'リンクのコードには英字、数字、ハイフンを 3〜40 文字で使ってください。',
+  'roomCode.notAllowed':
+    'コードに {characters} は使えません。英字（a–z）、数字、ハイフン（-）、アンダースコア（_）だけを使ってください。',
+  'roomCode.spaces': 'スペース',
+  'roomCode.length': 'コードは 3〜40 文字にしてください。このコードは {length} 文字です。',
+  'roomCode.start': 'コードは英字か数字で始めてください。ハイフンやアンダースコアでは始められません。',
+  'roomCode.reserved': '「{code}」はほかのページで使われています。別のコードを選んでください。',
   'useTeacherRoom.couldNotAddTheStudent': '生徒用リンクを追加できませんでした。',
   'useTeacherRoom.couldNotRemoveTheStudent': '生徒用リンクを削除できませんでした。',
   'useTeacherRoom.sharingLive': 'ライブ共有中',

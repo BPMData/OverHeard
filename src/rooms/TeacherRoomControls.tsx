@@ -9,7 +9,8 @@ import {
   type RoomHistoryEntry,
   type RoomLiveStatus,
 } from './roomHistory';
-import type { LectureState, RoomAlias } from './protocol';
+import { roomCodeProblem, type LectureState, type RoomAlias, type RoomCodeProblem } from './protocol';
+import { roomCodeProblemText } from './roomCodeText';
 import { displayRoomUrl, loadShortLinkBase, studentRoomUrl } from './roomLink';
 import { offlineTitle, useOnline } from '../app/useOnline';
 import { InfoPopover } from '../components/DropdownMenu';
@@ -115,6 +116,11 @@ export function TeacherRoomControls({
   const setupRef = useRef<HTMLDivElement>(null);
   // Room code and PIN live in a small panel opened by Create room or Rejoin room
   const [setupMode, setSetupMode] = useState<'create' | 'rejoin' | null>(null);
+  // Why the typed code can't be used: shown in the form after Create or Rejoin, never a silent no
+  const [codeProblem, setCodeProblem] = useState<RoomCodeProblem | null>(null);
+  useEffect(() => {
+    setCodeProblem(null);
+  }, [setupMode]);
   const openSetup = (mode: 'create' | 'rejoin') => {
     setSetupMode((current) => (current === mode ? null : mode));
   };
@@ -402,6 +408,13 @@ export function TeacherRoomControls({
                 onSubmit={(event) => {
                   event.preventDefault();
                   setCopied(false);
+                  // Create with a blank code picks a random one; Rejoin with a blank code says what to enter
+                  const problem = code.trim() ? roomCodeProblem(code) : null;
+                  setCodeProblem(problem);
+                  if (problem) {
+                    codeInputRef.current?.focus();
+                    return;
+                  }
                   if (setupMode === 'create') void create(code, pin);
                   else void rejoin(code, pin);
                 }}
@@ -432,12 +445,22 @@ export function TeacherRoomControls({
                     value={code}
                     autoComplete="off"
                     maxLength={40}
+                    aria-invalid={codeProblem ? true : undefined}
+                    aria-describedby={codeProblem ? 'room-code-problem' : undefined}
                     onChange={(event) => {
-                      setCode(event.target.value);
+                      const value = event.target.value;
+                      setCode(value);
                       clearRetry();
+                      // Once shown, the message follows the typing and goes away when the code is fine
+                      if (codeProblem) setCodeProblem(value.trim() ? roomCodeProblem(value) : null);
                     }}
                   />
                 </label>
+                {codeProblem && (
+                  <p id="room-code-problem" className="room-code-problem" role="alert">
+                    {roomCodeProblemText(codeProblem)}
+                  </p>
+                )}
                 <label className="room-setup-field">
                   <span>{ui('teacherRoomControls.pin4Characters')}</span>
                   <span className="room-pin-field">

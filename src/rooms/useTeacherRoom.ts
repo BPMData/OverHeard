@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   normalizePin,
   normalizeRoomCode,
+  roomCodeProblem,
   validPin,
-  validRoomCode,
   type LectureState,
   type RoomAlias,
   type RoomEndResponse,
@@ -15,6 +15,7 @@ import {
 } from './protocol';
 
 import { recordRoomHistory } from './roomHistory';
+import { roomCodeProblemText } from './roomCodeText';
 import { ui, uiPlural } from '../i18n/ui';
 
 const STORAGE_KEY = 'overheard.teacherRoom';
@@ -201,8 +202,9 @@ export function useTeacherRoom(
     async (code: string, limit: StudentLimit) => {
       if (!room) return false;
       const clean = normalizeRoomCode(code);
-      if (!validRoomCode(clean)) {
-        setAliasStatus(ui('useTeacherRoom.use340LettersNumbersOr'));
+      const problem = roomCodeProblem(clean);
+      if (problem) {
+        setAliasStatus(roomCodeProblemText(problem));
         return false;
       }
       setAliasStatus('');
@@ -365,8 +367,13 @@ export function useTeacherRoom(
     async (code: string, pin: string, options?: { afterConflict?: boolean }) => {
       const cleanCode = normalizeRoomCode(code);
       clearRetry();
-      if (!validRoomCode(cleanCode)) {
+      if (!cleanCode) {
         setStatus(ui('useTeacherRoom.enterTheRoomCodeYou'));
+        return;
+      }
+      const problem = roomCodeProblem(cleanCode);
+      if (problem) {
+        setStatus(roomCodeProblemText(problem));
         return;
       }
       const cleanPin = normalizePin(pin);
@@ -429,6 +436,11 @@ export function useTeacherRoom(
     async (code: string, pin: string) => {
       const cleanPin = normalizePin(pin);
       clearRetry();
+      const problem = code.trim() ? roomCodeProblem(code) : null;
+      if (problem) {
+        setStatus(roomCodeProblemText(problem));
+        return;
+      }
       if (!validPin(cleanPin)) {
         setStatus(ui('useTeacherRoom.enterARoomPin420'));
         return;

@@ -918,7 +918,12 @@ const strings: UiStrings = {
     'سرور نے جواب دینے میں بہت دیر لگائی۔ براہ کرم اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔',
   'useTeacherRoom.couldNotReachTheOverheard':
     'OverHeard سرور تک نہیں پہنچ سکے۔ اپنا انٹرنیٹ کنکشن چیک کریں یا صفحہ تازہ کریں، پھر دوبارہ کوشش کریں۔',
-  'useTeacherRoom.use340LettersNumbersOr': 'لنک کوڈ کے لیے 3–40 حروف، اعداد یا ہائفن استعمال کریں۔',
+  'roomCode.notAllowed':
+    'کوڈ میں {characters} نہیں ہو سکتے۔ صرف حروف (a–z)، اعداد، ہائفن (-) اور انڈر اسکور (_) استعمال کریں۔',
+  'roomCode.spaces': 'اسپیس',
+  'roomCode.length': 'کوڈ میں 3–40 حروف ہونے چاہئیں۔ اس میں {length} ہیں۔',
+  'roomCode.start': 'کوڈ حرف یا عدد سے شروع ہونا چاہیے، ہائفن یا انڈر اسکور سے نہیں۔',
+  'roomCode.reserved': '“{code}” پہلے ہی کسی دوسرے صفحے پر استعمال ہو رہا ہے۔ کوئی اور کوڈ چنیں۔',
   'useTeacherRoom.couldNotAddTheStudent': 'طلبہ کا لنک شامل نہیں ہو سکا۔',
   'useTeacherRoom.couldNotRemoveTheStudent': 'طلبہ کا لنک ہٹایا نہیں جا سکا۔',
   'useTeacherRoom.sharingLive': 'لائیو شیئر ہو رہا ہے',

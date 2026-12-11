@@ -912,7 +912,12 @@ const strings: UiStrings = {
     'সার্ভার উত্তর দিতে অনেক সময় নিয়েছে। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।',
   'useTeacherRoom.couldNotReachTheOverheard':
     'OverHeard সার্ভারে পৌঁছানো যায়নি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন বা পেজ রিফ্রেশ করুন, তারপর আবার চেষ্টা করুন।',
-  'useTeacherRoom.use340LettersNumbersOr': 'লিংক কোডের জন্য ৩–৪০টি অক্ষর, সংখ্যা বা হাইফেন ব্যবহার করুন।',
+  'roomCode.notAllowed':
+    'কোডে {characters} থাকতে পারবে না। শুধু অক্ষর (a–z), সংখ্যা, হাইফেন (-) আর আন্ডারস্কোর (_) ব্যবহার করুন।',
+  'roomCode.spaces': 'স্পেস',
+  'roomCode.length': 'কোডে ৩–৪০টি অক্ষর থাকতে হবে। এটিতে আছে {length}টি।',
+  'roomCode.start': 'কোড অক্ষর বা সংখ্যা দিয়ে শুরু হতে হবে, হাইফেন বা আন্ডারস্কোর দিয়ে নয়।',
+  'roomCode.reserved': '“{code}” অন্য একটি পেজ আগেই ব্যবহার করছে। অন্য কোড বেছে নিন।',
   'useTeacherRoom.couldNotAddTheStudent': 'ছাত্র লিংক যোগ করা যায়নি।',
   'useTeacherRoom.couldNotRemoveTheStudent': 'ছাত্র লিংক সরানো যায়নি।',
   'useTeacherRoom.sharingLive': 'লাইভ শেয়ার হচ্ছে',

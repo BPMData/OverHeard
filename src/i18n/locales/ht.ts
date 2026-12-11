@@ -917,7 +917,11 @@ const strings: UiStrings = {
   'useTeacherRoom.theServerTookTooLong': 'Sèvè a pran twòp tan pou reponn. Tanpri verifye koneksyon ou epi eseye ankò.',
   'useTeacherRoom.couldNotReachTheOverheard':
     'Pa t ka jwenn sèvè OverHeard la. Verifye koneksyon entènèt ou oswa rechaje paj la, apre sa eseye ankò.',
-  'useTeacherRoom.use340LettersNumbersOr': 'Sèvi ak 3–40 lèt, chif oswa tirè pou kòd lyen an.',
+  'roomCode.notAllowed': 'Kòd yo pa ka gen {characters}. Sèvi ak lèt (a–z), chif, tirè (-) ak tirè anba (_) sèlman.',
+  'roomCode.spaces': 'espas',
+  'roomCode.length': 'Kòd yo bezwen 3–40 karaktè. Sa a genyen {length}.',
+  'roomCode.start': 'Kòd yo dwe kòmanse ak yon lèt oswa yon chif, pa ak yon tirè oswa yon tirè anba.',
+  'roomCode.reserved': 'Yon lòt paj deja sèvi ak “{code}”. Chwazi yon lòt kòd.',
   'useTeacherRoom.couldNotAddTheStudent': 'Pa t kapab ajoute lyen elèv la.',
   'useTeacherRoom.couldNotRemoveTheStudent': 'Pa t kapab retire lyen elèv la.',
   'useTeacherRoom.sharingLive': 'Ap pataje an dirèk',

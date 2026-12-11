@@ -156,3 +156,25 @@ describe('lecture summaries', () => {
     expect(applyPatch(withSummary, parsePatch({ ...base, summary: null })).summary).toBeNull();
   });
 });
+
+describe('room codes', () => {
+  it('takes letters, numbers, hyphens and underscores, starting with a letter or number', async () => {
+    const { validRoomCode } = await import('./protocol');
+    for (const code of ['murphy_cse_4a', 'murphy-p3', 'abc', '4a_b', 'a'.repeat(40)])
+      expect(validRoomCode(code)).toBe(true);
+    for (const code of ['_murphy', '-murphy', 'ab', 'a'.repeat(41), 'murphy cse', 'murphy.p3', 'MURPHY'])
+      expect(validRoomCode(code)).toBe(false);
+  });
+
+  it('says why a typed code cannot be used', async () => {
+    const { roomCodeProblem } = await import('./protocol');
+    expect(roomCodeProblem('MURPHY_CSE_4A')).toBeNull();
+    expect(roomCodeProblem('  murphy-p3  ')).toBeNull();
+    expect(roomCodeProblem('Murphy CSE.4a!.')).toEqual({ kind: 'characters', characters: [' ', '.', '!'] });
+    expect(roomCodeProblem('señora-p3')).toEqual({ kind: 'characters', characters: ['ñ'] });
+    expect(roomCodeProblem('ab')).toEqual({ kind: 'length', length: 2 });
+    expect(roomCodeProblem('a'.repeat(41))).toEqual({ kind: 'length', length: 41 });
+    expect(roomCodeProblem('_murphy')).toEqual({ kind: 'start' });
+    expect(roomCodeProblem('OverHeard')).toEqual({ kind: 'reserved', code: 'overheard' });
+  });
+});
