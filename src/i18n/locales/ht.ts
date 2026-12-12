@@ -186,6 +186,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': 'Kontwòl ansèyman',
   'conversationToolbar.pauseLecture': 'Fè poz kou a',
   'conversationToolbar.startLecture': 'Kòmanse kou a',
+  'conversationToolbar.resumeLecture': 'Kontinye kou a',
   'conversationToolbar.languages': 'Lang',
   'conversationToolbar.languagesLangnames': 'Lang: {langNames}',
   'conversationToolbar.createStudentRoom': 'Kreye yon sal elèv',

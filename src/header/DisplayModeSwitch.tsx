@@ -28,7 +28,7 @@ export function DisplayModeSwitch({ displayMode, setDisplayMode, enterConversati
       </button>
       <button
         type="button"
-        className="oh-beckon inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] text-xs font-semibold text-[#A16207] dark:text-[#FACC15] hover:text-[#854D0E] dark:hover:text-[#FDE68A] transition-colors whitespace-nowrap"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] text-xs font-semibold text-[#A16207] dark:text-[#FACC15] hover:text-[#854D0E] dark:hover:text-[#FDE68A] transition-colors whitespace-nowrap"
         onClick={enterConversation}
       >
         <MessagesSquare className="hidden xl:block w-3.5 h-3.5" aria-hidden="true" />

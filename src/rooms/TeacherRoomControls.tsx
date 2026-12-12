@@ -11,6 +11,7 @@ import {
 } from './roomHistory';
 import { roomCodeProblem, type LectureState, type RoomAlias, type RoomCodeProblem } from './protocol';
 import { roomCodeProblemText } from './roomCodeText';
+import { createRoomBeckon, showJoinBeckon } from './beckons';
 import { displayRoomUrl, loadShortLinkBase, studentRoomUrl } from './roomLink';
 import { offlineTitle, useOnline } from '../app/useOnline';
 import { InfoPopover } from '../components/DropdownMenu';
@@ -271,6 +272,10 @@ export function TeacherRoomControls({
   }, [showJoinCard]);
 
   const link = room ? studentRoomUrl(room.code, shortBase) : '';
+  // The gold glow's click chain (beckons.ts): nothing glows while the lecture is running
+  const listening = state.isListening;
+  const joinBeckon = showJoinBeckon({ roomCode: room?.code ?? null, listening, joinShownFor });
+  const createBeckon = createRoomBeckon({ online, roomCode: room?.code ?? null, listening, formOpen: !!setupMode });
   const joinLimit = aliases.find((alias) => alias.code === joinCode)?.limit;
   return (
     <div id={id} className="room-controls" data-tour="room-controls" hidden={!visible || (!room && !showSetup)}>
@@ -304,7 +309,7 @@ export function TeacherRoomControls({
           <button
             type="button"
             ref={joinButtonRef}
-            className={`room-show-join inline-flex items-center gap-1.5${joinShownFor === room.code ? '' : ' oh-beckon'}`}
+            className={`room-show-join inline-flex items-center gap-1.5${joinBeckon ? ' oh-beckon' : ''}`}
             aria-label={ui('teacherRoomControls.showJoinCode')}
             onClick={() => {
               setJoinCode(room.code);
@@ -377,7 +382,7 @@ export function TeacherRoomControls({
           <div className="room-setup-anchor" ref={setupRef}>
             <button
               type="button"
-              className={`conversation-start oh-beckon${setupMode === 'create' ? ' is-open' : ''}`}
+              className={`conversation-start${createBeckon && !busy ? ' oh-beckon' : ''}${setupMode === 'create' ? ' is-open' : ''}`}
               aria-expanded={setupMode === 'create'}
               disabled={busy || !online}
               title={online ? ui('teacherRoomControls.enterARoomCodeAnd') : offlineTitle()}
@@ -496,7 +501,11 @@ export function TeacherRoomControls({
                     </button>
                   </span>
                 </label>
-                <button type="submit" className="conversation-start room-setup-submit" disabled={busy || !online}>
+                <button
+                  type="submit"
+                  className={`conversation-start room-setup-submit${busy || !online ? '' : ' oh-beckon'}`}
+                  disabled={busy || !online}
+                >
                   {busy
                     ? ui('teacherRoomControls.connecting')
                     : setupMode === 'create'

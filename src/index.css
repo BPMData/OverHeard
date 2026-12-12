@@ -124,7 +124,8 @@
     0 0 0 3px rgba(16, 185, 129, 0.22);
 }
 
-/* "Click me" glow: a faint gold light at the left edge that slowly breathes in and out */
+/* "Click me" glow: a faint gold light at the left edge that slowly breathes in and out. It marks
+   the next step only, one at a time where it can (src/rooms/beckons.ts). */
 .oh-beckon {
   position: relative;
   overflow: hidden;
@@ -195,7 +196,7 @@
 }
 
 /* Settings button: always gold, on every page, so it is easy to find at any moment (the
-   breathing .oh-beckon glow is on the Languages button instead). Light mode uses a darker gold so the text stays readable.
+   breathing .oh-beckon glow marks the next step instead, see src/rooms/beckons.ts). Light mode uses a darker gold so the text stays readable.
    The doubled class outranks the page toolbars' own button styles. */
 button.oh-settings-btn.oh-settings-btn {
   color: #854d0e;
@@ -216,6 +217,45 @@ button.oh-settings-btn.oh-settings-btn:hover:not(:disabled) {
 .dark button.oh-settings-btn.oh-settings-btn:hover:not(:disabled),
 .conversation-dark button.oh-settings-btn.oh-settings-btn:hover:not(:disabled) {
   background: #3a3112;
+}
+
+/* Languages: a steady purple accent (never the breathing gold glow, which only marks the next step).
+   Used on the Languages buttons and Conversation's language pickers. The doubled class outranks the
+   toolbars' own button and select styles. */
+.oh-lang-accent.oh-lang-accent {
+  color: #4c3699;
+  border: 1px solid #7c66cc;
+  background: linear-gradient(180deg, #f6f3ff 0%, #ede7fe 49%, #e3daf9 50%, #ebe4fc 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  font-weight: 650;
+}
+.oh-lang-accent.oh-lang-accent:hover:not(:disabled) {
+  background: linear-gradient(180deg, #efe9ff 0%, #e3daf9 49%, #d6caf5 50%, #e0d6f8 100%);
+  border-color: #5e47b0;
+}
+.dark .oh-lang-accent.oh-lang-accent,
+.conversation-dark .oh-lang-accent.oh-lang-accent {
+  color: #ddd3fe;
+  border-color: #7d66d6;
+  background: linear-gradient(180deg, #30265a 0%, #271e4b 49%, #20183f 50%, #271e4a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.dark .oh-lang-accent.oh-lang-accent:hover:not(:disabled),
+.conversation-dark .oh-lang-accent.oh-lang-accent:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3a2e6b 0%, #2f2459 49%, #271d4c 50%, #2e2458 100%);
+  border-color: #9a86e6;
+}
+/* A select keeps a flat fill so the browser still draws its dropdown arrow */
+select.oh-lang-accent.oh-lang-accent {
+  background: #f1ecff;
+  box-shadow: none;
+}
+.dark select.oh-lang-accent.oh-lang-accent,
+.conversation-dark select.oh-lang-accent.oh-lang-accent {
+  background: #271e4b;
+}
+select.oh-lang-accent.oh-lang-accent:disabled {
+  opacity: 0.6;
 }
 
 /* Light mode: disabled buttons stay legible so people can see what will unlock */

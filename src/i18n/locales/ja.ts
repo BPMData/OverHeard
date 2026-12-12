@@ -185,6 +185,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': '授業の操作',
   'conversationToolbar.pauseLecture': '講義を一時停止',
   'conversationToolbar.startLecture': '講義を開始',
+  'conversationToolbar.resumeLecture': '講義を再開',
   'conversationToolbar.languages': '言語',
   'conversationToolbar.languagesLangnames': '言語: {langNames}',
   'conversationToolbar.createStudentRoom': '生徒用ルームを作成',

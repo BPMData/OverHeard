@@ -207,6 +207,7 @@ export const ENGLISH_UI = {
   'conversationToolbar.teachingControls': 'Teaching controls',
   'conversationToolbar.pauseLecture': 'Pause lecture',
   'conversationToolbar.startLecture': 'Start lecture',
+  'conversationToolbar.resumeLecture': 'Resume lecture',
   'conversationToolbar.languages': 'Languages',
   'conversationToolbar.languagesLangnames': 'Languages: {langNames}',
   'conversationToolbar.createStudentRoom': 'Create student room',

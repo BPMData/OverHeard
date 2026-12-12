@@ -192,6 +192,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': 'Кнопки урока',
   'conversationToolbar.pauseLecture': 'Пауза лекции',
   'conversationToolbar.startLecture': 'Начать лекцию',
+  'conversationToolbar.resumeLecture': 'Продолжить лекцию',
   'conversationToolbar.languages': 'Языки',
   'conversationToolbar.languagesLangnames': 'Языки: {langNames}',
   'conversationToolbar.createStudentRoom': 'Создать комнату для учеников',

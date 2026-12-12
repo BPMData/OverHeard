@@ -189,6 +189,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': 'Controles de enseñanza',
   'conversationToolbar.pauseLecture': 'Pausar la clase',
   'conversationToolbar.startLecture': 'Empezar la clase',
+  'conversationToolbar.resumeLecture': 'Reanudar la clase',
   'conversationToolbar.languages': 'Idiomas',
   'conversationToolbar.languagesLangnames': 'Idiomas: {langNames}',
   'conversationToolbar.createStudentRoom': 'Crear sala de estudiantes',

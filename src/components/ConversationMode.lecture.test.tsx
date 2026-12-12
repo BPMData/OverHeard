@@ -117,6 +117,53 @@ describe('making a room from Start lecture', () => {
     expect(speech.instances).toHaveLength(0);
   });
 
+  it('moves the gold glow along the click chain: room, then join code and Start, then Resume', async () => {
+    const glows = (name: string | RegExp) => screen.getByRole('button', { name }).classList.contains('oh-beckon');
+    renderLecture();
+    fireEvent.click(screen.getByRole('button', { name: 'Lecture' }));
+    // 1. No room: only the room button glows
+    expect(glows('Create student room')).toBe(true);
+    expect(glows('Start lecture')).toBe(false);
+    // The open form carries the glow on its Create button
+    fireEvent.click(screen.getByRole('button', { name: 'Create student room' }));
+    expect(glows('Create student room')).toBe(false);
+    expect(glows('Create')).toBe(true);
+    fireEvent.change(screen.getByLabelText('Room PIN'), { target: { value: '1234' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+    await waitFor(() => expect(screen.getByText('Room: bio-p2')).toBeTruthy());
+    // 2. Room made: Show join code and Start lecture glow together
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Create student room' })).toBeNull());
+    expect(glows('Show join code')).toBe(true);
+    expect(glows('Start lecture')).toBe(true);
+    // Each stops once clicked
+    fireEvent.click(screen.getByRole('button', { name: 'Show join code' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close join info' }));
+    expect(glows('Show join code')).toBe(false);
+    expect(glows('Start lecture')).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Start lecture' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Pause lecture' })).toBeTruthy());
+    // 3. Running: nothing glows
+    expect(document.querySelectorAll('.oh-beckon')).toHaveLength(0);
+    // 4. Paused: Resume lecture glows
+    fireEvent.click(screen.getByRole('button', { name: 'Pause lecture' }));
+    expect(glows('Resume lecture')).toBe(true);
+    expect(glows('Show join code')).toBe(false);
+  });
+
+  it('keeps the join code glowing until it is shown, even after a pause', async () => {
+    const glows = (name: string) => screen.getByRole('button', { name }).classList.contains('oh-beckon');
+    renderLecture();
+    fireEvent.click(screen.getByRole('button', { name: 'Lecture' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start lecture' }));
+    fireEvent.change(screen.getByLabelText('Room PIN'), { target: { value: '1234' } });
+    fireEvent.submit(screen.getByLabelText('Room PIN'));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Pause lecture' })).toBeTruthy());
+    expect(glows('Show join code')).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Pause lecture' }));
+    expect(glows('Show join code')).toBe(true);
+    expect(glows('Resume lecture')).toBe(true);
+  });
+
   it('on a phone, starts the lecture and closes the settings sheet once the room is made', async () => {
     localStorage.setItem('overheard.conversation', JSON.stringify({ mode: 'lecture' }));
     window.history.replaceState(null, '', '/?layout=phone');

@@ -188,6 +188,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': 'Ders kontrolleri',
   'conversationToolbar.pauseLecture': 'Dersi duraklat',
   'conversationToolbar.startLecture': 'Dersi başlat',
+  'conversationToolbar.resumeLecture': 'Derse devam et',
   'conversationToolbar.languages': 'Diller',
   'conversationToolbar.languagesLangnames': 'Diller: {langNames}',
   'conversationToolbar.createStudentRoom': 'Öğrenci odası oluştur',

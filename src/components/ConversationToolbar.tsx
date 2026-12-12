@@ -86,6 +86,7 @@ export function ConversationToolbar({
   fileInput,
   twoWayPlayback,
   lectureToolsId,
+  beckons,
 }: Props) {
   const langNames =
     targetLangs.length > 0
@@ -148,19 +149,23 @@ export function ConversationToolbar({
         <div className="lecture-teaching-controls" role="group" aria-label={ui('conversationToolbar.teachingControls')}>
           <button
             type="button"
-            className={`conversation-start ${lecture.speech.isListening ? 'is-listening' : ''}`}
+            className={`conversation-start${lecture.speech.isListening ? ' is-listening' : ''}${
+              beckons.start && lecture.speech.supported ? ' oh-beckon' : ''
+            }`}
             onClick={lecture.speech.isListening ? lecture.stop : startLecture}
             data-tour="start-lecture"
             disabled={!lecture.speech.supported}
           >
             {lecture.speech.isListening
               ? ui('conversationToolbar.pauseLecture')
-              : ui('conversationToolbar.startLecture')}
+              : beckons.paused
+                ? ui('conversationToolbar.resumeLecture')
+                : ui('conversationToolbar.startLecture')}
           </button>
           {onOpenLanguages && (
             <button
               type="button"
-              className="conversation-langs-btn oh-beckon"
+              className="conversation-langs-btn oh-lang-accent"
               onClick={onOpenLanguages}
               aria-label={ui('conversationToolbar.languagesLangnames', { langNames })}
             >
@@ -178,7 +183,7 @@ export function ConversationToolbar({
               aria-controls={roomControlsId}
               disabled={!online}
               title={online ? undefined : offlineTitle()}
-              className="conversation-room-btn oh-beckon"
+              className={`conversation-room-btn${beckons.createRoom ? ' oh-beckon' : ''}`}
               data-tour="create-room"
               onClick={toggleRoomSetup}
             >

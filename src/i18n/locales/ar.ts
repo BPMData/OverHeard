@@ -191,6 +191,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': 'أدوات التدريس',
   'conversationToolbar.pauseLecture': 'إيقاف المحاضرة مؤقتًا',
   'conversationToolbar.startLecture': 'ابدأ المحاضرة',
+  'conversationToolbar.resumeLecture': 'استئناف المحاضرة',
   'conversationToolbar.languages': 'اللغات',
   'conversationToolbar.languagesLangnames': 'اللغات: {langNames}',
   'conversationToolbar.createStudentRoom': 'إنشاء غرفة طلاب',

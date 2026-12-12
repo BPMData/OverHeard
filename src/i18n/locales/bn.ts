@@ -185,6 +185,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': 'পড়ানোর নিয়ন্ত্রণ',
   'conversationToolbar.pauseLecture': 'লেকচার থামান',
   'conversationToolbar.startLecture': 'লেকচার শুরু করুন',
+  'conversationToolbar.resumeLecture': 'লেকচার আবার শুরু করুন',
   'conversationToolbar.languages': 'ভাষা',
   'conversationToolbar.languagesLangnames': 'ভাষা: {langNames}',
   'conversationToolbar.createStudentRoom': 'ছাত্র রুম তৈরি করুন',

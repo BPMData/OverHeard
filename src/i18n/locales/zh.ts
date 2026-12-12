@@ -177,6 +177,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': '教学控件',
   'conversationToolbar.pauseLecture': '暂停讲课',
   'conversationToolbar.startLecture': '开始讲课',
+  'conversationToolbar.resumeLecture': '继续讲课',
   'conversationToolbar.languages': '语言',
   'conversationToolbar.languagesLangnames': '语言：{langNames}',
   'conversationToolbar.createStudentRoom': '创建学生房间',

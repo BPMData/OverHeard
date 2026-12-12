@@ -185,6 +185,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': 'کنترول‌های تدریس',
   'conversationToolbar.pauseLecture': 'توقف لکچر',
   'conversationToolbar.startLecture': 'شروع لکچر',
+  'conversationToolbar.resumeLecture': 'ادامهٔ لکچر',
   'conversationToolbar.languages': 'زبان‌ها',
   'conversationToolbar.languagesLangnames': 'زبان‌ها: {langNames}',
   'conversationToolbar.createStudentRoom': 'ساختن اتاق شاگردان',

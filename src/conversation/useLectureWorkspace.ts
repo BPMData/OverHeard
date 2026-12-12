@@ -9,6 +9,7 @@ import type { ConversationSettings } from '../components/conversationSettings';
 import type { Dispatch, SetStateAction } from 'react';
 import type { VoicePreferences } from '../tts/voices';
 import type { RoomAlias } from '../rooms/protocol';
+import { createRoomBeckon, lectureKey, startLectureBeckon } from '../rooms/beckons';
 
 type Shared = Pick<
   ConversationModeProps,
@@ -165,6 +166,41 @@ export function useLectureWorkspace({
       opened: importedLecture.opened,
     });
   }, [importedLecture, lecture.replace]);
+  // The gold glow's click chain (src/rooms/beckons.ts): remember, per room, that Start lecture was
+  // clicked and that the lecture has listened, so the glow moves on and Resume lecture can show.
+  const roomKey = lectureKey(activeRoomCode);
+  const [startClickedFor, setStartClickedFor] = useState<string | null>(null);
+  const [listenedFor, setListenedFor] = useState<string | null>(null);
+  useEffect(() => {
+    if (lecture.speech.isListening) setListenedFor(roomKey);
+  }, [lecture.speech.isListening, roomKey]);
+  // Clearing the lecture starts the chain again: Start lecture, not Resume
+  const hadTranscript = useRef(false);
+  const hasTranscript = lecture.entries.length > 0;
+  useEffect(() => {
+    if (hadTranscript.current && !hasTranscript && !lecture.speech.isListening) {
+      setListenedFor(null);
+      setStartClickedFor(null);
+    }
+    hadTranscript.current = hasTranscript;
+  }, [hasTranscript, lecture.speech.isListening]);
+  const startBeckon = startLectureBeckon({
+    online,
+    roomCode: activeRoomCode,
+    listening: lecture.speech.isListening,
+    startClickedFor,
+    listenedFor,
+  });
+  const beckons = {
+    start: startBeckon.glow,
+    paused: startBeckon.paused,
+    createRoom: createRoomBeckon({
+      online,
+      roomCode: activeRoomCode,
+      listening: lecture.speech.isListening,
+      formOpen: shareSetupOpen,
+    }),
+  };
   /** Returns 'needs-room' when it opened the room setup instead of starting */
   const startLecture = (): 'started' | 'needs-room' => {
     // Simple controls normally start from a room, but rooms need the server, so offline
@@ -173,6 +209,7 @@ export function useLectureWorkspace({
       showRoomForm(true);
       return 'needs-room';
     }
+    setStartClickedFor(roomKey);
     lecture.start();
     return 'started';
   };
@@ -209,5 +246,6 @@ export function useLectureWorkspace({
     startLecture,
     stopLectureWorkspace,
     online,
+    beckons,
   };
 }
