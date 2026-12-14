@@ -189,6 +189,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': 'Vidhibiti vya kufundisha',
   'conversationToolbar.pauseLecture': 'Sitisha mhadhara',
   'conversationToolbar.startLecture': 'Anza mhadhara',
+  'conversationToolbar.resumeLecture': 'Endelea na mhadhara',
   'conversationToolbar.languages': 'Lugha',
   'conversationToolbar.languagesLangnames': 'Lugha: {langNames}',
   'conversationToolbar.createStudentRoom': 'Unda chumba cha wanafunzi',

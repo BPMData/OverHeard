@@ -187,6 +187,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': 'Điều khiển giảng dạy',
   'conversationToolbar.pauseLecture': 'Tạm dừng bài giảng',
   'conversationToolbar.startLecture': 'Bắt đầu bài giảng',
+  'conversationToolbar.resumeLecture': 'Tiếp tục bài giảng',
   'conversationToolbar.languages': 'Ngôn ngữ',
   'conversationToolbar.languagesLangnames': 'Ngôn ngữ: {langNames}',
   'conversationToolbar.createStudentRoom': 'Tạo phòng học sinh',

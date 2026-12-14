@@ -59,27 +59,25 @@ export function TwoWaySettings({
             value={settings[side].name}
             onChange={(e) => setSettings((s) => ({ ...s, [side]: { ...s[side], name: e.target.value } }))}
           />
-          {/* A select can't hold the glow's ::after layer, so a wrapper carries it */}
-          <span className="oh-beckon oh-beckon-wrap">
-            <select
-              aria-label={ui('twoWayView.sideSideLanguage', { side: side.toUpperCase() })}
-              value={settings[side].lang}
-              disabled={speech.isListening}
-              onChange={(e) =>
-                setSettings((s) => ({
-                  ...s,
-                  [side]: { ...s[side], lang: e.target.value as ConversationLanguage },
-                }))
-              }
-            >
-              <option value="en">{ui('twoWayView.english')}</option>
-              {SUPPORTED_LANGUAGES.map((l) => (
-                <option key={l.code} value={l.code}>
-                  {languageName(l.code, { label: true })}
-                </option>
-              ))}
-            </select>
-          </span>
+          <select
+            className="oh-lang-accent"
+            aria-label={ui('twoWayView.sideSideLanguage', { side: side.toUpperCase() })}
+            value={settings[side].lang}
+            disabled={speech.isListening}
+            onChange={(e) =>
+              setSettings((s) => ({
+                ...s,
+                [side]: { ...s[side], lang: e.target.value as ConversationLanguage },
+              }))
+            }
+          >
+            <option value="en">{ui('twoWayView.english')}</option>
+            {SUPPORTED_LANGUAGES.map((l) => (
+              <option key={l.code} value={l.code}>
+                {languageName(l.code, { label: true })}
+              </option>
+            ))}
+          </select>
           {(!sameLanguage || settings.readAloud) && (
             <VoiceSelect
               lang={settings[side].lang}
@@ -149,7 +147,7 @@ export function TwoWaySettings({
       )}
       {!sameLanguage && translatorPicker}
       <button
-        className={`conversation-start ${speech.isListening ? 'is-listening' : ''}`}
+        className={`conversation-start${speech.isListening ? ' is-listening' : speech.supported ? ' oh-beckon' : ''}`}
         onClick={speech.isListening ? speech.stop : start}
         disabled={!speech.supported}
       >
@@ -496,7 +494,12 @@ export function TwoWayView({
                 {ui('twoWayView.pause')}
               </button>
             ) : (
-              <button type="button" className="conversation-start" disabled={!speech.supported} onClick={onStart}>
+              <button
+                type="button"
+                className={`conversation-start${speech.supported ? ' oh-beckon' : ''}`}
+                disabled={!speech.supported}
+                onClick={onStart}
+              >
                 {ui('twoWayView.start')}
               </button>
             ))}

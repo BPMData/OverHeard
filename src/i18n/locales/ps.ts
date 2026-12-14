@@ -187,6 +187,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': 'د تدریس کنټرولونه',
   'conversationToolbar.pauseLecture': 'لکچر ودروئ',
   'conversationToolbar.startLecture': 'لکچر پیل کړئ',
+  'conversationToolbar.resumeLecture': 'لکچر بیا پیل کړئ',
   'conversationToolbar.languages': 'ژبې',
   'conversationToolbar.languagesLangnames': 'ژبې: {langNames}',
   'conversationToolbar.createStudentRoom': 'د زده کوونکو کوټه جوړه کړئ',

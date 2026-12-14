@@ -165,9 +165,9 @@ export function AppHeader({
                   : ui('appHeader.languagesNone')
               }
               title={ui('appHeader.chooseWhichLanguagesTheCaptions')}
-              className="oh-btn oh-beckon inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] text-xs font-semibold border border-[#CBD5E1] dark:border-[#2B3952] bg-[#F8FAFC] dark:bg-[#162033] text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#EDF2F7] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
+              className="oh-btn oh-lang-accent inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] text-xs font-semibold border transition-colors whitespace-nowrap"
             >
-              <Globe className="w-3.5 h-3.5 text-[#5843A5] dark:text-[#A78BFA]" />
+              <Globe className="w-3.5 h-3.5" />
               <span className="hidden 2xl:inline">{ui('appHeader.languages')}</span>
               <span className="px-1.5 py-px rounded-[2px] bg-[#EAEFF6] dark:bg-[#0B111C] text-[10.5px] font-bold uppercase tracking-wide text-[#475569] dark:text-[#A5B4CB]">
                 {selectedLangs.length > 0 ? selectedLangs.join(' · ') : ui('appHeader.enOnly')}

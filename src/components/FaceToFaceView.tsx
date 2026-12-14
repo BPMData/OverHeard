@@ -252,7 +252,7 @@ export function FaceToFaceView({
           ) : (
             <button
               type="button"
-              className="conversation-start"
+              className={`conversation-start${speech.supported ? ' oh-beckon' : ''}`}
               disabled={!speech.supported}
               onClick={() => onStart(speech.turn)}
             >

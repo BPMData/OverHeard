@@ -191,6 +191,7 @@ const strings: UiStrings = {
   'conversationToolbar.teachingControls': 'Kontaroolada waxbaridda',
   'conversationToolbar.pauseLecture': 'Hakad gali muxaadarada',
   'conversationToolbar.startLecture': 'Bilow muxaadarada',
+  'conversationToolbar.resumeLecture': 'Sii wad muxaadarada',
   'conversationToolbar.languages': 'Luqadaha',
   'conversationToolbar.languagesLangnames': 'Luqadaha: {langNames}',
   'conversationToolbar.createStudentRoom': 'Samee qol arday',
