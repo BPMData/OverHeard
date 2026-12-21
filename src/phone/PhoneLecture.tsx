@@ -106,9 +106,9 @@ export function PhoneLecture({
           onSwap={swap}
         />
         {!activeRoomCode && onCreateRoom && (
-          <button type="button" className="oh-room-chip" onClick={onCreateRoom}>
+          <button type="button" className="oh-room-chip is-create" onClick={onCreateRoom}>
             <Radio size={16} aria-hidden="true" />
-            {ui('phoneLecture.createRoom')}
+            <span className="oh-room-chip-label">{ui('phoneLecture.createRoom')}</span>
           </button>
         )}
         {activeRoomCode && (

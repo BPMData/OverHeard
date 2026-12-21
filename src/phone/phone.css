@@ -787,6 +787,24 @@
   font-size: 14px;
   font-weight: 700;
 }
+/* On a small phone in a long language, Create room gives way (ellipsis) so both language pills
+   keep their place in the row; the room code chip never shrinks */
+.oh-phone .oh-room-chip.is-create {
+  flex-shrink: 1;
+  min-width: 0;
+}
+.oh-phone .oh-room-chip.is-create svg {
+  flex-shrink: 0;
+}
+.oh-phone .oh-room-chip-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.oh-phone .oh-phone-lecture .oh-pills {
+  min-width: min-content;
+}
 
 /* A phone on its side: the button moves to the right edge so captions keep the height */
 @media (max-height: 499px) {
