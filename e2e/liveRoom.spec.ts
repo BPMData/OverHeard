@@ -10,7 +10,7 @@ test('a student receives a teacher’s lecture and the room ending over SSE', as
     await route.fulfill({ json: { translation: `Teacher ${lang}: ${text}`, provider: 'gtx', ms: 1 } });
   });
   await teacher.goto('/?langs=es');
-  await teacher.getByRole('combobox').selectOption('gtx');
+  await teacher.getByRole('combobox').first().selectOption('gtx');
   await teacher.getByRole('button', { name: 'Lecture/Conversation' }).click();
   await teacher.getByRole('button', { name: 'Lecture', exact: true }).click();
   await teacher.getByRole('button', { name: 'Create student room' }).click();

@@ -11,7 +11,8 @@ import {
 } from '../onDevice';
 import type { MtPreference } from '../app/settings';
 import { isOffline, speechLocality, wantsLocalSpeech } from '../offline';
-import type { LanguageCode } from '../types';
+import type { ConversationLanguage, LanguageCode } from '../types';
+import { speechLocale } from '../conversation/locales';
 import { createRecognition, detachRecognition, recognitionConstructor } from './recognition';
 import { chosenMicNeedsOpening, ensureChosenMic, releaseChosenMic, startRecognition } from './micSource';
 import { cleanTranscript } from './transcript';
@@ -29,6 +30,8 @@ interface CaptionSpeechOptions {
   mtPreferenceRef: RefObject<MtPreference>;
   selectedLangsRef: RefObject<LanguageCode[]>;
   reportPack: (key: string, fraction: number | null) => void;
+  /** The language the speaker talks in (English unless set); read at every (re)start of the mic */
+  spokenLangRef?: RefObject<ConversationLanguage>;
 }
 
 export function useCaptionSpeech({
@@ -41,6 +44,7 @@ export function useCaptionSpeech({
   mtPreferenceRef,
   selectedLangsRef,
   reportPack,
+  spokenLangRef,
 }: CaptionSpeechOptions) {
   const [isListening, setIsListening] = useState<boolean>(false);
   const [speechStatusNotice, setSpeechStatusNotice] = useState<string | null>(null);
@@ -74,7 +78,7 @@ export function useCaptionSpeech({
     }
 
     if (!recognitionRef.current) {
-      const recognition = createRecognition(SpeechRecognitionCtor, 'en-US');
+      const recognition = createRecognition(SpeechRecognitionCtor, localeOf(spokenLangRef));
       let newWords = createFinalDeduper();
 
       recognition.onstart = () => {
@@ -143,6 +147,8 @@ export function useCaptionSpeech({
             if (userStoppedRef.current) return;
             const startNow = () => {
               if (userStoppedRef.current) return;
+              // The speaker's language may have changed since the last session
+              recognition.lang = localeOf(spokenLangRef);
               try {
                 startRecognition(recognition, recognitionRef);
               } catch {
@@ -160,7 +166,7 @@ export function useCaptionSpeech({
               setSpeechStatusNotice(null);
               return startNow();
             }
-            void prepareOnDeviceSpeech('en-US').then((local) => {
+            void prepareOnDeviceSpeech(localeOf(spokenLangRef)).then((local) => {
               recognition.processLocally = local;
               setSpeechIsLocal(local);
               setSpeechStatusNotice(local ? null : ui('useCaptionSpeech.offlineNoOnDeviceSpeech'));
@@ -189,6 +195,7 @@ export function useCaptionSpeech({
     const begin = (local: boolean) => {
       if (userStoppedRef.current) return; // Stop was pressed while the speech pack downloaded
       recognition.processLocally = local;
+      recognition.lang = localeOf(spokenLangRef);
       setSpeechIsLocal(local);
       try {
         startRecognition(recognition, recognitionRef);
@@ -210,9 +217,9 @@ export function useCaptionSpeech({
     if (wantsLocalSpeech(speechLocality(mtPreferenceRef.current))) {
       // 'On this device', or Auto while offline. Both downloads need a click, and this runs
       // inside the Start click.
-      prepareOnDeviceTranslators(selectedLangsRef.current, reportPack);
+      prepareOnDeviceTranslatorsFor(selectedLangsRef.current, spokenOf(spokenLangRef), reportPack);
       setIsListening(true);
-      void prepareOnDeviceSpeech('en-US', () => reportPack('speech', -1)).then((local) => {
+      void prepareOnDeviceSpeech(localeOf(spokenLangRef), () => reportPack('speech', -1)).then((local) => {
         reportPack('speech', null);
         setSpeechStatusNotice(
           local
@@ -230,11 +237,11 @@ export function useCaptionSpeech({
       // service while online; its pack is fetched too so it can take over when offline.
       if (mtPreferenceRef.current === 'auto') {
         if (isOnDeviceTranslationSupported()) {
-          prepareOnDeviceTranslators(selectedLangsRef.current, reportPack);
+          prepareOnDeviceTranslatorsFor(selectedLangsRef.current, spokenOf(spokenLangRef), reportPack);
         }
         prepareOfflineSpeechIfTranslatorsReady(
-          isOnDeviceTranslationSupported() ? selectedLangsRef.current.map((code) => ({ code, source: 'en' })) : [],
-          [{ key: 'speech', locale: 'en-US' }],
+          isOnDeviceTranslationSupported() ? translationPairs(selectedLangsRef.current, spokenOf(spokenLangRef)) : [],
+          [{ key: 'speech', locale: localeOf(spokenLangRef) }],
           reportPack
         );
       }
@@ -249,6 +256,7 @@ export function useCaptionSpeech({
     setHasSpeechApi,
     onInterim,
     onPermissionChange,
+    spokenLangRef,
   ]);
 
   const stopListening = useCallback(() => {
@@ -293,5 +301,53 @@ export function useCaptionSpeech({
     };
   }, []);
 
-  return { isListening, speechIsLocal, speechStatusNotice, startListening, stopListening, toggleListening };
+  /**
+   * The speaker's language changed: a listening mic ends its session, and the keep-alive starts the
+   * next one in the new language (words half heard in the old one are dropped).
+   */
+  const restartForNewLanguage = useCallback(() => {
+    if (userStoppedRef.current || !recognitionRef.current) return;
+    onInterim('');
+    clearLiveTranslation();
+    // A switch on purpose, not a failed session: the next one starts at once
+    sessionStartedAtRef.current = 0;
+    try {
+      recognitionRef.current.abort();
+    } catch {
+      // Already ended: the next start uses the new language anyway
+    }
+  }, [onInterim, clearLiveTranslation]);
+
+  return {
+    isListening,
+    speechIsLocal,
+    speechStatusNotice,
+    startListening,
+    stopListening,
+    toggleListening,
+    restartForNewLanguage,
+  };
+}
+
+const spokenOf = (ref?: RefObject<ConversationLanguage>): ConversationLanguage => ref?.current ?? 'en';
+const localeOf = (ref?: RefObject<ConversationLanguage>): string => speechLocale(spokenOf(ref));
+
+/** The translation pairs captions need: into English first when the speaker talks another language */
+function translationPairs(langs: readonly LanguageCode[], spoken: ConversationLanguage) {
+  return [
+    ...(spoken === 'en' ? [] : [{ code: 'en', source: spoken }]),
+    ...langs.filter((code) => code !== spoken).map((code) => ({ code, source: 'en' })),
+  ];
+}
+
+function prepareOnDeviceTranslatorsFor(
+  langs: readonly LanguageCode[],
+  spoken: ConversationLanguage,
+  progress: (key: string, fraction: number | null) => void
+) {
+  if (spoken !== 'en') prepareOnDeviceTranslators(['en'], spoken, progress);
+  prepareOnDeviceTranslators(
+    langs.filter((code) => code !== spoken),
+    progress
+  );
 }

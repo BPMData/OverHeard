@@ -1088,14 +1088,19 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'Meni, bouton ak èd. Soutit yo kenbe lang ou te chwazi pou yo.',
   'uiLanguagePicker.drafted':
     'Se yon machin ki fè tradiksyon sa a, kidonk kèk mo ka pa egzat. Ou ka retounen nan angle isit la nenpòt ki lè.',
-  'conversationToolbar.speaker': 'Moun k ap pale',
-  'conversationToolbar.speakerLanguage': 'Lang moun k ap pale a',
-  'conversationToolbar.speakerLanguageTip':
-    'Lang y ap pale a. Nenpòt lang ki pa angle tradui an angle anvan, epi nan lang soutit ou yo.',
+  'speakerLanguage.speaker': 'Moun k ap pale',
+  'speakerLanguage.speakerLanguage': 'Lang moun k ap pale a',
   'lectureTranscript.listeningContinuouslyInLanguage': 'Ap koute san rete an {language}…',
   'languagePills.speakerTalksNameChangeLanguage': 'Lang y ap pale: {name}. Chanje lang',
   'languagePills.swapLanguages': 'Chanje plas lang yo',
   'languagePills.languageBeingSpoken': 'Lang y ap pale a',
+  'speakerLanguage.whatIsThis': 'Kisa Moun k ap pale a vle di?',
+  'speakerLanguage.tipEnglish':
+    'Lang moun ki devan mikwo a pale. Kite l an angle si moun nan pale angle. Chwazi yon lòt lang, epi OverHeard ap koute nan lang sa a, tradui chak liy an angle, epi nan lang soutit ou yo.',
+  'speakerLanguage.tipOther':
+    'OverHeard ap koute an {language}. Chak liy tradui an angle, epi nan lòt lang soutit ou yo. Kolòn {language} a montre pwòp pawòl moun k ap pale a.',
+  'columnsView.translatedFromLanguage': 'Tradui soti nan {language}',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'Ap koute… pale natirèlman an {language}.',
 };
 
 export default strings;

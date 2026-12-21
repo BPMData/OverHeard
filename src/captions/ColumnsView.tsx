@@ -23,7 +23,12 @@ interface ColumnsViewProps {
   currentSegment: CaptionSegment | null;
   previousSegment: CaptionSegment | null;
   liveTranslations: Partial<Record<string, string>>;
+  /** The words still being said, in the speaker's language */
   interimTranscript: string;
+  /** Their English, when the speaker talks another language (defaults to `interimTranscript`) */
+  liveEnglish?: string;
+  /** The language the speaker talks in, when it isn't English */
+  spokenLang?: LanguageCode | null;
   columnPlayback: ReturnType<typeof useColumnPlayback>['columnPlayback'];
   speakColumnTranslation: (code: LanguageCode, text: string) => void;
   stopColumnPlayback: () => void;
@@ -42,14 +47,23 @@ export function ColumnsView({
   previousSegment,
   liveTranslations,
   interimTranscript,
+  liveEnglish = interimTranscript,
+  spokenLang = null,
   columnPlayback,
   speakColumnTranslation,
   stopColumnPlayback,
   onEditSegment,
   onEditingChange,
 }: ColumnsViewProps) {
+  // A line heard in another language can be corrected once its English is back
   const saveFor = (segment: CaptionSegment) =>
-    onEditSegment ? (text: string) => onEditSegment(segment.id, text) : undefined;
+    onEditSegment && segment.english ? (text: string) => onEditSegment(segment.id, text) : undefined;
+  const speaking = interimTranscript.trim().length > 0;
+  // The newest line heard in another language, or the language being spoken now
+  const heardLang = spokenLang ?? currentSegment?.heard?.lang ?? null;
+  const pendingEnglish = (
+    <span className="animate-pulse text-[#64748B] dark:text-[#94A3B8]">{ui('columnsView.translating')}</span>
+  );
   const previousFontSize = Math.max(16, Math.round(fontSize * 0.68));
   // No translation languages: English alone fills the screen
   const gridColsClass =
@@ -75,7 +89,9 @@ export function ColumnsView({
                 {ui('columnsView.english')}
               </span>
               <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
-                {ui('columnsView.enUsTeacher')}
+                {heardLang
+                  ? ui('columnsView.translatedFromLanguage', { language: languageName(heardLang, { label: true }) })
+                  : ui('columnsView.enUsTeacher')}
               </span>
             </div>
             {currentSegment && (
@@ -106,7 +122,7 @@ export function ColumnsView({
                       onSave={saveFor(previousSegment)}
                       onEditingChange={onEditingChange}
                     >
-                      {previousSegment.english}
+                      {previousSegment.english || pendingEnglish}
                     </EditableCaption>
                   </p>
                 ) : (
@@ -127,19 +143,23 @@ export function ColumnsView({
                     onEditingChange={onEditingChange}
                   >
                     <CaptionText color={englishCaptionColor(currentSegment.edited)} isDark={isDark}>
-                      {currentSegment.english}
+                      {currentSegment.english || pendingEnglish}
                     </CaptionText>
                   </EditableCaption>
                 </div>
               ) : (
-                !interimTranscript && (
+                !speaking && (
                   <div className="space-y-2">
                     <p
                       style={{ fontSize: `${Math.max(22, Math.round(fontSize * 0.78))}px` }}
                       className="font-semibold text-[#64748B] dark:text-[#94A3B8]"
                     >
                       {isListening
-                        ? ui('columnsView.listeningSpeakNaturallyInEnglish')
+                        ? spokenLang
+                          ? ui('columnsView.listeningSpeakNaturallyInLanguage', {
+                              language: languageName(spokenLang, { label: true }),
+                            })
+                          : ui('columnsView.listeningSpeakNaturallyInEnglish')
                         : ui('columnsView.pressStartListeningOrSpacebar')}
                     </p>
                     <p className="text-xs sm:text-sm text-[#64748B] dark:text-[#94A3B8]">
@@ -150,15 +170,19 @@ export function ColumnsView({
               )}
 
               {/* Live Interim Speech (dimmed) */}
-              {interimTranscript.trim().length > 0 && (
+              {speaking && (
                 <div className="pt-2">
                   <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#5843A5] dark:text-[#C4B5FD] mb-1">
                     {ui('columnsView.speakingLive')}
                   </span>
                   <p style={{ fontSize: `${fontSize}px` }} className="font-semibold italic opacity-70 caption-text-ltr">
-                    <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
-                      {interimTranscript}
-                    </CaptionText>
+                    {liveEnglish.trim() ? (
+                      <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
+                        {liveEnglish}
+                      </CaptionText>
+                    ) : (
+                      pendingEnglish
+                    )}
                   </p>
                 </div>
               )}
@@ -309,7 +333,7 @@ export function ColumnsView({
                   )}
 
                   {/* Live translation of in-progress speech (dimmed, mirrors English interim) */}
-                  {interimTranscript.trim().length > 0 && liveTranslations[code] && (
+                  {speaking && liveTranslations[code] && (
                     <p
                       style={{ fontSize: `${fontSize}px` }}
                       className={`pt-4 font-semibold italic opacity-70 ${

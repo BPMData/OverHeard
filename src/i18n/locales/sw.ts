@@ -1114,14 +1114,19 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'Menyu, vitufe na msaada. Manukuu hubaki na lugha ulizoyachagulia.',
   'uiLanguagePicker.drafted':
     'Tafsiri hii imeandaliwa na mashine, kwa hivyo baadhi ya maneno huenda yasiwe sahihi. Unaweza kurudi kwenye Kiingereza hapa wakati wowote.',
-  'conversationToolbar.speaker': 'Mzungumzaji',
-  'conversationToolbar.speakerLanguage': 'Lugha ya mzungumzaji',
-  'conversationToolbar.speakerLanguageTip':
-    'Lugha inayozungumzwa. Lugha yoyote isiyo Kiingereza hutafsiriwa kwanza kwa Kiingereza, kisha kwa lugha zako za manukuu.',
+  'speakerLanguage.speaker': 'Mzungumzaji',
+  'speakerLanguage.speakerLanguage': 'Lugha ya mzungumzaji',
   'lectureTranscript.listeningContinuouslyInLanguage': 'Inasikiliza mfululizo kwa {language}…',
   'languagePills.speakerTalksNameChangeLanguage': 'Lugha inayozungumzwa: {name}. Badilisha lugha',
   'languagePills.swapLanguages': 'Badilisha lugha',
   'languagePills.languageBeingSpoken': 'Lugha inayozungumzwa',
+  'speakerLanguage.whatIsThis': 'Mzungumzaji maana yake nini?',
+  'speakerLanguage.tipEnglish':
+    'Lugha ya mtu anayeongea kwenye maikrofoni. Acha Kiingereza kama anaongea Kiingereza. Chagua lugha nyingine, na OverHeard itasikiliza kwa lugha hiyo, itatafsiri kila mstari kwa Kiingereza, kisha kwa lugha zako za manukuu.',
+  'speakerLanguage.tipOther':
+    'OverHeard inasikiliza kwa {language}. Kila mstari unatafsiriwa kwa Kiingereza, kisha kwa lugha zako nyingine za manukuu. Safu ya {language} inaonyesha maneno ya mzungumzaji mwenyewe.',
+  'columnsView.translatedFromLanguage': 'Imetafsiriwa kutoka {language}',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'Inasikiliza… ongea kwa kawaida kwa {language}.',
 };
 
 export default strings;

@@ -1155,14 +1155,19 @@ const strings: UiStrings = {
   'micPicker.step2': 'Ouvrez un nouvel onglet, collez-la dans la barre d’adresse et appuyez sur Entrée.',
   'micPicker.step3': 'Dans le menu en haut, choisissez votre micro (par exemple votre récepteur sans fil).',
   'micPicker.step4': 'Revenez à cet onglet et rechargez la page.',
-  'conversationToolbar.speaker': 'Orateur',
-  'conversationToolbar.speakerLanguage': "Langue de l'orateur",
-  'conversationToolbar.speakerLanguageTip':
-    "La langue parlée. Si ce n'est pas l'anglais, elle est d'abord traduite en anglais, puis dans vos langues de sous-titres.",
+  'speakerLanguage.speaker': 'Orateur',
+  'speakerLanguage.speakerLanguage': "Langue de l'orateur",
   'lectureTranscript.listeningContinuouslyInLanguage': 'Écoute continue en {language}…',
   'languagePills.speakerTalksNameChangeLanguage': 'Langue parlée : {name}. Changer de langue',
   'languagePills.swapLanguages': 'Inverser les langues',
   'languagePills.languageBeingSpoken': 'Langue parlée',
+  'speakerLanguage.whatIsThis': 'Que veut dire Orateur ?',
+  'speakerLanguage.tipEnglish':
+    'La langue de la personne au micro. Laissez anglais pour un orateur anglophone. Choisissez une autre langue et OverHeard écoute dans cette langue, traduit chaque ligne en anglais, puis dans vos langues de sous-titres.',
+  'speakerLanguage.tipOther':
+    "OverHeard écoute en {language}. Chaque ligne est traduite en anglais, puis dans vos autres langues de sous-titres. La colonne {language} montre les mots de l'orateur.",
+  'columnsView.translatedFromLanguage': 'Traduit de : {language}',
+  'columnsView.listeningSpeakNaturallyInLanguage': "À l'écoute… parlez naturellement en {language}.",
 };
 
 export default strings;

@@ -1091,14 +1091,19 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'مینو، بٹن اور مدد۔ کیپشن آپ کی چنی ہوئی زبانیں ہی رکھتے ہیں۔',
   'uiLanguagePicker.drafted':
     'یہ ترجمہ مشین سے تیار کیا گیا ہے، اس لیے کچھ الفاظ درست نہ ہوں۔ آپ یہاں کسی بھی وقت انگریزی پر واپس جا سکتے ہیں۔',
-  'conversationToolbar.speaker': 'بولنے والا',
-  'conversationToolbar.speakerLanguage': 'بولنے والے کی زبان',
-  'conversationToolbar.speakerLanguageTip':
-    'جو زبان بولی جا رہی ہے۔ انگریزی کے سوا کوئی بھی زبان پہلے انگریزی میں، پھر آپ کی کیپشن زبانوں میں ترجمہ ہوتی ہے۔',
+  'speakerLanguage.speaker': 'بولنے والا',
+  'speakerLanguage.speakerLanguage': 'بولنے والے کی زبان',
   'lectureTranscript.listeningContinuouslyInLanguage': '{language} میں مسلسل سن رہے ہیں…',
   'languagePills.speakerTalksNameChangeLanguage': 'بولی گئی زبان: {name}۔ زبان بدلیں',
   'languagePills.swapLanguages': 'زبانیں آپس میں بدلیں',
   'languagePills.languageBeingSpoken': 'جو زبان بولی جا رہی ہے',
+  'speakerLanguage.whatIsThis': 'بولنے والا کا کیا مطلب ہے؟',
+  'speakerLanguage.tipEnglish':
+    'مائیکروفون پر بولنے والے شخص کی زبان۔ انگریزی بولنے والے کے لیے انگریزی رہنے دیں۔ کوئی اور زبان چنیں تو OverHeard اسی زبان میں سنے گا، ہر سطر کا پہلے انگریزی میں، پھر آپ کی کیپشن زبانوں میں ترجمہ کرے گا۔',
+  'speakerLanguage.tipOther':
+    'OverHeard {language} میں سن رہا ہے۔ ہر سطر کا پہلے انگریزی میں، پھر آپ کی دوسری کیپشن زبانوں میں ترجمہ ہوتا ہے۔ {language} کالم میں بولنے والے کے اپنے الفاظ دکھتے ہیں۔',
+  'columnsView.translatedFromLanguage': '{language} سے ترجمہ',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'سن رہے ہیں… {language} میں قدرتی انداز میں بولیں۔',
 };
 
 export default strings;

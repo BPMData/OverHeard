@@ -17,6 +17,7 @@ import { ConversationMode } from './components/ConversationMode';
 import { updateConversationSettings, useConversationSettings } from './components/useConversationSettings';
 import { LectureControlsSetting } from './components/LectureControlsSetting';
 import { LanguageModal } from './components/LanguageModal';
+import { languagesWithSpoken } from './components/SpeakerLanguagePicker';
 import { VoiceSettingsModal } from './components/VoiceSettingsModal';
 import { useServerConfig } from './translation/useServerConfig';
 import { useTranslator } from './translation/useTranslator';
@@ -58,7 +59,10 @@ export default function App() {
   useUiLanguage();
   const phone = usePhoneLayout();
   // Only the mode is read here; the defaults that depend on a language are not
-  const [{ mode: conversationMode }] = useConversationSettings();
+  const [{ mode: conversationMode, spokenLang }] = useConversationSettings();
+  // The language the speaker talks in, shared by Columns and Lecture (docs/SOURCE-LANGUAGE.md)
+  const spokenLangRef = useRef(spokenLang);
+  spokenLangRef.current = spokenLang;
   const {
     selectedLangs,
     setSelectedLangs,
@@ -141,6 +145,8 @@ export default function App() {
     setInterimTranscript,
     clearLiveTranslation,
     liveTranslations,
+    liveEnglish,
+    heardLang,
     confirmClear,
     setConfirmClear,
     handleClearConfirm,
@@ -155,22 +161,55 @@ export default function App() {
     selectedLangsRef,
     stopColumnPlayback,
     fetchMT,
+    spokenLang,
   });
 
-  const { isListening, speechIsLocal, speechStatusNotice, startListening, stopListening, toggleListening } =
-    useCaptionSpeech({
-      onFinal: handleFinalizedPhrase,
-      onInterim: setInterimTranscript,
-      clearLiveTranslation,
-      onPermissionChange: setMicPermissionDenied,
-      setMicInsecure,
-      setHasSpeechApi,
-      mtPreferenceRef,
-      selectedLangsRef,
-      reportPack,
-    });
+  const {
+    isListening,
+    speechIsLocal,
+    speechStatusNotice,
+    startListening,
+    stopListening,
+    toggleListening,
+    restartForNewLanguage,
+  } = useCaptionSpeech({
+    onFinal: handleFinalizedPhrase,
+    onInterim: setInterimTranscript,
+    clearLiveTranslation,
+    onPermissionChange: setMicPermissionDenied,
+    setMicInsecure,
+    setHasSpeechApi,
+    mtPreferenceRef,
+    selectedLangsRef,
+    reportPack,
+    spokenLangRef,
+  });
+  // A new speaker language while listening: the mic picks up in that language
+  const lastSpokenLang = useRef(spokenLang);
+  useEffect(() => {
+    if (lastSpokenLang.current === spokenLang) return;
+    lastSpokenLang.current = spokenLang;
+    restartForNewLanguage();
+  }, [spokenLang, restartForNewLanguage]);
+  /** Columns: the speaker's language; another one joins the caption languages so its column shows the words as said */
+  const setSpokenLang = useCallback(
+    (lang: ConversationLanguage) => {
+      updateConversationSettings(
+        (current) => (current.spokenLang === lang ? current : { ...current, spokenLang: lang }),
+        languagesOrLast[0]
+      );
+      const next = languagesWithSpoken(selectedLangsRef.current, lang);
+      if (next !== selectedLangsRef.current) setSelectedLangs(next);
+    },
+    [selectedLangsRef, setSelectedLangs, languagesOrLast]
+  );
 
   useCaptionHotkey(displayMode, toggleListening);
+  // Test bar samples are English sentences, whatever language the speaker talks
+  const addSample = useCallback(
+    (text: string) => handleFinalizedPhrase(text, { typed: true }),
+    [handleFinalizedPhrase]
+  );
 
   // Switching to Lecture after talking in Columns view offers to bring those lines over
   const [conversationSettings] = useConversationSettings(languagesOrLast[0]);
@@ -370,7 +409,10 @@ export default function App() {
           setTarget={setSubtitleLang}
           segments={segments}
           interimTranscript={interimTranscript}
+          liveEnglish={liveEnglish}
           liveTranslations={liveTranslations}
+          spokenLang={spokenLang}
+          onSpokenLang={setSpokenLang}
           fontSize={fontSize}
           onAdjustFont={handleAdjustFont}
           isDark={isDark}
@@ -399,7 +441,7 @@ export default function App() {
               manualInput={manualInput}
               setManualInput={setManualInput}
               handleManualSubmit={handleManualSubmit}
-              handleFinalizedPhrase={handleFinalizedPhrase}
+              handleFinalizedPhrase={addSample}
               handleBurstTest={handleBurstTest}
             />
           }
@@ -432,7 +474,14 @@ export default function App() {
             sizing={{ fontSize, handleAdjustFont }}
             modes={{ displayMode, setDisplayMode, enterConversation }}
             clear={{ confirmClear, segments, interimTranscript, setConfirmClear, handleClearConfirm }}
-            testInput={{ manualInput, setManualInput, handleManualSubmit, handleFinalizedPhrase, handleBurstTest }}
+            testInput={{
+              manualInput,
+              setManualInput,
+              handleManualSubmit,
+              handleFinalizedPhrase: addSample,
+              handleBurstTest,
+            }}
+            speaker={{ value: spokenLang, onChange: setSpokenLang }}
           />
           <ColumnsView
             selectedLangs={selectedLangs}
@@ -444,6 +493,8 @@ export default function App() {
             previousSegment={previousSegment}
             liveTranslations={liveTranslations}
             interimTranscript={interimTranscript}
+            liveEnglish={liveEnglish}
+            spokenLang={heardLang}
             columnPlayback={columnPlayback}
             speakColumnTranslation={speakColumnTranslation}
             stopColumnPlayback={stopColumnPlayback}
@@ -575,9 +626,9 @@ export default function App() {
         layout={pipLayout}
         onToggleLayout={() => setPipLayout((prev) => (prev === 'columns' ? 'stacked' : 'columns'))}
         currentSegment={currentSegment}
-        interimTranscript={interimTranscript}
+        interimTranscript={liveEnglish}
         liveTranslations={liveTranslations}
-        onEditEnglish={currentSegment ? (text) => editSegment(currentSegment.id, text) : undefined}
+        onEditEnglish={currentSegment?.english ? (text) => editSegment(currentSegment.id, text) : undefined}
         onEditingChange={handleCaptionEditing}
       />
     </div>

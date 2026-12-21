@@ -111,9 +111,11 @@ describe('a line heard in another language', () => {
 
 describe('settings and offline checks', () => {
   it('saves the speaker language, English by default', () => {
-    expect(parseConversationSettings(null).lectureSpoken).toBe('en');
-    expect(parseConversationSettings(JSON.stringify({ lectureSpoken: 'pt' })).lectureSpoken).toBe('pt');
-    expect(parseConversationSettings(JSON.stringify({ lectureSpoken: 'xx' })).lectureSpoken).toBe('en');
+    expect(parseConversationSettings(null).spokenLang).toBe('en');
+    expect(parseConversationSettings(JSON.stringify({ spokenLang: 'pt' })).spokenLang).toBe('pt');
+    expect(parseConversationSettings(JSON.stringify({ spokenLang: 'xx' })).spokenLang).toBe('en');
+    // Its name before Columns had it too
+    expect(parseConversationSettings(JSON.stringify({ lectureSpoken: 'es' })).spokenLang).toBe('es');
   });
 
   it('checks the pair into English, and no pair for the spoken language itself', () => {

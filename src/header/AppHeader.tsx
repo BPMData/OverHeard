@@ -1,5 +1,6 @@
 import { type ComponentProps, type ReactNode, type Dispatch, type SetStateAction } from 'react';
-import type { DisplayMode, CaptionSegment, LanguageCode } from '../types';
+import type { DisplayMode, CaptionSegment, ConversationLanguage, LanguageCode } from '../types';
+import { SpeakerLanguagePicker } from '../components/SpeakerLanguagePicker';
 import {
   FlaskConical,
   Globe,
@@ -51,6 +52,8 @@ interface AppHeaderProps {
   modes: ComponentProps<typeof DisplayModeSwitch>;
   clear: ComponentProps<typeof ClearTranscriptButton> & { segments: CaptionSegment[]; interimTranscript: string };
   testInput: ComponentProps<typeof TestInputBar>;
+  /** The language the speaker talks in */
+  speaker: { value: ConversationLanguage; onChange: (lang: ConversationLanguage) => void };
 }
 
 export function AppHeader({
@@ -79,6 +82,7 @@ export function AppHeader({
   modes,
   clear,
   testInput,
+  speaker,
 }: AppHeaderProps) {
   return (
     <header className="oh-chrome-bar border-b border-[#CBD5E1] dark:border-[#243044] bg-white dark:bg-[#111827] px-4 lg:px-6 py-3">
@@ -174,6 +178,13 @@ export function AppHeader({
               </span>
             </button>
             {translatorPicker}
+            <SpeakerLanguagePicker
+              value={speaker.value}
+              onChange={speaker.onChange}
+              className="text-xs font-semibold text-[#334155] dark:text-[#CBD5E1]"
+              textClassName="hidden 2xl:inline"
+              selectClassName="oh-btn px-2 py-2 rounded-[2px] text-xs font-semibold border border-[#CBD5E1] dark:border-[#2B3952] bg-[#F8FAFC] dark:bg-[#162033] text-[#0F172A] dark:text-[#F8FAFC]"
+            />
             <button
               type="button"
               onClick={() => setIsVoiceSettingsOpen(true)}

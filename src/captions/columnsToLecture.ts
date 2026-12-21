@@ -33,6 +33,8 @@ export function segmentsToLectureEntries(
       const translated = seg.translations[code]?.trim();
       if (translated && translated !== UNAVAILABLE) translations[code] = translated;
     }
+    // Words said in another language come along as said
+    if (seg.heard) translations[seg.heard.lang] = seg.heard.text;
     entries.push({
       id: `cols-${now}-${seg.id}`,
       timestamp: captionTimeToEpochMs(seg.timestamp, now),
@@ -40,6 +42,7 @@ export function segmentsToLectureEntries(
       translations,
       failedLangs: {},
       ...(seg.edited ? { edited: true } : {}),
+      ...(seg.heard ? { heard: seg.heard } : {}),
     });
   }
   return entries;

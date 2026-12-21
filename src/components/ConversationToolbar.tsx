@@ -1,4 +1,5 @@
-import { LANGUAGE_MAP, SUPPORTED_LANGUAGES } from '../constants';
+import { LANGUAGE_MAP } from '../constants';
+import { SpeakerLanguagePicker } from './SpeakerLanguagePicker';
 import { offlineTitle } from '../app/useOnline';
 import { TwoWayReadAloud, TwoWaySettings } from './TwoWayView';
 import { OpenJsonFromDriveButton, SaveJsonToDriveControl } from './DriveLectureActions';
@@ -165,21 +166,7 @@ export function ConversationToolbar({
                 ? ui('conversationToolbar.resumeLecture')
                 : ui('conversationToolbar.startLecture')}
           </button>
-          <label className="lecture-spoken" title={ui('conversationToolbar.speakerLanguageTip')}>
-            <span className="oh-wide-xl">{ui('conversationToolbar.speaker')}</span>
-            <select
-              aria-label={ui('conversationToolbar.speakerLanguage')}
-              value={settings.lectureSpoken}
-              onChange={(event) => setSpokenLang(event.target.value as ConversationLanguage)}
-            >
-              <option value="en">{ui('lectureView.english')}</option>
-              {SUPPORTED_LANGUAGES.map((lang) => (
-                <option key={lang.code} value={lang.code}>
-                  {languageName(lang.code, { label: true })}
-                </option>
-              ))}
-            </select>
-          </label>
+          <SpeakerLanguagePicker className="lecture-spoken" value={settings.spokenLang} onChange={setSpokenLang} />
           {onOpenLanguages && (
             <button
               type="button"

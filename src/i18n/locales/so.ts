@@ -1121,14 +1121,19 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'Liisaska, badhamada iyo caawimada. Qoraal hoosaadku wuxuu hayaa luqadihii aad u dooratay.',
   'uiLanguagePicker.drafted':
     'Turjumaaddan waxaa sameeyay mashiin, markaa ereyada qaarkood way khaldami karaan. Halkan wakhti kasta ayaad dib ugu laaban kartaa Ingiriisi.',
-  'conversationToolbar.speaker': 'Hadlaha',
-  'conversationToolbar.speakerLanguage': 'Luuqadda hadlaha',
-  'conversationToolbar.speakerLanguageTip':
-    'Luuqadda la hadlayo. Luuqad kasta oo aan Ingiriis ahayn waxaa marka hore loo turjumaa Ingiriis, kadibna luuqadahaaga qoraalka.',
+  'speakerLanguage.speaker': 'Hadlaha',
+  'speakerLanguage.speakerLanguage': 'Luuqadda hadlaha',
   'lectureTranscript.listeningContinuouslyInLanguage': 'Si joogto ah ayaa loo dhegaysanayaa {language}…',
   'languagePills.speakerTalksNameChangeLanguage': 'Luuqadda la hadlayo: {name}. Beddel luuqadda',
   'languagePills.swapLanguages': 'Isku beddel luuqadaha',
   'languagePills.languageBeingSpoken': 'Luuqadda la hadlayo',
+  'speakerLanguage.whatIsThis': 'Maxay ka dhigan tahay Hadlaha?',
+  'speakerLanguage.tipEnglish':
+    'Luuqadda qofka makarafoonka ku hadlaya. Ka tag Ingiriis haddii uu Ingiriis ku hadlo. Dooro luuqad kale, OverHeard wuxuu ku dhegaysan doonaa luuqaddaas, sadar kasta wuxuu u turjumi doonaa Ingiriis, kadibna luuqadahaaga qoraalka.',
+  'speakerLanguage.tipOther':
+    'OverHeard wuxuu ku dhegaysanayaa {language}. Sadar kasta waxaa loo turjumaa Ingiriis, kadibna luuqadaha kale ee qoraalka. Tiirka {language} wuxuu muujinayaa erayada hadlaha.',
+  'columnsView.translatedFromLanguage': 'Laga turjumay {language}',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'Waa la dhegaysanayaa… si dabiici ah ugu hadal {language}.',
 };
 
 export default strings;

@@ -1113,14 +1113,19 @@ const strings: UiStrings = {
   'micPicker.step2': 'Mở thẻ mới, dán vào thanh địa chỉ rồi nhấn Enter.',
   'micPicker.step3': 'Trong menu ở trên cùng, chọn micrô của bạn (ví dụ bộ thu không dây).',
   'micPicker.step4': 'Quay lại thẻ này và tải lại trang.',
-  'conversationToolbar.speaker': 'Người nói',
-  'conversationToolbar.speakerLanguage': 'Ngôn ngữ của người nói',
-  'conversationToolbar.speakerLanguageTip':
-    'Ngôn ngữ đang được nói. Mọi ngôn ngữ khác tiếng Anh sẽ được dịch sang tiếng Anh trước, rồi sang các ngôn ngữ phụ đề của bạn.',
+  'speakerLanguage.speaker': 'Người nói',
+  'speakerLanguage.speakerLanguage': 'Ngôn ngữ của người nói',
   'lectureTranscript.listeningContinuouslyInLanguage': 'Đang nghe liên tục bằng {language}…',
   'languagePills.speakerTalksNameChangeLanguage': 'Ngôn ngữ nói: {name}. Đổi ngôn ngữ',
   'languagePills.swapLanguages': 'Đổi chỗ hai ngôn ngữ',
   'languagePills.languageBeingSpoken': 'Ngôn ngữ đang được nói',
+  'speakerLanguage.whatIsThis': 'Người nói nghĩa là gì?',
+  'speakerLanguage.tipEnglish':
+    'Ngôn ngữ của người nói vào micrô. Để tiếng Anh nếu người đó nói tiếng Anh. Chọn ngôn ngữ khác thì OverHeard nghe bằng ngôn ngữ đó, dịch từng dòng sang tiếng Anh, rồi sang các ngôn ngữ phụ đề của bạn.',
+  'speakerLanguage.tipOther':
+    'OverHeard đang nghe bằng {language}. Mỗi dòng được dịch sang tiếng Anh, rồi sang các ngôn ngữ phụ đề khác. Cột {language} hiện lời của chính người nói.',
+  'columnsView.translatedFromLanguage': 'Dịch từ {language}',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'Đang nghe… hãy nói tự nhiên bằng {language}.',
 };
 
 export default strings;

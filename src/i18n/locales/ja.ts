@@ -1109,14 +1109,19 @@ const strings: UiStrings = {
   'micPicker.step2': '新しいタブを開き、アドレスバーに貼り付けて Enter を押します。',
   'micPicker.step3': '上部のメニューでマイク（ワイヤレス受信機など）を選びます。',
   'micPicker.step4': 'このタブに戻ってページを再読み込みします。',
-  'conversationToolbar.speaker': '話者',
-  'conversationToolbar.speakerLanguage': '話者の言語',
-  'conversationToolbar.speakerLanguageTip':
-    '話されている言語です。英語以外は、まず英語に翻訳され、それから字幕の言語に翻訳されます。',
+  'speakerLanguage.speaker': '話者',
+  'speakerLanguage.speakerLanguage': '話者の言語',
   'lectureTranscript.listeningContinuouslyInLanguage': '{language}で聞き取り中…',
   'languagePills.speakerTalksNameChangeLanguage': '話されている言語：{name}。言語を変更',
   'languagePills.swapLanguages': '言語を入れ替える',
   'languagePills.languageBeingSpoken': '話されている言語',
+  'speakerLanguage.whatIsThis': '「話者」とは？',
+  'speakerLanguage.tipEnglish':
+    'マイクの前で話す人の言語です。英語を話すなら英語のままにします。別の言語を選ぶと、OverHeard はその言語で聞き取り、各行をまず英語に、次に字幕の言語に翻訳します。',
+  'speakerLanguage.tipOther':
+    'OverHeard は{language}で聞き取っています。各行はまず英語に、次にほかの字幕の言語に翻訳されます。{language}の列には話者自身の言葉が表示されます。',
+  'columnsView.translatedFromLanguage': '{language}から翻訳',
+  'columnsView.listeningSpeakNaturallyInLanguage': '聞き取り中… {language}で自然に話してください。',
 };
 
 export default strings;
