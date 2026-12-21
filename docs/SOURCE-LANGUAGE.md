@@ -69,9 +69,11 @@ Each line says for itself what it was.
 - **Desktop:** a "Speaker" dropdown beside Start lecture (`ConversationToolbar.tsx`). Picking a
   language other than English also adds it to the caption languages (first; past the limit of 3 the
   last one drops off), so its column shows the words as said next to their English.
-- **Phone:** the pills at the top ("English → Português") now have a swap button in the middle,
-  and the first pill opens a "Language being spoken" list. After a swap the pills read
-  "Português → English": English is read big with the words as said under each line.
+- **Phone:** tapping either pill at the top ("English → Português") opens its language list, and
+  the first row of both lists is "Swap languages". The first pill's list ("Language being spoken")
+  picks the speaker's language directly. After a swap the pills read "Português → English": English
+  is read big with the words as said under each line. (The top row itself has no room for a swap
+  button on a 360px phone beside Create room; the layout check caught that.)
 - The English column's subtitle reads "Translated from Portuguese" instead of "en-US · Teacher", on
   the teacher page and on student pages (student pages go by the newest heard line).
 - The footer says "Listening continuously in Portuguese…".

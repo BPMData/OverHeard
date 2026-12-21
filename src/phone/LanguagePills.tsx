@@ -19,7 +19,10 @@ interface LanguagePillsProps<L extends ConversationLanguage> {
    */
   spoken?: ConversationLanguage;
   onSpoken?: (lang: ConversationLanguage) => void;
-  /** Lecture: the arrow swaps the two languages, e.g. English → Português becomes Português → English */
+  /**
+   * Lecture: swaps the two languages, e.g. English → Português becomes Português → English. Offered
+   * as the first row of both language lists.
+   */
   onSwap?: () => void;
 }
 
@@ -53,10 +56,28 @@ export function LanguagePills<L extends ConversationLanguage>({
     const index = Math.max(0, recent.indexOf(target));
     onChange(recent[(index + by + recent.length) % recent.length]);
   };
+  // The top row has no room to spare on a small phone, so the swap is the first row of both lists
+  const swapRow = (close: () => void) =>
+    onSwap &&
+    target !== spoken && (
+      <button
+        type="button"
+        className="oh-swap-row"
+        onClick={() => {
+          close();
+          onSwap();
+        }}
+      >
+        <ArrowLeftRight size={20} aria-hidden="true" />
+        <span>
+          {ui('languagePills.swapLanguages')}: {pillName(target)} → {pillName(spoken)}
+        </span>
+      </button>
+    );
   return (
     <>
       <div
-        className={`oh-pills${onSwap ? ' has-swap' : ''}`}
+        className="oh-pills"
         data-tour="phone-languages"
         role="group"
         aria-label={ui('languagePills.languages')}
@@ -86,19 +107,7 @@ export function LanguagePills<L extends ConversationLanguage>({
         ) : (
           <span className="oh-pill is-source">{source}</span>
         )}
-        {onSwap ? (
-          <button
-            type="button"
-            className="oh-pill-swap"
-            aria-label={ui('languagePills.swapLanguages')}
-            title={ui('languagePills.swapLanguages')}
-            onClick={onSwap}
-          >
-            <ArrowLeftRight size={18} aria-hidden="true" />
-          </button>
-        ) : (
-          <ArrowRight size={18} aria-hidden="true" className="oh-pill-arrow" />
-        )}
+        <ArrowRight size={18} aria-hidden="true" className="oh-pill-arrow" />
         <button
           type="button"
           className="oh-pill is-target"
@@ -107,8 +116,7 @@ export function LanguagePills<L extends ConversationLanguage>({
         >
           {pillName(target)}
         </button>
-        {/* Lecture's swap button takes their room; a swipe still moves between the languages */}
-        {recent.length > 1 && !onSwap && (
+        {recent.length > 1 && (
           <span className="oh-pill-dots" aria-hidden="true">
             {recent.map((code) => (
               <i key={code} className={code === target ? 'is-on' : ''} />
@@ -117,6 +125,7 @@ export function LanguagePills<L extends ConversationLanguage>({
         )}
       </div>
       <PhoneSheet open={picking} onClose={() => setPicking(false)} title={ui('languagePills.translateInto')}>
+        {swapRow(() => setPicking(false))}
         <LanguageList
           value={target}
           // English is a target only when the speaker talks another language
@@ -135,6 +144,7 @@ export function LanguagePills<L extends ConversationLanguage>({
           onClose={() => setPickingSpoken(false)}
           title={ui('languagePills.languageBeingSpoken')}
         >
+          {swapRow(() => setPickingSpoken(false))}
           <LanguageList
             value={spoken}
             includeEnglish

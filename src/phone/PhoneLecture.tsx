@@ -73,15 +73,12 @@ export function PhoneLecture({
     if (code !== 'en') setShown('en');
     else if (target === 'en') setShown(heard ?? targetLangs[0] ?? 'es');
   };
-  /** English → Português becomes Português → English, and back */
+  /** The two pills trade places: English → Português becomes Português → English, and back */
   const swap = () => {
-    if (heard) {
-      onSpokenLang('en');
-      setShown(heard);
-    } else if (target !== 'en') {
-      onSpokenLang(target);
-      setShown('en');
-    }
+    if (target === spokenLang) return;
+    const reader = spokenLang;
+    onSpokenLang(target);
+    setShown(reader);
   };
   const { faded, wake } = useIdleFade(listening && !controlsOpen);
   const toggle = listening ? lecture.stop : startLecture;

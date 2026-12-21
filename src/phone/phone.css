@@ -404,30 +404,31 @@
   color: var(--oh-phone-muted);
   border-style: dashed;
 }
+/* Lecture: the speaker's language is a button the same size as the label it replaces */
 .oh-phone button.oh-pill.is-source {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 650;
 }
-/* Lecture: the arrow between the pills swaps the speaker's language and the reader's. The pills
-   sit closer and narrower so the row still fits a 360px phone beside Create room. */
-.oh-phone .oh-pills.has-swap {
-  gap: 0;
-}
-.oh-phone .oh-pills.has-swap .oh-pill {
-  padding: 0 10px;
-}
-.oh-phone .oh-pill-swap {
-  flex-shrink: 0;
-  display: inline-flex;
+/* Lecture: the first row of both language lists swaps the speaker's language and the reader's */
+.oh-phone .oh-swap-row {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 44px;
-  padding: 0;
-  border: 0;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--oh-phone-accent);
   background: transparent;
-  color: var(--oh-phone-fg);
+  color: inherit;
+  font-size: 17px;
+  font-weight: 650;
+  text-align: start;
+}
+.oh-phone .oh-swap-row > span {
+  min-width: 0;
 }
 .oh-phone button.oh-pill.is-target {
   min-width: 0;
