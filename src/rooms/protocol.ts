@@ -229,34 +229,54 @@ export function parseEntries(value: unknown, source: 'live' | 'file' = 'live'): 
     throw new Error(`A room can contain up to ${MAX_ROOM_ENTRIES} lines.`);
   }
   const ids = new Set<string>();
-  return value.map((raw) => {
-    const item = record(raw);
-    const id = boundedText(item.id, 100);
-    const english = boundedText(item.english, 500).trim();
-    if (
-      !id ||
-      ids.has(id) ||
-      !english ||
-      typeof item.timestamp !== 'number' ||
-      !Number.isFinite(item.timestamp) ||
-      Math.abs(item.timestamp) > 8.64e15
-    )
-      throw new Error('Invalid lecture entry.');
-    ids.add(id);
-    const failed = record(item.failedLangs ?? {});
-    const failedLangs: LectureEntry['failedLangs'] = {};
-    for (const code of ROOM_LANGUAGES) if (failed[code] === true) failedLangs[code] = true;
-    return {
-      id,
-      english,
-      timestamp: item.timestamp,
-      translations: parseTranslations(item.translations ?? {}),
-      failedLangs,
-      ...(item.edited === true ? { edited: true } : {}),
-      ...parseLineHints(item),
-      ...parseAside(item),
-    };
-  });
+  return value
+    .map((raw) => {
+      const item = record(raw);
+      const id = boundedText(item.id, 100);
+      const english = boundedText(item.english, 500).trim();
+      if (
+        !id ||
+        ids.has(id) ||
+        !english ||
+        typeof item.timestamp !== 'number' ||
+        !Number.isFinite(item.timestamp) ||
+        Math.abs(item.timestamp) > 8.64e15
+      )
+        throw new Error('Invalid lecture entry.');
+      ids.add(id);
+      const failed = record(item.failedLangs ?? {});
+      const failedLangs: LectureEntry['failedLangs'] = {};
+      for (const code of ROOM_LANGUAGES) if (failed[code] === true) failedLangs[code] = true;
+      return {
+        id,
+        english,
+        timestamp: item.timestamp,
+        translations: parseTranslations(item.translations ?? {}),
+        failedLangs,
+        ...(item.edited === true ? { edited: true } : {}),
+        ...parseLineHints(item),
+        ...parseAside(item),
+        ...parseHeard(item),
+      };
+    })
+    .map((entry) =>
+      entry.heard ? { ...entry, translations: { ...entry.translations, [entry.heard.lang]: entry.heard.text } } : entry
+    );
+}
+
+/**
+ * The words as said, for a line spoken in another language than English (its `english` is then a
+ * translation). Missing or malformed: left out, so older files and rooms still open.
+ */
+export function parseHeard(value: unknown): Pick<LectureEntry, 'heard'> {
+  if (!value || typeof value !== 'object') return {};
+  const heard = (value as Record<string, unknown>).heard;
+  if (!heard || typeof heard !== 'object') return {};
+  const { lang, text } = heard as Record<string, unknown>;
+  if (typeof lang !== 'string' || !(ROOM_LANGUAGES as readonly string[]).includes(lang)) return {};
+  if (typeof text !== 'string') return {};
+  const words = text.trim().slice(0, 500);
+  return words ? { heard: { lang: lang as LanguageCode, text: words } } : {};
 }
 
 /** The name of the aside a line belongs to (folded away on screen), if any */

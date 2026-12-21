@@ -22,6 +22,12 @@ export interface ConversationSettings extends Participants {
    * finished lines and pauses the microphone. Student devices always read live.
    */
   lectureLiveReadAloud: boolean;
+  /**
+   * Lecture: the language the speaker talks in. English (the default) is captioned as said;
+   * any other language is heard in that language and translated into English first, and every
+   * other caption language is translated from that English (docs/SOURCE-LANGUAGE.md).
+   */
+  lectureSpoken: ConversationLanguage;
 }
 const validLanguage = (value: unknown): value is ConversationLanguage =>
   value === 'en' || SUPPORTED_LANGUAGES.some((l) => l.code === value);
@@ -53,6 +59,7 @@ export function parseConversationSettings(
     placement: 'speaker',
     layout: 'side-by-side',
     lectureLiveReadAloud: false,
+    lectureSpoken: 'en',
   };
   try {
     const saved = JSON.parse(raw || 'null');
@@ -70,6 +77,7 @@ export function parseConversationSettings(
     defaults.placement = saved.placement === 'reader' ? 'reader' : 'speaker';
     defaults.layout = saved.layout === 'face-to-face' ? 'face-to-face' : 'side-by-side';
     defaults.lectureLiveReadAloud = saved.lectureLiveReadAloud === true;
+    if (validLanguage(saved.lectureSpoken)) defaults.lectureSpoken = saved.lectureSpoken;
   } catch {
     /* Ignore unreadable saved settings. */
   }

@@ -1082,6 +1082,14 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'মেনু, বোতাম ও সাহায্য। ক্যাপশন আপনার বাছাই করা ভাষাই রাখে।',
   'uiLanguagePicker.drafted':
     'এই অনুবাদ যন্ত্রে তৈরি, তাই কিছু শব্দ ঠিক না-ও হতে পারে। আপনি এখানে যেকোনো সময় ইংরেজিতে ফিরে যেতে পারেন।',
+  'conversationToolbar.speaker': 'বক্তা',
+  'conversationToolbar.speakerLanguage': 'বক্তার ভাষা',
+  'conversationToolbar.speakerLanguageTip':
+    'যে ভাষায় কথা বলা হচ্ছে। ইংরেজি ছাড়া যেকোনো ভাষা আগে ইংরেজিতে, তারপর আপনার ক্যাপশনের ভাষাগুলোতে অনুবাদ হয়।',
+  'lectureTranscript.listeningContinuouslyInLanguage': '{language} ভাষায় একটানা শুনছে…',
+  'languagePills.speakerTalksNameChangeLanguage': 'বলা ভাষা: {name}. ভাষা বদলান',
+  'languagePills.swapLanguages': 'ভাষা দুটি অদলবদল করুন',
+  'languagePills.languageBeingSpoken': 'যে ভাষায় কথা বলা হচ্ছে',
 };
 
 export default strings;

@@ -404,6 +404,24 @@
   color: var(--oh-phone-muted);
   border-style: dashed;
 }
+.oh-phone button.oh-pill.is-source {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Lecture: the arrow between the pills swaps the speaker's language and the reader's */
+.oh-phone .oh-pill-swap {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid var(--oh-phone-line);
+  background: transparent;
+  color: var(--oh-phone-fg);
+}
 .oh-phone button.oh-pill.is-target {
   min-width: 0;
   overflow: hidden;

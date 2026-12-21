@@ -1107,6 +1107,14 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'Menu, tombol, dan bantuan. Subtitel tetap memakai bahasa yang Anda pilih untuknya.',
   'uiLanguagePicker.drafted':
     'Terjemahan ini dibuat oleh mesin, jadi beberapa kata mungkin kurang tepat. Anda dapat beralih kembali ke bahasa Inggris di sini kapan saja.',
+  'conversationToolbar.speaker': 'Pembicara',
+  'conversationToolbar.speakerLanguage': 'Bahasa pembicara',
+  'conversationToolbar.speakerLanguageTip':
+    'Bahasa yang diucapkan. Bahasa selain Inggris diterjemahkan dulu ke bahasa Inggris, lalu ke bahasa teks Anda.',
+  'lectureTranscript.listeningContinuouslyInLanguage': 'Mendengarkan terus dalam {language}…',
+  'languagePills.speakerTalksNameChangeLanguage': 'Bahasa yang diucapkan: {name}. Ganti bahasa',
+  'languagePills.swapLanguages': 'Tukar bahasa',
+  'languagePills.languageBeingSpoken': 'Bahasa yang diucapkan',
 };
 
 export default strings;

@@ -1091,6 +1091,14 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'مینو، بٹن اور مدد۔ کیپشن آپ کی چنی ہوئی زبانیں ہی رکھتے ہیں۔',
   'uiLanguagePicker.drafted':
     'یہ ترجمہ مشین سے تیار کیا گیا ہے، اس لیے کچھ الفاظ درست نہ ہوں۔ آپ یہاں کسی بھی وقت انگریزی پر واپس جا سکتے ہیں۔',
+  'conversationToolbar.speaker': 'بولنے والا',
+  'conversationToolbar.speakerLanguage': 'بولنے والے کی زبان',
+  'conversationToolbar.speakerLanguageTip':
+    'جو زبان بولی جا رہی ہے۔ انگریزی کے سوا کوئی بھی زبان پہلے انگریزی میں، پھر آپ کی کیپشن زبانوں میں ترجمہ ہوتی ہے۔',
+  'lectureTranscript.listeningContinuouslyInLanguage': '{language} میں مسلسل سن رہے ہیں…',
+  'languagePills.speakerTalksNameChangeLanguage': 'بولی گئی زبان: {name}۔ زبان بدلیں',
+  'languagePills.swapLanguages': 'زبانیں آپس میں بدلیں',
+  'languagePills.languageBeingSpoken': 'جو زبان بولی جا رہی ہے',
 };
 
 export default strings;

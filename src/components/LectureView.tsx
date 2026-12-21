@@ -116,7 +116,7 @@ export function LectureTools({
             type="button"
             className="oh-menu-item"
             onClick={lecture.clear}
-            disabled={lecture.entries.length === 0 && !lecture.speech.interim}
+            disabled={lecture.entries.length === 0 && !lecture.heardLive}
           >
             {ui('lectureView.clearLecture')}
           </button>
@@ -371,8 +371,9 @@ export function LectureView({
         isDark={isDark}
         isListening={lecture.speech.isListening}
         speechLocal={lecture.speech.speechLocal}
-        interim={lecture.speech.interim}
+        interim={lecture.liveEnglish}
         liveTranslations={lecture.liveTranslations}
+        spokenLang={lecture.heardLang}
         onAddLine={lecture.addLine}
         onEditLine={lecture.editLine}
         onDeleteLine={lecture.deleteLine}

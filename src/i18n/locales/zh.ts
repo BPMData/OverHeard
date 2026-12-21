@@ -1055,6 +1055,13 @@ const strings: UiStrings = {
   'micPicker.step2': '打开新标签页，粘贴到地址栏并按 Enter。',
   'micPicker.step3': '在顶部的菜单中选择你的麦克风（例如无线接收器）。',
   'micPicker.step4': '回到此标签页并重新加载页面。',
+  'conversationToolbar.speaker': '说话人',
+  'conversationToolbar.speakerLanguage': '说话人的语言',
+  'conversationToolbar.speakerLanguageTip': '所说的语言。英语以外的语言会先翻译成英语，再翻译成你的字幕语言。',
+  'lectureTranscript.listeningContinuouslyInLanguage': '正在持续收听{language}…',
+  'languagePills.speakerTalksNameChangeLanguage': '所说语言：{name}。更改语言',
+  'languagePills.swapLanguages': '交换语言',
+  'languagePills.languageBeingSpoken': '所说的语言',
 };
 
 export default strings;

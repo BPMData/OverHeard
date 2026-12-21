@@ -1121,6 +1121,14 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'Liisaska, badhamada iyo caawimada. Qoraal hoosaadku wuxuu hayaa luqadihii aad u dooratay.',
   'uiLanguagePicker.drafted':
     'Turjumaaddan waxaa sameeyay mashiin, markaa ereyada qaarkood way khaldami karaan. Halkan wakhti kasta ayaad dib ugu laaban kartaa Ingiriisi.',
+  'conversationToolbar.speaker': 'Hadlaha',
+  'conversationToolbar.speakerLanguage': 'Luuqadda hadlaha',
+  'conversationToolbar.speakerLanguageTip':
+    'Luuqadda la hadlayo. Luuqad kasta oo aan Ingiriis ahayn waxaa marka hore loo turjumaa Ingiriis, kadibna luuqadahaaga qoraalka.',
+  'lectureTranscript.listeningContinuouslyInLanguage': 'Si joogto ah ayaa loo dhegaysanayaa {language}…',
+  'languagePills.speakerTalksNameChangeLanguage': 'Luuqadda la hadlayo: {name}. Beddel luuqadda',
+  'languagePills.swapLanguages': 'Isku beddel luuqadaha',
+  'languagePills.languageBeingSpoken': 'Luuqadda la hadlayo',
 };
 
 export default strings;

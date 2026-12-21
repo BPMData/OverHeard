@@ -176,6 +176,7 @@ export const ENGLISH_TEXT = {
   transcript: 'Lecture transcript',
   english: 'English',
   englishSource: 'en-US · Teacher',
+  englishTranslatedFrom: 'Translated from {language}',
   noCaptionsYet: 'Waiting for your teacher. Captions will appear here as the lecture begins.',
   speakingLive: 'Speaking live…',
   translating: 'Translating…',

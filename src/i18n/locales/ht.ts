@@ -1088,6 +1088,14 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'Meni, bouton ak èd. Soutit yo kenbe lang ou te chwazi pou yo.',
   'uiLanguagePicker.drafted':
     'Se yon machin ki fè tradiksyon sa a, kidonk kèk mo ka pa egzat. Ou ka retounen nan angle isit la nenpòt ki lè.',
+  'conversationToolbar.speaker': 'Moun k ap pale',
+  'conversationToolbar.speakerLanguage': 'Lang moun k ap pale a',
+  'conversationToolbar.speakerLanguageTip':
+    'Lang y ap pale a. Nenpòt lang ki pa angle tradui an angle anvan, epi nan lang soutit ou yo.',
+  'lectureTranscript.listeningContinuouslyInLanguage': 'Ap koute san rete an {language}…',
+  'languagePills.speakerTalksNameChangeLanguage': 'Lang y ap pale: {name}. Chanje lang',
+  'languagePills.swapLanguages': 'Chanje plas lang yo',
+  'languagePills.languageBeingSpoken': 'Lang y ap pale a',
 };
 
 export default strings;

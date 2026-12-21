@@ -1243,4 +1243,12 @@ export const ENGLISH_UI = {
   'micPicker.step2': 'Open a new tab, paste it into the address bar and press Enter.',
   'micPicker.step3': 'In the menu at the top, choose your mic (for example your wireless receiver).',
   'micPicker.step4': 'Come back to this tab and reload the page.',
+  'conversationToolbar.speaker': 'Speaker',
+  'conversationToolbar.speakerLanguage': "Speaker's language",
+  'conversationToolbar.speakerLanguageTip':
+    'The language being spoken. Anything but English is translated into English first, then into your caption languages.',
+  'lectureTranscript.listeningContinuouslyInLanguage': 'Listening continuously in {language}…',
+  'languagePills.speakerTalksNameChangeLanguage': 'Spoken language: {name}. Change language',
+  'languagePills.swapLanguages': 'Swap languages',
+  'languagePills.languageBeingSpoken': 'Language being spoken',
 };

@@ -1113,6 +1113,14 @@ const strings: UiStrings = {
   'micPicker.step2': 'Mở thẻ mới, dán vào thanh địa chỉ rồi nhấn Enter.',
   'micPicker.step3': 'Trong menu ở trên cùng, chọn micrô của bạn (ví dụ bộ thu không dây).',
   'micPicker.step4': 'Quay lại thẻ này và tải lại trang.',
+  'conversationToolbar.speaker': 'Người nói',
+  'conversationToolbar.speakerLanguage': 'Ngôn ngữ của người nói',
+  'conversationToolbar.speakerLanguageTip':
+    'Ngôn ngữ đang được nói. Mọi ngôn ngữ khác tiếng Anh sẽ được dịch sang tiếng Anh trước, rồi sang các ngôn ngữ phụ đề của bạn.',
+  'lectureTranscript.listeningContinuouslyInLanguage': 'Đang nghe liên tục bằng {language}…',
+  'languagePills.speakerTalksNameChangeLanguage': 'Ngôn ngữ nói: {name}. Đổi ngôn ngữ',
+  'languagePills.swapLanguages': 'Đổi chỗ hai ngôn ngữ',
+  'languagePills.languageBeingSpoken': 'Ngôn ngữ đang được nói',
 };
 
 export default strings;

@@ -33,7 +33,21 @@ import {
 } from '../summary/cleanupLog';
 import { useLectureSpeech } from './useLectureSpeech';
 import { useLiveTranslations } from '../useLiveTranslations';
+import { speechLocale } from './locales';
 import { ui } from '../i18n/ui';
+
+/** How long a line heard in another language waits for its English before it is added as heard */
+export const HEARD_ENGLISH_TIMEOUT_MS = 8000;
+
+/** A line heard in another language, waiting for its English so lines stay in the order said */
+interface HeardWaiting {
+  text: string;
+  lang: LanguageCode;
+  at: number;
+  hints?: LineHints;
+  english: string | null;
+  done: boolean;
+}
 
 export interface UseLectureModeOptions {
   active: boolean;
@@ -48,6 +62,12 @@ export interface UseLectureModeOptions {
   onStartAttempt?: () => void;
   onPermissionDenied: (reason?: MicBlock) => void;
   onPackProgress?: PackProgress;
+  /**
+   * The language the speaker talks in (English by default). Any other language is heard in that
+   * language and each finished line is translated into English before it is added; the other
+   * caption languages then translate from that English (docs/SOURCE-LANGUAGE.md).
+   */
+  spokenLang?: ConversationLanguage;
 }
 
 export function useLectureMode({
@@ -58,7 +78,10 @@ export function useLectureMode({
   onStartAttempt,
   onPermissionDenied,
   onPackProgress,
+  spokenLang = 'en',
 }: UseLectureModeOptions) {
+  const spokenRef = useRef(spokenLang);
+  spokenRef.current = spokenLang;
   // Before the saved lecture is read: an opened lecture file is not put back on the next visit
   const [origin, setOrigin] = useState<LectureOrigin>(() => dropOpenedLectureOnStart(hasTeacherRoomInThisTab()));
   const [entries, dispatch] = useReducer(lectureReducer, undefined, loadLectureEntries);
@@ -82,32 +105,105 @@ export function useLectureMode({
   const pausedAtRef = useRef(0);
   const pausesRef = useRef<MicOffMarker[]>([]);
 
-  const addLine = useCallback((rawText: string, hints?: LineHints) => {
-    const phrase = rawText.trim().slice(0, 500);
-    if (!phrase) return;
-    // New lines spoken or typed on top of an opened file make it this class's lecture, kept like any other
-    setOrigin('recorded');
+  /** A line's hints with the mic pauses since the last line; the next line starts counting again */
+  const takeHints = useCallback((hints?: LineHints): LineHints => {
     const micOffBefore = [...pausesRef.current, ...(hints?.micOffBefore ?? [])].sort((a, b) => a.from - b.from);
     pausesRef.current = [];
-    dispatch({
-      type: 'add',
-      entry: createLectureEntry(phrase, Date.now(), {
-        ...hints,
-        micOffBefore: micOffBefore.length ? micOffBefore : undefined,
-      }),
-    });
+    return { ...hints, micOffBefore: micOffBefore.length ? micOffBefore : undefined };
   }, []);
 
+  /** An English line: typed by the teacher, or heard while the speaker talks English */
+  const addLine = useCallback(
+    (rawText: string, hints?: LineHints) => {
+      const phrase = rawText.trim().slice(0, 500);
+      if (!phrase) return;
+      // New lines spoken or typed on top of an opened file make it this class's lecture, kept like any other
+      setOrigin('recorded');
+      dispatch({ type: 'add', entry: createLectureEntry(phrase, Date.now(), takeHints(hints)) });
+    },
+    [takeHints]
+  );
+
+  // Lines heard in another language wait here, in the order said, until their English is back
+  const heardQueue = useRef<HeardWaiting[]>([]);
+  const [heardWaiting, setHeardWaiting] = useState<string[]>([]);
+  const flushHeard = useCallback(() => {
+    const queue = heardQueue.current;
+    while (queue.length && queue[0].done) {
+      const line = queue.shift()!;
+      setOrigin('recorded');
+      dispatch({
+        type: 'add',
+        // No English: the line is kept as heard rather than lost (its English column shows the words as said)
+        entry: createLectureEntry(line.english || line.text, line.at, line.hints, { lang: line.lang, text: line.text }),
+      });
+    }
+    setHeardWaiting(queue.map((line) => line.text));
+  }, []);
+  const dropHeardWaiting = useCallback(() => {
+    heardQueue.current = [];
+    setHeardWaiting([]);
+  }, []);
+
+  /** A finished spoken line: English goes straight in; another language is translated into English first */
+  const addHeardLine = useCallback(
+    (rawText: string, hints?: LineHints) => {
+      const lang = spokenRef.current;
+      if (lang === 'en') {
+        addLine(rawText, hints);
+        return;
+      }
+      const text = rawText.trim().slice(0, 500);
+      if (!text) return;
+      const line: HeardWaiting = { text, lang, at: Date.now(), hints: takeHints(hints), english: null, done: false };
+      heardQueue.current.push(line);
+      setHeardWaiting(heardQueue.current.map((waiting) => waiting.text));
+      const startedGeneration = generation.current;
+      const finish = (english: string | null) => {
+        if (line.done) return;
+        line.done = true;
+        line.english = english?.trim().slice(0, 500) || null;
+        if (generation.current === startedGeneration) flushHeard();
+      };
+      const timer = setTimeout(() => finish(null), HEARD_ENGLISH_TIMEOUT_MS);
+      void translate(text, 'en', lang).then(
+        (english) => {
+          clearTimeout(timer);
+          finish(english);
+        },
+        () => {
+          clearTimeout(timer);
+          finish(null);
+        }
+      );
+    },
+    [addLine, takeHints, translate, flushHeard]
+  );
+
   const speech = useLectureSpeech({
-    onFinal: addLine,
+    onFinal: addHeardLine,
     onPermissionDenied,
+    locale: speechLocale(spokenLang),
   });
+  const heardLang: LanguageCode | null = spokenLang === 'en' ? null : spokenLang;
   const translateLive = useCallback(
-    (text: string, code: LanguageCode) => translate(text, code, 'en', { live: true }),
+    (text: string, code: ConversationLanguage) => translate(text, code, spokenRef.current, { live: true }),
     [translate]
   );
   const lastEntryId = entries.length ? entries[entries.length - 1].id : '';
-  const liveTranslations = useLiveTranslations(active ? speech.interim : '', selectedLangs, translateLive, lastEntryId);
+  // The words still being said, in the speaker's language: lines still waiting for their English come first
+  const heardLive = active ? [...heardWaiting, speech.interim].filter((part) => part.trim()).join(' ') : '';
+  const liveLangs: ConversationLanguage[] = heardLang
+    ? ['en', ...selectedLangs.filter((code) => code !== heardLang)]
+    : selectedLangs;
+  const liveFromSpoken = useLiveTranslations<ConversationLanguage>(heardLive, liveLangs, translateLive, lastEntryId);
+  /** The English of the words still being said (the words themselves when the speaker talks English) */
+  const liveEnglish = heardLang ? (heardLive ? (liveFromSpoken.en ?? '') : '') : heardLive;
+  const liveTranslations: Partial<Record<LanguageCode, string>> = {};
+  for (const code of selectedLangs) {
+    const text = code === heardLang ? heardLive : liveFromSpoken[code];
+    if (text) liveTranslations[code] = text;
+  }
 
   // Persist finalized lecture entries locally in the browser until explicitly cleared. An opened
   // file is saved too, marked as opened, so a refresh during a live room keeps it; the next
@@ -135,7 +231,7 @@ export function useLectureMode({
     if (!active) return;
     for (const entry of entries) {
       for (const code of selectedLangs) {
-        if (entry.translations[code] || entry.failedLangs[code]) continue;
+        if (entry.translations[code] || entry.failedLangs[code] || entry.heard?.lang === code) continue;
         // The text is part of the key, so a corrected line translates again even while the
         // original is still in flight, and the late original result is then dropped
         const key = `${entry.id}:${code}:${entry.english}`;
@@ -192,15 +288,21 @@ export function useLectureMode({
   const start = useCallback(() => {
     onStartAttempt?.();
     setUiError('');
+    const heard = spokenLang === 'en' ? null : spokenLang;
+    const fromEnglish = selectedLangs.filter((code) => code !== heard);
     if (mtPreference === 'on-device' || (mtPreference === 'auto' && isOnDeviceTranslationSupported())) {
-      prepareOnDeviceTranslators(selectedLangs, onPackProgress);
+      // Another spoken language needs its pack into English too
+      if (heard) prepareOnDeviceTranslators(['en'], heard, onPackProgress);
+      prepareOnDeviceTranslators(fromEnglish, onPackProgress);
     }
     if (mtPreference === 'auto') {
       // Speech stays on Google's free service while online. Fetch the on-device pack during
       // this click (installs need one) so speech can switch over if the network drops.
       prepareOfflineSpeechIfTranslatorsReady(
-        isOnDeviceTranslationSupported() ? selectedLangs.map((code) => ({ code, source: 'en' })) : [],
-        [{ key: 'speech', locale: 'en-US' }],
+        isOnDeviceTranslationSupported()
+          ? [...(heard ? [{ code: 'en', source: heard }] : []), ...fromEnglish.map((code) => ({ code, source: 'en' }))]
+          : [],
+        [{ key: 'speech', locale: speechLocale(spokenLang) }],
         onPackProgress
       );
     }
@@ -215,7 +317,7 @@ export function useLectureMode({
       },
       (reason) => onPermissionDenied(reason)
     );
-  }, [mtPreference, selectedLangs, onPackProgress, onStartAttempt, onPermissionDenied, speech]);
+  }, [mtPreference, selectedLangs, spokenLang, onPackProgress, onStartAttempt, onPermissionDenied, speech]);
 
   const stop = useCallback(() => {
     if (speech.isListening && !pausedAtRef.current) pausedAtRef.current = Date.now();
@@ -237,17 +339,18 @@ export function useLectureMode({
     (editing: boolean) => {
       if (editing) {
         // Keep words spoken just before the click instead of dropping them with the pause
-        if (speech.interim.trim()) addLine(speech.interim);
+        if (speech.interim.trim()) addHeardLine(speech.interim);
         speech.suspend();
       } else speech.resume();
     },
-    [addLine, speech.interim, speech.suspend, speech.resume]
+    [addHeardLine, speech.interim, speech.suspend, speech.resume]
   );
 
   const clear = useCallback(() => {
     if (window.confirm(ui('useLectureMode.clearTheEntireLectureTranscript'))) {
       generation.current++;
       inFlightRef.current.clear();
+      dropHeardWaiting();
       dispatch({ type: 'clear' });
       pausedAtRef.current = 0;
       pausesRef.current = [];
@@ -255,7 +358,7 @@ export function useLectureMode({
       setSummary(null);
       setCleanupLog([]);
     }
-  }, [setSummary]);
+  }, [setSummary, dropHeardWaiting]);
 
   /**
    * Applies the end-of-lecture cleanup that came back with the summary. Corrected lines are
@@ -321,6 +424,7 @@ export function useLectureMode({
       setOrigin(options?.opened ? 'opened' : 'recorded');
       generation.current++;
       inFlightRef.current.clear();
+      dropHeardWaiting();
       setCleanupLog([]);
       if (options?.summary !== undefined) setSummary(options.summary);
       // A summary still translating starts over (the generation changed)
@@ -336,7 +440,7 @@ export function useLectureMode({
             })),
       });
     },
-    [speech.stop, setSummary]
+    [speech.stop, setSummary, dropHeardWaiting]
   );
 
   return {
@@ -346,6 +450,9 @@ export function useLectureMode({
     setSummary,
     speech,
     liveTranslations,
+    liveEnglish,
+    heardLive,
+    heardLang,
     uiError,
     setUiError,
     addLine,

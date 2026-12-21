@@ -1089,6 +1089,14 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'مینوها، دکمه‌ها و کمک. زیرنویس زبان‌هایی را که برایش انتخاب کرده‌اید نگه می‌دارد.',
   'uiLanguagePicker.drafted':
     'این ترجمه با ماشین پیش‌نویس شده است، پس ممکن است بعضی کلمات درست نباشند. هر وقت بخواهید می‌توانید این‌جا به انگلیسی برگردید.',
+  'conversationToolbar.speaker': 'گوینده',
+  'conversationToolbar.speakerLanguage': 'زبان گوینده',
+  'conversationToolbar.speakerLanguageTip':
+    'زبانی که صحبت می‌شود. هر زبانی غیر از انگلیسی اول به انگلیسی و بعد به زبان‌های زیرنویس شما ترجمه می‌شود.',
+  'lectureTranscript.listeningContinuouslyInLanguage': 'گوش دادن پیوسته به {language}…',
+  'languagePills.speakerTalksNameChangeLanguage': 'زبان گفتار: {name}. تغییر زبان',
+  'languagePills.swapLanguages': 'جابه‌جا کردن زبان‌ها',
+  'languagePills.languageBeingSpoken': 'زبانی که صحبت می‌شود',
 };
 
 export default strings;

@@ -1,6 +1,6 @@
 import { SUPPORTED_LANGUAGES } from '../constants';
 import type { LanguageCode } from '../types';
-import { parseAside, parseLineHints, parseSummary } from '../rooms/protocol';
+import { parseAside, parseHeard, parseLineHints, parseSummary } from '../rooms/protocol';
 import type { LectureSummary } from '../summary/protocol';
 
 export const LECTURE_STORAGE_KEY = 'overheard.lecture';
@@ -27,6 +27,25 @@ export interface LectureEntry {
    * while, marked by the end-of-lecture cleanup. The lines stay, folded under one row.
    */
   aside?: string;
+  /**
+   * The words as they were said, when the speaker used another language than English: `english`
+   * is then their translation. The same words stay in `translations[heard.lang]`, even after the
+   * English is corrected, so readers of that language always see what was really said.
+   */
+  heard?: HeardLine;
+}
+
+export interface HeardLine {
+  lang: LanguageCode;
+  text: string;
+}
+
+/** A line's translations with the words as heard put back in their own language */
+export function withHeard(
+  translations: Partial<Record<LanguageCode, string>>,
+  heard: HeardLine | undefined
+): Partial<Record<LanguageCode, string>> {
+  return heard ? { ...translations, [heard.lang]: heard.text } : translations;
 }
 
 export interface MicOffMarker {
@@ -43,14 +62,21 @@ const VALID_CODES = new Set<string>(SUPPORTED_LANGUAGES.map((l) => l.code));
 
 let nextLectureId = 0;
 
-export function createLectureEntry(english: string, timestamp = Date.now(), hints?: LineHints): LectureEntry {
+export function createLectureEntry(
+  english: string,
+  timestamp = Date.now(),
+  hints?: LineHints,
+  heard?: HeardLine
+): LectureEntry {
+  const words = heard && { lang: heard.lang, text: heard.text.trim().slice(0, 500) };
   return {
     id: `lec-${timestamp}-${++nextLectureId}`,
     timestamp,
     english: english.trim(),
-    translations: {},
+    translations: withHeard({}, words?.text ? words : undefined),
     failedLangs: {},
     ...parseLineHints(hints),
+    ...(words?.text ? { heard: words } : {}),
   };
 }
 
@@ -131,7 +157,7 @@ export function lectureReducer(entries: LectureEntry[], action: LectureAction): 
         if (entry.id !== action.id || entry.english === english) return entry;
         changed = true;
         // Clearing the translations makes the lecture translate the corrected line again
-        return { ...entry, english, translations: {}, failedLangs: {}, edited: true };
+        return { ...entry, english, translations: withHeard({}, entry.heard), failedLangs: {}, edited: true };
       });
       return changed ? next : entries;
     }
@@ -151,7 +177,7 @@ export function lectureReducer(entries: LectureEntry[], action: LectureAction): 
           const next: LectureEntry = { ...entry };
           if (text !== undefined) {
             next.english = text;
-            next.translations = { ...fixes.get(entry.id)?.translations };
+            next.translations = withHeard({ ...fixes.get(entry.id)?.translations }, entry.heard);
             next.failedLangs = {};
           }
           if (label !== undefined) next.aside = label;
@@ -173,7 +199,7 @@ export function lectureReducer(entries: LectureEntry[], action: LectureAction): 
         const restored: LectureEntry = {
           ...entry,
           english: action.english,
-          translations: { ...action.translations },
+          translations: withHeard({ ...action.translations }, entry.heard),
           failedLangs: {},
         };
         if (action.edited) restored.edited = true;
@@ -202,6 +228,8 @@ export function lectureReducer(entries: LectureEntry[], action: LectureAction): 
         return entries;
       return entries.map((entry) => {
         if (entry.id !== action.id) return entry;
+        // The words as heard are never replaced by a translation back into their own language
+        if (entry.heard?.lang === action.lang) return entry;
         if (action.translation === null) {
           return {
             ...entry,
@@ -257,7 +285,10 @@ export function loadLectureEntries(): LectureEntry[] {
         ...(item.edited === true ? { edited: true } : {}),
         ...parseLineHints(item),
         ...parseAside(item),
+        ...parseHeard(item),
       });
+      const added = valid[valid.length - 1];
+      added.translations = withHeard(added.translations, added.heard);
     }
     return valid;
   } catch {
