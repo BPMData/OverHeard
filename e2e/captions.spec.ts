@@ -6,7 +6,7 @@ test('typed captions survive a trip to Lecture and back to Columns', async ({ pa
     await route.fulfill({ json: { translation: `${lang}: ${text}`, provider: 'gtx', ms: 1 } });
   });
   await page.goto('/?langs=es,pt');
-  await page.getByRole('combobox').selectOption('gtx');
+  await page.getByRole('combobox').first().selectOption('gtx');
   await page.getByRole('button', { name: 'Test Input' }).click();
   await page
     .getByPlaceholder('Type an English classroom sentence to test translation silently…')
@@ -70,7 +70,7 @@ test('long caption tokens wrap inside their columns', async ({ page }) => {
   const url = 'https://school.example/' + 'classterm'.repeat(14);
   await page.route('**/api/mt', (route) => route.fulfill({ json: { translation: url, provider: 'gtx', ms: 1 } }));
   await page.goto('/?langs=es,pt');
-  await page.getByRole('combobox').selectOption('gtx');
+  await page.getByRole('combobox').first().selectOption('gtx');
   await page.getByRole('button', { name: 'Test Input' }).click();
   await page.getByPlaceholder(/Type an English classroom sentence/).fill(url);
   await page.getByRole('button', { name: 'Translate', exact: true }).click();

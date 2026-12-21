@@ -177,6 +177,7 @@ export function AppHeader({
                 {selectedLangs.length > 0 ? selectedLangs.join(' · ') : ui('appHeader.enOnly')}
               </span>
             </button>
+            {translatorPicker}
             <SpeakerLanguagePicker
               value={speaker.value}
               onChange={speaker.onChange}
@@ -184,7 +185,6 @@ export function AppHeader({
               textClassName="hidden 2xl:inline"
               selectClassName="oh-btn px-2 py-2 rounded-[2px] text-xs font-semibold border border-[#CBD5E1] dark:border-[#2B3952] bg-[#F8FAFC] dark:bg-[#162033] text-[#0F172A] dark:text-[#F8FAFC]"
             />
-            {translatorPicker}
             <button
               type="button"
               onClick={() => setIsVoiceSettingsOpen(true)}
