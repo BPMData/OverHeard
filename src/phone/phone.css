@@ -802,8 +802,17 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.oh-phone .oh-phone-lecture > .oh-top {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+/* The language pills need about 160px to show their names. When Create room and the icons leave
+   less (a 360px phone), they take a row of their own and the rest moves to a second row. */
 .oh-phone .oh-phone-lecture .oh-pills {
-  min-width: min-content;
+  flex: 1 1 160px;
+}
+.oh-phone .oh-phone-lecture .oh-top > .oh-room-chip + .oh-phone-icon-btn {
+  margin-inline-start: auto;
 }
 
 /* A phone on its side: the button moves to the right edge so captions keep the height */
