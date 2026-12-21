@@ -1107,14 +1107,19 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'Menu, tombol, dan bantuan. Subtitel tetap memakai bahasa yang Anda pilih untuknya.',
   'uiLanguagePicker.drafted':
     'Terjemahan ini dibuat oleh mesin, jadi beberapa kata mungkin kurang tepat. Anda dapat beralih kembali ke bahasa Inggris di sini kapan saja.',
-  'conversationToolbar.speaker': 'Pembicara',
-  'conversationToolbar.speakerLanguage': 'Bahasa pembicara',
-  'conversationToolbar.speakerLanguageTip':
-    'Bahasa yang diucapkan. Bahasa selain Inggris diterjemahkan dulu ke bahasa Inggris, lalu ke bahasa teks Anda.',
+  'speakerLanguage.speaker': 'Pembicara',
+  'speakerLanguage.speakerLanguage': 'Bahasa pembicara',
   'lectureTranscript.listeningContinuouslyInLanguage': 'Mendengarkan terus dalam {language}…',
   'languagePills.speakerTalksNameChangeLanguage': 'Bahasa yang diucapkan: {name}. Ganti bahasa',
   'languagePills.swapLanguages': 'Tukar bahasa',
   'languagePills.languageBeingSpoken': 'Bahasa yang diucapkan',
+  'speakerLanguage.whatIsThis': 'Apa arti Pembicara?',
+  'speakerLanguage.tipEnglish':
+    'Bahasa orang yang berbicara di mikrofon. Biarkan bahasa Inggris jika ia berbicara bahasa Inggris. Pilih bahasa lain, dan OverHeard mendengarkan dalam bahasa itu, menerjemahkan setiap baris ke bahasa Inggris, lalu ke bahasa teks Anda.',
+  'speakerLanguage.tipOther':
+    'OverHeard mendengarkan dalam {language}. Setiap baris diterjemahkan ke bahasa Inggris, lalu ke bahasa teks Anda yang lain. Kolom {language} menampilkan kata-kata pembicara sendiri.',
+  'columnsView.translatedFromLanguage': 'Diterjemahkan dari {language}',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'Mendengarkan… bicaralah secara alami dalam {language}.',
 };
 
 export default strings;

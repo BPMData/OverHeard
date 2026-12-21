@@ -1,11 +1,11 @@
 # Lecture in another spoken language ("source swap")
 
-Lecture mode used to assume the speaker talks English. Since this change the teacher can say which
+Lecture and Columns used to assume the speaker talks English. Now the teacher can say which
 language is being spoken, so OverHeard can caption someone talking Portuguese (or any of its 19
 languages) in English, and in every other caption language.
 
-This file is the plan for the whole build-out: what the first pull request does, why it is built
-this way, and what is left.
+This file is the plan for the whole build-out: what is built (Lecture in PR 148, Columns and the
+explanation in the next PR), why it is built this way, and what is left.
 
 ## The idea: everything goes through English
 
@@ -41,7 +41,8 @@ before each line shows (its English has to come back first; usually well under a
 
 | Where | What |
 |---|---|
-| `ConversationSettings.lectureSpoken` (`src/components/conversationSettings.ts`) | The speaker's language, saved on this device. `'en'` by default, so nothing changes for anyone who never touches it. |
+| `ConversationSettings.spokenLang` (`src/components/conversationSettings.ts`) | The speaker's language, saved on this device and shared by Lecture and Columns. `'en'` by default, so nothing changes for anyone who never touches it. (Called `lectureSpoken` before Columns had it; a saved value under that name is still read.) |
+| `CaptionSegment.heard` (`src/types.ts`) | Columns' version of `heard`. A heard segment shows its words as said at once, with `english` empty until the English is back. Exports and "bring over to Lecture" carry it. |
 | `LectureEntry.heard` (`src/conversation/lectureState.ts`) | `{ lang, text }`: the words as said. Missing on English lines and on every line made before this change. |
 | `LectureEntry.translations[heard.lang]` | Always the words as said. `withHeard()` puts them back after an edit, a cleanup fix or a restore, and a translation result for that language is ignored. |
 | `parseHeard` (`src/rooms/protocol.ts`) | Reads `heard` from live rooms, lecture files and local storage. Malformed or unknown: left out, so old files still open. |
@@ -66,23 +67,31 @@ Each line says for itself what it was.
 
 ## Teacher screens
 
-- **Desktop:** a "Speaker" dropdown beside Start lecture (`ConversationToolbar.tsx`). Picking a
-  language other than English also adds it to the caption languages (first; past the limit of 3 the
-  last one drops off), so its column shows the words as said next to their English.
-- **Phone:** tapping either pill at the top ("English → Português") opens its language list, and
-  the first row of both lists is "Swap languages". The first pill's list ("Language being spoken")
-  picks the speaker's language directly. After a swap the pills read "Português → English": English
-  is read big with the words as said under each line. (The top row itself has no room for a swap
-  button on a 360px phone beside Create room; the layout check caught that.)
-- The English column's subtitle reads "Translated from Portuguese" instead of "en-US · Teacher", on
-  the teacher page and on student pages (student pages go by the newest heard line).
-- The footer says "Listening continuously in Portuguese…".
+- **Speaker picker** (`src/components/SpeakerLanguagePicker.tsx`): "Speaker: English ▾ ⓘ", in the
+  Lecture toolbar beside Start lecture and in the Columns header beside Languages. Hovering it,
+  focusing the ⓘ or tapping the ⓘ shows what it does: for English, that it's the language of the
+  person at the microphone; for another language, that OverHeard listens in it, translates each
+  line into English and then into the other caption languages, and that its column shows the
+  speaker's own words. Picking a language other than English also adds it to the caption languages
+  (first; past the limit of 3 the last one drops off), so its column shows the words as said next
+  to their English.
+- **Phone (Lecture and Captions):** tapping either pill at the top ("English → Português") opens
+  its language list, and the first row of both lists is "Swap languages". The first pill's list
+  ("Language being spoken") picks the speaker's language directly. After a swap the pills read
+  "Português → English": English is read big with the words as said under each line. On a 360px
+  phone the Lecture pills take a row of their own, with Create room and the icons on a second row.
+- The English column's subtitle reads "Translated from Portuguese" instead of "en-US · Teacher",
+  in Lecture, on student pages (which go by the newest heard line) and in Columns.
+- The footer (Lecture) and the empty English column (Columns) say "Listening… in Portuguese".
+- Columns' test bar (typed lines, samples, Fast Burst) stays English: it stands for typed English,
+  not for the speaker.
+- The pop-out caption window shows the English of the live words.
 
 ## Not done yet (next steps, roughly in order)
 
-1. **Columns mode** (`useCaptionSpeech`, `ColumnsView`, `PhoneCaptions`) still hears English only.
-   The same pattern applies: a spoken language setting, recognizer locale, translate finished
-   segments into English first. Its phone pills could reuse the swap button.
+1. ~~**Columns mode**~~ Done: same pattern as Lecture (`useCaptionSpeech` takes the speaker's
+   language and restarts the mic in it when it changes; `useCaptionTranscript` translates each
+   finished segment into English first).
 2. **Try it with real speakers and mics.** Recognition quality in each locale varies by browser and
    device; some locales (Haitian Creole `ht-HT`, Somali, Pashto) may not be offered by Chrome at all.
    The app should say so instead of failing quietly: check `SpeechRecognition.available()` for the
@@ -110,7 +119,9 @@ Each line says for itself what it was.
 
 ## Tests
 
-`src/conversation/sourceLanguage.test.ts`: the data model (edit, cleanup, resolve keep the words as
+`src/captions/sourceLanguage.test.tsx`: Columns (words as said first, then English, then the rest;
+corrections, typed lines, a missing English, live words, bringing lines over to Lecture) and the
+picker's explanation. `src/conversation/sourceLanguage.test.ts`: the data model (edit, cleanup, resolve keep the words as
 said), room/file/storage round trips, phone lines, the saved setting, the offline pair check, and the
 hook (recognizer locale, lines kept in the order said, a line whose English never comes, switching
 language mid-lecture).

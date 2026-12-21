@@ -298,3 +298,69 @@ html:not(.dark) .room-join button:disabled {
 :root[dir='rtl'] [lang|='en'] {
   direction: ltr;
 }
+
+/* Speaker language (Lecture toolbar, Columns header): the select, an ⓘ, and its explanation,
+   shown on hover, on focus, or when the ⓘ is tapped */
+.oh-speaker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+.oh-speaker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.oh-speaker-mic {
+  flex-shrink: 0;
+}
+.oh-speaker-label select {
+  min-width: 0;
+  max-width: 100%;
+}
+.oh-speaker-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #5843a5;
+  cursor: help;
+}
+.dark .oh-speaker-info,
+.conversation-dark .oh-speaker-info {
+  color: #a78bfa;
+}
+.oh-speaker-tip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  z-index: 60;
+  width: max-content;
+  max-width: min(320px, 90vw);
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: start;
+  white-space: normal;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+}
+.oh-speaker:hover .oh-speaker-tip,
+.oh-speaker-info:focus-visible ~ .oh-speaker-tip,
+.oh-speaker-tip.is-open {
+  display: block;
+}

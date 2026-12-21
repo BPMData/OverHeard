@@ -1135,14 +1135,19 @@ const strings: UiStrings = {
   'micPicker.step2': 'Відкрийте нову вкладку, вставте адресу в адресний рядок і натисніть Enter.',
   'micPicker.step3': 'У меню вгорі виберіть свій мікрофон (наприклад, бездротовий приймач).',
   'micPicker.step4': 'Поверніться на цю вкладку й перезавантажте сторінку.',
-  'conversationToolbar.speaker': 'Мовець',
-  'conversationToolbar.speakerLanguage': 'Мова мовця',
-  'conversationToolbar.speakerLanguageTip':
-    'Мова, якою говорять. Будь-яку мову, крім англійської, спершу перекладають англійською, а потім вашими мовами субтитрів.',
+  'speakerLanguage.speaker': 'Мовець',
+  'speakerLanguage.speakerLanguage': 'Мова мовця',
   'lectureTranscript.listeningContinuouslyInLanguage': 'Безперервне прослуховування: {language}…',
   'languagePills.speakerTalksNameChangeLanguage': 'Мова мовлення: {name}. Змінити мову',
   'languagePills.swapLanguages': 'Поміняти мови місцями',
   'languagePills.languageBeingSpoken': 'Мова, якою говорять',
+  'speakerLanguage.whatIsThis': 'Що означає «Мовець»?',
+  'speakerLanguage.tipEnglish':
+    'Мова людини біля мікрофона. Залиште англійську, якщо вона говорить англійською. Виберіть іншу мову, і OverHeard слухатиме цією мовою, перекладатиме кожен рядок англійською, а потім вашими мовами субтитрів.',
+  'speakerLanguage.tipOther':
+    'OverHeard слухає мовою: {language}. Кожен рядок перекладається англійською, а потім іншими мовами субтитрів. Стовпець «{language}» показує слова мовця.',
+  'columnsView.translatedFromLanguage': 'Перекладено з: {language}',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'Слухаю… говоріть природно: {language}.',
 };
 
 export default strings;

@@ -1055,13 +1055,19 @@ const strings: UiStrings = {
   'micPicker.step2': '打开新标签页，粘贴到地址栏并按 Enter。',
   'micPicker.step3': '在顶部的菜单中选择你的麦克风（例如无线接收器）。',
   'micPicker.step4': '回到此标签页并重新加载页面。',
-  'conversationToolbar.speaker': '说话人',
-  'conversationToolbar.speakerLanguage': '说话人的语言',
-  'conversationToolbar.speakerLanguageTip': '所说的语言。英语以外的语言会先翻译成英语，再翻译成你的字幕语言。',
+  'speakerLanguage.speaker': '说话人',
+  'speakerLanguage.speakerLanguage': '说话人的语言',
   'lectureTranscript.listeningContinuouslyInLanguage': '正在持续收听{language}…',
   'languagePills.speakerTalksNameChangeLanguage': '所说语言：{name}。更改语言',
   'languagePills.swapLanguages': '交换语言',
   'languagePills.languageBeingSpoken': '所说的语言',
+  'speakerLanguage.whatIsThis': '“说话人”是什么意思？',
+  'speakerLanguage.tipEnglish':
+    '对着麦克风说话的人所用的语言。说英语就保持英语。选择其他语言后，OverHeard 会用该语言收听，把每一句先翻译成英语，再翻译成你的字幕语言。',
+  'speakerLanguage.tipOther':
+    'OverHeard 正在用{language}收听。每一句先翻译成英语，再翻译成你的其他字幕语言。{language}一栏显示说话人的原话。',
+  'columnsView.translatedFromLanguage': '译自：{language}',
+  'columnsView.listeningSpeakNaturallyInLanguage': '正在收听……请自然地用{language}说话。',
 };
 
 export default strings;

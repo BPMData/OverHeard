@@ -3,7 +3,7 @@ import { formatTimestamp, LIVE_INTERIM_TRANSLATION } from '../app/settings';
 import type { LectureEntry } from '../conversation/lectureState';
 import { exportFileName } from '../lib/exportFileName';
 import { roomJson } from '../rooms/protocol';
-import type { CaptionSegment, LanguageCode } from '../types';
+import type { CaptionSegment, ConversationLanguage, LanguageCode } from '../types';
 import { useLiveTranslations } from '../useLiveTranslations';
 import type { useTranslator } from '../translation/useTranslator';
 
@@ -11,6 +11,12 @@ type TranscriptOptions = Pick<ReturnType<typeof useTranslator>, 'fetchMT'> & {
   selectedLangs: LanguageCode[];
   selectedLangsRef: RefObject<LanguageCode[]>;
   stopColumnPlayback: () => void;
+  /**
+   * The language the speaker talks in (English by default). Another language is heard as is,
+   * translated into English, and the other languages translate from that English
+   * (docs/SOURCE-LANGUAGE.md).
+   */
+  spokenLang?: ConversationLanguage;
 };
 
 export function useCaptionTranscript({
@@ -18,11 +24,17 @@ export function useCaptionTranscript({
   selectedLangsRef,
   stopColumnPlayback,
   fetchMT,
+  spokenLang = 'en',
 }: TranscriptOptions) {
+  const spokenRef = useRef(spokenLang);
+  spokenRef.current = spokenLang;
+  const heardLang: LanguageCode | null = spokenLang === 'en' ? null : spokenLang;
   const [confirmClear, setConfirmClear] = useState<boolean>(false);
   const [interimTranscript, setInterimTranscript] = useState<string>('');
   // Transcript store
   const [segments, setSegments] = useState<CaptionSegment[]>([]);
+  const segmentsRef = useRef(segments);
+  segmentsRef.current = segments;
 
   // Silent testing input
   const [manualInput, setManualInput] = useState<string>('');
@@ -37,21 +49,31 @@ export function useCaptionTranscript({
   // still talking, even through a long run-on sentence with no pause
   const clearLiveTranslation = useCallback(() => setLiveSegment((value) => value + 1), []);
   const fetchLive = useCallback(
-    (text: string, lang: LanguageCode) => fetchMT(text, lang, 'en', { live: true }),
+    (text: string, lang: ConversationLanguage) => fetchMT(text, lang, spokenRef.current, { live: true }),
     [fetchMT]
   );
-  const liveTranslations: Partial<Record<string, string>> = useLiveTranslations(
+  // Another spoken language: the live words go into English too, and their own column shows them as said
+  const liveLangs: ConversationLanguage[] = heardLang
+    ? ['en', ...selectedLangs.filter((code) => code !== heardLang)]
+    : selectedLangs;
+  const liveFromSpoken = useLiveTranslations<ConversationLanguage>(
     LIVE_INTERIM_TRANSLATION ? interimTranscript : '',
-    selectedLangs,
+    liveLangs,
     fetchLive,
     String(liveSegment)
   );
+  /** The English of the words still being said (the words themselves when the speaker talks English) */
+  const liveEnglish = heardLang ? (interimTranscript.trim() ? (liveFromSpoken.en ?? '') : '') : interimTranscript;
+  const liveTranslations: Partial<Record<string, string>> = { ...liveFromSpoken };
+  delete liveTranslations.en;
+  if (heardLang && interimTranscript.trim()) liveTranslations[heardLang] = interimTranscript;
 
   // Translate a segment's English into every selected language in parallel (each column paints as
   // soon as its translation lands). A result for English since corrected by the teacher is dropped.
   const translateSegment = useCallback(
-    (segmentId: number, phrase: string) => {
-      const langs = [...selectedLangsRef.current];
+    (segmentId: number, phrase: string, heard?: CaptionSegment['heard']) => {
+      // The words as said are their own language's caption
+      const langs = selectedLangsRef.current.filter((code) => code !== heard?.lang);
       const patch = (fn: (seg: CaptionSegment) => CaptionSegment) =>
         setSegments((prev) => prev.map((seg) => (seg.id === segmentId && seg.english === phrase ? fn(seg) : seg)));
 
@@ -87,26 +109,46 @@ export function useCaptionTranscript({
     [fetchMT, selectedLangsRef]
   );
 
-  // Finalized phrase: add it, then translate it
+  // Finalized phrase: add it, then translate it. Typed test lines (`typed`) are always English.
   const handleFinalizedPhrase = useCallback(
-    (rawPhrase: string) => {
+    (rawPhrase: string, { typed = false }: { typed?: boolean } = {}) => {
       const phrase = rawPhrase.trim().slice(0, 500);
       if (!phrase) return;
 
       const segmentId = nextIdRef.current++;
+      const lang = typed ? 'en' : spokenRef.current;
+      if (lang === 'en') {
+        setSegments((prev) => [
+          ...prev,
+          { id: segmentId, timestamp: formatTimestamp(), english: phrase, translations: {}, status: 'translating' },
+        ]);
+        translateSegment(segmentId, phrase);
+        return;
+      }
+      // Heard in another language: show the words as said at once, then their English, then the rest
+      const heard = { lang, text: phrase };
       setSegments((prev) => [
         ...prev,
         {
           id: segmentId,
           timestamp: formatTimestamp(),
-          english: phrase,
-          translations: {},
+          english: '',
+          translations: { [lang]: phrase },
           status: 'translating',
+          heard,
         },
       ]);
-      translateSegment(segmentId, phrase);
+      const withEnglish = (english: string) => {
+        setSegments((prev) => prev.map((seg) => (seg.id === segmentId && !seg.english ? { ...seg, english } : seg)));
+        translateSegment(segmentId, english, heard);
+      };
+      fetchMT(phrase, 'en', lang).then(
+        (english) => withEnglish(english.trim().slice(0, 500) || phrase),
+        // No English: the line keeps the words as said in its English place rather than nothing
+        () => withEnglish(phrase)
+      );
     },
-    [translateSegment]
+    [fetchMT, translateSegment]
   );
 
   // Teacher correction of a finished line: replace the English and translate it again
@@ -116,10 +158,18 @@ export function useCaptionTranscript({
       if (!english) return;
       setSegments((prev) =>
         prev.map((seg) =>
-          seg.id === segmentId ? { ...seg, english, translations: {}, status: 'translating', edited: true } : seg
+          seg.id === segmentId
+            ? {
+                ...seg,
+                english,
+                translations: seg.heard ? { [seg.heard.lang]: seg.heard.text } : {},
+                status: 'translating',
+                edited: true,
+              }
+            : seg
         )
       );
-      translateSegment(segmentId, english);
+      translateSegment(segmentId, english, segmentsRef.current.find((seg) => seg.id === segmentId)?.heard);
     },
     [translateSegment]
   );
@@ -148,12 +198,14 @@ export function useCaptionTranscript({
           failedLangs[code] = true;
         }
       }
+      if (seg.heard) translations[seg.heard.lang] = seg.heard.text;
       entries.push({
         id: `seg-${seg.id}`,
         timestamp: toEpochMs(seg.timestamp),
         english,
         translations,
         failedLangs,
+        ...(seg.heard ? { heard: seg.heard } : {}),
       });
     }
 
@@ -188,7 +240,7 @@ export function useCaptionTranscript({
   const handleManualSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!manualInput.trim()) return;
-    handleFinalizedPhrase(manualInput);
+    handleFinalizedPhrase(manualInput, { typed: true });
     setManualInput('');
   };
 
@@ -202,7 +254,7 @@ export function useCaptionTranscript({
       'Finally, precipitation returns water to the Earth as rain, snow, or sleet.',
     ];
     burstSentences.forEach((sentence) => {
-      handleFinalizedPhrase(sentence);
+      handleFinalizedPhrase(sentence, { typed: true });
     });
   };
 
@@ -219,6 +271,8 @@ export function useCaptionTranscript({
     setInterimTranscript,
     clearLiveTranslation,
     liveTranslations,
+    liveEnglish,
+    heardLang,
     confirmClear,
     setConfirmClear,
     handleClearConfirm,

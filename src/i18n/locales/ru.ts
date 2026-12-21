@@ -1135,14 +1135,19 @@ const strings: UiStrings = {
   'micPicker.step2': 'Откройте новую вкладку, вставьте адрес в адресную строку и нажмите Enter.',
   'micPicker.step3': 'В меню вверху выберите свой микрофон (например, беспроводной приёмник).',
   'micPicker.step4': 'Вернитесь на эту вкладку и перезагрузите страницу.',
-  'conversationToolbar.speaker': 'Говорящий',
-  'conversationToolbar.speakerLanguage': 'Язык говорящего',
-  'conversationToolbar.speakerLanguageTip':
-    'Язык, на котором говорят. Любой язык, кроме английского, сначала переводится на английский, а затем на ваши языки субтитров.',
+  'speakerLanguage.speaker': 'Говорящий',
+  'speakerLanguage.speakerLanguage': 'Язык говорящего',
   'lectureTranscript.listeningContinuouslyInLanguage': 'Непрерывное прослушивание: {language}…',
   'languagePills.speakerTalksNameChangeLanguage': 'Язык речи: {name}. Сменить язык',
   'languagePills.swapLanguages': 'Поменять языки местами',
   'languagePills.languageBeingSpoken': 'Язык, на котором говорят',
+  'speakerLanguage.whatIsThis': 'Что значит «Говорящий»?',
+  'speakerLanguage.tipEnglish':
+    'Язык человека у микрофона. Оставьте английский, если он говорит по-английски. Выберите другой язык, и OverHeard будет слушать на этом языке, переводить каждую строку на английский, а затем на ваши языки субтитров.',
+  'speakerLanguage.tipOther':
+    'OverHeard слушает на языке: {language}. Каждая строка переводится на английский, а затем на другие языки субтитров. Столбец «{language}» показывает слова говорящего.',
+  'columnsView.translatedFromLanguage': 'Переведено с: {language}',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'Слушаю… говорите естественно: {language}.',
 };
 
 export default strings;

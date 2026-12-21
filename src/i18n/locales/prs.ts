@@ -1089,14 +1089,19 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'مینوها، دکمه‌ها و کمک. زیرنویس زبان‌هایی را که برایش انتخاب کرده‌اید نگه می‌دارد.',
   'uiLanguagePicker.drafted':
     'این ترجمه با ماشین پیش‌نویس شده است، پس ممکن است بعضی کلمات درست نباشند. هر وقت بخواهید می‌توانید این‌جا به انگلیسی برگردید.',
-  'conversationToolbar.speaker': 'گوینده',
-  'conversationToolbar.speakerLanguage': 'زبان گوینده',
-  'conversationToolbar.speakerLanguageTip':
-    'زبانی که صحبت می‌شود. هر زبانی غیر از انگلیسی اول به انگلیسی و بعد به زبان‌های زیرنویس شما ترجمه می‌شود.',
+  'speakerLanguage.speaker': 'گوینده',
+  'speakerLanguage.speakerLanguage': 'زبان گوینده',
   'lectureTranscript.listeningContinuouslyInLanguage': 'گوش دادن پیوسته به {language}…',
   'languagePills.speakerTalksNameChangeLanguage': 'زبان گفتار: {name}. تغییر زبان',
   'languagePills.swapLanguages': 'جابه‌جا کردن زبان‌ها',
   'languagePills.languageBeingSpoken': 'زبانی که صحبت می‌شود',
+  'speakerLanguage.whatIsThis': 'گوینده یعنی چه؟',
+  'speakerLanguage.tipEnglish':
+    'زبان کسی که پشت میکروفون صحبت می‌کند. اگر انگلیسی صحبت می‌کند، روی انگلیسی بگذارید. زبان دیگری انتخاب کنید تا OverHeard به آن زبان گوش دهد، هر سطر را به انگلیسی و بعد به زبان‌های زیرنویس شما ترجمه کند.',
+  'speakerLanguage.tipOther':
+    'OverHeard به {language} گوش می‌دهد. هر سطر به انگلیسی و بعد به دیگر زبان‌های زیرنویس ترجمه می‌شود. ستون {language} سخنان خود گوینده را نشان می‌دهد.',
+  'columnsView.translatedFromLanguage': 'ترجمه از {language}',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'در حال شنیدن… به {language} طبیعی صحبت کنید.',
 };
 
 export default strings;

@@ -1133,14 +1133,19 @@ const strings: UiStrings = {
   'micPicker.step2': 'Abra uma nova aba, cole na barra de endereços e pressione Enter.',
   'micPicker.step3': 'No menu no topo, escolha seu microfone (por exemplo, seu receptor sem fio).',
   'micPicker.step4': 'Volte para esta aba e recarregue a página.',
-  'conversationToolbar.speaker': 'Fala',
-  'conversationToolbar.speakerLanguage': 'Idioma de quem fala',
-  'conversationToolbar.speakerLanguageTip':
-    'O idioma falado. Se não for inglês, é traduzido primeiro para o inglês e depois para os seus idiomas de legenda.',
+  'speakerLanguage.speaker': 'Fala',
+  'speakerLanguage.speakerLanguage': 'Idioma de quem fala',
   'lectureTranscript.listeningContinuouslyInLanguage': 'Ouvindo continuamente em {language}…',
   'languagePills.speakerTalksNameChangeLanguage': 'Idioma falado: {name}. Mudar idioma',
   'languagePills.swapLanguages': 'Trocar idiomas',
   'languagePills.languageBeingSpoken': 'Idioma falado',
+  'speakerLanguage.whatIsThis': 'O que significa Fala?',
+  'speakerLanguage.tipEnglish':
+    'O idioma de quem está ao microfone. Deixe em inglês se a pessoa fala inglês. Escolha outro idioma e o OverHeard ouve nesse idioma, traduz cada linha para o inglês e depois para os seus idiomas de legenda.',
+  'speakerLanguage.tipOther':
+    'O OverHeard ouve em {language}. Cada linha é traduzida para o inglês e depois para os seus outros idiomas de legenda. A coluna de {language} mostra as palavras de quem fala.',
+  'columnsView.translatedFromLanguage': 'Traduzido de: {language}',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'Ouvindo… fale naturalmente em {language}.',
 };
 
 export default strings;

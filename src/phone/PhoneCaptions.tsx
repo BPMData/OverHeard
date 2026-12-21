@@ -15,7 +15,7 @@ import { openPastePage, PasteTextButton } from '../paste/PasteTextButton';
 import { LANGUAGE_MAP, MAX_LANGUAGES } from '../constants';
 import { openProblemReport } from '../report/ProblemReportModal';
 import { JoinRoomForm } from '../rooms/StudentRoom';
-import type { CaptionSegment, LanguageCode } from '../types';
+import type { CaptionSegment, ConversationLanguage, LanguageCode } from '../types';
 import { CaptionStream, type StreamLine } from './CaptionStream';
 import { LanguagePills } from './LanguagePills';
 import { LIVE_LINE_ID, MAIN_CAPTION_COLOR, SUB_CAPTION_COLOR } from './lectureLines';
@@ -78,8 +78,14 @@ interface PhoneCaptionsProps {
   target: LanguageCode;
   setTarget: (lang: LanguageCode) => void;
   segments: CaptionSegment[];
+  /** The words still being said, in the speaker's language */
   interimTranscript: string;
+  /** Their English (the words themselves when the speaker talks English) */
+  liveEnglish: string;
   liveTranslations: Partial<Record<string, string>>;
+  /** The language the speaker talks in; English unless swapped */
+  spokenLang: ConversationLanguage;
+  onSpokenLang: (lang: ConversationLanguage) => void;
   fontSize: number;
   onAdjustFont: (delta: number) => void;
   isDark: boolean;
@@ -113,7 +119,10 @@ export function PhoneCaptions({
   setTarget,
   segments,
   interimTranscript,
+  liveEnglish,
   liveTranslations,
+  spokenLang,
+  onSpokenLang,
   fontSize,
   onAdjustFont,
   isDark,
@@ -133,31 +142,74 @@ export function PhoneCaptions({
 }: PhoneCaptionsProps) {
   const [open, setOpen] = useState(false);
   const { faded, wake } = useIdleFade(isListening && !open);
-  const lang = LANGUAGE_MAP[target];
-  const chooseTarget = (code: LanguageCode) => {
+  const heard = spokenLang === 'en' ? null : spokenLang;
+  // With another spoken language, English is read big by default and the speaker's words go under it
+  const readable: ConversationLanguage[] = heard
+    ? ['en', ...selectedLangs.filter((code) => code !== heard)]
+    : selectedLangs;
+  const [shownHeard, setShownHeard] = useState<ConversationLanguage>('en');
+  const view: ConversationLanguage = heard ? (readable.includes(shownHeard) ? shownHeard : 'en') : target;
+  const lang = LANGUAGE_MAP[view === 'en' ? target : view];
+  const chooseTarget = (code: ConversationLanguage) => {
+    setShownHeard(code);
+    if (code === 'en') return;
     // A new language joins the front of the list (the oldest drops off past the limit)
     if (!selectedLangs.includes(code)) setSelectedLangs([code, ...selectedLangs].slice(0, MAX_LANGUAGES));
     setTarget(code);
   };
+  const chooseSpoken = (code: ConversationLanguage) => {
+    onSpokenLang(code);
+    setShownHeard('en');
+  };
+  /** The two pills trade places: English → Português becomes Português → English, and back */
+  const swap = () => {
+    if (view === spokenLang) return;
+    const reader = spokenLang;
+    onSpokenLang(view);
+    if (reader === 'en') setShownHeard('en');
+    else chooseTarget(reader);
+  };
   const english = (text: string) => ({ text, lang: 'en', color: SUB_CAPTION_COLOR });
+  const big = (text: string, code: ConversationLanguage) => ({
+    text,
+    lang: code,
+    dir: code === 'en' ? ('ltr' as const) : LANGUAGE_MAP[code].dir,
+    color: MAIN_CAPTION_COLOR,
+  });
   const lines = segments.map((segment): StreamLine => {
-    const translated = segment.translations[target];
+    if (view === 'en') {
+      return {
+        id: String(segment.id),
+        main: segment.english ? big(segment.english, 'en') : null,
+        pending: segment.english ? undefined : 'translating',
+        sub: segment.heard ? { text: segment.heard.text, lang: segment.heard.lang, color: SUB_CAPTION_COLOR } : null,
+      };
+    }
+    const translated = segment.translations[view];
     return {
       id: String(segment.id),
-      main: translated ? { text: translated, lang: target, dir: lang.dir, color: MAIN_CAPTION_COLOR } : null,
+      main: translated ? big(translated, view) : null,
       pending: translated ? undefined : segment.status === 'error' ? 'error' : 'translating',
-      sub: english(segment.english),
+      sub: segment.english ? english(segment.english) : null,
       tapLabel: ui('phoneCaptions.readAloud'),
-      onTap: translated ? () => speak(target, translated) : undefined,
+      onTap: translated ? () => speak(view, translated) : undefined,
     };
   });
-  const liveText = liveTranslations[target];
-  const live: StreamLine | null = interimTranscript.trim()
+  const speaking = interimTranscript.trim().length > 0;
+  const liveMain = view === 'en' ? liveEnglish : liveTranslations[view];
+  const live: StreamLine | null = speaking
     ? {
         id: LIVE_LINE_ID,
-        main: liveText ? { text: liveText, lang: target, dir: lang.dir, color: MAIN_CAPTION_COLOR } : null,
-        pending: liveText ? undefined : 'translating',
-        sub: english(interimTranscript),
+        main: liveMain ? big(liveMain, view) : null,
+        pending: liveMain ? undefined : 'translating',
+        sub:
+          view === 'en'
+            ? heard
+              ? { text: interimTranscript, lang: heard, color: SUB_CAPTION_COLOR }
+              : null
+            : liveEnglish
+              ? english(liveEnglish)
+              : null,
       }
     : null;
   const options = modeOptions(
@@ -174,7 +226,14 @@ export function PhoneCaptions({
       onPointerDown={wake}
     >
       <div className="oh-top">
-        <LanguagePills target={target} recent={selectedLangs} onChange={chooseTarget} />
+        <LanguagePills
+          target={view}
+          recent={readable}
+          onChange={chooseTarget}
+          spoken={spokenLang}
+          onSpoken={chooseSpoken}
+          onSwap={swap}
+        />
         <PasteTextButton onClick={openPastePage} className="oh-phone-icon-btn" labelClassName="hidden" iconSize={22} />
         <button
           type="button"

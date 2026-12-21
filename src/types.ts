@@ -38,6 +38,11 @@ export interface CaptionSegment {
   status: TranslationStatus;
   /** The teacher corrected the English after it was spoken */
   edited?: boolean;
+  /**
+   * The words as said, when the speaker talks another language: `english` is then their
+   * translation (empty until it is back), and `translations[heard.lang]` is these words.
+   */
+  heard?: { lang: LanguageCode; text: string };
 }
 
 export type DisplayMode = 'columns' | 'conversation';

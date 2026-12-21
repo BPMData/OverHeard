@@ -99,7 +99,7 @@ export function useLectureWorkspace({
     onStartAttempt,
     onPermissionDenied,
     onPackProgress,
-    spokenLang: settings.lectureSpoken,
+    spokenLang: settings.spokenLang,
   });
   startAfterRoomActions.current = { start: lecture.start, onStarted: onStartedAfterRoom };
   const translateLiveSpeech = useCallback(

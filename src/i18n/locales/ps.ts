@@ -1087,14 +1087,19 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'مینوګانې، تڼۍ او مرسته. سرلیکونه هغه ژبې ساتي چې تاسو ورته ټاکلې دي.',
   'uiLanguagePicker.drafted':
     'دا ژباړه د ماشین له خوا مسوده شوې، نو ښايي ځینې کلمې سمې نه وي. تاسو کولی شئ هر وخت دلته بېرته انګلیسي ته واوړئ.',
-  'conversationToolbar.speaker': 'ویونکی',
-  'conversationToolbar.speakerLanguage': 'د ویونکي ژبه',
-  'conversationToolbar.speakerLanguageTip':
-    'هغه ژبه چې ویل کېږي. له انګلیسي پرته هره ژبه لومړی انګلیسي ته او بیا ستاسو د سرلیکونو ژبو ته ژباړل کېږي.',
+  'speakerLanguage.speaker': 'ویونکی',
+  'speakerLanguage.speakerLanguage': 'د ویونکي ژبه',
   'lectureTranscript.listeningContinuouslyInLanguage': 'په {language} ژبه پرله پسې اورېدل…',
   'languagePills.speakerTalksNameChangeLanguage': 'ویل شوې ژبه: {name}. ژبه بدله کړئ',
   'languagePills.swapLanguages': 'ژبې سره بدلې کړئ',
   'languagePills.languageBeingSpoken': 'هغه ژبه چې ویل کېږي',
+  'speakerLanguage.whatIsThis': 'ویونکی څه معنا لري؟',
+  'speakerLanguage.tipEnglish':
+    'د هغه چا ژبه چې مایکروفون ته خبرې کوي. که انګلیسي وايي، انګلیسي پرېږدئ. بله ژبه وټاکئ نو OverHeard به په هغه ژبه واوري، هره کرښه به لومړی انګلیسي ته او بیا ستاسو د سرلیکونو ژبو ته وژباړي.',
+  'speakerLanguage.tipOther':
+    'OverHeard په {language} اوري. هره کرښه انګلیسي ته او بیا نورو سرلیکي ژبو ته ژباړل کېږي. د {language} ستون د ویونکي خپلې خبرې ښيي.',
+  'columnsView.translatedFromLanguage': 'له {language} ژباړل شوی',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'اورېدل روان دي… په {language} په طبیعي ډول خبرې وکړئ.',
 };
 
 export default strings;

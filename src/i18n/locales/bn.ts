@@ -1082,14 +1082,19 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'মেনু, বোতাম ও সাহায্য। ক্যাপশন আপনার বাছাই করা ভাষাই রাখে।',
   'uiLanguagePicker.drafted':
     'এই অনুবাদ যন্ত্রে তৈরি, তাই কিছু শব্দ ঠিক না-ও হতে পারে। আপনি এখানে যেকোনো সময় ইংরেজিতে ফিরে যেতে পারেন।',
-  'conversationToolbar.speaker': 'বক্তা',
-  'conversationToolbar.speakerLanguage': 'বক্তার ভাষা',
-  'conversationToolbar.speakerLanguageTip':
-    'যে ভাষায় কথা বলা হচ্ছে। ইংরেজি ছাড়া যেকোনো ভাষা আগে ইংরেজিতে, তারপর আপনার ক্যাপশনের ভাষাগুলোতে অনুবাদ হয়।',
+  'speakerLanguage.speaker': 'বক্তা',
+  'speakerLanguage.speakerLanguage': 'বক্তার ভাষা',
   'lectureTranscript.listeningContinuouslyInLanguage': '{language} ভাষায় একটানা শুনছে…',
   'languagePills.speakerTalksNameChangeLanguage': 'বলা ভাষা: {name}. ভাষা বদলান',
   'languagePills.swapLanguages': 'ভাষা দুটি অদলবদল করুন',
   'languagePills.languageBeingSpoken': 'যে ভাষায় কথা বলা হচ্ছে',
+  'speakerLanguage.whatIsThis': 'বক্তা মানে কী?',
+  'speakerLanguage.tipEnglish':
+    'মাইক্রোফোনে যিনি কথা বলছেন তাঁর ভাষা। ইংরেজিতে বললে ইংরেজিই রাখুন। অন্য ভাষা বাছলে OverHeard সেই ভাষায় শুনবে, প্রতিটি লাইন আগে ইংরেজিতে, তারপর আপনার ক্যাপশনের ভাষাগুলোতে অনুবাদ করবে।',
+  'speakerLanguage.tipOther':
+    'OverHeard {language} ভাষায় শুনছে। প্রতিটি লাইন আগে ইংরেজিতে, তারপর আপনার অন্য ক্যাপশনের ভাষায় অনুবাদ হয়। {language} কলামে বক্তার নিজের কথা দেখায়।',
+  'columnsView.translatedFromLanguage': '{language} থেকে অনূদিত',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'শুনছে… {language} ভাষায় স্বাভাবিকভাবে বলুন।',
 };
 
 export default strings;

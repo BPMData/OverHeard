@@ -1243,12 +1243,17 @@ export const ENGLISH_UI = {
   'micPicker.step2': 'Open a new tab, paste it into the address bar and press Enter.',
   'micPicker.step3': 'In the menu at the top, choose your mic (for example your wireless receiver).',
   'micPicker.step4': 'Come back to this tab and reload the page.',
-  'conversationToolbar.speaker': 'Speaker',
-  'conversationToolbar.speakerLanguage': "Speaker's language",
-  'conversationToolbar.speakerLanguageTip':
-    'The language being spoken. Anything but English is translated into English first, then into your caption languages.',
+  'speakerLanguage.speaker': 'Speaker',
+  'speakerLanguage.speakerLanguage': "Speaker's language",
   'lectureTranscript.listeningContinuouslyInLanguage': 'Listening continuously in {language}…',
   'languagePills.speakerTalksNameChangeLanguage': 'Spoken language: {name}. Change language',
   'languagePills.swapLanguages': 'Swap languages',
   'languagePills.languageBeingSpoken': 'Language being spoken',
+  'speakerLanguage.whatIsThis': 'What does Speaker mean?',
+  'speakerLanguage.tipEnglish':
+    'The language the person at the microphone speaks. Leave it on English for an English speaker. Pick another language and OverHeard listens in that language, translates each line into English, then into your caption languages.',
+  'speakerLanguage.tipOther':
+    "OverHeard listens in {language}. Each line is translated into English, then into your other caption languages. The {language} column shows the speaker's own words.",
+  'columnsView.translatedFromLanguage': 'Translated from {language}',
+  'columnsView.listeningSpeakNaturallyInLanguage': 'Listening… speak naturally in {language}.',
 };

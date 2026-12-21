@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { DEFAULT_LANGUAGES, MAX_LANGUAGES } from '../constants';
+import { DEFAULT_LANGUAGES } from '../constants';
+import { languagesWithSpoken } from './SpeakerLanguagePicker';
 import type { ConversationLanguage, LanguageCode } from '../types';
 import type { MicBlock } from '../micPermission';
 import type { PackProgress } from '../onDevice';
@@ -118,7 +119,7 @@ export function ConversationMode({
   const [controlsOpen, setControlsOpen] = useState(false);
   // Every place a language is chosen says which ones "Only on this device" can't translate
   const needOnline = useLanguagesNeedingOnline(
-    isLecture ? fromEnglish(targetLangs, settings.lectureSpoken) : bothWays(settings.a.lang, settings.b.lang),
+    isLecture ? fromEnglish(targetLangs, settings.spokenLang) : bothWays(settings.a.lang, settings.b.lang),
     mtPreference === 'on-device' && active
   );
   const needOnlineNotice = needOnlineText(needOnline, { rooms: isLecture });
@@ -130,9 +131,10 @@ export function ConversationMode({
   targetLangsRef.current = targetLangs;
   const setSpokenLang = useCallback(
     (lang: ConversationLanguage) => {
-      setSettings((s) => (s.lectureSpoken === lang ? s : { ...s, lectureSpoken: lang }));
+      setSettings((s) => (s.spokenLang === lang ? s : { ...s, spokenLang: lang }));
       const current = targetLangsRef.current;
-      if (lang !== 'en' && !current.includes(lang)) onSetLanguages?.([lang, ...current].slice(0, MAX_LANGUAGES));
+      const next = languagesWithSpoken(current, lang);
+      if (next !== current) onSetLanguages?.(next);
     },
     [setSettings, onSetLanguages]
   );
@@ -396,7 +398,7 @@ export function ConversationMode({
           }
           targetLangs={targetLangs}
           onSetLanguages={onSetLanguages}
-          spokenLang={settings.lectureSpoken}
+          spokenLang={settings.spokenLang}
           onSpokenLang={setSpokenLang}
           activeRoomCode={lectureWorkspace.activeRoomCode}
           fontSize={fontSize}
