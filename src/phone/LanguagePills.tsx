@@ -56,7 +56,7 @@ export function LanguagePills<L extends ConversationLanguage>({
   return (
     <>
       <div
-        className="oh-pills"
+        className={`oh-pills${onSwap ? ' has-swap' : ''}`}
         data-tour="phone-languages"
         role="group"
         aria-label={ui('languagePills.languages')}
@@ -107,7 +107,8 @@ export function LanguagePills<L extends ConversationLanguage>({
         >
           {pillName(target)}
         </button>
-        {recent.length > 1 && (
+        {/* Lecture's swap button takes their room; a swipe still moves between the languages */}
+        {recent.length > 1 && !onSwap && (
           <span className="oh-pill-dots" aria-hidden="true">
             {recent.map((code) => (
               <i key={code} className={code === target ? 'is-on' : ''} />
