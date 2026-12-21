@@ -1117,6 +1117,14 @@ const strings: UiStrings = {
   'micPicker.step2': 'افتح علامة تبويب جديدة، والصقه في شريط العنوان واضغط Enter.',
   'micPicker.step3': 'من القائمة في الأعلى، اختر الميكروفون (مثل جهاز الاستقبال اللاسلكي).',
   'micPicker.step4': 'عُد إلى علامة التبويب هذه وأعد تحميل الصفحة.',
+  'conversationToolbar.speaker': 'المتحدث',
+  'conversationToolbar.speakerLanguage': 'لغة المتحدث',
+  'conversationToolbar.speakerLanguageTip':
+    'اللغة المنطوقة. أي لغة غير الإنجليزية تُترجم أولاً إلى الإنجليزية، ثم إلى لغات الترجمة لديك.',
+  'lectureTranscript.listeningContinuouslyInLanguage': 'الاستماع المستمر باللغة {language}…',
+  'languagePills.speakerTalksNameChangeLanguage': 'اللغة المنطوقة: {name}. تغيير اللغة',
+  'languagePills.swapLanguages': 'تبديل اللغتين',
+  'languagePills.languageBeingSpoken': 'اللغة المنطوقة',
 };
 
 export default strings;

@@ -12,9 +12,14 @@ export interface LanguagePair {
   target: ConversationLanguage;
 }
 
-/** English to each language: what lecture captions translate. */
-export const fromEnglish = (langs: readonly LanguageCode[]): LanguagePair[] =>
-  langs.map((target) => ({ source: 'en', target }));
+/**
+ * English to each language: what lecture captions translate. A speaker talking another language
+ * (`spoken`) is translated into English first, and that language needs no translation itself.
+ */
+export const fromEnglish = (langs: readonly LanguageCode[], spoken: ConversationLanguage = 'en'): LanguagePair[] => [
+  ...(spoken === 'en' ? [] : [{ source: spoken, target: 'en' as const }]),
+  ...langs.filter((target) => target !== spoken).map((target) => ({ source: 'en' as const, target })),
+];
 
 /** Both directions of a two-way conversation. */
 export const bothWays = (a: ConversationLanguage, b: ConversationLanguage): LanguagePair[] =>

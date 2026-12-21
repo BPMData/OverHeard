@@ -160,6 +160,7 @@ export const PORTUGUESE_TEXT: PageStrings = {
   transcript: 'Transcrição da aula',
   english: 'Inglês',
   englishSource: 'en-US · Docente',
+  englishTranslatedFrom: 'Traduzido de: {language}',
   noCaptionsYet: 'Esperando o seu docente. As legendas vão aparecer aqui quando a aula começar.',
   speakingLive: 'Falando ao vivo…',
   translating: 'Traduzindo…',

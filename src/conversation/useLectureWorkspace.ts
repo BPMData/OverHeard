@@ -99,6 +99,7 @@ export function useLectureWorkspace({
     onStartAttempt,
     onPermissionDenied,
     onPackProgress,
+    spokenLang: settings.lectureSpoken,
   });
   startAfterRoomActions.current = { start: lecture.start, onStarted: onStartedAfterRoom };
   const translateLiveSpeech = useCallback(
@@ -116,7 +117,7 @@ export function useLectureWorkspace({
     liveLang: effectiveLectureLang,
     onBeforePlay: lecture.speech.suspend,
     live: settings.lectureLiveReadAloud
-      ? { interim: lecture.speech.interim, translate: translateLiveSpeech, suspendSpeech: false }
+      ? { interim: lecture.liveEnglish, translate: translateLiveSpeech, suspendSpeech: false }
       : null,
   });
   const wasLecturePlaying = useRef(false);
@@ -142,7 +143,8 @@ export function useLectureWorkspace({
   const lectureState = {
     entries: lecture.entries,
     selectedLangs: targetLangs,
-    interim: active && isLecture ? lecture.speech.interim : '',
+    // English, even when the speaker talks another language (the words as said are that language's live line)
+    interim: active && isLecture ? lecture.liveEnglish : '',
     liveTranslations: lecture.liveTranslations,
     isListening: active && isLecture && lecture.speech.isListening,
     summary: lecture.summary,

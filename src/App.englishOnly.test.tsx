@@ -101,6 +101,7 @@ it('lets Lecture drop every language and show only the English column', async ()
   fireEvent.click(spanish);
   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Done' }));
   expect(screen.getByRole('button', { name: 'Languages: English only' })).toBeTruthy();
-  expect(screen.queryByText('Spanish')).toBeNull();
+  // The speaker's-language list still names every language; no caption column does
+  expect(screen.queryByText('Spanish', { ignore: 'script, style, option' })).toBeNull();
   expect(new URL(window.location.href).searchParams.get('langs')).toBe('none');
 });

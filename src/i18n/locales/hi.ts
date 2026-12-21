@@ -1090,6 +1090,14 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'मेनू, बटन और मदद। कैप्शन आपकी चुनी हुई भाषाएँ ही रखते हैं।',
   'uiLanguagePicker.drafted':
     'यह अनुवाद मशीन से तैयार किया गया है, इसलिए कुछ शब्द ठीक न हों। आप यहाँ कभी भी अंग्रेज़ी पर वापस जा सकते हैं।',
+  'conversationToolbar.speaker': 'वक्ता',
+  'conversationToolbar.speakerLanguage': 'वक्ता की भाषा',
+  'conversationToolbar.speakerLanguageTip':
+    'बोली जा रही भाषा। अंग्रेज़ी के अलावा कोई भी भाषा पहले अंग्रेज़ी में, फिर आपकी कैप्शन भाषाओं में अनुवादित होती है।',
+  'lectureTranscript.listeningContinuouslyInLanguage': '{language} में लगातार सुन रहे हैं…',
+  'languagePills.speakerTalksNameChangeLanguage': 'बोली जा रही भाषा: {name}. भाषा बदलें',
+  'languagePills.swapLanguages': 'भाषाएँ आपस में बदलें',
+  'languagePills.languageBeingSpoken': 'बोली जा रही भाषा',
 };
 
 export default strings;

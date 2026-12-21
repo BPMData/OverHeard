@@ -1155,6 +1155,14 @@ const strings: UiStrings = {
   'micPicker.step2': 'Ouvrez un nouvel onglet, collez-la dans la barre d’adresse et appuyez sur Entrée.',
   'micPicker.step3': 'Dans le menu en haut, choisissez votre micro (par exemple votre récepteur sans fil).',
   'micPicker.step4': 'Revenez à cet onglet et rechargez la page.',
+  'conversationToolbar.speaker': 'Orateur',
+  'conversationToolbar.speakerLanguage': "Langue de l'orateur",
+  'conversationToolbar.speakerLanguageTip':
+    "La langue parlée. Si ce n'est pas l'anglais, elle est d'abord traduite en anglais, puis dans vos langues de sous-titres.",
+  'lectureTranscript.listeningContinuouslyInLanguage': 'Écoute continue en {language}…',
+  'languagePills.speakerTalksNameChangeLanguage': 'Langue parlée : {name}. Changer de langue',
+  'languagePills.swapLanguages': 'Inverser les langues',
+  'languagePills.languageBeingSpoken': 'Langue parlée',
 };
 
 export default strings;

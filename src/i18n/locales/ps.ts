@@ -1087,6 +1087,14 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'مینوګانې، تڼۍ او مرسته. سرلیکونه هغه ژبې ساتي چې تاسو ورته ټاکلې دي.',
   'uiLanguagePicker.drafted':
     'دا ژباړه د ماشین له خوا مسوده شوې، نو ښايي ځینې کلمې سمې نه وي. تاسو کولی شئ هر وخت دلته بېرته انګلیسي ته واوړئ.',
+  'conversationToolbar.speaker': 'ویونکی',
+  'conversationToolbar.speakerLanguage': 'د ویونکي ژبه',
+  'conversationToolbar.speakerLanguageTip':
+    'هغه ژبه چې ویل کېږي. له انګلیسي پرته هره ژبه لومړی انګلیسي ته او بیا ستاسو د سرلیکونو ژبو ته ژباړل کېږي.',
+  'lectureTranscript.listeningContinuouslyInLanguage': 'په {language} ژبه پرله پسې اورېدل…',
+  'languagePills.speakerTalksNameChangeLanguage': 'ویل شوې ژبه: {name}. ژبه بدله کړئ',
+  'languagePills.swapLanguages': 'ژبې سره بدلې کړئ',
+  'languagePills.languageBeingSpoken': 'هغه ژبه چې ویل کېږي',
 };
 
 export default strings;

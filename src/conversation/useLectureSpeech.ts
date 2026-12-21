@@ -24,10 +24,13 @@ export interface LectureSpeechOptions {
   /** A finished line, its blocked words already masked, with its confidence and volume when known */
   onFinal: (text: string, hints?: LineHints) => void;
   onPermissionDenied?: (reason?: MicBlock) => void;
+  /** The recognition locale, e.g. `en-US` (the default) or `pt-BR`. A change while listening restarts the mic. */
+  locale?: string;
 }
 
 /**
- * Continuous single-speaker English (en-US) speech recognition hook for Lecture mode.
+ * Continuous single-speaker speech recognition hook for Lecture mode (English, en-US, unless
+ * `locale` names another language).
  * Never hands off turns; streams interim text live and emits finalized utterances immediately.
  */
 export function useLectureSpeech(options: LectureSpeechOptions) {
@@ -123,14 +126,15 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
       return;
     }
 
-    const local = wantsLocalSpeech(current.local) ? await prepareOnDeviceSpeech('en-US') : false;
+    const locale = opts.current.locale || 'en-US';
+    const local = wantsLocalSpeech(current.local) ? await prepareOnDeviceSpeech(locale) : false;
     // Open the mic chosen in Settings; no wait when it is already open or none is chosen
     if (chosenMicNeedsOpening()) await ensureChosenMic(session);
     else void ensureChosenMic(session);
     if (token !== current.generation || !current.active || current.suspended) return;
     setLocal(local);
 
-    const rec = createRecognition(Constructor, 'en-US');
+    const rec = createRecognition(Constructor, locale);
     recognizer.current = rec;
     rec.processLocally = local;
     deduperRef.current = createFinalDeduper();
@@ -251,6 +255,26 @@ export function useLectureSpeech(options: LectureSpeechOptions) {
     },
     []
   );
+
+  // A new spoken language while listening: start a recognizer for it on the same mic. The words
+  // half heard in the old language are dropped; they would be misread as the new one.
+  const locale = options.locale || 'en-US';
+  const lastLocale = useRef(locale);
+  useEffect(() => {
+    if (lastLocale.current === locale) return;
+    lastLocale.current = locale;
+    const current = session.current;
+    if (!current.active || current.suspended) return;
+    current.generation++;
+    current.interim = '';
+    current.lineStartedAt = 0;
+    current.failures = 0;
+    current.lastError = null;
+    clearTimer();
+    detachRecognition(recognizer);
+    setInterim('');
+    void begin();
+  }, [locale]);
 
   const latest = useRef({ start, stop, suspend, resume });
   latest.current = { start, stop, suspend, resume };

@@ -1135,6 +1135,14 @@ const strings: UiStrings = {
   'micPicker.step2': 'Откройте новую вкладку, вставьте адрес в адресную строку и нажмите Enter.',
   'micPicker.step3': 'В меню вверху выберите свой микрофон (например, беспроводной приёмник).',
   'micPicker.step4': 'Вернитесь на эту вкладку и перезагрузите страницу.',
+  'conversationToolbar.speaker': 'Говорящий',
+  'conversationToolbar.speakerLanguage': 'Язык говорящего',
+  'conversationToolbar.speakerLanguageTip':
+    'Язык, на котором говорят. Любой язык, кроме английского, сначала переводится на английский, а затем на ваши языки субтитров.',
+  'lectureTranscript.listeningContinuouslyInLanguage': 'Непрерывное прослушивание: {language}…',
+  'languagePills.speakerTalksNameChangeLanguage': 'Язык речи: {name}. Сменить язык',
+  'languagePills.swapLanguages': 'Поменять языки местами',
+  'languagePills.languageBeingSpoken': 'Язык, на котором говорят',
 };
 
 export default strings;

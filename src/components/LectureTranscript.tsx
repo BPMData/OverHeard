@@ -56,6 +56,11 @@ interface LectureTranscriptProps {
   summaryWriting?: boolean;
   /** Teacher pages: out-of-date note, Make again and Remove */
   summaryNote?: ReactNode;
+  /**
+   * Teacher pages: the language the speaker talks in now, or null for English. Student pages
+   * leave it out, and go by the newest line heard in another language.
+   */
+  spokenLang?: LanguageCode | null;
 }
 
 function formatLectureTime(timestamp: number): string {
@@ -92,6 +97,7 @@ export function LectureTranscript({
   summaryFailedLangs,
   summaryWriting = false,
   summaryNote,
+  spokenLang,
 }: LectureTranscriptProps) {
   const { t } = page;
   const [typedLine, setTypedLine] = useState('');
@@ -198,10 +204,15 @@ export function LectureTranscript({
         {translations}
       </>
     );
+  // The newest line spoken in another language: the English is then a translation of it
+  const heardLang =
+    spokenLang !== undefined ? spokenLang : ([...entries].reverse().find((entry) => entry.heard)?.heard?.lang ?? null);
   const englishTitle = (
     <div className="lecture-col-title">
       <span>{t('english')}</span>
-      <span className="lecture-col-sub">{t('englishSource')}</span>
+      <span className="lecture-col-sub">
+        {heardLang ? t('englishTranslatedFrom', { language: page.languageName(heardLang) }) : t('englishSource')}
+      </span>
     </div>
   );
   const renderLangTitle = (code: LanguageCode, langIndex: number) => {
@@ -230,7 +241,8 @@ export function LectureTranscript({
       {t('speakingLive')}
     </div>
   );
-  const hasInterim = interim.trim().length > 0;
+  // Words said in another language show in their own column before their English is back
+  const hasInterim = interim.trim().length > 0 || Object.values(liveTranslations).some((text) => text?.trim());
 
   return (
     <>
@@ -404,11 +416,17 @@ export function LectureTranscript({
               {inOrder(
                 <div className="lecture-cell lecture-cell-en lecture-cell-last lecture-cell-live">
                   {!stacked && liveLabel}
-                  <div lang="en" style={{ fontSize }} className="caption-text-ltr font-semibold italic opacity-75">
-                    <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
-                      {interim}
-                    </CaptionText>
-                  </div>
+                  {interim.trim() ? (
+                    <div lang="en" style={{ fontSize }} className="caption-text-ltr font-semibold italic opacity-75">
+                      <CaptionText color={ENGLISH_CAPTION_COLOR} isDark={isDark}>
+                        {interim}
+                      </CaptionText>
+                    </div>
+                  ) : (
+                    <small dir="ltr" lang={page.lang} className="conversation-pulse">
+                      {t('translating')}
+                    </small>
+                  )}
                 </div>,
                 selectedLangs.map((code, langIndex) => {
                   const lang = LANGUAGE_MAP[code];
@@ -466,7 +484,11 @@ export function LectureTranscript({
         >
           {onAddLine
             ? isListening
-              ? ui('lectureTranscript.listeningContinuouslyInEnglish')
+              ? spokenLang
+                ? ui('lectureTranscript.listeningContinuouslyInLanguage', {
+                    language: languageName(spokenLang, { label: true }),
+                  })
+                : ui('lectureTranscript.listeningContinuouslyInEnglish')
               : ui('lectureTranscript.lectureStopped')
             : isListening
               ? t('teacherSpeaking')

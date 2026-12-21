@@ -160,6 +160,7 @@ export const SPANISH_TEXT: PageStrings = {
   transcript: 'Transcripción de la clase',
   english: 'Inglés',
   englishSource: 'en-US · Docente',
+  englishTranslatedFrom: 'Traducido de: {language}',
   noCaptionsYet: 'Esperando a tu docente. Los subtítulos aparecerán aquí cuando empiece la clase.',
   speakingLive: 'Hablando en vivo…',
   translating: 'Traduciendo…',

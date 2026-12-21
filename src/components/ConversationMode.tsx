@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { DEFAULT_LANGUAGES } from '../constants';
+import { DEFAULT_LANGUAGES, MAX_LANGUAGES } from '../constants';
 import type { ConversationLanguage, LanguageCode } from '../types';
 import type { MicBlock } from '../micPermission';
 import type { PackProgress } from '../onDevice';
@@ -118,10 +118,24 @@ export function ConversationMode({
   const [controlsOpen, setControlsOpen] = useState(false);
   // Every place a language is chosen says which ones "Only on this device" can't translate
   const needOnline = useLanguagesNeedingOnline(
-    isLecture ? fromEnglish(targetLangs) : bothWays(settings.a.lang, settings.b.lang),
+    isLecture ? fromEnglish(targetLangs, settings.lectureSpoken) : bothWays(settings.a.lang, settings.b.lang),
     mtPreference === 'on-device' && active
   );
   const needOnlineNotice = needOnlineText(needOnline, { rooms: isLecture });
+  /**
+   * Lecture: the language the speaker talks in. Another language joins the caption languages
+   * (first), so its column shows the words as said beside their English.
+   */
+  const targetLangsRef = useRef(targetLangs);
+  targetLangsRef.current = targetLangs;
+  const setSpokenLang = useCallback(
+    (lang: ConversationLanguage) => {
+      setSettings((s) => (s.lectureSpoken === lang ? s : { ...s, lectureSpoken: lang }));
+      const current = targetLangsRef.current;
+      if (lang !== 'en' && !current.includes(lang)) onSetLanguages?.([lang, ...current].slice(0, MAX_LANGUAGES));
+    },
+    [setSettings, onSetLanguages]
+  );
   const [fullscreen, setFullscreen] = useState(false);
   const [uiError, setUiError] = useState('');
   const [voicePrefs, persistVoicePref] = useVoicePreferences();
@@ -297,6 +311,7 @@ export function ConversationMode({
       setIsGuideOpen={setIsGuideOpen}
       returnViewName={returnViewName}
       setUiError={setUiError}
+      setSpokenLang={setSpokenLang}
     />
   );
   const translatorWarning =
@@ -381,6 +396,8 @@ export function ConversationMode({
           }
           targetLangs={targetLangs}
           onSetLanguages={onSetLanguages}
+          spokenLang={settings.lectureSpoken}
+          onSpokenLang={setSpokenLang}
           activeRoomCode={lectureWorkspace.activeRoomCode}
           fontSize={fontSize}
           onAdjustFont={onAdjustFont}

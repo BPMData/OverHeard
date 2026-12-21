@@ -13,6 +13,16 @@
 
 ## Open
 
+### Lecture in another spoken language
+
+Started: Lecture mode can hear a speaker in any of its languages and caption them in English and
+every caption language, by translating each line into English first. The plan, what's built and the
+next steps are in [`docs/SOURCE-LANGUAGE.md`](docs/SOURCE-LANGUAGE.md).
+
+- [ ] Columns mode hears English only.
+- [ ] Warn when the browser has no speech recognition for the chosen spoken language.
+- [ ] Let the teacher correct the words as said, not only their English.
+
 ### Student link limits: listen in the teacher's spoken language
 
 Student links (`ROOMS.md`, "Student links with limits") can limit read-aloud to English. "English"

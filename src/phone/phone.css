@@ -404,6 +404,36 @@
   color: var(--oh-phone-muted);
   border-style: dashed;
 }
+/* Lecture: the speaker's language is a button; like the other pill it gives way to Create room on
+   a small phone (ellipsis) instead of sliding under it */
+.oh-phone button.oh-pill.is-source {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 650;
+}
+/* Lecture: the first row of both language lists swaps the speaker's language and the reader's */
+.oh-phone .oh-swap-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--oh-phone-accent);
+  background: transparent;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 650;
+  text-align: start;
+}
+.oh-phone .oh-swap-row > span {
+  min-width: 0;
+}
 .oh-phone button.oh-pill.is-target {
   min-width: 0;
   overflow: hidden;
@@ -756,6 +786,33 @@
   color: inherit;
   font-size: 14px;
   font-weight: 700;
+}
+/* On a small phone in a long language, Create room gives way (ellipsis) so both language pills
+   keep their place in the row; the room code chip never shrinks */
+.oh-phone .oh-room-chip.is-create {
+  flex-shrink: 1;
+  min-width: 0;
+}
+.oh-phone .oh-room-chip.is-create svg {
+  flex-shrink: 0;
+}
+.oh-phone .oh-room-chip-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.oh-phone .oh-phone-lecture > .oh-top {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+/* The language pills need about 160px to show their names. When Create room and the icons leave
+   less (a 360px phone), they take a row of their own and the rest moves to a second row. */
+.oh-phone .oh-phone-lecture .oh-pills {
+  flex: 1 1 160px;
+}
+.oh-phone .oh-phone-lecture .oh-top > .oh-room-chip + .oh-phone-icon-btn {
+  margin-inline-start: auto;
 }
 
 /* A phone on its side: the button moves to the right edge so captions keep the height */

@@ -1109,6 +1109,14 @@ const strings: UiStrings = {
   'micPicker.step2': '新しいタブを開き、アドレスバーに貼り付けて Enter を押します。',
   'micPicker.step3': '上部のメニューでマイク（ワイヤレス受信機など）を選びます。',
   'micPicker.step4': 'このタブに戻ってページを再読み込みします。',
+  'conversationToolbar.speaker': '話者',
+  'conversationToolbar.speakerLanguage': '話者の言語',
+  'conversationToolbar.speakerLanguageTip':
+    '話されている言語です。英語以外は、まず英語に翻訳され、それから字幕の言語に翻訳されます。',
+  'lectureTranscript.listeningContinuouslyInLanguage': '{language}で聞き取り中…',
+  'languagePills.speakerTalksNameChangeLanguage': '話されている言語：{name}。言語を変更',
+  'languagePills.swapLanguages': '言語を入れ替える',
+  'languagePills.languageBeingSpoken': '話されている言語',
 };
 
 export default strings;

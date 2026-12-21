@@ -16,6 +16,11 @@ interface Options {
   showEnglish: boolean;
   onTap?: (entryId: string) => void;
   tapLabel?: string;
+  /**
+   * With English read big: put the words as said under a line spoken in another language (the
+   * teacher's phone, so the speaker's own words stay in view)
+   */
+  showHeard?: boolean;
 }
 
 const part = (text: string, lang: ConversationLanguage, color: string) => ({
@@ -26,10 +31,20 @@ const part = (text: string, lang: ConversationLanguage, color: string) => ({
 });
 
 /** Lecture lines as phone captions: the reader's language big, English small beneath it */
-export function lectureStreamLines(entries: LectureEntry[], { language, showEnglish, onTap, tapLabel }: Options) {
+export function lectureStreamLines(
+  entries: LectureEntry[],
+  { language, showEnglish, onTap, tapLabel, showHeard = false }: Options
+) {
   return entries.map((entry): StreamLine => {
     const english = part(entry.english, 'en', language === 'en' ? MAIN_CAPTION_COLOR : SUB_CAPTION_COLOR);
-    if (language === 'en') return { id: entry.id, main: english, onTap: onTap && (() => onTap(entry.id)), tapLabel };
+    if (language === 'en')
+      return {
+        id: entry.id,
+        main: english,
+        sub: showHeard && entry.heard ? part(entry.heard.text, entry.heard.lang, SUB_CAPTION_COLOR) : null,
+        onTap: onTap && (() => onTap(entry.id)),
+        tapLabel,
+      };
     const translated = entry.translations[language];
     return {
       id: entry.id,
@@ -42,19 +57,34 @@ export function lectureStreamLines(entries: LectureEntry[], { language, showEngl
   });
 }
 
-/** The words still being spoken, with their live translation when there is one */
+/**
+ * The words still being spoken, with their live translation when there is one. `heard`: the words
+ * as said when the speaker talks another language (`interim` is then their live English).
+ */
 export function liveStreamLine(
   interim: string,
   liveTranslation: string | undefined,
-  { language, showEnglish }: Pick<Options, 'language' | 'showEnglish'>
+  {
+    language,
+    showEnglish,
+    heard,
+  }: Pick<Options, 'language' | 'showEnglish'> & { heard?: { lang: LanguageCode; text: string } }
 ): StreamLine | null {
-  if (!interim.trim()) return null;
+  if (heard?.text.trim() && language === 'en') {
+    return {
+      id: LIVE_LINE_ID,
+      main: interim.trim() ? part(interim, 'en', MAIN_CAPTION_COLOR) : null,
+      pending: interim.trim() ? undefined : 'translating',
+      sub: part(heard.text, heard.lang, SUB_CAPTION_COLOR),
+    };
+  }
+  if (!interim.trim() && !(heard?.text.trim() && liveTranslation)) return null;
   const english = part(interim, 'en', language === 'en' ? MAIN_CAPTION_COLOR : SUB_CAPTION_COLOR);
   if (language === 'en') return { id: LIVE_LINE_ID, main: english };
   return {
     id: LIVE_LINE_ID,
     main: liveTranslation ? part(liveTranslation, language, MAIN_CAPTION_COLOR) : null,
     pending: liveTranslation ? undefined : 'translating',
-    sub: showEnglish ? english : null,
+    sub: showEnglish && interim.trim() ? english : null,
   };
 }

@@ -1114,6 +1114,14 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'Menyu, vitufe na msaada. Manukuu hubaki na lugha ulizoyachagulia.',
   'uiLanguagePicker.drafted':
     'Tafsiri hii imeandaliwa na mashine, kwa hivyo baadhi ya maneno huenda yasiwe sahihi. Unaweza kurudi kwenye Kiingereza hapa wakati wowote.',
+  'conversationToolbar.speaker': 'Mzungumzaji',
+  'conversationToolbar.speakerLanguage': 'Lugha ya mzungumzaji',
+  'conversationToolbar.speakerLanguageTip':
+    'Lugha inayozungumzwa. Lugha yoyote isiyo Kiingereza hutafsiriwa kwanza kwa Kiingereza, kisha kwa lugha zako za manukuu.',
+  'lectureTranscript.listeningContinuouslyInLanguage': 'Inasikiliza mfululizo kwa {language}…',
+  'languagePills.speakerTalksNameChangeLanguage': 'Lugha inayozungumzwa: {name}. Badilisha lugha',
+  'languagePills.swapLanguages': 'Badilisha lugha',
+  'languagePills.languageBeingSpoken': 'Lugha inayozungumzwa',
 };
 
 export default strings;

@@ -1097,6 +1097,14 @@ const strings: UiStrings = {
   'uiLanguagePicker.hint': 'Menüler, düğmeler ve yardım. Altyazılar onlar için seçtiğiniz dillerde kalır.',
   'uiLanguagePicker.drafted':
     'Bu çeviri makine tarafından hazırlandı, bu yüzden bazı ifadeler hatalı olabilir. İstediğiniz zaman buradan İngilizceye dönebilirsiniz.',
+  'conversationToolbar.speaker': 'Konuşmacı',
+  'conversationToolbar.speakerLanguage': 'Konuşmacının dili',
+  'conversationToolbar.speakerLanguageTip':
+    'Konuşulan dil. İngilizce dışındaki her dil önce İngilizceye, sonra altyazı dillerinize çevrilir.',
+  'lectureTranscript.listeningContinuouslyInLanguage': '{language} dilinde sürekli dinleniyor…',
+  'languagePills.speakerTalksNameChangeLanguage': 'Konuşulan dil: {name}. Dili değiştir',
+  'languagePills.swapLanguages': 'Dilleri değiştir',
+  'languagePills.languageBeingSpoken': 'Konuşulan dil',
 };
 
 export default strings;
