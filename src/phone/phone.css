@@ -404,8 +404,12 @@
   color: var(--oh-phone-muted);
   border-style: dashed;
 }
-/* Lecture: the speaker's language is a button the same size as the label it replaces */
+/* Lecture: the speaker's language is a button; like the other pill it gives way to Create room on
+   a small phone (ellipsis) instead of sliding under it */
 .oh-phone button.oh-pill.is-source {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font: inherit;
   font-size: 16px;
   font-weight: 650;
